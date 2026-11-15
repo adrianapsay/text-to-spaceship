@@ -1,4 +1,5 @@
 // Typed REST client for docs/api-contract.md §3.
+import type { BenchOptions, BenchResult } from '../bench/types';
 import type { Transport } from './transport';
 import type { BuilderMeta, BuilderResponse, BuilderView, DesignSummary, QuestionView } from '../builder/types';
 import type { Analysis, CadEntry, CadList, CatalogList, ProjectInfo, SendResult } from '../builder/analysisTypes';
@@ -230,6 +231,9 @@ export class ApiClient {
   async deletePart(id: string): Promise<void> {
     await this.req(`/api/parts/${encodeURIComponent(id)}`, { method: 'DELETE' });
   }
+  partProxy(id: string, level: 'G1' | 'G2' | 'G3') {
+    return this.json<unknown>(`/api/parts/${encodeURIComponent(id)}/proxy?level=${level}`);
+  }
   async mesh(id: string, lod: 'display' | 'full' = 'display'): Promise<MeshData> {
     const r = await this.req(`/api/parts/${encodeURIComponent(id)}/mesh?lod=${lod}`);
     return decodeMesh(await r.arrayBuffer());
@@ -291,6 +295,18 @@ export class ApiClient {
     if (!block) return this.json<Benchmarks>('/api/benchmarks');
     const [instance, preset] = block.split('|');
     return this.json<Benchmarks>(`/api/benchmarks?instance=${encodeURIComponent(instance)}&preset=${encodeURIComponent(preset ?? '')}`);
+  }
+  benchOptions() {
+    return this.json<BenchOptions>('/api/bench/options');
+  }
+  bench(run?: string) {
+    return this.json<BenchResult>(`/api/bench${run ? `?run=${encodeURIComponent(run)}` : ''}`);
+  }
+  benchRun(opts: { source: 'project' | 'dataset'; instance?: string; mode: 'quick' | 'thorough' }) {
+    return this.send<{ status: string; id: string }>('POST', '/api/bench/run', opts);
+  }
+  benchStop() {
+    return this.send<{ stopped: boolean }>('POST', '/api/bench/stop', {});
   }
   runBenchmarks() {
     return this.send<unknown>('POST', '/api/benchmarks/run', {});

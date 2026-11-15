@@ -2,28 +2,28 @@
 // labels, list entries, badges and patterns carry the meaning too.
 
 export const VIEWPORT = {
-  background: '#26282C',
-  enclosure: '#8C929B',
-  label: '#E6E8EB',
-  edges: '#141518',
-  hover: '#5D96F0',
+  background: '#050506',
+  enclosure: '#8794AB',
+  label: '#EEF2F8',
+  edges: '#060A14',
+  hover: '#8BA6FF',
   select: '#FFFFFF',
-  accent: '#5D96F0',
-  collision: '#D55E00',
-  clearance: '#E69F00',
-  stale: '#7A818C',
-  ghost: '#E6E8EB',
+  accent: '#8BA6FF',
+  collision: '#EF4444',
+  clearance: '#F97316',
+  stale: '#66738C',
+  ghost: '#EEF2F8',
 } as const;
 
-/** Okabe-Ito by subsystem; blue #0072B2 dropped (too little contrast on the viewport). */
+/** The manifest palette by subsystem (tokens.css --c-*): one colour each, bright enough on the ink 3D stage. */
 export const SUBSYSTEM_COLORS: Record<string, string> = {
-  power: '#E69F00',
-  electronics: '#56B4E9',
-  adcs: '#009E73',
-  tanks: '#F0E442',
-  payload: '#CC79A7',
-  structure: '#8C929B',
-  unknown: '#D4D7DB',
+  power: '#F5B700',
+  electronics: '#0EA5C6',
+  adcs: '#22A06B',
+  tanks: '#F97316',
+  payload: '#E0458A',
+  structure: '#94A3B8',
+  unknown: '#CBD5E1',
 };
 
 export const SUBSYSTEM_LABELS: Record<string, string> = {
@@ -41,11 +41,11 @@ export function subsystemColor(s: string | null | undefined): string {
 }
 
 export const STATUS_COLORS: Record<string, string> = {
-  VALID: '#5CC08A',
-  REPAIRED: '#E3B341',
-  WITHHELD: '#F2877A',
-  NEEDS_UNITS: '#A3AAB4',
-  LOCKED: '#5D96F0',
+  VALID: '#4ADE80',
+  REPAIRED: '#FBBF24',
+  WITHHELD: '#F87171',
+  NEEDS_UNITS: '#9BA7BD',
+  LOCKED: '#8BA6FF',
 };
 
 /** Sequential ramp readable on the dark viewport (low → high). */

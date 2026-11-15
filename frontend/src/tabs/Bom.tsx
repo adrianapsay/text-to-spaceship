@@ -12,7 +12,7 @@ import { useApp } from '../store/store';
 import '../components/drawing/drawing.css';
 
 const SOURCE: Record<string, { tone: BadgeTone; text: string; title: string; dashed?: boolean }> = {
-  designed: { tone: 'ok', text: 'designed', title: 'the designed solid, checked with two FEA solvers (Mounting Hardware tab)' },
+  designed: { tone: 'ok', text: 'designed', title: 'the designed solid, checked with two FEA solvers (see Mounting hardware below)' },
   exact: { tone: 'neutral', text: 'exact', title: 'the mass of the modelled solid (built from boxes in its reserved box)' },
   catalogue: { tone: 'neutral', text: 'catalogue', title: 'a catalogue figure (ASSUMED)' },
   ESTIMATE: { tone: 'warn', text: 'ESTIMATE', title: 'estimated from the reserved box until the bracket is designed' },
@@ -246,7 +246,7 @@ export function BomTab() {
           </Notice>
           <div className="bom-layout" style={{ marginTop: 10 }}>
             <Panel
-              title="Bill of materials"
+              title="Items"
               caption={b ? `${b.totals.rows} items · ${b.totals.pieces} pieces · ${gramText(b.totals.assembly_kg)} g` : undefined}
               right={
                 <>

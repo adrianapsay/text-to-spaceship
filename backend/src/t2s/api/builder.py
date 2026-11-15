@@ -6,6 +6,7 @@ Optimization touches the optimiser: it writes a new project (never overwriting o
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import Annotated
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
@@ -64,12 +65,16 @@ def view(design: dict, expert: bool = False) -> dict:
             "requirements": reqs, "sections": questions.SECTIONS}
 
 
+_DANGLING = re.compile(r"(\s+(a|an|and|as|at|by|for|from|in|into|of|on|or|over|that|the|to|which|with))+$", re.IGNORECASE)
+
+
 def short_name(statement: str, n: int = 60) -> str:
     """A design's name from its statement: whole words, at most n characters, "…" when cut."""
     s = " ".join(statement.split()).rstrip(".")
     if len(s) <= n:
         return s or "New mission"
     cut = s[:n].rsplit(" ", 1)[0]
+    cut = _DANGLING.sub("", cut).rstrip(" ,;:")  # not "…storms or…"
     return (cut or s[:n]) + "…"
 
 

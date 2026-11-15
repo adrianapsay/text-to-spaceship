@@ -13,6 +13,33 @@ import { TWEEN_MS } from './SceneParts';
 import { Toggle } from '../ui';
 import { LabelContext, LabelHub, LabelLayer, LabelProjector } from './labels';
 import { ErrorBoundary } from '../ErrorBoundary';
+import { SHAPES } from './shapes';
+
+/** How the parts are drawn: solid, or the shapes the packer and the collision check work with, coarse to exact. */
+function ShapeSwitch() {
+  const shape = useApp((s) => s.view.shape);
+  const setShape = useApp((s) => s.setShape);
+  return (
+    <div className="vp-shapes-seg" role="group" aria-label="Show the parts as" data-testid="shape-switch">
+      {SHAPES.map((x) => (
+        <button key={x.id} type="button" aria-pressed={shape === x.id} onClick={() => setShape(x.id)} title={x.caption} data-testid={`shape-${x.id}`}>
+          {x.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** What the chosen shape is: one line under the toolbar, always there so the model never moves. */
+function ShapeCaption() {
+  const shape = useApp((s) => s.view.shape);
+  const cur = SHAPES.find((x) => x.id === shape) ?? SHAPES[0];
+  return (
+    <p className="vp-shapes-caption" aria-live="polite" data-testid="shape-caption">
+      {shape === 'solid' ? 'The parts as drawn. Switch to see the shapes the packer and the collision check work with, from coarse to exact.' : cur.caption}
+    </p>
+  );
+}
 
 export function Legend(props: { mode: ColorMode; parts: { subsystem: string }[]; note?: string }) {
   if (props.mode === 'subsystem') {
@@ -81,6 +108,11 @@ export function ViewportToolbar(props: { extra?: ReactNode; onFit: () => void })
       <button type="button" className="btn small" onClick={props.onFit} title="Fit (F)">
         Fit
       </button>
+      <details className="vp-view">
+        <summary className="btn small" data-testid="view-options">
+          View
+        </summary>
+        <div className="vp-view-panel" role="group" aria-label="View options">
       <Toggle pressed={v.showEnclosure} onChange={(x) => setFlag('showEnclosure', x)} shortcut="E">
         Enclosure
       </Toggle>
@@ -113,10 +145,14 @@ export function ViewportToolbar(props: { extra?: ReactNode; onFit: () => void })
         </select>
       </label>
       <ExplodeControl />
-      {props.extra}
       <span className="small muted" title={MOUSE_HELP} data-testid="mouse-hint">
-        middle-drag pans · Shift orbits
+        Middle-drag pans, Shift orbits
       </span>
+        </div>
+      </details>
+      <ShapeSwitch />
+      {props.extra}
+      <ShapeCaption />
     </div>
   );
 }
@@ -199,6 +235,7 @@ export function MainViewport(props: MainViewportProps) {
         showCom: view.showCom,
         showAxes: view.showAxes,
         showBBoxes: view.showBBoxes && view.expert,
+        shape: view.shape,
         hidden: view.hidden,
         isolated: view.isolated,
         selectedId: view.selectedPartId,
@@ -250,12 +287,11 @@ export function MainViewport(props: MainViewportProps) {
           camera={{ position: [420, -560, 300], up: [0, 0, 1], fov: 35, near: 1, far: 20000 }}
           onCreated={(st) => {
             (st.raycaster as unknown as { firstHitOnly: boolean }).firstHitOnly = true;
-            st.gl.setClearColor('#26282C');
+            st.gl.setClearColor(0x000000, 0); // the stage light behind the canvas shows through
           }}
           onPointerMissed={() => select(null)}
         >
           <PerformanceMonitor onDecline={() => setDpr(1)} />
-          <color attach="background" args={['#26282C']} />
           <CameraRig ref={cam} size={size} fitKey={view.fitRequest} />
           <SceneContent spec={spec} />
           <LabelProjector />
@@ -281,7 +317,7 @@ export function MainViewport(props: MainViewportProps) {
               ) : null}
               {solid.kind === 'INFEASIBLE' ? (
                 <div>
-                  <span className="vp-chip warn">least-violating candidate — geometry certified, rules broken (listed above)</span>
+                  <span className="vp-chip warn">Least-violating candidate. Its geometry is certified, but it breaks the rules listed above.</span>
                 </div>
               ) : null}
               {coverage.missing.length ? (

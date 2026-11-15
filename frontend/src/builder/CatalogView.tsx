@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { CadEntry, CadList, CatalogList, PartSummary, SlotInfo } from './analysisTypes';
 import { dimsText, num, powerText, priceText } from './analysisTypes';
-import { Badge, Button, Panel } from '../components/ui';
+import { Badge, Button, Panel, StatusIcon } from '../components/ui';
 
 const CAD_TEXT: Record<string, string> = {
   public: 'maker offers a public file',
@@ -49,7 +49,7 @@ export function GeometryCell(props: {
           <ul style={{ margin: '2px 0 0 14px' }}>
             {e.checks.map((ch) => (
               <li key={ch.name}>
-                {ch.ok === true ? '✓' : ch.ok === false ? '✗' : '?'} {ch.name}: {ch.detail}
+                <StatusIcon tone={ch.ok === true ? 'ok' : ch.ok === false ? 'err' : 'warn'} /> {ch.name}: {ch.detail}
               </li>
             ))}
             <li>units: {e.units}</li>
@@ -94,14 +94,14 @@ export function GeometryCell(props: {
           }}
           data-testid={`cad-file-${props.c.id}`}
         />
-        <Button size="small" disabled={props.busy} onClick={() => input.current?.click()}>
+        <Button size="small" className="ghost" disabled={props.busy} onClick={() => input.current?.click()}>
           Import CAD…
         </Button>
-        <Button size="small" disabled={props.busy} onClick={props.onSimplified} data-testid={`cad-simple-${props.c.id}`}>
+        <Button size="small" className="ghost" disabled={props.busy} onClick={props.onSimplified} data-testid={`cad-simple-${props.c.id}`}>
           Simplified shape
         </Button>
         {e ? (
-          <Button size="small" disabled={props.busy} onClick={props.onDelete}>
+          <Button size="small" className="ghost" disabled={props.busy} onClick={props.onDelete}>
             Remove
           </Button>
         ) : null}

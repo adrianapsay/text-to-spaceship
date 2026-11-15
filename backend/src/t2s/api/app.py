@@ -66,6 +66,7 @@ def create_app(coord: Coordinator | None = None, project: str = "default", build
                 "evaluations": c.evaluations, "archive": len(c.archive), "best_id": c.best_id,
                 "building": sum(1 for f in c.builds.values() if not f.done()),
                 "workers": [{"id": w.id, "role": w.role, "ready": w.ready} for w in c.workers],
+                "progress": c._progress(),     # the search's running time and recommended minimum (MCP / CLI)
                 "fusion360": "NOT_CONFIGURED"}
 
     @app.get("/api/debug/state")
@@ -466,6 +467,32 @@ def create_app(coord: Coordinator | None = None, project: str = "default", build
     @app.post("/api/benchmarks/stop")
     async def benchmarks_stop(request: Request):
         return {"stopped": C(request).stop_study("benchmark")}
+
+    @app.get("/api/bench/options")
+    async def bench_options(request: Request):
+        return await asyncio.to_thread(C(request).bench_tab_options)
+
+    @app.get("/api/bench")
+    async def bench_get(request: Request, run: str | None = None):
+        b = await asyncio.to_thread(C(request).bench_tab, run)
+        if b is None:
+            raise HTTPException(404, "no benchmark has run yet")
+        return b
+
+    @app.post("/api/bench/run")
+    async def bench_run(request: Request):
+        try:
+            body = await request.json()
+        except Exception:  # noqa: BLE001
+            body = {}
+        try:
+            return C(request).start_bench_tab(body or {})
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+
+    @app.post("/api/bench/stop")
+    async def bench_stop(request: Request):
+        return {"stopped": C(request).stop_study("bench_tab")}
 
     @app.get("/api/studies/size")
     async def size_study(request: Request):

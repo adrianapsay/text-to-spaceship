@@ -85,22 +85,23 @@ test('live: moving a slider switches the selected algorithm exactly where the ba
 
 test('live: proof tab shows the backend certificate; CAD stays NOT CONFIGURED', async ({ page }) => {
   await openLive(page);
+  await page.getByTestId('expert-toggle').click();
   await page.getByTestId('tab-trigger-explain').click();
   await page.getByTestId('explain-proof').click();
   await expect(page.getByTestId('proof-markdown')).toContainText('Proof that layout L-');
   await expect(page.getByTestId('proof-markdown')).toContainText('Lemma 1');
-  await page.getByTestId('tab-trigger-cad').click();
+  await page.getByTestId('tab-trigger-export').click();
   await expect(page.getByTestId('cad-card')).toHaveText('FUSION 360 VALIDATION: NOT CONFIGURED');
 });
 
 test('live: report export and the Fusion export package (prepared only)', async ({ page }) => {
   await openLive(page);
-  await page.getByTestId('tab-trigger-results').click();
+  await page.getByTestId('tab-trigger-export').click();
   const [md] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Report (Markdown)' }).click()]);
   const text = readFileSync(await md.path(), 'utf8');
   expect(text).toContain('FUSION 360 VALIDATION: NOT CONFIGURED');
   expect(text).toMatch(/layout report — L-\d+/);
-  await page.getByTestId('tab-trigger-cad').click();
+  await page.getByTestId('tab-trigger-export').click();
   await page.getByTestId('cad-package').click();
   await expect(page.getByText('Package prepared (not checked in Fusion 360)')).toBeVisible();
   const [zip] = await Promise.all([page.waitForEvent('download'), page.getByTestId('cad-download').click()]);
@@ -114,7 +115,7 @@ test('live: Manufacturable Design runs and lists its hardware', async ({ page })
   const api = `http://127.0.0.1:${process.env.T2S_LIVE_API_PORT ?? 8775}`;
   const r = await page.request.post(`${api}/api/mfg/run`, { data: { budget_s: 20 } });
   expect(r.ok()).toBeTruthy();
-  await page.getByTestId('tab-trigger-manufacturable').click();
+  await page.getByTestId('tab-trigger-hw').click();
   await expect(page.getByTestId('mfg-totals')).toBeVisible({ timeout: 420_000 });
   await expect(page.getByTestId('mfg-totals')).toContainText(/FEASIBLE|INFEASIBLE/);
   await expect(page.getByTestId('hardware-list')).toBeVisible();

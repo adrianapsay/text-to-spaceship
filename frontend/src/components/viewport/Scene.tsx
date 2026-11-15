@@ -11,6 +11,7 @@ import { ComMarkers, CompactnessLine, Enclosure, Violations } from './Markers';
 import { ExtraItemMesh, PartObject } from './SceneParts';
 import { explodeOffsets } from '../../lib/explode';
 import { useCadMouse } from './cadMouse';
+import type { ShapeMode } from './shapes';
 
 export interface SceneView {
   colorMode: ColorMode;
@@ -19,6 +20,8 @@ export interface SceneView {
   showCom: boolean;
   showAxes: boolean;
   showBBoxes: boolean;
+  /** solid, or the packer's shapes (boxes, hull, convex pieces, mesh); default solid */
+  shape?: ShapeMode;
   hidden: string[];
   isolated: string | null;
   selectedId: string | null;
@@ -132,6 +135,7 @@ export function SceneContent({ spec }: { spec: SceneSpec }) {
                 tween={spec.tween}
                 showLabel={spec.html && (spec.view.showLabels || spec.view.selectedId === part.id)}
                 showBBox={spec.view.showBBoxes}
+                shape={spec.view.shape ?? 'solid'}
                 onSelect={(id) => spec.onSelect?.(id)}
                 onHover={spec.onHover}
               />
@@ -139,7 +143,7 @@ export function SceneContent({ spec }: { spec: SceneSpec }) {
           })
         : null}
       {solid?.layout.extra_items?.map((it) => (
-        <ExtraItemMesh key={it.id} item={it} offset={offsets[it.for_part ?? '']} showLabel={spec.html && spec.view.showLabels} />
+        <ExtraItemMesh key={it.id} item={it} offset={offsets[it.for_part ?? '']} showLabel={spec.html && spec.view.showLabels} faded={(spec.view.shape ?? 'solid') !== 'solid'} />
       ))}
       {ghosts.map((g) =>
         g.layout.poses.map((pose) => {
@@ -152,7 +156,7 @@ export function SceneContent({ spec }: { spec: SceneSpec }) {
               pose={pose}
               scale={g.layout.part_scale ?? 1}
               rotations={spec.rotations}
-              color="#E6E8EB"
+              color="#EEF2F8"
               style="ghost"
               selected={false}
               hovered={false}

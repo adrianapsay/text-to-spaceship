@@ -2160,6 +2160,80 @@ class Coordinator:
         self.studies["benchmark"] = {"proc": proc, "path": out / "progress.json", "mtime": None, "out": out}
         return {"status": "RUNNING", "folder": str(out)}
 
+    # ------------------------------------------------------------------------------ the Benchmarks tab
+    BENCH_TAB_DIR = Path(__file__).resolve().parents[4] / "data" / "runs" / "bench_tab"
+
+    def bench_tab_options(self) -> dict:
+        from ..bench.tab import DATASET, MODES, algorithms_for
+        recs = self._active_records() if self.ctx is not None else {}
+        stage = int(self.store.settings.get("stage", 1))
+        return {"project": {"name": self.store.name, "parts": len(recs), "stage": stage,
+                            "form_factor": formfactor.current(), "algorithms": algorithms_for(stage)},
+                "dataset": [{"id": k, "label": v, "stage": 2 if k == "I2" else 1} for k, v in DATASET.items()],
+                "modes": MODES}
+
+    def bench_tab(self, run_id: str | None = None) -> dict | None:
+        """The newest Benchmarks-tab run (or the one named), as the tab draws it; None before the first run."""
+        from ..bench.tab import read_run
+        d = self.BENCH_TAB_DIR
+        if not d.exists():
+            return None
+        if run_id:
+            folder = d / Path(run_id).name
+            if not (folder / "run.json").exists():
+                return None
+        else:
+            runs = sorted((p.parent for p in d.glob("*/run.json")), key=lambda p: p.name)
+            if not runs:
+                return None
+            folder = runs[-1]
+        live = self.studies.get("bench_tab")
+        alive = bool(live and live["proc"].is_alive() and Path(live["out"]) == folder)
+        out = read_run(folder, alive)
+        out["history"] = [p.name for p in sorted((q.parent for q in d.glob("*/run.json")), key=lambda q: q.name)][-12:]
+        return out
+
+    def start_bench_tab(self, opts: dict) -> dict:
+        """Start one Benchmarks-tab run: {source: "project" | "dataset", instance: "I1"… (dataset), mode: "quick" |
+        "thorough"}. One at a time; it runs beside the optimiser, on its own worker pool."""
+        import pickle
+        from datetime import datetime as _dt, timezone as _tz
+        from ..bench.tab import DATASET, MODES, bench_tab_main, write_config
+        cur = self.studies.get("bench_tab")
+        if cur and cur["proc"].is_alive():
+            raise ValueError("a benchmark is already running")
+        source = opts.get("source", "project")
+        mode = opts.get("mode", "quick")
+        if mode not in MODES:
+            raise ValueError(f"unknown mode {mode!r} (quick or thorough)")
+        out = self.BENCH_TAB_DIR / _dt.now(_tz.utc).strftime("%Y%m%dT%H%M%SZ")
+        out.mkdir(parents=True, exist_ok=True)
+        cfg = {"source": source, "mode": mode, "workers": max(2, min(4, (os.cpu_count() or 4) - 2))}
+        if source == "project":
+            recs = self._active_records() if self.ctx is not None else {}
+            if len(recs) < 2:
+                raise ValueError("the project needs at least two packable parts with confirmed units")
+            snap = out / "records.pkl"
+            snap.write_bytes(pickle.dumps(recs, protocol=pickle.HIGHEST_PROTOCOL))
+            stage = int(self.store.settings.get("stage", 1))
+            cfg.update(records=str(snap), stage=stage, form_factor=formfactor.current(),
+                       label=f"{self.store.name}, {len(recs)} parts")
+            write_config(out, cfg, len(recs), stage, None)
+        elif source == "dataset":
+            inst = opts.get("instance", "I1")
+            if inst not in DATASET:
+                raise ValueError(f"unknown test set {inst!r}")
+            stage = 2 if inst == "I2" else 1
+            parts = {"I1": 19, "I2": 19, "I3": 8, "I4": 12, "I5": 12}[inst]
+            cfg.update(instance=inst, stage=stage, form_factor="3U", label=DATASET[inst])
+            write_config(out, cfg, parts, stage, 200.0 if inst == "I5" else None)
+        else:
+            raise ValueError(f"unknown source {source!r} (project or dataset)")
+        proc = mp.get_context("spawn").Process(target=bench_tab_main, args=(str(out), cfg), daemon=False)
+        proc.start()
+        self.studies["bench_tab"] = {"proc": proc, "path": out / "progress.json", "mtime": None, "out": out}
+        return {"status": "RUNNING", "id": out.name}
+
     def _size_path(self) -> Path:
         return self.store.cache / f"size_study_{self.ctx.parts_sig if self.ctx else 'none'}.json"
 

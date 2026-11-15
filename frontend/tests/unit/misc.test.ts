@@ -15,8 +15,9 @@ function tokens(block: string): Record<string, string> {
 
 describe('design-token contrast (T-UI11, WCAG 2.2 AA)', () => {
   const light = tokens(css.slice(0, css.indexOf('@media')));
-  const darkStart = css.indexOf(":root[data-theme='dark']");
-  const dark = tokens(css.slice(darkStart));
+  // one stage palette in both OS themes: the dark block restates the base tokens and must keep every pair readable
+  const darkStart = css.indexOf('@media (prefers-color-scheme: dark)');
+  const dark = { ...light, ...tokens(css.slice(darkStart)) };
   for (const [name, t] of [
     ['light', light],
     ['dark', dark],

@@ -178,7 +178,7 @@ export function ComMarkers(p: ComMarkerProps) {
       {p.html && p.com && dist !== null ? (
         <Label3D position={[(p.com[0] + p.target[0]) / 2, (p.com[1] + p.target[1]) / 2, (p.com[2] + p.target[2]) / 2]} offset={[70, 0]} priority={10} text={`target → COM ${fmt(dist, 'mm')}`} />
       ) : null}
-      {p.html ? <Label3D position={[box[0], -box[1], box[2]]} offset={[90, 0]} priority={9} text={p.stage === 2 ? 'CDS COM box — HARD' : 'CDS COM box (shown, not enforced in Stage 1)'} /> : null}
+      {p.html ? <Label3D position={[box[0], -box[1], box[2]]} offset={[90, 0]} priority={9} text={p.stage === 2 ? 'CDS COM box (a hard limit)' : 'CDS COM box (shown, not enforced in Stage 1)'} /> : null}
       {p.html && p.showAxes && p.com && p.principalMoments ? (
         <Label3D position={[p.com[0] + 62, p.com[1], p.com[2]]} offset={[60, 0]} priority={8} text={`I₁ ≤ I₂ ≤ I₃ · tilt ${fmt(p.tiltDeg, 'deg')}`} />
       ) : null}
@@ -257,7 +257,7 @@ export function MovementArrows(props: { pairs: { from: Vec3; to: Vec3 }[]; comFr
         const d = b.clone().sub(a);
         const len = d.length();
         if (len < 0.5) continue;
-        g.add(new THREE.ArrowHelper(d.normalize(), a, len, 0xe6e8eb, Math.min(8, len * 0.3), Math.min(4, len * 0.15)));
+        g.add(new THREE.ArrowHelper(d.normalize(), a, len, 0xeef2f8, Math.min(8, len * 0.3), Math.min(4, len * 0.15)));
       }
       if (props.comFrom && props.comTo) {
         const a = new THREE.Vector3(...props.comFrom);

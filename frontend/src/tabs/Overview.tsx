@@ -71,7 +71,7 @@ export function OverviewTab() {
           <div className="notice err" role="status" style={{ margin: 0 }} data-testid="infeasible-violations">
             <strong>NO FEASIBLE LAYOUT FOUND (not proven infeasible).</strong> Constraints are never relaxed automatically. The
             least-violating candidate {best?.id} is certified collision-free under its rules but breaks:{' '}
-            {(best?.violations_engineering ?? []).join('; ')}. See Engineering Constraints → constraint attribution.
+            {(best?.violations_engineering ?? []).join('; ')}. See Constraint attribution in Checks for which rule costs the most.
           </div>
         ) : null}
         <MainViewport items={items} metrics={dm.metrics} prevLayout={solver.prevBest} testId="overview-viewport" />

@@ -146,7 +146,7 @@ export function ComponentsTab() {
     setMapsMsg(null);
     try {
       await session().api.designBrackets(s2.data.id, { pids: noMaps });
-      setMapsMsg(`Designing ${noMaps.length} bracket(s) again with their settings, to save their colour maps (progress in the Mounting Hardware tab).`);
+      setMapsMsg(`Designing ${noMaps.length} bracket(s) again with their settings, to save their colour maps (progress under Mounting hardware above).`);
     } catch (e) {
       setMapsMsg(`Could not start: ${(e as Error).message}`);
     }
@@ -159,7 +159,7 @@ export function ComponentsTab() {
       const req =
         p.mode === 'one_piece' ? { settings: rerunSettings(p.design) } : { overrides: Object.fromEntries(Object.entries(all).map(([k, d]) => [k, rerunSettings(d)])) };
       await session().api.runBracketLayout(s2.data.id, p.mode, req);
-      setMapsMsg(`Designing the ${p.mode === 'one_piece' ? 'one piece' : 'combined brackets'} again with the same settings, to save the colour maps (progress in the Mounting Hardware tab).`);
+      setMapsMsg(`Designing the ${p.mode === 'one_piece' ? 'one piece' : 'combined brackets'} again with the same settings, to save the colour maps (progress under Mounting hardware above).`);
     } catch (e) {
       setMapsMsg(`Could not start: ${(e as Error).message}`);
     }
@@ -374,7 +374,7 @@ export function ComponentsTab() {
             target={bracket.target}
           />
         ) : (
-          <EmptyState title="Not designed yet">Pause the search, or press Design in the Mounting Hardware tab: the design job builds this bracket and checks it.</EmptyState>
+          <EmptyState title="Not designed yet">Pause the search, or press Design under Mounting hardware above. The design job builds this bracket and checks it.</EmptyState>
         )
       ) : sel ? (
         <div className="grid-2">

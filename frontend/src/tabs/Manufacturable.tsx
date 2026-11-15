@@ -42,10 +42,10 @@ export function HardwareTable({ items }: { items: MfgItem[] }) {
             <th colSpan={6} style={{ position: 'static' }}>
               {g.section === 'METAL 3D-PRINTED' ? (
                 <span className="row" style={{ gap: 6 }}>
-                  <span className="swatch hatch" style={{ background: extraItemStyle('metal_am').color }} /> METAL 3D-PRINTED <Badge tone="accent">AM</Badge>
+                  <span className="swatch hatch" style={{ background: extraItemStyle('metal_am').color }} /> Metal 3D-printed <Badge tone="accent">AM</Badge>
                 </span>
               ) : (
-                g.section
+                'Other hardware'
               )}
             </th>
           </tr>

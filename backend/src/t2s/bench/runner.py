@@ -41,7 +41,10 @@ def _peak_mb(mem) -> float:
         return getattr(mem, "rss", 0) / 2 ** 20
 
 
-def _init(instances_path: str) -> None:
+def _init(instances_path: str, form_factor: str | None = None) -> None:
+    if form_factor:                                  # the enclosure arrays are per process (core.formfactor)
+        from ..core import formfactor
+        formfactor.set_form_factor(form_factor)
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
                 "NUMBA_NUM_THREADS"):
         os.environ[var] = "1"
@@ -75,15 +78,36 @@ def _job(inst_id: str, preset: str, variant: str, seed: int, budget: float) -> d
             spec = StageSpec(1, ENCLOSURE_LO, ENCLOSURE_HI, 0.0, 0.0)
         rep = val.validate(b.poses, spec, want_planes=False)
         valid, violations = rep.valid, len(rep.violations)
+    heat = _heat_path(inst, b.poses) if not b.unplaced else None
     mem = psutil.Process().memory_info()
     return {"instance": inst_id, "preset": preset, "variant": variant, "seed": seed, "budget": budget,
             "used": res["used"], "seconds": res["seconds"], "first_valid": res["first_valid"],
             "raw": {k: v for k, v in b.raw.items() if k != "com"}, "com": b.raw.get("com"), "cv": b.cv,
             "g_internal": b.g, "unplaced": len(b.unplaced), "feasible": bool(feasible), "valid": valid,
             "violations": violations, "front": res["front"], "trace": res["trace"],
-            "peak_rss_mb": _peak_mb(mem),
+            "peak_rss_mb": _peak_mb(mem), "heat_path": heat,
             "poses": [(p, int(o), [int(round(v * 1000)) for v in t]) for p, o, t in b.poses],
             "meta": {k: (b.meta or {}).get(k) for k in ("overflow_mm", "unmounted")} if inst.stage == 2 else None}
+
+
+def _heat_path(inst, poses) -> dict | None:
+    """A thermal proxy of a layout (geometry only, not a temperature): how far each part's centre (its volume
+    centroid) sits from the nearest side panel of the enclosure, where heat conducts out to the radiating walls.
+    The mean over the parts and the worst part, in mm; every part counts the same, because packed parts carry no
+    dissipated power."""
+    from ..core.rotations import ROTATIONS_F
+    from ..objectives.metrics import ENCLOSURE_HI, ENCLOSURE_LO
+    d = []
+    for pid, o, t in poses:
+        rec = inst.records.get(pid)
+        if rec is None:
+            continue
+        c = rec.com_can_mm if rec.com_can_mm is not None else np.zeros(3)
+        w = ROTATIONS_F[int(o)] @ np.asarray(c, float) + np.asarray(t, float)
+        d.append(float(min(w[0] - ENCLOSURE_LO[0], ENCLOSURE_HI[0] - w[0], w[1] - ENCLOSURE_LO[1], ENCLOSURE_HI[1] - w[1])))
+    if not d:
+        return None
+    return {"mean_mm": float(np.mean(d)), "max_mm": float(np.max(d))}
 
 
 def build_jobs(instances, presets=PRESET_IDS, seeds: int = 10, stage2_presets=("balanced",), variants=None):
@@ -98,7 +122,8 @@ def build_jobs(instances, presets=PRESET_IDS, seeds: int = 10, stage2_presets=("
 
 
 def run_benchmarks(instances, out_dir: Path, budget: float = 2000, seeds: int = 10, workers: int = 8,
-                   presets=PRESET_IDS, variants=None, progress=None, stage2_presets=("balanced",)) -> dict:
+                   presets=PRESET_IDS, variants=None, progress=None, stage2_presets=("balanced",),
+                   form_factor: str | None = None) -> dict:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     ipath = out_dir / "instances.pkl"
@@ -110,7 +135,7 @@ def run_benchmarks(instances, out_dir: Path, budget: float = 2000, seeds: int = 
             "started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     with open(out_dir / "results.jsonl", "w", encoding="utf-8") as fh, \
             ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("spawn"), initializer=_init,
-                                initargs=(str(ipath),)) as pool:
+                                initargs=(str(ipath), form_factor)) as pool:
         futs = {pool.submit(_job, *j, budget): j for j in jobs}
         for k, f in enumerate(as_completed(futs)):
             try:
@@ -238,7 +263,7 @@ def _curve(vr):
     for m in marks:
         vals = []
         for r in vr:
-            last = [g if cv <= 0 else 1e3 + cv for mm, cv, g, _ in r["trace"] if mm <= m]
+            last = [g if cv <= 0 else 1e3 + cv for mm, cv, g, *_ in r["trace"] if mm <= m]
             if last:
                 vals.append(last[-1])
         if len(vals) == len(vr):

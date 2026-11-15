@@ -42,7 +42,7 @@ describe('V2: the search runs until Pause — running time and recommended minim
     const el = getByTestId('run-time');
     expect(el.textContent).toBe('recommended minimum 99 min · running 12 min');
     expect(el.getAttribute('title')).toContain('provisional');
-    expect(getByTestId('status-bar').textContent).toContain('Optimiser: SEARCHING');
+    expect(getByTestId('status-bar').textContent).toContain('The optimiser is SEARCHING');
   });
 
   it('a snapshot brings the running time (no progress messages while paused); one without keeps it', () => {

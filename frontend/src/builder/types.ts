@@ -98,6 +98,8 @@ export interface DesignSummary {
   updated: string;
   version: number;
   mission_type: string | null;
+  /** times this design was sent to packing */
+  sent?: number;
 }
 
 export interface Region {

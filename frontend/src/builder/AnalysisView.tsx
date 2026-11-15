@@ -2,16 +2,20 @@
 // need, one sentence), with the working one click away — or always open in Expert mode: the equation, each input
 // with where it came from, the assumptions, the sources and the fidelity. Stale results are dimmed and labelled while
 // the analysis recomputes, never shown as current.
-import type { Analysis, Calc, RefInfo } from './analysisTypes';
-import { verdict, withUnit } from './analysisTypes';
+import type { Analysis, Calc, Check, RefInfo } from './analysisTypes';
+import { calcStatus, prose, withUnit } from './analysisTypes';
 import { Badge, Notice, Panel } from '../components/ui';
 
-export function VerdictBadge({ c }: { c: Calc }) {
-  if (c.value == null && c.missing) return <Badge tone="neutral" title={c.missing}>cannot compute</Badge>;
-  const v = verdict(c);
-  if (v === true) return <Badge tone="ok">meets</Badge>;
-  if (v === false) return <Badge tone="err">not met</Badge>;
-  return null;
+/** The verdict in words: the calculation's own, qualified by the compatibility check that judges the same thing, so
+ *  the Analysis never says "meets" where the checks say a part's data is missing. */
+export function VerdictBadge({ c, checks = [] }: { c: Calc; checks?: Check[] }) {
+  const s = calcStatus(c, checks);
+  if (!s) return null;
+  return (
+    <Badge tone={s.tone} title={s.detail ?? undefined}>
+      {s.text}
+    </Badge>
+  );
 }
 
 function inputText(i: { value: unknown; unit: string | null }): string {
@@ -70,7 +74,7 @@ export function Working({ c, refs }: { c: Calc; refs: Record<string, RefInfo> })
                         {r.title}
                       </a>{' '}
                       <span className="muted">
-                        — {r.publisher} (accessed {r.accessed})
+                        {' '}from {r.publisher}, accessed {r.accessed}
                       </span>
                     </>
                   ) : (
@@ -89,32 +93,39 @@ export function Working({ c, refs }: { c: Calc; refs: Record<string, RefInfo> })
   );
 }
 
-/** One calculation: label, value, verdict, the plain-English sentence, and the working. */
-export function CalcCard({ c, refs, expert }: { c: Calc; refs: Record<string, RefInfo>; expert: boolean }) {
+/** The same sentence, ignoring case and the closing full stop. */
+const same = (x: string | null | undefined, y: string | null | undefined) =>
+  !!x && !!y && x.trim().replace(/\.$/, '').toLowerCase() === y.trim().replace(/\.$/, '').toLowerCase();
+
+/** One calculation as a row: label, value and verdict, its one plain sentence, and the working when the row opens
+ *  (always open in Expert mode). */
+export function CalcCard({ c, refs, expert, checks = [] }: { c: Calc; refs: Record<string, RefInfo>; expert: boolean; checks?: Check[] }) {
+  const status = calcStatus(c, checks);
   const shown = c.value == null ? (c.missing ? 'not computed' : typeof c.text === 'string' ? c.text : '—') : withUnit(c.value, c.unit);
   return (
-    <div className="bq-calc" data-testid={`calc-${c.id}`}>
-      <div className="row" style={{ justifyContent: 'space-between', gap: 8, alignItems: 'baseline' }}>
-        <span>{c.label}</span>
-        <span className="row" style={{ gap: 6, alignItems: 'baseline' }}>
-          <strong>{shown}</strong>
-          <VerdictBadge c={c} />
+    <details className="calc" open={expert || undefined} data-testid={`calc-${c.id}`}>
+      <summary>
+        <span className="calc-top">
+          <span className="calc-label">{c.label}</span>
+          <span className="calc-value">
+            <strong className="num">{shown}</strong>
+            <VerdictBadge c={c} checks={checks} />
+          </span>
         </span>
-      </div>
-      {c.missing ? <div className="muted small">Needs: {c.missing}</div> : null}
-      {typeof c.need === 'number' ? <div className="muted small">Needed: {withUnit(c.need, c.unit)}</div> : null}
-      {c.explain ? <div className="small">{c.explain}</div> : null}
-      {expert ? (
+        {c.missing ? <span className="calc-line muted">It can't be computed because {lowerFirst(prose(c.missing))}.</span> : null}
+        {typeof c.need === 'number' ? <span className="calc-line muted">The need is {withUnit(c.need, c.unit)}.</span> : null}
+        {c.explain ? <span className="calc-line">{prose(c.explain)}</span> : null}
+        {status?.detail && ![c.missing, c.explain].some((t) => same(t, status.detail)) ? <span className="calc-line muted">{prose(status.detail)}</span> : null}
+        <span className="sr-only">Show the working</span>
+      </summary>
+      <div className="calc-working">
         <Working c={c} refs={refs} />
-      ) : (
-        <details className="small">
-          <summary>Show the working</summary>
-          <Working c={c} refs={refs} />
-        </details>
-      )}
-    </div>
+      </div>
+    </details>
   );
 }
+
+const lowerFirst = (t: string) => (t.length > 1 && t[1] === t[1].toLowerCase() ? t[0].toLowerCase() + t.slice(1) : t);
 
 /** The analysis by subsystem. */
 export function AnalysisSection(props: { a: Analysis; stale: boolean; expert: boolean }) {
@@ -123,15 +134,15 @@ export function AnalysisSection(props: { a: Analysis; stale: boolean; expert: bo
     <div className="stack" data-testid="analysis" aria-busy={stale}>
       {stale ? (
         <Notice tone="info" role="status">
-          Recomputing for your latest change — the numbers below are from design version {a.design_version} and are not current.
+          Recomputing for your latest change. The numbers below are from design version {a.design_version} and are not current.
         </Notice>
       ) : null}
-      <Notice tone="warn">{a.disclaimer}</Notice>
+      <Notice tone="warn">{prose(a.disclaimer)}</Notice>
       <div className="grid-2" style={{ opacity: stale ? 0.55 : 1 }}>
         {a.groups.map((g) => (
           <Panel key={g.id} title={g.label} id={`calc-group-${g.id}`}>
-            <div className="stack" style={{ gap: 8 }}>
-              {g.calcs.map((id) => (a.calcs[id] ? <CalcCard key={id} c={a.calcs[id]} refs={a.refs} expert={props.expert} /> : null))}
+            <div className="calcs">
+              {g.calcs.map((id) => (a.calcs[id] ? <CalcCard key={id} c={a.calcs[id]} refs={a.refs} expert={props.expert} checks={a.checks} /> : null))}
             </div>
           </Panel>
         ))}

@@ -311,3 +311,87 @@ export function powerText(p: PartSummary['power_w']): string {
   if (t == null && pk == null) return 'not published';
   return [t != null ? `${num(t)} W typical` : null, pk != null ? `${num(pk)} W peak` : null].filter(Boolean).join(', ');
 }
+
+/** The compatibility checks that judge the same thing as a calculation (by check rule). A calculation's own verdict
+ *  only sees its inputs; the check also knows what is missing (e.g. a part that does not publish its power), so the two
+ *  are shown together and never contradict each other. */
+export const CALC_CHECKS: Record<string, string[]> = {
+  'power.margin': ['power'],
+  'power.generation': ['power'],
+  'power.battery': ['battery'],
+  'imaging.camera_gsd': ['gsd'],
+  'imaging.aperture_fit': ['aperture'],
+  'imaging.bands': ['bands'],
+  'adcs.knowledge': ['adcs_knowledge'],
+  'adcs.momentum': ['adcs_momentum'],
+  'adcs.pointing': ['adcs_pointing'],
+  'budget.data': ['data'],
+  'budget.mass': ['mass'],
+  'structure.mass': ['mass'],
+  'structure.volume': ['volume'],
+  'orbit.access': ['revisit'],
+  'orbit.lifetime': ['lifetime'],
+  'orbit.disposal': ['disposal'],
+  'thermal.window': ['thermal'],
+};
+
+const SEVERITY: Record<CheckStatus, number> = { compatible: 0, assumptions: 1, unknown: 2, incompatible: 3 };
+
+/** The worst of the checks linked to a calculation, or null when none is linked. */
+export function linkedCheck(calcId: string, checks: Check[]): Check | null {
+  const rules = CALC_CHECKS[calcId];
+  if (!rules) return null;
+  let worst: Check | null = null;
+  for (const c of checks) if (rules.includes(c.rule) && (!worst || SEVERITY[c.status] > SEVERITY[worst.status])) worst = c;
+  return worst;
+}
+
+export type CalcStatus = { tone: 'ok' | 'warn' | 'err' | 'neutral'; text: string; detail: string | null } | null;
+
+/** A calculation's status, in words: its own verdict, qualified by the check that judges the same thing. */
+export function calcStatus(c: Calc, checks: Check[]): CalcStatus {
+  const own = c.value == null && c.missing ? null : verdict(c);
+  const chk = linkedCheck(c.id, checks);
+  if (chk?.status === 'incompatible') return { tone: 'err', text: 'not met', detail: own === true ? chk.detail : null };
+  if (own === false) return { tone: 'err', text: 'not met', detail: null };
+  if (c.value == null && c.missing) return { tone: 'neutral', text: 'cannot compute', detail: c.missing };
+  if (chk?.status === 'unknown') return { tone: 'warn', text: own === true ? 'meets, unverified' : 'insufficient information', detail: chk.detail };
+  if (own === true) return chk?.status === 'assumptions' ? { tone: 'warn', text: 'meets, with assumptions', detail: chk.detail } : { tone: 'ok', text: 'meets', detail: null };
+  return null;
+}
+
+/** "a", "a and b", "a, b and c". */
+export function listText(xs: string[]): string {
+  if (xs.length <= 1) return xs[0] ?? '';
+  return `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+}
+
+/** The first letter in capitals, for a clause that starts a sentence. */
+export function sentence(s: string): string {
+  return s ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+/** Backend clauses read as plain sentences: "X: y" becomes "X. Y", "1 part(s)" counts properly, and
+ *  "from the words: photograph" quotes the words. The meaning and every figure stay as they are. */
+const VERB_FIRST = /^(needs?|must|requires?|cannot|can't|has to)\b/i;
+const CLAUSE = /^(the|that|this|it|its|there|no|a|an|they|each|every)\b[^,()]*?\b(is|are|was|were|cannot|can|does|do|keeps|may|must|will|would|has|have|needs?|fits?|covers?|reaches|lies|goes|gets)\b/i;
+
+export function prose(s: string | null | undefined): string {
+  if (!s) return '';
+  let t = s.replace(/(\d+) part\(s\)/g, (_, n) => `${n} ${n === '1' ? 'part' : 'parts'}`);
+  t = t.replace(/from the words: ([^.;()]+)/g, (_, w) => `from the words “${String(w).trim()}”`);
+  // "X: y" — a full clause after the colon becomes its own sentence; an elaboration goes in parentheses (or after a
+  // comma when it already holds parentheses), so nothing reads as a fragment
+  t = t.replace(/:\s+(.+?)(?=\.\s|;|\.?$)/g, (_, rest: string) => {
+    if (CLAUSE.test(rest)) return `. ${rest[0].toUpperCase()}${rest.slice(1)}`;
+    if (VERB_FIRST.test(rest)) return `. It ${rest}`;
+    return rest.includes('(') ? `, ${rest}` : ` (${rest})`;
+  });
+  return t;
+}
+
+/** A check's title as a phrase: "Caiman: temperature range" becomes "Temperature range (Caiman)". */
+export function checkTitle(t: string): string {
+  const k = t.indexOf(': ');
+  return k < 0 ? t : `${sentence(t.slice(k + 2))} (${t.slice(0, k)})`;
+}

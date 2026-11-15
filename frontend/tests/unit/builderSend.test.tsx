@@ -97,3 +97,20 @@ describe('V3 Builder: Send to Optimization', () => {
     expect((r2.getByTestId('send-button') as HTMLButtonElement).disabled).toBe(true);
   });
 });
+
+describe('V3 Builder: Send refuses what the optimiser cannot place', () => {
+  const tooBig = { rule: 'packing_model', status: 'incompatible' as const, status_text: 'Incompatible', title: 'Caiman: optimiser packing model', detail: '100 × 100 × 250 mm is not smaller than the 6U rail envelope', items: ['kryten'], fix: 'a larger size', source: '' };
+  it('blocks the send with the reason when a part is not smaller than the envelope', () => {
+    const a = { ...analysis(), checks: [tooBig], geometry: {} } as unknown as Analysis;
+    const r = render(<SendSection a={a} stale={false} busy={false} projects={null} sentBy={[]} onSend={() => undefined} onSwitch={() => undefined} />);
+    expect((r.getByTestId('send-button') as HTMLButtonElement).disabled).toBe(true);
+    expect(r.getByTestId('send').textContent).toContain("The optimiser can't place the KRYTEN-M3, so this design can't be sent yet.");
+    expect(r.getByTestId('send').textContent).toContain('A larger size or another part would fix this');
+  });
+  it('lets the maker CAD decide, and says what sending will do', () => {
+    const a = { ...analysis(), checks: [tooBig] } as unknown as Analysis;   // kryten has manufacturer CAD
+    const r = render(<SendSection a={a} stale={false} busy={false} projects={null} sentBy={[]} onSend={() => undefined} onSwitch={() => undefined} />);
+    expect((r.getByTestId('send-button') as HTMLButtonElement).disabled).toBe(false);
+    expect(r.getByTestId('send-what').textContent).toContain('new 6U project with 1 part to pack (5 outside the structure are not packed)');
+  });
+});

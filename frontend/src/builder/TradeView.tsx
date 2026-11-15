@@ -3,7 +3,7 @@
 // second), and the results stay labelled as recomputing until the new analysis is in.
 import { useEffect, useRef, useState } from 'react';
 import type { Analysis } from './analysisTypes';
-import { num } from './analysisTypes';
+import { listText, num, prose } from './analysisTypes';
 import { Badge, Button, Notice, NumberField, Panel } from '../components/ui';
 
 export type PrefsPatch = Record<string, number | null>;
@@ -32,23 +32,22 @@ export function TradeSection(props: { a: Analysis; stale: boolean; busy: boolean
     else timer.current = setTimeout(go, 500);
   };
   const recommended = a.trade.find((t) => t.feasible)?.label;
+  const [why, setWhy] = useState<number | null>(null);
   return (
     <div className="stack" data-testid="trade" aria-busy={stale}>
       {stale ? (
         <Notice tone="info" role="status">
-          Recomputing — the table shows design version {a.design_version}.
+          Recomputing. The table shows design version {a.design_version}.
         </Notice>
       ) : null}
-      <div className="grid-2">
+      <div className="trade-grid">
         <Panel title="Priorities" caption="how the architect ranks parts that meet the requirements">
           <div className="stack" style={{ gap: 10 }}>
             {Object.entries(a.sliders).map(([k, s]) => (
               <label key={k} className="stack small" style={{ gap: 2 }}>
                 <span>{s.label}</span>
-                <span className="row" style={{ gap: 8 }}>
-                  <span className="muted" style={{ width: 110 }}>
-                    {s.low}
-                  </span>
+                <span className="slider-row">
+                  <span className="muted">{s.low}</span>
                   <input
                     type="range"
                     min={0}
@@ -64,7 +63,7 @@ export function TradeSection(props: { a: Analysis; stale: boolean; busy: boolean
                     }}
                     data-testid={`slider-${k}`}
                   />
-                  <span className="muted" style={{ width: 110 }}>
+                  <span className="muted" style={{ textAlign: 'right' }}>
                     {s.high}
                   </span>
                 </span>
@@ -107,47 +106,62 @@ export function TradeSection(props: { a: Analysis; stale: boolean; busy: boolean
           </div>
         </Panel>
         <Panel title="Sizes side by side" caption="each size gets its own orbit, parts and checks">
+          <div className="table-wrap">
           <table className="data small" style={{ opacity: stale ? 0.55 : 1 }} data-testid="trade-table">
             <thead>
               <tr>
                 <th>Size</th>
                 <th>Passes</th>
-                <th>Orbit</th>
-                <th>Mass</th>
-                <th>Power margin</th>
-                <th>Data returned</th>
-                <th>Volume used</th>
+                <th className="num">Orbit</th>
+                <th className="num">Mass (no margin)</th>
+                <th className="num">Power margin</th>
+                <th className="num">Data returned</th>
+                <th className="num">Volume used</th>
                 <th>Payload</th>
               </tr>
             </thead>
             <tbody>
-              {a.trade.map((t) => (
+              {a.trade.map((t) => [
                 <tr key={t.size_u} aria-current={t.size_u === a.size_u ? 'true' : undefined} style={t.size_u === a.size_u ? { fontWeight: 600 } : undefined}>
                   <td>{t.label}</td>
-                  <td title={t.failures.join('; ')}>{t.feasible ? <Badge tone="ok">yes</Badge> : <Badge tone="err">{t.failures.length} failing</Badge>}</td>
-                  <td>{num(t.alt_km)} km</td>
                   <td>
+                    {t.feasible ? (
+                      <Badge tone="ok">passes</Badge>
+                    ) : (
+                      <button
+                        type="button"
+                        className="pill-btn"
+                        aria-expanded={why === t.size_u}
+                        onClick={() => setWhy(why === t.size_u ? null : t.size_u)}
+                        data-testid={`why-${t.size_u}`}
+                      >
+                        <Badge tone="err">{t.failures.length} failing</Badge>
+                      </button>
+                    )}
+                  </td>
+                  <td className="num">{num(t.alt_km)} km</td>
+                  <td className="num">
                     {num(t.mass_kg)} / {num(t.mass_limit_kg)} kg
                   </td>
-                  <td>{t.margin_pct == null ? '—' : `${num(t.margin_pct)} %`}</td>
-                  <td>{t.data_pct == null ? '—' : `${num(t.data_pct)} %`}</td>
-                  <td>{num(t.fill_pct)} %</td>
+                  <td className="num">{t.margin_pct == null ? <span className="muted" title="The energy margin could not be computed for this size">not computed</span> : `${num(t.margin_pct)} %`}</td>
+                  <td className="num">{t.data_pct == null ? <span className="muted">not computed</span> : `${num(t.data_pct)} %`}</td>
+                  <td className="num">{num(t.fill_pct)} %</td>
                   <td>{t.payload.join(', ') || '—'}</td>
-                </tr>
-              ))}
+                </tr>,
+                why === t.size_u ? (
+                  <tr key={`${t.size_u}-why`} className="why-row">
+                    <td colSpan={8}>
+                      {t.label} fails because {listText(t.failures.map(prose))}.
+                    </td>
+                  </tr>
+                ) : null,
+              ])}
             </tbody>
           </table>
-          {a.trade.some((t) => !t.feasible) ? (
-            <ul className="small muted" style={{ margin: '6px 0 0 16px' }}>
-              {a.trade
-                .filter((t) => !t.feasible)
-                .map((t) => (
-                  <li key={t.size_u}>
-                    {t.label}: {t.failures.join('; ')}
-                  </li>
-                ))}
-            </ul>
-          ) : null}
+          </div>
+          <p className="small muted" style={{ margin: '8px 0 0' }}>
+            Mass is without the design margin. Open a size's failing count to see why it fails.
+          </p>
         </Panel>
       </div>
     </div>

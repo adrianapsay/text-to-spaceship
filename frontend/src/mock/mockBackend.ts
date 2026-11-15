@@ -783,6 +783,15 @@ export class MockBackend {
       }
       if (a === 'ideamap') return json(200, mockIdeaMap(this.partList(), this.project.settings, this.best(), this.selector));
       if (a === 'pareto') return json(200, { points: this.paretoPoints(), hv: null, norm_epoch: 1, mock: true });
+      if (a === 'bench') {
+        if (b === 'options')
+          return json(200, {
+            project: { name: this.project.name, parts: this.packable().length, stage: this.project.settings.stage ?? 1, form_factor: '3U', algorithms: [] },
+            dataset: [{ id: 'I1', label: 'All 19 test parts', stage: 1 }],
+            modes: { quick: { budget: 1500, seeds: 3 }, thorough: { budget: 5000, seeds: 10 } },
+          });
+        return method === 'POST' ? notImplemented('benchmark runs') : notAvailable('benchmark results');
+      }
       if (a === 'benchmarks') return method === 'POST' ? notImplemented('benchmark runs') : notAvailable('benchmark results');
       if (a === 'studies' && b === 'size') return c === 'run' ? notImplemented('the Size Study') : notAvailable('Size Study results');
       if (a === 'mfg') return b === 'run' ? notImplemented('Manufacturable Design') : notAvailable('Manufacturable Design results');

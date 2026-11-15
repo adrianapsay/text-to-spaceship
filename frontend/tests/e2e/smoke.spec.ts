@@ -31,6 +31,8 @@ async function openApp(page: Page) {
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/');
   await expect(page.getByTestId('mock-banner')).toBeVisible();
+  // the app opens on Design the mission; these checks are on Pack and verify
+  await page.getByTestId('step-pack').click();
   await expect(page.getByTestId('backend-status')).toContainText('connected');
   await expect(page.getByTestId('parts-list').getByRole('option')).toHaveCount(19);
   await expect(page.getByTestId('layout-badge')).toHaveText('VALIDATED');
@@ -52,48 +54,49 @@ test('app loads in mock mode with a WebGL2 viewport and labelled metrics', async
   expect(errors).toEqual([]);
 });
 
-test('all 14 tabs switch and keep the MOCK DATA banner', async ({ page }) => {
+test('the Pack views switch, combine the former tabs, and keep the MOCK DATA banner', async ({ page }) => {
   const errors = await openApp(page);
-  const tabs: [string, string][] = [
-    ['components', 'tab-components'],
-    ['optimization', 'tab-optimization'],
-    ['physics', 'tab-physics'],
-    ['comparison', 'tab-comparison'],
-    ['size', 'tab-size'],
-    ['explain', 'tab-explain'],
-    ['engineering', 'tab-engineering'],
-    ['hardware', 'tab-hardware'],
-    ['bom', 'tab-bom'],
-    ['drawings', 'tab-drawings'],
-    ['manufacturable', 'tab-manufacturable'],
-    ['cad', 'tab-cad'],
-    ['results', 'tab-results'],
-    ['overview', 'tab-overview'],
+  // Beginner: five views, the research views and Benchmarks hidden
+  await expect(page.getByTestId('tab-trigger-explain')).toHaveCount(0);
+  await expect(page.getByTestId('step-bench')).toHaveCount(0);
+  const views: [string, string[]][] = [
+    ['checks', ['tab-physics', 'tab-engineering']],
+    ['hw', ['tab-bom', 'tab-hardware', 'tab-components', 'tab-manufacturable']],
+    ['drawings', ['tab-drawings']],
+    ['export', ['tab-results', 'tab-cad']],
+    ['overview', ['tab-overview']],
   ];
-  for (const [id, content] of tabs) {
+  for (const [id, contents] of views) {
+    await page.getByTestId(`tab-trigger-${id}`).click();
+    for (const c of contents) await expect(page.getByTestId(c)).toBeAttached();
+    await expect(page.getByTestId('mock-banner')).toBeVisible();
+  }
+  // Expert: the search's machinery and the studies, after a divider, and Benchmarks in the header
+  await page.getByTestId('expert-toggle').click();
+  await expect(page.getByTestId('step-bench')).toBeVisible();
+  for (const [id, content] of [['optimization', 'tab-optimization'], ['comparison', 'tab-comparison'], ['size', 'tab-size'], ['explain', 'tab-explain']]) {
     await page.getByTestId(`tab-trigger-${id}`).click();
     await expect(page.getByTestId(content)).toBeVisible();
-    await expect(page.getByTestId('mock-banner')).toBeVisible();
   }
   // a few tab-specific checks: empty states instead of fake data, required labels
   await page.getByTestId('tab-trigger-size').click();
   await expect(page.getByText('No Size Study results yet')).toBeVisible();
-  await page.getByTestId('tab-trigger-cad').click();
-  await expect(page.getByTestId('cad-card')).toHaveText('FUSION 360 VALIDATION: NOT CONFIGURED');
   await page.getByTestId('tab-trigger-explain').click();
   await expect(page.getByTestId('idea-map')).toBeVisible();
   await page.getByTestId('explain-selector').click();
   await expect(page.getByTestId('sweep-space')).toBeVisible();
   await page.getByTestId('explain-proof').click();
   await expect(page.getByTestId('proof-markdown')).toContainText('Lemma 1');
-  await page.getByTestId('tab-trigger-manufacturable').click();
+  await page.getByTestId('tab-trigger-export').click();
+  await expect(page.getByTestId('cad-card')).toHaveText('FUSION 360 VALIDATION: NOT CONFIGURED');
+  await page.getByTestId('tab-trigger-hw').click();
   await expect(page.getByText('manufacturing concept — assumed cost model, not a quote', { exact: false }).first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 
 test('bill of materials and drawings: a MOCK BOM linked to the 3D view, a sheet with views, balloons and parts list', async ({ page }) => {
   const errors = await openApp(page);
-  await page.getByTestId('tab-trigger-bom').click();
+  await page.getByTestId('tab-trigger-hw').click();
   const table = page.getByTestId('bom-table');
   await expect(table).toBeVisible();
   await expect(page.getByTestId('tab-bom').getByText('MOCK', { exact: true }).first()).toBeVisible();

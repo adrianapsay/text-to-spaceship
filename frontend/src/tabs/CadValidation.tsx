@@ -36,7 +36,7 @@ export function CadValidationTab() {
     <div className="tab-scroll" data-testid="tab-cad">
       <section className="panel" aria-labelledby="cad-status">
         <div className="panel-body">
-          <h2 id="cad-status" style={{ margin: '4px 0 8px', fontSize: 'var(--fs-18)' }} data-testid="cad-card">
+          <h2 id="cad-status" style={{ margin: '4px 0 8px', fontSize: 'var(--fs-xl)' }} data-testid="cad-card">
             FUSION 360 VALIDATION: NOT CONFIGURED
           </h2>
           <div className="small">

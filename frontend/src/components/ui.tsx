@@ -19,10 +19,36 @@ export function Panel(props: { title: ReactNode; caption?: ReactNode; right?: Re
 
 export type BadgeTone = 'ok' | 'warn' | 'err' | 'accent' | 'neutral' | 'mock';
 
+/** Status icons drawn in one 12px grid and 1.75 stroke: a tick, a warning mark, a cross. */
+export function StatusIcon({ tone, size = 12 }: { tone: BadgeTone; size?: number }) {
+  const common = { width: size, height: size, viewBox: '0 0 12 12', fill: 'none', stroke: 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
+  if (tone === 'ok')
+    return (
+      <svg {...common}>
+        <path d="M2.5 6.4 4.9 8.7 9.5 3.6" />
+      </svg>
+    );
+  if (tone === 'warn')
+    return (
+      <svg {...common}>
+        <path d="M6 3.2v3.4M6 8.8v.01" />
+        <circle cx="6" cy="6" r="5" strokeWidth={1.25} />
+      </svg>
+    );
+  if (tone === 'err')
+    return (
+      <svg {...common}>
+        <path d="M3.4 3.4l5.2 5.2M8.6 3.4 3.4 8.6" />
+      </svg>
+    );
+  return null;
+}
+
 export function Badge(props: { tone?: BadgeTone; children: ReactNode; title?: string; dashed?: boolean }) {
   const tone = props.tone ?? 'neutral';
   return (
     <span className={`badge ${tone === 'mock' ? 'solid-mock' : tone} ${props.dashed ? 'dashed' : ''}`} title={props.title}>
+      <StatusIcon tone={tone} />
       {props.children}
     </span>
   );
@@ -32,7 +58,7 @@ export function MockTag(props: { what?: string }) {
   const mode = useApp((s) => s.conn.mode);
   if (mode !== 'mock') return null;
   return (
-    <Badge tone="mock" title={props.what ? `MOCK: ${props.what}` : 'MOCK data — not backend output'}>
+    <Badge tone="mock" title={props.what ? `MOCK: ${props.what}` : 'MOCK data, not backend output'}>
       MOCK
     </Badge>
   );

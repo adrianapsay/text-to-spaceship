@@ -7,6 +7,7 @@
 //   conn     – transport / protocol bookkeeping
 // Physical and goal edits never touch each other's slice (test T-UI4).
 
+import type { ShapeMode } from '../components/viewport/shapes';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import { useStore } from 'zustand';
 import type { Envelope, Mat3, Part, ProjectSnapshot, Settings, SliderKey } from '../api/types';
@@ -28,6 +29,7 @@ import { applyPreset, detectPreset, type PresetId } from './presets';
 
 export type TabId =
   | 'builder'
+  | 'bench'
   | 'overview'
   | 'components'
   | 'optimization'
@@ -41,7 +43,11 @@ export type TabId =
   | 'drawings'
   | 'manufacturable'
   | 'cad'
-  | 'results';
+  | 'results'
+  // the Pack views that show several of the above together (App.tsx COMBINED)
+  | 'checks'
+  | 'hw'
+  | 'export';
 
 export type ColorMode = 'subsystem' | 'status' | 'mass' | 'displacement';
 
@@ -82,6 +88,8 @@ export interface ViewSlice {
   hidden: string[];
   isolated: string | null;
   colorMode: ColorMode;
+  /** how the parts are drawn: as solids, or as the shapes the packer and the collision check use */
+  shape: ShapeMode;
   showEnclosure: boolean;
   showLabels: boolean;
   showCom: boolean;
@@ -154,6 +162,7 @@ export interface AppActions {
   isolate(id: string | null): void;
   showAll(): void;
   setColorMode(m: ColorMode): void;
+  setShape(m: ShapeMode): void;
   setViewFlag(k: 'showEnclosure' | 'showLabels' | 'showCom' | 'showAxes' | 'showBBoxes' | 'showGhost' | 'linkCameras' | 'showMovement', v: boolean): void;
   announce(text: string): void;
   requestFit(): void;
@@ -180,6 +189,27 @@ function savePrefs(v: Pick<ViewSlice, 'expert' | 'colorMode'>) {
   }
 }
 
+const OPEN_PACK = 't2s.openPack';
+/** Reload onto a project the app just switched to (a design sent from here, from Claude or from the CLI), opening
+ *  the Pack step where its packing runs; without this the page would reopen on Design the mission. */
+export function reloadIntoPack(): void {
+  try {
+    globalThis.sessionStorage?.setItem(OPEN_PACK, '1');
+  } catch {
+    /* storage unavailable: the page reopens on Design */
+  }
+  globalThis.location?.reload();
+}
+function takeOpenPack(): boolean {
+  try {
+    const v = globalThis.sessionStorage?.getItem(OPEN_PACK);
+    globalThis.sessionStorage?.removeItem(OPEN_PACK);
+    return v === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function initialState(): AppState {
   const prefs = loadPrefs();
   return {
@@ -188,13 +218,14 @@ export function initialState(): AppState {
     goals: { settings: null, preset: 'balanced', pendingSeq: null, dragging: null },
     solver: initialSolver(),
     view: {
-      tab: 'overview',
+      tab: takeOpenPack() ? 'overview' : 'builder', // the app opens on Design the mission, or on Pack after a send
       expert: prefs.expert ?? false,
       selectedPartId: null,
       hoveredPartId: null,
       hidden: [],
       isolated: null,
       colorMode: prefs.colorMode ?? 'subsystem',
+      shape: 'solid',
       showEnclosure: true,
       showLabels: false,
       showCom: true,
@@ -416,6 +447,9 @@ export function createAppStore(init: Partial<AppState> = {}): AppStore {
       const v = { ...get().view, colorMode };
       savePrefs({ expert: v.expert, colorMode });
       set({ view: v });
+    },
+    setShape(shape) {
+      set({ view: { ...get().view, shape } });
     },
     setViewFlag(k, val) {
       set({ view: { ...get().view, [k]: val } });

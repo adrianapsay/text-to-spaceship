@@ -38,3 +38,8 @@ data/gd_contest/*.stl
 
 # V3 CubeSat Builder: the user's designs, and manufacturer CAD (licensed by its makers: never committed or pushed)
 data/builder/
+
+# Impeccable: commit config.json and design.json only (screenshots, critiques, mocks and caches stay local)
+.impeccable/*
+!.impeccable/config.json
+!.impeccable/design.json

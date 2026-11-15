@@ -8,6 +8,7 @@ import type { RenderStyle } from '../../api/protocol';
 import { VIEWPORT, extraItemStyle } from '../../lib/colors';
 import { poseTRS, useItemGeometry, usePartGeometry } from './geometry';
 import { createSolidMaterial, extraItemMaterial } from './materials';
+import { MeshWire, ProxyOverlay, type ShapeMode } from './shapes';
 
 export const TWEEN_MS = 300;
 
@@ -40,6 +41,8 @@ export interface PartObjectProps {
   tween: boolean;
   showLabel: boolean;
   showBBox: boolean;
+  /** solid (default), or the packer's shapes drawn over a faint solid */
+  shape?: ShapeMode;
   onSelect?: (id: string) => void;
   onHover?: (id: string | null) => void;
 }
@@ -94,7 +97,13 @@ export function PartObject(p: PartObjectProps) {
   });
 
   const shownColor = p.style === 'stale' ? mixColor(p.color, VIEWPORT.stale, 0.6) : p.color;
-  const material = useMemo(() => createSolidMaterial(shownColor, { opacity: p.style === 'stale' ? 0.9 : 1 }), [shownColor, p.style]);
+  const shape = p.style === 'ghost' ? 'solid' : (p.shape ?? 'solid');
+  const see = shape !== 'solid';            // the solid fades so the packer's shape inside it shows
+  const material = useMemo(() => {
+    const m = createSolidMaterial(shownColor, { opacity: see ? (shape === 'mesh' ? 0.3 : 0.12) : p.style === 'stale' ? 0.9 : 1 });
+    if (see) m.depthWrite = false;
+    return m;
+  }, [shownColor, p.style, see, shape]);
   useEffect(() => () => material.dispose(), [material]);
 
   const edgeObj = useMemo(() => {
@@ -132,17 +141,27 @@ export function PartObject(p: PartObjectProps) {
           {p.selected ? <Outlines thickness={2.5} color={VIEWPORT.select} /> : p.hovered ? <Outlines thickness={1.5} color={VIEWPORT.hover} /> : null}
         </mesh>
       ) : null}
-      {edgeObj ? <primitive object={edgeObj} /> : null}
+      {edgeObj && !see ? <primitive object={edgeObj} /> : null}
+      {geo && shape === 'mesh' ? <MeshWire geometry={geo.geometry} color={shownColor} /> : null}
+      {shape === 'boxes' || shape === 'hull' || shape === 'pieces' ? <ProxyOverlay part={p.part} mode={shape} color={shownColor} /> : null}
       {bbox ? <primitive object={bbox} /> : null}
       {p.showLabel && geo ? <Label3D position={[p.pose.t_um[0] / 1000 + ox, p.pose.t_um[1] / 1000 + oy, p.pose.t_um[2] / 1000 + oz]} text={p.part.name} priority={p.selected ? 15 : 0} /> : null}
     </group>
   );
 }
 
-export function ExtraItemMesh(props: { item: ExtraItem; showLabel: boolean; offset?: Vec3 }) {
+export function ExtraItemMesh(props: { item: ExtraItem; showLabel: boolean; offset?: Vec3; /** shape views: brackets step back so the parts' shapes show */ faded?: boolean }) {
   const geo = useItemGeometry(props.item.mesh_url);
   const st = extraItemStyle(props.item.process);
-  const material = useMemo(() => extraItemMaterial(String(props.item.process)), [props.item.process]);
+  const material = useMemo(() => {
+    const m = extraItemMaterial(String(props.item.process));
+    if (props.faded) {
+      m.transparent = true;
+      m.opacity = 0.1;
+      m.depthWrite = false;
+    }
+    return m;
+  }, [props.item.process, props.faded]);
   useEffect(() => () => material.dispose(), [material]);
   const edges = useMemo(() => (geo ? new THREE.LineSegments(geo.edges, new THREE.LineBasicMaterial({ color: VIEWPORT.edges })) : null), [geo]);
   const centre = useMemo(() => {
@@ -154,8 +173,8 @@ export function ExtraItemMesh(props: { item: ExtraItem; showLabel: boolean; offs
   return (
     <group userData={{ itemId: props.item.id, process: props.item.process }} position={o}>
       <mesh geometry={geo.geometry} material={material} />
-      {edges ? <primitive object={edges} /> : null}
-      {centre && (st.badge || props.showLabel) ? <Label3D position={[centre.x + o[0], centre.y + o[1], centre.z + o[2]]} text={st.badge ?? st.label} className={st.badge === 'AM' ? 'am' : ''} priority={st.badge ? 20 : 1} /> : null}
+      {edges && !props.faded ? <primitive object={edges} /> : null}
+      {centre && !props.faded && (st.badge || props.showLabel) ? <Label3D position={[centre.x + o[0], centre.y + o[1], centre.z + o[2]]} text={st.badge ?? st.label} className={st.badge === 'AM' ? 'am' : ''} priority={st.badge ? 20 : 1} /> : null}
     </group>
   );
 }

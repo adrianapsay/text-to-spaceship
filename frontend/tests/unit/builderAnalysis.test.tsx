@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, within } from '@testing-library/react';
 import type { Analysis, Calc, CatalogList, Pick } from '../../src/builder/analysisTypes';
-import { num, verdict, withUnit } from '../../src/builder/analysisTypes';
+import { calcStatus, num, verdict, withUnit } from '../../src/builder/analysisTypes';
+import { DesignStrip } from '../../src/builder/DesignStrip';
 import { AnalysisSection, CalcCard } from '../../src/builder/AnalysisView';
 import { ArchitectureSection, ChecksPanel, orbitText } from '../../src/builder/ArchitectureView';
 import { TradeSection } from '../../src/builder/TradeView';
@@ -103,7 +104,7 @@ describe('V3 Builder: Engineering Analysis', () => {
     const card = getByTestId('calc-adcs.knowledge');
     expect(card.textContent).toContain('not computed');
     expect(card.textContent).toContain('cannot compute');
-    expect(card.textContent).toContain('Needs: XACT-15 does not publish its attitude knowledge');
+    expect(card.textContent).toContain("It can't be computed because XACT-15 does not publish its attitude knowledge.");
   });
 
   it('stale results are labelled as not current while the analysis recomputes', () => {
@@ -136,6 +137,10 @@ describe('V3 Builder: architecture, checks, trade study and catalog', () => {
       <ArchitectureSection a={a} stale={false} busy={false} catalog={catalog} slots={[{ id: 'gnss', label: 'GNSS receiver', categories: ['gnss'], place: 'internal' }]} onSelect={onSelect} onUnselect={onUnselect} />,
     );
     expect(getByTestId('slot-solar').textContent).toContain('not packed');
+    // a line opens to its details; the part's furniture stays its name, mass and one sentence until then
+    expect(getByTestId('slot-gnss').textContent).not.toContain('5,200 EUR');
+    fireEvent.click(within(getByTestId('slot-gnss')).getByRole('button', { expanded: false }));
+    expect(getByTestId('slot-gnss').textContent).toContain('5,200 EUR');
     fireEvent.click(getByTestId('change-gnss'));
     fireEvent.click(getByTestId('use-gnss-skyfox-labs-pinav-ng-fm'));
     expect(onSelect).toHaveBeenCalledWith('gnss', 'skyfox-labs-pinav-ng-fm', 1);
@@ -238,5 +243,110 @@ describe('V3 Builder: architecture, checks, trade study and catalog', () => {
     expect(queryByTestId('part-spacemanic-celeste')).toBeNull();
     fireEvent.change(getByTestId('use-in-cam'), { target: { value: 'payload' } });
     expect(onUse).toHaveBeenCalledWith('payload', 'cam');
+  });
+});
+
+describe('V3 Builder: one verdict per value, and the answer first', () => {
+  it('a calculation that meets is qualified by the check that knows a part publishes no data', () => {
+    const a = analysis();
+    const s = calcStatus(a.calcs['power.margin'], a.checks);
+    expect(s).toEqual({ tone: 'warn', text: 'meets, unverified', detail: 'XACT-15 power not published' });
+    const { getByTestId } = render(<AnalysisSection a={a} stale={false} expert={false} />);
+    const card = getByTestId('calc-power.margin');
+    expect(card.textContent).toContain('meets, unverified');
+    expect(card.textContent).toContain('XACT-15 power not published');
+    expect(card.textContent).not.toMatch(/\bmeets\b(?!,)/);
+  });
+
+  it('an incompatible linked check wins over the calculation; no linked check keeps the own verdict', () => {
+    const inc = { rule: 'gsd', status: 'incompatible' as const, status_text: 'Incompatible', title: 'The camera reaches the pixel size', detail: 'coarser than asked', items: [], fix: '', source: '' };
+    expect(calcStatus(calc({ id: 'imaging.camera_gsd', ok: undefined, meets: true }), [inc])?.text).toBe('not met');
+    expect(calcStatus(calc({ id: 'imaging.bands', ok: null }), [{ ...inc, rule: 'bands', status: 'unknown' }])?.text).toBe('insufficient information');
+    expect(calcStatus(calc({ id: 'orbit.period', ok: undefined }), [inc])).toBeNull();
+    expect(calcStatus(calc({}), [])?.text).toBe('meets');
+  });
+
+  it('the strip states size, mass, energy margin, data and checks, each with a status word', () => {
+    const a = analysis({
+      failures: ['the camera is coarser than asked'],
+      calcs: {
+        'power.margin': calc({ target_pct: 20 }),
+        'budget.mass': calc({ id: 'budget.mass', label: 'Mass budget', value: 4.35, unit: 'kg', with_margin_kg: 5.22, limit_kg: 12, ok: true }),
+        'budget.data': calc({ id: 'budget.data', label: 'Data', value: 283, unit: '%', ok: true }),
+      },
+    });
+    const onChecks = vi.fn();
+    const { getByTestId, getByText } = render(<DesignStrip a={a} stale={false} onChecks={onChecks} />);
+    expect(getByTestId('readout-size').textContent).toContain('1 failing');
+    expect(getByTestId('readout-mass').textContent).toContain('5.22 kg');
+    expect(getByTestId('readout-mass').textContent).toContain('of 12 kg');
+    expect(getByTestId('readout-power').textContent).toContain('meets, unverified');
+    expect(getByTestId('readout-checks').textContent).toContain('1 of 3 pass');
+    expect(getByTestId('readout-checks').textContent).toContain('1 incompatible');
+    fireEvent.click(getByText('See them'));
+    expect(onChecks).toHaveBeenCalledTimes(1);
+    const stale = render(<DesignStrip a={a} stale />);
+    expect(stale.container.querySelector('[data-testid="design-strip"]')?.getAttribute('aria-busy')).toBe('true');
+  });
+});
+
+describe('V3 Builder: Architecture leads with the verdict', () => {
+  const slots = [{ id: 'gnss', label: 'GNSS receiver', categories: ['gnss'], place: 'internal' }];
+  it('says when no size passes, in a sentence, and offers the fixes as actions', () => {
+    const onSize = vi.fn();
+    const onEditQuestion = vi.fn();
+    const a = analysis({
+      size_u: 3, size_label: '3U',
+      failures: ['the camera is coarser than the pixel size asked for', 'the telescope needed does not fit this size'],
+      checks: [{ rule: 'gsd', status: 'incompatible', status_text: 'Incompatible', title: 'The camera reaches the pixel size', detail: 'coarser', items: [], fix: '', source: '' }],
+    });
+    const { getByTestId } = render(
+      <ArchitectureSection a={a} stale={false} busy={false} catalog={null} slots={slots} onSelect={() => undefined} onUnselect={() => undefined} onSize={onSize} onEditQuestion={onEditQuestion} onTrade={() => undefined} />,
+    );
+    const verdict = getByTestId('arch-verdict').textContent ?? '';
+    expect(verdict).toContain('No size passes every check yet.');
+    expect(verdict).toContain('3U comes closest, but the camera is coarser than the pixel size asked for and the telescope needed does not fit this size.');
+    expect(verdict).not.toMatch(/fails:/);
+    fireEvent.click(getByTestId('use-passing-size'));                  // 6U passes in the trade table
+    expect(onSize).toHaveBeenCalledWith(6);
+    fireEvent.click(getByTestId('relax-gsd'));
+    expect(onEditQuestion).toHaveBeenCalledWith('imaging.gsd_m');
+  });
+
+  it('does not repeat a flag that its part already shows, and folds the slots not needed into one sentence', () => {
+    const wheel = (slot: string, label: string) => pick({ slot, label, items: [], status: 'none', why: 'Inside the integrated attitude unit.', alternatives: [] });
+    const a = analysis({
+      flags: ['XACT-15 does not publish its power'],
+      picks: { ...analysis().picks, gnss: pick({ flags: ['XACT-15 does not publish its power'] }), wheels: wheel('wheels', 'Reaction wheels'), star: wheel('star', 'Star tracker') },
+      slots: [...analysis().slots, { id: 'wheels', label: 'Reaction wheels', place: 'internal' }, { id: 'star', label: 'Star tracker', place: 'internal' }],
+    });
+    const { getByTestId, queryAllByText } = render(
+      <ArchitectureSection a={a} stale={false} busy={false} catalog={null} slots={slots} onSelect={() => undefined} onUnselect={() => undefined} />,
+    );
+    // folded, the line carries a caution pill; opened, the sentence appears once (never repeated above the manifest)
+    expect(queryAllByText('XACT-15 does not publish its power.')).toHaveLength(0);
+    expect(getByTestId('slot-gnss').textContent).toContain('1 caution');
+    fireEvent.click(within(getByTestId('slot-gnss')).getByRole('button', { expanded: false }));
+    expect(queryAllByText('XACT-15 does not publish its power.')).toHaveLength(1);
+    expect(getByTestId('slots-not-needed').textContent).toContain("Reaction wheels and star tracker aren't needed. Inside the integrated attitude unit.");
+    expect(getByTestId('missing-hardware').textContent).toBe('The design also needs a GNSS antenna.');
+    expect(getByTestId('slot-gnss').textContent).not.toContain('Recommended');
+  });
+});
+
+describe('V3 Builder: backend clauses read as sentences', () => {
+  it('turns "X: y" into two sentences, counts parts, and quotes the words read', async () => {
+    const { prose, checkTitle } = await import('../../src/builder/analysisTypes');
+    expect(prose('XACT-15 does not publish its power: that budget cannot be verified (ask the maker)')).toBe('XACT-15 does not publish its power. That budget cannot be verified (ask the maker)');
+    expect(prose('without 1 part(s) whose power is not published')).toBe('without 1 part whose power is not published');
+    expect(prose('3 part(s) need a quote')).toBe('3 parts need a quote');
+    expect(prose('from the words: photograph')).toBe('from the words “photograph”');
+    expect(prose('equator southbound at 10:30')).toBe('equator southbound at 10:30');
+    expect(checkTitle('Caiman: temperature range')).toBe('Temperature range (Caiman)');
+    // an elaboration goes in parentheses and stops at its own sentence; a bare verb gets its subject
+    expect(prose('Runs the satellite: commands, telemetry and the payload schedule. Ranked first for low power.')).toBe('Runs the satellite (commands, telemetry and the payload schedule). Ranked first for low power.');
+    expect(prose('Listed: 5,200 EUR. 11 part(s) need a quote from the maker.')).toBe('Listed (5,200 EUR). 11 parts need a quote from the maker.');
+    expect(prose('the bounds are not: needs thermal control (heaters)')).toBe('the bounds are not. It needs thermal control (heaters)');
+    expect(prose('in a 6U: the closest one is recommended')).toBe('in a 6U. The closest one is recommended');
   });
 });

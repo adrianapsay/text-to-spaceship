@@ -100,6 +100,47 @@ Stop the app on both computers, then copy those two folders into the new copy's 
 Drag STL files onto the window (or use **Add parts**) and confirm their units. Each new part is analysed and joins
 the next search. `start.cmd --add part.stl` / `bash start.sh --add part.stl` queues files from the command line.
 
+## Use it from Claude or the terminal (MCP / CLI)
+
+Claude can design, pack and check a CubeSat through the app's tools, on your own Claude plan (no API key). The
+terminal command `t2s` runs the same tools. Start the app first (`bash start.sh` / `start.cmd`); the browser shows
+every change.
+
+**Claude Code:** open this folder in Claude Code and allow the `text-to-spaceship` server when asked (`/mcp` shows it).
+
+**Claude Desktop:** Settings → Developer → Edit Config, add this, then restart Claude Desktop (if it can't find `uv`,
+put its full path from `which uv`):
+
+```json
+{ "mcpServers": { "text-to-spaceship": { "command": "uv",
+    "args": ["run", "--frozen", "--directory", "/full/path/to/text-to-spaceship/backend", "python", "run_mcp.py"] } } }
+```
+
+Then ask, for example: *"Design a 3U CubeSat that images California wildfires. Accept the defaults, fix what fails,
+then pack it for 60 seconds."*
+
+**Terminal** (`t2s.cmd` on Windows; `./t2s --help` lists every command):
+
+```bash
+./t2s design new "A 3U CubeSat that images California wildfires" --defaults
+./t2s send D-...             # send the design to packing
+./t2s run --seconds 60       # pack, then show the best layout
+```
+
+**Dadmehr's benchmark and parts library** (optional, read-only, no app needed). Check out his branches next to this
+folder once:
+
+```bash
+git fetch origin
+git worktree add ../t2s-nesting-bench dadmehr_nesting_benchmarking
+git worktree add ../t2s-satellite-parts dadmehr_real_parts_database
+```
+
+Then ask Claude, or run `./t2s nesting --category complex_concave` and `./t2s library search reaction wheel`.
+
+Claude works beside the app, not inside it, and its plan's usage limits apply. Designs are conceptual, never
+flight-ready. The code is in `backend/src/t2s/client/`.
+
 ## Documentation
 
 * [docs/V3.md](docs/V3.md) — the CubeSat Builder: how it works, its tests, its limits and the makers' CAD

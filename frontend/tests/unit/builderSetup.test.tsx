@@ -86,3 +86,31 @@ describe('V3 Builder: Mission Setup', () => {
     expect(render(<Findings statement="" findings={[]} />).container.textContent).toBe('');
   });
 });
+
+describe('V3 Builder: the questionnaire by keyboard', () => {
+  it('moves focus to the next question after an answer, but not on first render', () => {
+    const noop = () => undefined;
+    const r = render(<QuestionCard q={question({})} busy={false} onAnswer={noop} onUnknown={noop} />);
+    expect(document.activeElement).toBe(document.body);
+    r.rerender(<QuestionCard q={question({ id: 'mission.level', prompt: 'How far do you want to take this design?' })} busy={false} onAnswer={noop} onUnknown={noop} />);
+    expect(document.activeElement?.textContent).toBe('How far do you want to take this design?');
+  });
+
+  it('a question reopened from elsewhere takes the focus at once', () => {
+    const noop = () => undefined;
+    render(<QuestionCard q={question({})} busy={false} onAnswer={noop} onUnknown={noop} onCancel={noop} focusOnMount />);
+    expect(document.activeElement?.textContent).toBe('What is the primary purpose of the satellite?');
+  });
+
+  it('reads the statement back in words, and names each Change button', () => {
+    const view = {
+      requirements: [{ key: 'mission.type', qid: 'mission.type', section: 'mission', prompt: 'What is the primary purpose of the satellite?', value: 'earth_observation', unit: null, source: 'statement', note: '', display: 'Earth observation' }],
+      sections: { mission: 'Mission' }, completeness: { answered: 1, total: 4, complete: false }, next: null, pending: [],
+    } as unknown as BuilderView;
+    const f = render(<Findings statement="Photograph California" findings={[{ qid: 'mission.type', value: 'earth_observation', why: 'from the words: photograph' }]} view={view} />);
+    expect(f.getByTestId('statement').textContent).toContain('What is the primary purpose of the satellite? Earth observation.');
+    expect(f.getByTestId('statement').textContent).not.toContain('mission.type');
+    const p = render(<RequirementsPanel view={view} busy={false} onEdit={() => undefined} />);
+    expect(p.getByRole('button', { name: 'Change: What is the primary purpose of the satellite?' })).toBeTruthy();
+  });
+});

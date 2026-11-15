@@ -301,7 +301,7 @@ export function DrawingsTab() {
           balloons are vectors from the same projection. Balloon numbers are the bill of materials’ item numbers; each item is ballooned once, in the view where most of it shows.
         </li>
         <li>
-          {sheets.length > 1 ? `${sheets.length - 1} detail sheet(s), one per designed bracket.` : 'Detail sheets appear once brackets are designed (Mounting Hardware tab).'} The drawings
+          {sheets.length > 1 ? `${sheets.length - 1} detail sheet(s), one per designed bracket.` : 'Detail sheets appear once brackets are designed (Hardware, under Mounting hardware).'} The drawings
           follow the design: a new best layout, designed brackets and part edits redraw them.
         </li>
         <li>For true scale print at 100 % (no “fit to page”) on {t.size === 'A3' ? 'A3' : 'ANSI B (11 × 17 in)'} paper. Templates: {TEMPLATES['iso-a3'].label}; {TEMPLATES['ansi-b'].label} (zones and margins as in common CAD templates, ASSUMED).</li>

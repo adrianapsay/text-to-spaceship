@@ -201,7 +201,7 @@ export function DualViewport(props: { left: DualSide; right: DualSide; testId?: 
           gl={{ antialias: true }}
           onCreated={(st) => {
             (st.raycaster as unknown as { firstHitOnly: boolean }).firstHitOnly = true;
-            st.gl.setClearColor('#26282C');
+            st.gl.setClearColor('#050506');
           }}
         >
           <View.Port />

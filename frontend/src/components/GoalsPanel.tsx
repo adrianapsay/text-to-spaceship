@@ -197,16 +197,16 @@ export function GoalSlider(props: { def: SliderDef; value: number; disabled?: bo
           {props.note}
         </div>
       ) : props.share != null ? (
-        <div className="goal-note">share of the goals: {(props.share * 100).toFixed(0)} %</div>
+        <div className="goal-note">{(props.share * 100).toFixed(0)}&nbsp;% of the goals</div>
       ) : null}
     </div>
   );
 }
 
 function cableModeNote(v: number, threshold = 70): string {
-  if (v <= 0) return 'Mode: Default — channel interrupted beside the board stack (wiring ASSUMED through the stack connector).';
-  if (v < threshold) return `Mode: Soft — blocked channel length counts against a layout (continuous-cable mode from ${threshold}).`;
-  return 'Mode: Continuous-cable — full-length channel is a hard rule; boards may stand on edge only where mountable.';
+  if (v <= 0) return 'Default mode. The cable channel is interrupted beside the board stack, with wiring ASSUMED through the stack connector.';
+  if (v < threshold) return `Soft mode. Blocked channel length counts against a layout, and continuous-cable mode starts at ${threshold}.`;
+  return 'Continuous-cable mode. A full-length channel is a hard rule, and boards may stand on edge only where they can be mounted.';
 }
 
 /** Goal sliders + presets + algorithm chip. Edits go to the goals slice and `edit.settings` only. */
@@ -232,7 +232,7 @@ export function GoalsPanel(props: { showExpert?: boolean; compact?: boolean }) {
     <div>
       <div className="panel-head">
         <h2>Goals</h2>
-        <span className="caption">priorities, unitless — {GOALS_CAPTION}</span>
+        <span className="caption">Priorities without units. Moving them {GOALS_CAPTION}.</span>
       </div>
       <div className="goal" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
         <label htmlFor="preset-select" style={{ fontWeight: 600 }}>

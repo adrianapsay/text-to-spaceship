@@ -145,6 +145,6 @@ export const COM_FIRST_HINT = 'Set the Bracket budget to 100 as well for centre 
 export const PHYSICAL_CAPTION = 'changes the physics';
 export const GOALS_CAPTION = 'never changes the parts';
 export const TWEEN_LABEL = 'visual interpolation — not a validated motion path';
-export const NOT_OPTIMAL = 'Best found so far — not proven optimal';
+export const NOT_OPTIMAL = 'Best found so far, not proven optimal';
 export const DISCLAIMER_STAGE2 = 'Successful geometric packaging does not demonstrate mechanical or flight qualification.';
 export const MFG_LABEL = 'manufacturing concept — assumed cost model, not a quote; brackets not stress-analysed';

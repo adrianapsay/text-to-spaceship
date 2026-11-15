@@ -24,7 +24,7 @@ export function PartPreview({ part }: { part: Part }) {
   return (
     <div className="viewport-wrap" style={{ height: 300, flex: 'none' }} tabIndex={0} role="region" aria-label={`Part ${part.name} in its own frame`} onKeyDown={viewportKeyHandler(() => cam.current, {})}>
       <Canvas frameloop="demand" dpr={[1, 2]} camera={{ position: [200, -260, 160], up: [0, 0, 1], fov: 35, near: 0.1, far: 20000 }}>
-        <color attach="background" args={['#26282C']} />
+        <color attach="background" args={['#050506']} />
         <ambientLight intensity={0.6} />
         <directionalLight position={[300, -420, 520]} intensity={1.4} />
         <directionalLight position={[-320, 260, -240]} intensity={0.5} />

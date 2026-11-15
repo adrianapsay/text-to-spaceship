@@ -18,7 +18,7 @@ export function MockBanner() {
       </span>
       {detected ? (
         <button type="button" className="btn small" onClick={() => window.location.reload()}>
-          A backend now answers /api/health — reload to use it
+          A backend now answers /api/health. Reload to use it.
         </button>
       ) : null}
     </div>
@@ -43,60 +43,84 @@ export function BackendStatus() {
             : 'starting…';
   return (
     <span className="row" style={{ gap: 6 }} data-testid="backend-status">
-      <span className="muted">Backend:</span>
-      <Badge tone={tone}>{text}</Badge>
+      <span className="sr-only">Backend:</span>
+      <Badge tone={tone} title="Connection to the local backend">
+        {text}
+      </Badge>
       {mode === 'mock' ? <Badge tone="mock">MOCK</Badge> : null}
     </span>
   );
 }
 
-export function TopBar() {
-  const project = useApp((s) => s.dataset.project);
-  const settings = useApp((s) => s.goals.settings);
-  const runStatus = useApp((s) => s.solver.runStatus);
+/** The product mark: a CubeSat seen corner-on, its rails drawn as one continuous line. */
+export function Mark({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M3.5 7 12 11.5 20.5 7M12 11.5v10" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M6.2 9.6v5.6M8.9 11v5.6" stroke="#f5b700" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** The header band: the wordmark, the two steps of the work, and the detail level. */
+export function AppHeader(props: { step: 'design' | 'pack' | 'bench'; onStep: (s: 'design' | 'pack' | 'bench') => void }) {
   const expert = useApp((s) => s.view.expert);
   const setExpert = useApp((s) => s.setExpert);
-  const stage = settings?.stage ?? 1;
-  const searching = runStatus === 'SEARCHING' || runStatus === 'REVALIDATING';
+  // Pack and Benchmarks stay quieter until a design has been sent to packing (they still open: packing your own
+  // STL files needs no mission). Read again whenever the step changes, so a send shows at once.
+  const [sent, setSent] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!hasSession()) return;
+    let alive = true;
+    session()
+      .api.builderDesigns()
+      .then((r) => alive && setSent(r.designs.some((d) => (d.sent ?? 0) > 0)))
+      .catch(() => alive && setSent(true));
+    return () => {
+      alive = false;
+    };
+  }, [props.step]);
+  const quiet = sent === false && props.step === 'design';
+  const later = quiet ? 'Comes after Send to packing. You can open it now to pack your own STL files.' : undefined;
   return (
-    <header className="topbar" role="banner">
-      <span className="brand" title="TEXT-TO-SPACESHIP">
-        T2S
+    <header className="app-header" role="banner">
+      <span className="wordmark" title="TEXT-TO-SPACESHIP">
+        <Mark />
+        <span className="wm-text">Text-to-Spaceship</span>
       </span>
-      <span className="muted" data-testid="project-name">
-        {project?.name ?? 'Loading project…'}
-      </span>
-      <span className="sep" />
-      <Badge tone="neutral">{settings?.form_factor ?? '3U'}</Badge>
-      <label className="row" style={{ gap: 4 }}>
-        <span className="sr-only">Stage</span>
-        <select
-          aria-label="Stage"
-          data-testid="stage-select"
-          value={stage}
-          disabled={!settings}
-          onChange={(e) => hasSession() && session().setStage(Number(e.target.value) as 1 | 2)}
-        >
-          <option value={1}>Stage 1 IDEALIZED</option>
-          <option value={2}>Stage 2 ENGINEERING-CONSTRAINED</option>
-        </select>
-      </label>
-      <span className="sep" />
-      <BackendStatus />
+      <nav className="steps" aria-label="Steps">
+        <button type="button" aria-current={props.step === 'design' ? 'page' : undefined} onClick={() => props.onStep('design')} data-testid="tab-trigger-builder">
+          <span className="n">1</span>
+          <span className="long">Design the mission</span>
+          <span className="short" aria-hidden>
+            Design
+          </span>
+        </button>
+        <button type="button" className={quiet ? 'later' : undefined} title={later} aria-current={props.step === 'pack' ? 'page' : undefined} onClick={() => props.onStep('pack')} data-testid="step-pack">
+          <span className="n">2</span>
+          <span className="long">Pack and verify</span>
+          <span className="short" aria-hidden>
+            Pack
+          </span>
+        </button>
+      </nav>
+      {/* Benchmarks is an Expert tool: the algorithm research behind the packing (also open to Claude and the CLI) */}
+      {expert || props.step === 'bench' ? (
+        <>
+          <span className="steps-divider" aria-hidden />
+          <nav className="steps" aria-label="Tools">
+            <button type="button" className={quiet ? 'later' : undefined} title={quiet ? 'Compares the packing algorithms. Most useful once a design is sent to packing.' : 'Benchmarks'} aria-label="Benchmarks" aria-current={props.step === 'bench' ? 'page' : undefined} onClick={() => props.onStep('bench')} data-testid="step-bench">
+              <svg className="n-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M2 13.5h12" />
+                <path d="M3 10.5 6.5 6l3 2.5L13.5 3" />
+              </svg>
+              <span className="bench-label">Benchmarks</span>
+            </button>
+          </nav>
+        </>
+      ) : null}
       <span className="spacer" />
-      <button
-        type="button"
-        className="btn primary"
-        data-testid="optimise"
-        disabled={searching || !hasSession()}
-        onClick={() => session().run(runStatus === 'PAUSED' ? 'resume' : 'start')}
-      >
-        {runStatus === 'PAUSED' ? 'Resume' : 'Optimise'}
-      </button>
-      <button type="button" className="btn" data-testid="pause" disabled={!searching} onClick={() => session().run('pause')}>
-        Pause
-      </button>
-      <span className="sep" />
       <div className="seg" role="group" aria-label="Detail level">
         <button type="button" className="btn small" aria-pressed={!expert} onClick={() => setExpert(false)}>
           Beginner
@@ -106,6 +130,60 @@ export function TopBar() {
         </button>
       </div>
     </header>
+  );
+}
+
+/** The packing project and the optimiser's run controls, at the top of the Pack rail. */
+export function PackControls() {
+  const project = useApp((s) => s.dataset.project);
+  const settings = useApp((s) => s.goals.settings);
+  const runStatus = useApp((s) => s.solver.runStatus);
+  const stage = settings?.stage ?? 1;
+  const searching = runStatus === 'SEARCHING' || runStatus === 'REVALIDATING';
+  return (
+    <div className="pack-controls">
+      <div className="pack-project">
+        <span className="sr-only">Project</span>
+        <strong data-testid="project-name">{project?.name ?? 'Loading project…'}</strong>
+        <Badge tone="neutral">{settings?.form_factor ?? '3U'}</Badge>
+        <BackendStatus />
+      </div>
+      <div className="pack-stage">
+        <span className="sr-only" id="stage-label">
+          Stage
+        </span>
+        <div className="seg stage-seg" role="group" aria-labelledby="stage-label" data-testid="stage-select">
+          {([1, 2] as const).map((n) => (
+            <button
+              key={n}
+              type="button"
+              className="btn small"
+              aria-pressed={stage === n}
+              disabled={!settings}
+              onClick={() => hasSession() && stage !== n && session().setStage(n)}
+              data-testid={`stage-${n}`}
+            >
+              Stage {n}
+            </button>
+          ))}
+        </div>
+        <span className="small muted">{stage === 1 ? 'IDEALIZED, geometry only' : 'ENGINEERING-CONSTRAINED, an ASSUMED frame'}</span>
+      </div>
+      <div className="pack-run">
+        <button
+          type="button"
+          className="btn primary"
+          data-testid="optimise"
+          disabled={searching || !hasSession()}
+          onClick={() => session().run(runStatus === 'PAUSED' ? 'resume' : 'start')}
+        >
+          {runStatus === 'PAUSED' ? 'Resume' : searching ? 'Searching…' : 'Optimise'}
+        </button>
+        <button type="button" className="btn" data-testid="pause" disabled={!searching} onClick={() => session().run('pause')}>
+          Pause
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -129,8 +207,8 @@ export function StatusBar() {
   return (
     <footer className="statusbar" role="contentinfo" data-testid="status-bar">
       <span>
-        Optimiser: <strong>{runStatus}</strong>
-        {detail ? ` — ${detail}` : ''}
+        The optimiser is <strong>{runStatus}</strong>
+        {detail ? `, ${detail}` : ''}
       </span>
       {rt ? (
         <span title={rt.title} data-testid="run-time">

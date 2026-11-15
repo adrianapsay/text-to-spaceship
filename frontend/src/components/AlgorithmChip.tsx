@@ -4,6 +4,7 @@ import { hasSession, session } from '../api/session';
 import type { SelectorChoice } from '../api/types';
 import { useApp } from '../store/store';
 import { MockTag, Tip } from './ui';
+import { prose } from '../builder/analysisTypes';
 
 /** "Algorithm in use: X — because …" next to the sliders (Addendum 3.2 c). */
 export function AlgorithmChip() {
@@ -26,7 +27,7 @@ export function AlgorithmChip() {
   if (!sel || !sel.algorithm) {
     return (
       <div className="chip" data-testid="algorithm-chip">
-        <span className="muted">Algorithm in use:</span> <span>{unavailable ? 'not reported by the backend yet' : '—'}</span>
+        <span className="muted">{unavailable ? 'The backend has not reported the algorithm in use yet.' : 'The algorithm in use appears once the search starts.'}</span>
       </div>
     );
   }
@@ -45,10 +46,10 @@ export function AlgorithmChip() {
         </div>
       }
     >
-      <div className="chip" data-testid="algorithm-chip" tabIndex={0} aria-label={`Algorithm in use: ${label}${because ? `, because ${because}` : ''}`}>
-        <span className="muted">Algorithm in use:</span>
+      <div className="chip" data-testid="algorithm-chip" tabIndex={0} aria-label={`Algorithm in use, ${label}${because ? `, because ${because}` : ''}`}>
+        <span className="muted">Algorithm in use</span>
         <strong data-testid="algorithm-label">{label}</strong>
-        {because ? <span className="muted">— because {because}</span> : null}
+        {because ? <span className="muted chip-why">Chosen because {prose(because.replace(/\s+—\s+/g, ', ')).replace(/\.$/, '')}.</span> : null}
         <MockTag what="selector rule is illustrative" />
       </div>
     </Tip>

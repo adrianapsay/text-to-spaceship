@@ -10,7 +10,7 @@ export const BLUE_RAMP = ['#cde2fb', '#b7d3f6', '#9ec5f4', '#86b6ef', '#6da7ec',
 /** Status: critical (fixed, never a series colour). */
 export const CRITICAL = '#d03b3b';
 /** The 3D views' background (always dark): the colour maps are drawn on it. */
-export const VIEWPORT_BG = '#26282C';
+export const VIEWPORT_BG = '#050506';
 
 function rgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);

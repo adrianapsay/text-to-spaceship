@@ -49,6 +49,7 @@ class BuilderStore:
             except (OSError, json.JSONDecodeError):
                 continue
             out.append({"id": d["id"], "name": d.get("name"), "updated": d.get("updated"),
+                        "sent": len(d.get("sent") or []),
                         "version": d.get("version"), "mission_type": (d.get("requirements", {})
                                                                       .get("mission.type") or {}).get("value")})
         return sorted(out, key=lambda x: x.get("updated") or "", reverse=True)

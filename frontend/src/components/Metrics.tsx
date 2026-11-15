@@ -47,7 +47,7 @@ export function MetricStrip() {
         k="Balance error"
         tipKey="balance"
         v={fmt(m?.com_error_mm ?? null, 'mm')}
-        n={`${mock}${m?.com_box_ok == null ? 'CDS box —' : m.com_box_ok ? 'inside the CDS box' : stage === 1 ? 'outside the CDS box — allowed in Stage 1, enforced in Stage 2' : 'outside the CDS box'}${src}`}
+        n={`${mock}${m?.com_box_ok == null ? 'CDS box not checked' : m.com_box_ok ? 'inside the CDS box' : stage === 1 ? 'outside the CDS box, allowed in Stage 1 and enforced in Stage 2' : 'outside the CDS box'}${src}`}
         testId="metric-balance"
       />
       <Metric k="Rotational inertia (worst axis)" tipKey="inertia" v={fmt(m?.lambda_max_kgm2 ?? null, 'kgm2')} n={`${mock}λ_max${src}`} testId="metric-inertia" />
@@ -67,12 +67,12 @@ export function MetricStrip() {
         }
         n={
           showingInfeasible
-            ? `no feasible layout found yet (not proven infeasible) — least-violating candidate breaks ${dm.layout?.violations_engineering?.length ?? 0} rule(s)`
+            ? `no feasible layout found yet (not proven infeasible). The least-violating candidate breaks ${dm.layout?.violations_engineering?.length ?? 0} rule(s)`
             : layoutStage !== 2
               ? stage === 2
-                ? 'layout on screen is IDEALIZED — no Stage 2 layout yet'
-                : 'IDEALIZED — switch to Stage 2 for engineering checks'
-              : `ENGINEERING-CONSTRAINED — not flight-qualified · ${NOT_OPTIMAL}`
+                ? 'the layout on screen is IDEALIZED, with no Stage 2 layout yet'
+                : 'IDEALIZED. Switch to Stage 2 for the engineering checks.'
+              : `ENGINEERING-CONSTRAINED, not flight-qualified · ${NOT_OPTIMAL}`
         }
         testId="metric-validity"
       />

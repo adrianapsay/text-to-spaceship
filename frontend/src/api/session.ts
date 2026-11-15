@@ -7,7 +7,7 @@ import { ApiClient } from './rest';
 import { WsClient, Throttle } from './ws';
 import { liveTransport, mockSetting, probeBackend, type Transport } from './transport';
 import type { Envelope, Part, RunAction, Settings, SliderKey, Units } from './types';
-import type { AppStore } from '../store/store';
+import { reloadIntoPack, type AppStore } from '../store/store';
 import type { PresetId } from '../store/presets';
 
 interface PartIntent {
@@ -48,7 +48,7 @@ export class Session {
       },
       wantCandidates: () => store.getState().view.expert,
       onProjectSwitched: () => {
-        if (typeof window !== 'undefined') window.location.reload();
+        if (typeof window !== 'undefined') reloadIntoPack();
       },
     });
   }

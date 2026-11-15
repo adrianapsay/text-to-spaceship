@@ -170,7 +170,16 @@ export function HardwareItemsList() {
       <li key={i.id} data-process={i.process}>
         <span className={`swatch ${st.hatch ? 'hatch' : ''}`} style={{ background: st.color }} />
         <span className="name">
-          {i.kind === 'rod' && i.label ? i.label : `${st.label} — ${parts[i.for_part]?.name ?? i.for_part}`}
+          {i.kind === 'rod' && i.label ? (
+            i.label
+          ) : (
+            <>
+              {st.label}
+              <span className="name-sub" title={parts[i.for_part]?.name ?? i.for_part}>
+                for {parts[i.for_part]?.name ?? i.for_part}
+              </span>
+            </>
+          )}
         </span>
         {st.badge ? <Badge tone="accent">{st.badge}</Badge> : null}
         <span className="num small">{fmt(i.mass_kg, 'kg')}</span>
@@ -215,7 +224,7 @@ export function PartInspector() {
       <div className="panel-flat">
         <div className="panel-head">
           <h2>Part properties</h2>
-          <span className="caption">physical — {PHYSICAL_CAPTION}</span>
+          <span className="caption">Physical values. Editing one {PHYSICAL_CAPTION}.</span>
         </div>
         <div className="panel-body muted small">Select a part to see and edit its physical properties.</div>
       </div>
@@ -229,7 +238,7 @@ export function PartInspector() {
     <div className="panel-flat" data-testid="part-inspector">
       <div className="panel-head">
         <h2>Part properties</h2>
-        <span className="caption">physical — {PHYSICAL_CAPTION}</span>
+        <span className="caption">Physical values. Editing one {PHYSICAL_CAPTION}.</span>
       </div>
       <div className="panel-body stack">
         <div className="row">

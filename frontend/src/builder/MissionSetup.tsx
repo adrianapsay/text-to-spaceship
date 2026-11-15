@@ -1,8 +1,9 @@
 // V3 CubeSat Builder — Mission Setup: the adaptive questionnaire as a conversation. The current question offers its
 // options, "I don't know" (which takes the default the question explains) and "Why this matters"; the requirements
 // panel lists every value set so far with where it came from (you, your description, a default, or derived).
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { BuilderResponse, BuilderView, Finding, QuestionView, Requirement, ReqSource } from './types';
+import { prose } from './analysisTypes';
 import { Badge, Button, NumberField, Panel } from '../components/ui';
 
 export const SOURCE_TEXT: Record<ReqSource, string> = {
@@ -11,7 +12,7 @@ export const SOURCE_TEXT: Record<ReqSource, string> = {
   default: 'Default (ASSUMED)',
   derived: 'Derived',
 };
-const SOURCE_TONE: Record<ReqSource, 'ok' | 'accent' | 'warn' | 'neutral'> = { user: 'ok', statement: 'accent', default: 'warn', derived: 'neutral' };
+const SOURCE_TONE: Record<ReqSource, 'ok' | 'warn' | 'neutral'> = { user: 'ok', statement: 'neutral', default: 'warn', derived: 'neutral' };
 
 export function SourceBadge({ source, title }: { source: ReqSource; title?: string }) {
   return (
@@ -82,11 +83,19 @@ function StationEditor(props: { onSubmit: (v: Record<string, number>) => void; b
 }
 
 /** One question with the input its kind needs, "I don't know" and "Why this matters". */
-export function QuestionCard(props: { q: QuestionView; busy: boolean; onAnswer: (value: unknown) => void; onUnknown: () => void; onCancel?: () => void }) {
+export function QuestionCard(props: { q: QuestionView; busy: boolean; onAnswer: (value: unknown) => void; onUnknown: () => void; onCancel?: () => void; focusOnMount?: boolean }) {
   const { q } = props;
   const [multi, setMulti] = useState<unknown[]>(Array.isArray(q.answer?.value) ? (q.answer?.value as unknown[]) : Array.isArray(q.default) ? (q.default as unknown[]) : []);
   const [num, setNum] = useState<number | null>(typeof q.answer?.value === 'number' ? (q.answer.value as number) : typeof q.default === 'number' ? (q.default as number) : null);
   const [custom, setCustom] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const firstId = useRef(q.id);
+  useEffect(() => {
+    // a new question after an answer, or one reopened from elsewhere: keyboard and screen-reader users continue from
+    // it, not from the top of the page
+    if (q.id !== firstId.current || props.focusOnMount) heading.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.id]);
   useEffect(() => {
     setMulti(Array.isArray(q.answer?.value) ? (q.answer?.value as unknown[]) : Array.isArray(q.default) ? (q.default as unknown[]) : []);
     setNum(typeof q.answer?.value === 'number' ? (q.answer.value as number) : typeof q.default === 'number' ? (q.default as number) : null);
@@ -136,7 +145,7 @@ export function QuestionCard(props: { q: QuestionView; busy: boolean; onAnswer: 
               />
               <span>
                 {o.label}
-                {o.explain ? <span className="muted small"> — {o.explain}</span> : null}
+                {o.explain ? <span className="muted small"> ({o.explain})</span> : null}
               </span>
             </label>
           ))}
@@ -170,7 +179,9 @@ export function QuestionCard(props: { q: QuestionView; busy: boolean; onAnswer: 
   return (
     <div className="bq-card" data-testid={`question-${q.id}`}>
       <div className="row" style={{ gap: 8, alignItems: 'baseline' }}>
-        <h3 style={{ margin: 0 }}>{q.prompt}</h3>
+        <h3 style={{ margin: 0 }} tabIndex={-1} ref={heading}>
+          {q.prompt}
+        </h3>
         {q.advanced ? <Badge tone="neutral">expert</Badge> : null}
       </div>
       <details className="small" style={{ margin: '4px 0 8px' }}>
@@ -185,7 +196,7 @@ export function QuestionCard(props: { q: QuestionView; busy: boolean; onAnswer: 
           I don't know
         </Button>
         <span className="muted">
-          Then: <strong>{defaultText(q)}</strong> — {q.default_why}
+          Then the Builder uses <strong>{defaultText(q)}</strong>. {prose(q.default_why)}
         </span>
         {props.onCancel ? (
           <Button size="small" onClick={props.onCancel}>
@@ -203,41 +214,42 @@ export function RequirementsPanel(props: { view: BuilderView; onEdit: (qid: stri
   const bySection = new Map<string, Requirement[]>();
   for (const r of view.requirements) bySection.set(r.section ?? 'mission', [...(bySection.get(r.section ?? 'mission') ?? []), r]);
   const c = view.completeness;
+  const assumed = view.requirements.filter((r) => r.qid && r.source === 'default').length;
   return (
-    <Panel title="Requirements" caption={`${c.answered} of ${c.total} questions answered`}>
+    <Panel title="Requirements" caption={`${c.answered} of ${c.total} questions answered${assumed ? `, ${assumed} by default (ASSUMED)` : ''}`}>
       <div className="pbar" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={c.total} aria-valuenow={c.answered} style={{ marginBottom: 8 }}>
-        <div className="fill" style={{ width: `${c.total ? (100 * c.answered) / c.total : 0}%` }} />
+        <div className="fill" style={{ width: `${c.total ? (100 * Math.max(0, c.answered - assumed)) / c.total : 0}%` }} />
+        {assumed ? (
+          <div
+            className="fill assumed"
+            style={{ left: `${c.total ? (100 * Math.max(0, c.answered - assumed)) / c.total : 0}%`, width: `${c.total ? (100 * Math.min(assumed, c.answered)) / c.total : 0}%` }}
+          />
+        ) : null}
       </div>
       {!view.requirements.length ? <span className="muted small">Nothing set yet.</span> : null}
       {[...bySection.entries()].map(([sec, rows]) => (
         <div key={sec} style={{ marginBottom: 8 }}>
-          <h4 className="small" style={{ margin: '6px 0 4px' }}>
-            {view.sections[sec] ?? sec}
-          </h4>
-          <table className="data small" data-testid={`reqs-${sec}`}>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.key}>
-                  <td style={{ width: '45%' }}>{r.prompt}</td>
-                  <td>
-                    {r.display ?? String(r.value)}
-                    {r.source === 'default' && r.note ? <div className="muted">{r.note}</div> : null}
-                    {r.source === 'statement' && r.answer_why ? <div className="muted">{r.answer_why}</div> : null}
-                  </td>
-                  <td>
-                    <SourceBadge source={r.source} />
-                  </td>
-                  <td>
-                    {r.qid ? (
-                      <Button size="small" disabled={props.busy} onClick={() => props.onEdit(r.qid as string)} data-testid={`edit-${r.qid}`}>
-                        Change
-                      </Button>
-                    ) : null}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <h3 className="bq-subhead">{view.sections[sec] ?? sec}</h3>
+          <ul className="reqs" data-testid={`reqs-${sec}`}>
+            {rows.map((r) => (
+              <li key={r.key}>
+                <div className="req-main">
+                  <span className="req-q">{r.prompt}</span>
+                  <span className="req-v">{r.display ?? String(r.value)}</span>
+                  {r.source === 'default' && r.note ? <span className="req-note">{prose(r.note)}</span> : null}
+                  {r.source === 'statement' && r.answer_why ? <span className="req-note">{prose(r.answer_why)}</span> : null}
+                </div>
+                <div className="req-side">
+                  <SourceBadge source={r.source} />
+                  {r.qid ? (
+                    <Button size="small" className="ghost" disabled={props.busy} onClick={() => props.onEdit(r.qid as string)} aria-label={`Change: ${r.prompt ?? r.key}`} data-testid={`edit-${r.qid}`}>
+                      Change
+                    </Button>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       ))}
     </Panel>
@@ -245,7 +257,7 @@ export function RequirementsPanel(props: { view: BuilderView; onEdit: (qid: stri
 }
 
 /** What was read from the mission statement. */
-export function Findings({ statement, findings }: { statement: string; findings: Finding[] }) {
+export function Findings({ statement, findings, view }: { statement: string; findings: Finding[]; view?: BuilderView }) {
   if (!statement) return null;
   return (
     <div className="bq-msg user" data-testid="statement">
@@ -255,7 +267,11 @@ export function Findings({ statement, findings }: { statement: string; findings:
         <ul className="small" style={{ margin: '4px 0 0 16px' }}>
           {findings.map((f) => (
             <li key={f.qid}>
-              {f.qid}: {String(Array.isArray(f.value) ? f.value.join(', ') : f.value)} — {f.why}
+              {(() => {
+                const r = view?.requirements.find((x) => x.qid === f.qid);
+                return r ? `${r.prompt ?? f.qid} ${r.display ?? String(r.value)}.` : `${f.qid} ${String(Array.isArray(f.value) ? f.value.join(', ') : f.value)}.`;
+              })()}{' '}
+              <span className="muted">({prose(f.why)})</span>
             </li>
           ))}
         </ul>
