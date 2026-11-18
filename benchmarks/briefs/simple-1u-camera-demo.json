@@ -1,0 +1,63 @@
+{
+  "format": "t2s-brief/1",
+  "id": "simple-1u-camera-demo",
+  "title": "1U student camera demo",
+  "category": "simple",
+  "difficulty": 4,
+  "mission_summary": "A tiny 1U CubeSat for a student team that takes a few wide-angle photos of Earth and sends them down by radio.",
+  "form_factor": "1U",
+  "required_parts": [
+    {
+      "catalog_id": "xcam-c3d",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "payload"
+    },
+    {
+      "catalog_id": "gomspace-nanomind-a3200",
+      "qty": 1,
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "aac-clyde-space-pulsar-utrx",
+      "qty": 1,
+      "slot": "radio_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "qty": 1,
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "aac-clyde-space-starbuck-nano",
+      "qty": 1,
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "aac-clyde-space-optimus-40",
+      "qty": 1,
+      "slot": "battery",
+      "subsystem": "power"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 1.33,
+    "com_offset_max_mm": 20.0,
+    "required_subsystems": [
+      "payload",
+      "comms",
+      "power",
+      "obc"
+    ]
+  },
+  "preferences": {
+    "cost_performance": 0.3,
+    "packaging": 0.7
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "The six parts stack to about 100 mm of the 113.5 mm 1U outer rail length and weigh about 0.75 kg, under a 1.33 kg cap (the older CDS Rev 13 1U value; Rev 14.1 allows 2.0 kg). V3 packs only 3U, 6U and 12U, so the runner is expected to record this as unsupported by V3."
+  },
+  "notes": "Tight but real: this is the classic PCB-stack 1U. Heights along the 113.5 mm axis (the outer rail length; the inside is shorter) (all boards are about 90-96 mm square, inside the 100x100 mm footprint): xCAM C3D 27, UTRX 16.35, Starbuck Nano 16.2, Optimus-40 27.35, NanoMind 7.1 (65x40, can sit beside another board), antenna 7 = 101 mm if nothing overlaps, or about 94 mm with the NanoMind placed in the margin. That leaves 12 to 19 mm for spacers and the structure; this is the margin that makes difficulty 4, and it is a concept-level fit with no stack-height or connector check. Mass: 0.085 + 0.024 + 0.10 + 0.09 + 0.092 + 0.36 = 0.75 kg, plus a 1U structure of roughly 0.1 kg (not in the catalog). Because the Optimus-40 battery is heavy at 0.36 kg, this is the one to swap if the stack proves too tight. V3 cannot pack 1U (PACKED_SIZES is 3U, 6U, 12U), so the expected V3 result is unsupported, not a rejection."
+}

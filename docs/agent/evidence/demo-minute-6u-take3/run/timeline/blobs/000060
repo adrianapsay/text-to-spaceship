@@ -1,0 +1,461 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261116-053756-13b9",
+ "created_at": "2026-11-16T05:37:56.608904-08:00",
+ "finished_at": null,
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "6u-california-wildfire-imager",
+  "title": "6U California wildfire imager",
+  "category": "simple",
+  "difficulty": 2,
+  "mission_summary": "A 6U CubeSat in low Earth orbit that images California wildfires with a 7-band VNIR multispectral camera (active fire fronts, smoke and burn scars), points the camera with a 3-axis ADCS, downlinks imagery over X-band and is commanded over UHF.",
+  "form_factor": "6U",
+  "required_parts": [
+   {
+    "catalog_id": "simera-sense-multiscape50"
+   },
+   {
+    "catalog_id": "aac-clyde-space-kryten-m3"
+   },
+   {
+    "catalog_id": "satlab-srx-8"
+   },
+   {
+    "catalog_id": "aac-clyde-space-pulsar-utrx"
+   },
+   {
+    "catalog_id": "aac-clyde-space-starbuck-nano"
+   },
+   {
+    "catalog_id": "gomspace-nanopower-bpx-100wh"
+   },
+   {
+    "catalog_id": "aac-clyde-space-iadcs400"
+   },
+   {
+    "catalog_id": "isispace-solar-panel-3u-xl",
+    "qty": 2
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 12,
+   "min_clearance_mm": 2.2
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "Seven PC104-class units of about 0.1 to 1.7 kg each should fit a 6U well under 12 kg."
+  }
+ },
+ "brief_sha256": "dc54b2c576b88258e042f92e755d02d8f3ac567c7d84ef6337ba56de3e4ead8a",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "6U",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "running",
+ "verdict": "not_checked_yet",
+ "verdict_reason": null,
+ "best_variant_id": null,
+ "envelope": {
+  "form_factor": "6U",
+  "envelope_mm": [
+   226.3,
+   100.0,
+   366.0
+  ],
+  "lo_mm": [
+   -113.15,
+   -50.0,
+   -183.0
+  ],
+  "hi_mm": [
+   113.15,
+   50.0,
+   183.0
+  ],
+  "com_box_mm": [
+   45.0,
+   20.0,
+   70.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 2.2,
+  "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor",
+  "container": null
+ },
+ "parts": [
+  {
+   "part_id": "simera-sense-multiscape50",
+   "catalog_id": "simera-sense-multiscape50",
+   "name": "Simera Sense MultiScape50",
+   "vendor": "Simera Sense",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 0.51,
+   "mass_source": "catalog S1",
+   "source_url": "https://simera-sense.com/products/multiscape50/",
+   "dimensions_mm": [
+    120.5,
+    95.879998,
+    90.169998
+   ],
+   "bbox_min_mm": [
+    -60.25,
+    -47.939999,
+    -45.084999
+   ],
+   "bbox_max_mm": [
+    60.25,
+    47.939999,
+    45.084999
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-kryten-m3",
+   "catalog_id": "aac-clyde-space-kryten-m3",
+   "name": "AAC Clyde Space KRYTEN-M3",
+   "vendor": "AAC Clyde Space",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.07,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Kryten.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    5.51
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -2.755
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    2.755
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "satlab-srx-8",
+   "catalog_id": "satlab-srx-8",
+   "name": "Satlab SRX-8 X-band Transmitter",
+   "vendor": "Satlab",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.3,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.satlab.com/resources/SL-PRO-DS-SRX-8-1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    87.199996,
+    22.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.599998,
+    -11.0
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.599998,
+    11.0
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "vendor": "AAC Clyde Space",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.1,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "dimensions_mm": [
+    96.0,
+    90.0,
+    16.35
+   ],
+   "bbox_min_mm": [
+    -48.0,
+    -45.0,
+    -8.175
+   ],
+   "bbox_max_mm": [
+    48.0,
+    45.0,
+    8.175
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "catalog_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "vendor": "AAC Clyde Space",
+   "category": "eps",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.092,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    16.2
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -8.1
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    8.1
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh",
+   "catalog_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "vendor": "GomSpace",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.5,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    86.0,
+    41.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.0,
+    -20.5
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.0,
+    20.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-iadcs400",
+   "catalog_id": "aac-clyde-space-iadcs400",
+   "name": "AAC Clyde Space iADCS400",
+   "vendor": "AAC Clyde Space",
+   "category": "adcs_unit",
+   "subsystem": "adcs",
+   "role": "packed",
+   "mass_kg": 1.7,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/iADCS400-1.pdf",
+   "dimensions_mm": [
+    95.400002,
+    95.900002,
+    67.300004
+   ],
+   "bbox_min_mm": [
+    -47.700001,
+    -47.950001,
+    -33.650002
+   ],
+   "bbox_max_mm": [
+    47.700001,
+    47.950001,
+    33.650002
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "isispace-solar-panel-3u-xl.1",
+   "catalog_id": "isispace-solar-panel-3u-xl",
+   "name": "ISISPACE Satellite Solar Panels – 3U(XL) body-mounted",
+   "vendor": "ISISPACE",
+   "category": "solar_panel",
+   "subsystem": "power",
+   "role": "external",
+   "mass_kg": 0.15,
+   "mass_source": "catalog S1",
+   "source_url": "https://isispace.nl/product/small-satellite-solar-panels/",
+   "dimensions_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bbox_min_mm": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "bbox_max_mm": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "size not published"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "isispace-solar-panel-3u-xl.2",
+   "catalog_id": "isispace-solar-panel-3u-xl",
+   "name": "ISISPACE Satellite Solar Panels – 3U(XL) body-mounted",
+   "vendor": "ISISPACE",
+   "category": "solar_panel",
+   "subsystem": "power",
+   "role": "external",
+   "mass_kg": 0.15,
+   "mass_source": "catalog S1",
+   "source_url": "https://isispace.nl/product/small-satellite-solar-panels/",
+   "dimensions_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bbox_min_mm": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "bbox_max_mm": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "size not published"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanostructure-6u",
+   "catalog_id": "gomspace-nanostructure-6u",
+   "name": "GomSpace NanoStructure 6U (NanoStruct 6U, Mk2)",
+   "vendor": "GomSpace",
+   "category": "structure",
+   "subsystem": "structure",
+   "role": "frame",
+   "mass_kg": 0.665,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanostructure-6u-Mk2-1060779-12-EXT.pdf",
+   "dimensions_mm": [
+    340.5,
+    226.3,
+    100.0
+   ],
+   "bbox_min_mm": [
+    -170.25,
+    -113.15,
+    -50.0
+   ],
+   "bbox_max_mm": [
+    170.25,
+    113.15,
+    50.0
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  }
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 6U (NanoStruct 6U, Mk2) (0.665 kg): its geometry and mass are not the catalog's.",
+  "External hardware is not packed: ISISPACE Satellite Solar Panels – 3U(XL) body-mounted (0.300 kg) — not in the optimiser's mass or centre of mass.",
+  "Fields of view are not enforced: Simera Sense MultiScape50 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space iADCS400, GomSpace NanoPower BPX 100 Wh, Satlab SRX-8 X-band Transmitter, Simera Sense MultiScape50.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": null
+}

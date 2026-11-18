@@ -1,0 +1,617 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261115-081533-c99c",
+ "created_at": "2026-11-15T08:15:33.047741-08:00",
+ "finished_at": "2026-11-15T08:15:41.867467-08:00",
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "deployables-12u-eo-xband-wings",
+  "title": "12U imager with solar wings, deployable UHF antenna and X-band downlink",
+  "category": "deployables",
+  "difficulty": 4,
+  "mission_summary": "A 12U CubeSat that photographs coastlines and ports from low Earth orbit and sends the pictures down quickly over an X-band radio. Commands come over a deployable UHF antenna. It carries two fold-out solar wings and a small thruster to keep its orbit.",
+  "form_factor": "12U",
+  "required_parts": [
+   {
+    "catalog_id": "simera-sense-multiscape100",
+    "qty": 1,
+    "slot": "payload",
+    "subsystem": "payload"
+   },
+   {
+    "catalog_id": "gomspace-nanostructure-12u",
+    "qty": 1,
+    "slot": "structure",
+    "subsystem": "structure"
+   },
+   {
+    "catalog_id": "aac-clyde-space-pulsar-utrx",
+    "qty": 1,
+    "slot": "radio_ttc",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "endurosat-uhf-antenna-2u",
+    "qty": 1,
+    "slot": "antenna_ttc",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "satlab-srx-8",
+    "qty": 1,
+    "slot": "radio_data",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "endurosat-x-band-patch-array-2x2",
+    "qty": 1,
+    "slot": "antenna_data",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "aac-clyde-space-kryten-m3",
+    "qty": 1,
+    "slot": "obc",
+    "subsystem": "obc"
+   },
+   {
+    "catalog_id": "aac-clyde-space-starbuck-nano",
+    "qty": 1,
+    "slot": "eps",
+    "subsystem": "power"
+   },
+   {
+    "catalog_id": "aac-clyde-space-optimus-40",
+    "qty": 1,
+    "slot": "battery",
+    "subsystem": "power"
+   },
+   {
+    "catalog_id": "endurosat-6u-deployable-solar-panel",
+    "qty": 2,
+    "slot": "solar",
+    "subsystem": "power"
+   },
+   {
+    "catalog_id": "thrustme-npt30-i2-1u",
+    "qty": 1,
+    "slot": "propulsion",
+    "subsystem": "propulsion"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 14.0,
+   "com_offset_max_mm": 160.0,
+   "required_subsystems": [
+    "payload",
+    "adcs",
+    "power",
+    "comms",
+    "obc",
+    "propulsion",
+    "structure"
+   ]
+  },
+  "preferences": {
+   "imaging": 0.8,
+   "mass_capability": 0.5,
+   "lifetime_years": 5,
+   "note": "Pictures should reach the ground the same day."
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "The Builder design totals about 6.3 kg without the two deployable panels; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 7.6 to 7.9 kg against the 14 kg limit (the CubeSat Design Specification's 12U limit is 24 kg). Internal parts use about 23 % of the 12U frame, and every packed part has a published size that reaches V3's 12U Stage 2 frame model."
+  },
+  "notes": "Hard deployables case: 12U with 11 named parts. The earlier version named four EnduroSat parts with no published size (OBC, EPS 1.478 kg, UHF Transceiver II, X-band transmitter), which V3 packs as 20 mm placeholder cubes, so the fit claim was unverified; they are replaced by parts with published sizes. Masses (catalog): MultiScape100 1.26 kg (176.5 x 98.3 x 98.3 mm, Stage 2 in a 12U), PULSAR-UTRX 0.10 kg (96 x 90 x 16.35 mm), SatLab SRX-8 X-band transmitter 0.30 kg (93 x 87.2 x 22 mm, 7.5 to 40 V), KRYTEN-M3 0.07 kg, STARBUCK-NANO EPS 0.092 kg (gives 8.2 and 12 V for the SRX-8 and thruster) with an Optimus-40 battery 0.36 kg, ThrustMe NPT30-I2-1U 1.2 kg (96 x 96 x 113 mm, 12 to 28 V, I2C and CAN), XACT-15 0.89 kg (Builder pick; fine pointing, so no separate magnetorquer), 12U structure 1.496 kg (340.5 x 226.3 x 226.3 mm), EnduroSat UHF antenna 2U 0.21 kg (deployable, external, no published size), 2 x 6U deployable panel 1.31 to 1.54 kg per the maker (external; no catalog mass, so V3 cannot verify max_mass_kg), X-band patch array 0.023 kg (external). Traps and limits: no catalog panel is made for a 12U. The 6U panel (209 x 342 x 8.7 mm; the page does not say whether that is stowed or deployed) is 1.5 mm longer than the 340.5 mm long face, and V3 checks only its thickness because it is external. The Dragonfly cameras fail the Builder's thermal check (10 to 30 C) and the MultiScape200 (339 x 216 x 216 mm, 9.3 kg) fits only the Stage 1 rail envelope of a 12U, so neither is used. The CoM limit of 160 mm is measured from the app's target point (origin) and is loose on purpose. Deployment is not checked. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except max_mass_kg (\"cannot verify\": the EnduroSat 6U deployable panel has no published mass); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.json; V3 starts a sent project at the idealized Stage 1 and the adapter selects Stage 2) found a Stage 2 VALIDATED (ENGINEERING-CONSTRAINED) layout with all 9 packed parts placed and no engineering violation in its 60 s search; that record gives the layout id, stage and metrics. Earlier \"VALIDATED\" claims were Stage 1 layouts."
+ },
+ "brief_sha256": "ddcf1785ff266b4e30922d17d219da27dc0d8caa667e4726201da20591ec2438",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "12U",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "no_certified_layout",
+ "verdict_reason": "None of the 6 variants passed every check. The checks that failed most often were max_mass_kg (6 of 6). max_mass_kg fails in every variant whatever the layout, so no layout of these parts can be certified.",
+ "best_variant_id": null,
+ "envelope": {
+  "form_factor": "12U",
+  "envelope_mm": [
+   226.3,
+   226.3,
+   366.0
+  ],
+  "lo_mm": [
+   -113.15,
+   -113.15,
+   -183.0
+  ],
+  "hi_mm": [
+   113.15,
+   113.15,
+   183.0
+  ],
+  "com_box_mm": [
+   45.0,
+   45.0,
+   70.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 2.2,
+  "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+ },
+ "parts": [
+  {
+   "part_id": "simera-sense-multiscape100",
+   "catalog_id": "simera-sense-multiscape100",
+   "name": "Simera Sense MultiScape100",
+   "vendor": "Simera Sense",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 1.26,
+   "mass_source": "catalog S1",
+   "source_url": "https://simera-sense.com/products/multiscape100/",
+   "dimensions_mm": [
+    176.5,
+    98.300004,
+    98.300004
+   ],
+   "bbox_min_mm": [
+    -88.25,
+    -49.150002,
+    -49.150002
+   ],
+   "bbox_max_mm": [
+    88.25,
+    49.150002,
+    49.150002
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanostructure-12u",
+   "catalog_id": "gomspace-nanostructure-12u",
+   "name": "GomSpace NanoStructure 12U (NanoStruct 12U)",
+   "vendor": "GomSpace",
+   "category": "structure",
+   "subsystem": "structure",
+   "role": "frame",
+   "mass_kg": 1.496,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-NanoStructure_12U_Platform_DataSheet_DS_-_1043916_-_1_-_10_-_1.pdf",
+   "dimensions_mm": [
+    340.5,
+    226.3,
+    226.3
+   ],
+   "bbox_min_mm": [
+    -170.25,
+    -113.15,
+    -113.15
+   ],
+   "bbox_max_mm": [
+    170.25,
+    113.15,
+    113.15
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "vendor": "AAC Clyde Space",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.1,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "dimensions_mm": [
+    96.0,
+    90.0,
+    16.35
+   ],
+   "bbox_min_mm": [
+    -48.0,
+    -45.0,
+    -8.175
+   ],
+   "bbox_max_mm": [
+    48.0,
+    45.0,
+    8.175
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "endurosat-uhf-antenna-2u",
+   "catalog_id": "endurosat-uhf-antenna-2u",
+   "name": "EnduroSat UHF Antenna 2U",
+   "vendor": "EnduroSat",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.21,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.endurosat.com/products/uhf-antenna-2u/",
+   "dimensions_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bbox_min_mm": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "bbox_max_mm": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "size not published"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "satlab-srx-8",
+   "catalog_id": "satlab-srx-8",
+   "name": "Satlab SRX-8 X-band Transmitter",
+   "vendor": "Satlab",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.3,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.satlab.com/resources/SL-PRO-DS-SRX-8-1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    87.199996,
+    22.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.599998,
+    -11.0
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.599998,
+    11.0
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "endurosat-x-band-patch-array-2x2",
+   "catalog_id": "endurosat-x-band-patch-array-2x2",
+   "name": "EnduroSat X-Band Patch Antenna – 2x2 Patch Array variant",
+   "vendor": "EnduroSat",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.02315,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.endurosat.com/products/x-band-patch-antenna/",
+   "dimensions_mm": [
+    60.0,
+    60.0,
+    7.04
+   ],
+   "bbox_min_mm": [
+    -30.0,
+    -30.0,
+    -3.52
+   ],
+   "bbox_max_mm": [
+    30.0,
+    30.0,
+    3.52
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-kryten-m3",
+   "catalog_id": "aac-clyde-space-kryten-m3",
+   "name": "AAC Clyde Space KRYTEN-M3",
+   "vendor": "AAC Clyde Space",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.07,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Kryten.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    5.51
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -2.755
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    2.755
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "catalog_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "vendor": "AAC Clyde Space",
+   "category": "eps",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.092,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    16.2
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -8.1
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    8.1
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "catalog_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "vendor": "AAC Clyde Space",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.36,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    27.35
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -13.675
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    13.675
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "endurosat-6u-deployable-solar-panel.1",
+   "catalog_id": "endurosat-6u-deployable-solar-panel",
+   "name": "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+   "vendor": "EnduroSat",
+   "category": "solar_panel",
+   "subsystem": "power",
+   "role": "external",
+   "mass_kg": null,
+   "mass_source": "not published",
+   "source_url": "https://www.endurosat.com/products/6u-deployable-solar-array/",
+   "dimensions_mm": [
+    209.0,
+    342.0,
+    8.7
+   ],
+   "bbox_min_mm": [
+    -104.5,
+    -171.0,
+    -4.35
+   ],
+   "bbox_max_mm": [
+    104.5,
+    171.0,
+    4.35
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "mass not published"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "endurosat-6u-deployable-solar-panel.2",
+   "catalog_id": "endurosat-6u-deployable-solar-panel",
+   "name": "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+   "vendor": "EnduroSat",
+   "category": "solar_panel",
+   "subsystem": "power",
+   "role": "external",
+   "mass_kg": null,
+   "mass_source": "not published",
+   "source_url": "https://www.endurosat.com/products/6u-deployable-solar-array/",
+   "dimensions_mm": [
+    209.0,
+    342.0,
+    8.7
+   ],
+   "bbox_min_mm": [
+    -104.5,
+    -171.0,
+    -4.35
+   ],
+   "bbox_max_mm": [
+    104.5,
+    171.0,
+    4.35
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "mass not published"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "thrustme-npt30-i2-1u",
+   "catalog_id": "thrustme-npt30-i2-1u",
+   "name": "ThrustMe NPT30-I2-1U",
+   "vendor": "ThrustMe",
+   "category": "propulsion",
+   "subsystem": "propulsion",
+   "role": "packed",
+   "mass_kg": 1.2,
+   "mass_source": "catalog S1",
+   "source_url": "https://thrustme.fr/base/stock/ProductBannerFiles/2_thrustme-npt30-i2.pdf",
+   "dimensions_mm": [
+    96.0,
+    96.0,
+    113.0
+   ],
+   "bbox_min_mm": [
+    -48.0,
+    -48.0,
+    -56.5
+   ],
+   "bbox_max_mm": [
+    48.0,
+    48.0,
+    56.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "bct-xact-15",
+   "catalog_id": "bct-xact-15",
+   "name": "Blue Canyon Technologies XACT-15",
+   "vendor": "Blue Canyon Technologies",
+   "category": "adcs_unit",
+   "subsystem": "adcs",
+   "role": "packed",
+   "mass_kg": 0.89,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.bluecanyontech.com/wp-content/uploads/ADCS-2026.pdf",
+   "dimensions_mm": [
+    100.0,
+    100.0,
+    50.0
+   ],
+   "bbox_min_mm": [
+    -50.0,
+    -50.0,
+    -25.0
+   ],
+   "bbox_max_mm": [
+    50.0,
+    50.0,
+    25.0
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  }
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 12U (NanoStruct 12U) (1.496 kg): its geometry and mass are not the catalog's.",
+  "External hardware is not packed: EnduroSat 6U Deployable Solar Panel (6U Solar Array), EnduroSat UHF Antenna 2U, EnduroSat X-Band Patch Antenna – 2x2 Patch Array variant (0.233 kg) — not in the optimiser's mass or centre of mass.",
+  "Fields of view are not enforced: Simera Sense MultiScape100 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, Blue Canyon Technologies XACT-15, Satlab SRX-8 X-band Transmitter, Simera Sense MultiScape100, ThrustMe NPT30-I2-1U.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 8.82
+}

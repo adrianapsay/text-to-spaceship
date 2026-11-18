@@ -1,0 +1,415 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261115-081210-ba37",
+ "created_at": "2026-11-15T08:12:10.418761-08:00",
+ "finished_at": "2026-11-15T08:13:05.029491-08:00",
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "simple-3u-iot-relay",
+  "title": "3U store-and-forward IoT data relay",
+  "category": "simple",
+  "difficulty": 2,
+  "mission_summary": "A 3U CubeSat that collects readings from remote sensors on the ground, such as weather stations and animal trackers, stores them and forwards them to a ground station when it passes overhead.",
+  "form_factor": "3U",
+  "required_parts": [
+   {
+    "catalog_id": "aac-clyde-space-pulsar-utrx",
+    "qty": 1,
+    "slot": "radio_ttc",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+    "qty": 1,
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "satlab-srs-4",
+    "qty": 1,
+    "slot": "radio_data",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "isispace-s-band-patch-antenna",
+    "qty": 1,
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "gomspace-nanomind-a3200",
+    "qty": 1,
+    "subsystem": "obc"
+   },
+   {
+    "catalog_id": "aac-clyde-space-starbuck-nano",
+    "qty": 1,
+    "subsystem": "power"
+   },
+   {
+    "catalog_id": "aac-clyde-space-optimus-40",
+    "qty": 1,
+    "slot": "battery",
+    "subsystem": "power"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 4.0,
+   "com_offset_max_mm": 40.0,
+   "required_subsystems": [
+    "comms",
+    "power",
+    "obc",
+    "structure"
+   ]
+  },
+  "preferences": {
+   "power_efficiency": 0.6,
+   "lifetime_years": 3
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "Seven small catalog parts totalling about 1.0 kg and about 1.1 L fit a 3U (3.4 L interior, 6 kg guideline) with wide margin."
+  },
+  "notes": "Two radios (command radio on radio_ttc, data radio on radio_data) with an antenna each, so this checks that the slot order handles two comms parts. Mass: Pulsar UTRX 0.10 kg (upper bound), ISIS VHF/UHF antenna 0.09, SRS-4 0.253, S-band patch 0.06, NanoMind 0.024, Starbuck Nano 0.092, Optimus-40 0.36 = 0.98 kg. Volumes in mm: UTRX 96x90x16.35 = 0.14 L, SRS-4 93x87.2x17.5 = 0.14 L, Starbuck 95.89x90.17x16.2 = 0.14 L, Optimus-40 95.89x90.17x27.35 = 0.24 L, NanoMind 0.02 L, antennas 98x98x7 = 0.07 L and 80 dia x 5 = 0.03 L; total about 0.8 L of the 3.4 L interior, stacked height about 95 mm of 340. The S-band patch antenna is a surface-mounted part. Peak transmit power (UTRX up to 5.1 W, SRS-4 up to 10.8 W) is not summed because the radios would not transmit at once; the energy margin is not a check here. Concept-level only. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: none yet. V3 starts a sent project at the idealized Stage 1, and the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.md) found no Stage 2 VALIDATED layout in its 60 s search (that file gives each brief's outcome). Earlier \"VALIDATED\" claims were Stage 1 layouts."
+ },
+ "brief_sha256": "873338a8e56c3ac5fda069ae244abb27a932ec060cc380305350a85b776e85c9",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "3U",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "no_certified_layout",
+ "verdict_reason": "None of the 16 variants passed every check. The checks that failed most often were layout_validated (16 of 16), engineering_violations (16 of 16), com_offset_max_mm (9 of 16). The search found no certified layout, which is not a proof that none exists.",
+ "best_variant_id": null,
+ "envelope": {
+  "form_factor": "3U",
+  "envelope_mm": [
+   100.0,
+   100.0,
+   340.5
+  ],
+  "lo_mm": [
+   -50.0,
+   -50.0,
+   -170.25
+  ],
+  "hi_mm": [
+   50.0,
+   50.0,
+   170.25
+  ],
+  "com_box_mm": [
+   20.0,
+   20.0,
+   70.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 2.2,
+  "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+ },
+ "parts": [
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "vendor": "AAC Clyde Space",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.1,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "dimensions_mm": [
+    96.0,
+    90.0,
+    16.35
+   ],
+   "bbox_min_mm": [
+    -48.0,
+    -45.0,
+    -8.175
+   ],
+   "bbox_max_mm": [
+    48.0,
+    45.0,
+    8.175
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "vendor": "ISISPACE",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.09,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "dimensions_mm": [
+    98.0,
+    98.0,
+    7.0
+   ],
+   "bbox_min_mm": [
+    -49.0,
+    -49.0,
+    -3.5
+   ],
+   "bbox_max_mm": [
+    49.0,
+    49.0,
+    3.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "catalog_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "vendor": "Satlab",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.253,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "dimensions_mm": [
+    93.0,
+    87.199996,
+    17.5
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.599998,
+    -8.75
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.599998,
+    8.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "isispace-s-band-patch-antenna",
+   "catalog_id": "isispace-s-band-patch-antenna",
+   "name": "ISISPACE S-Band Patch Antenna",
+   "vendor": "ISISPACE",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.06,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.isispace.nl/product/s-band-patch-antenna/",
+   "dimensions_mm": [
+    80.0,
+    80.0,
+    5.0
+   ],
+   "bbox_min_mm": [
+    -40.0,
+    -40.0,
+    -2.5
+   ],
+   "bbox_max_mm": [
+    40.0,
+    40.0,
+    2.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "catalog_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "vendor": "GomSpace",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.024,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "dimensions_mm": [
+    65.0,
+    40.0,
+    7.1
+   ],
+   "bbox_min_mm": [
+    -32.5,
+    -20.0,
+    -3.55
+   ],
+   "bbox_max_mm": [
+    32.5,
+    20.0,
+    3.55
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "catalog_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "vendor": "AAC Clyde Space",
+   "category": "eps",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.092,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    16.2
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -8.1
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    8.1
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "catalog_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "vendor": "AAC Clyde Space",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.36,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    27.35
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -13.675
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    13.675
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "catalog_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "vendor": "AAC Clyde Space",
+   "category": "structure",
+   "subsystem": "structure",
+   "role": "frame",
+   "mass_kg": 0.394,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "dimensions_mm": [
+    100.0,
+    100.0,
+    340.5
+   ],
+   "bbox_min_mm": [
+    -50.0,
+    -50.0,
+    -170.25
+   ],
+   "bbox_max_mm": [
+    50.0,
+    50.0,
+    170.25
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  }
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+  "External hardware is not packed: ISISPACE S-Band Patch Antenna, ISISPACE VHF/UHF Antenna for 1U-3U (0.150 kg) — not in the optimiser's mass or centre of mass.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, GomSpace NanoMind A3200, Satlab SRS-4 Full-duplex High-speed S-band Transceiver.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 54.61
+}

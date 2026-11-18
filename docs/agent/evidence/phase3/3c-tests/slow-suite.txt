@@ -1,0 +1,3 @@
+$ PYTHONPATH=../v4/server:..:src uv run --frozen python -m pytest ../v4/tests -c ../v4/pytest.ini -o addopts="" -m slow -q
+....                                                                     [100%]
+4 passed, 123 deselected in 28.45s

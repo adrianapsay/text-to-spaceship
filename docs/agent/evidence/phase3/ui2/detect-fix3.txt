@@ -1,0 +1,4 @@
+DO_NOT_TRACK=1 npx impeccable@4.9.1 detect --viewport <WxH> <url> on the running V4 app (API serving a fresh dist/ of t2s/v4-fix3 on a spare port), 2026-11-15, after review 3's fixes 3 and 8.
+Brief screen (/): no findings at 1440x900 or 390x844.
+Run screen (?run=<demo run>): radial-spotlight-glow only, at both widths. Judged false, as in detect.txt: it is DESIGN.md's softbox light behind the stage (The Reveal Stage Rule), kept on purpose.
+Not run this time: the explorer view (&chart), keyboard-focus checks, and a file scan. The app is dark only (color-scheme dark), so there is no light theme to check.

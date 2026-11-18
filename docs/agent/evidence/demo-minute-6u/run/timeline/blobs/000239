@@ -1,0 +1,210 @@
+# V4 preface to the proof for v4-s3
+
+V4's one gate (benchmarks.runner.score()) certified this layout: all 7 checks pass. Conceptual design only, not flight-qualified.
+
+9 packed part(s) are IDEALIZED boxes of their catalog size (simplified shape): Simera Sense MultiScape50 (simera-sense-multiscape50), KP Labs Leopard DPU (Data Processing Unit) (kp-labs-leopard-dpu), AAC Clyde Space KRYTEN-M3 (aac-clyde-space-kryten-m3), Blue Canyon Technologies XACT-15 (bct-xact-15), AAC Clyde Space STARBUCK-NANO (aac-clyde-space-starbuck-nano), GomSpace NanoPower BPX 100 Wh (gomspace-nanopower-bpx-100wh), Satlab SRX-8 X-band Transmitter (satlab-srx-8), AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur) (aac-clyde-space-pulsar-utrx), SkyFox Labs piNAV-NG/FM (Flight Model) (skyfox-labs-pinav-ng-fm). The clearances below are proved for those boxes, not for the real parts.
+
+Insertion order is Not checked yet. Where the proof below speaks of assembly conditions, it means mounting and bracket reserves from V3's Stage 2 model, not the order in which parts go in.
+
+Also Not checked yet: launch loads and vibration, thermal, power over an orbit, pointing, harness routing, fields of view.
+
+---
+# Proof that layout v4-s3 fits — ENGINEERING-CONSTRAINED (Stage 2)
+
+**Theorem.** The parts below occupy pairwise-disjoint regions inside the enclosure, keep the required clearances to each other and to the frame, and satisfy the stated balance and assembly conditions.
+
+## Lemma 1 — every part is inside the enclosure
+
+The admissible region for part vertices is the box x ∈ [-109.950, 109.950], y ∈ [-46.800, 46.800], z ∈ [-179.800, 179.800] mm. A box is convex and every part lies in the convex hull of its own vertices, so if all transformed vertices satisfy the bounds the whole part does.
+
+| Part | tightest margin (mm) | axis |
+|---|---|---|
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | 1.8020 | y |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | 1.8020 | y |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | 1.8020 | y |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | 1.6280 | y |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | 1.8020 | y |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | 1.8020 | y |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | 1.8020 | y |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | 1.8020 | y |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | 1.8020 | y |
+
+## Lemma 2 — convex separation
+
+For point sets A, B and a unit vector n: if max over A of n·a ≤ h and min over B of n·b ≥ h + g, then every point of conv(A) is at least g from every point of conv(B). Each part lies in conv(its vertices).
+
+## Lemma 3 — parts with hollows or holes
+
+A part may be cut by planes into cells. Each solid piece (part ∩ cell) lies in the convex hull of the part's surface clipped to the cell, plus any cell corner inside the solid. If every piece pair of two parts is separated by g + 2δ with δ = 0.1 µm (the certified cover inflation), the parts are separated by g.
+
+## Pairwise separation
+
+| Part A | Part B | method | certified gap ≥ (mm) | required (mm) |
+|---|---|---|---|---|
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | hull plane | 57.4460 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | hull plane | 62.7960 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | simera-sense-multiscape50 (Simera Sense MultiScape50) | hull plane | 8.0320 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | hull plane | 2.2020 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bct-xact-15 (Blue Canyon Technologies XACT-15) | hull plane | 74.7140 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | hull plane | 68.2860 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 74.7140 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 94.5740 | 2.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | hull plane | 2.2020 | 2.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | simera-sense-multiscape50 (Simera Sense MultiScape50) | hull plane | 2.2020 | 2.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | hull plane | 26.4460 | 2.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bct-xact-15 (Blue Canyon Technologies XACT-15) | hull plane | 80.6040 | 2.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | hull plane | 2.2020 | 2.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 80.6040 | 2.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 100.4640 | 2.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | simera-sense-multiscape50 (Simera Sense MultiScape50) | hull plane | 2.2020 | 2.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | hull plane | 52.3920 | 2.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | bct-xact-15 (Blue Canyon Technologies XACT-15) | hull plane | 124.9040 | 2.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | hull plane | 46.5020 | 2.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 124.9040 | 2.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 144.7640 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | hull plane | 2.3120 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bct-xact-15 (Blue Canyon Technologies XACT-15) | hull plane | 2.2020 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | hull plane | 2.3120 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 2.2020 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 22.0620 | 2.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | bct-xact-15 (Blue Canyon Technologies XACT-15) | hull plane | 2.2020 | 2.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | hull plane | 37.2860 | 2.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 20.7960 | 2.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 2.8416 | 2.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | hull plane | 34.4860 | 2.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 17.9960 | 2.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 5.0920 | 2.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 2.2020 | 2.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 8.0920 | 2.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 5.0920 | 2.200 |
+
+## Frame and keep-outs
+
+| Part | item | certified gap ≥ (mm) | required (mm) |
+|---|---|---|---|
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | rail+x+y | 117.9280 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | rail+x-y | 117.9280 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | rail-x+y | 70.2980 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | rail-x-y | 1.2020 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | harness0 | 114.4280 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:aac-clyde-space-pulsar-utrx | 73.7960 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:skyfox-labs-pinav-ng-fm | 73.7960 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:simera-sense-multiscape50 | 73.7960 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:kp-labs-leopard-dpu | 2.2020 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:bct-xact-15 | 74.7140 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:aac-clyde-space-kryten-m3 | 73.7960 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:satlab-srx-8 | 74.7140 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:gomspace-nanopower-bpx-100wh | 94.5740 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | rail+x+y | 112.0980 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | rail+x-y | 112.0980 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | rail-x+y | 1.2020 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | rail-x-y | 70.1480 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | harness0 | 108.5980 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:aac-clyde-space-starbuck-nano | 73.6460 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:skyfox-labs-pinav-ng-fm | 2.2020 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:simera-sense-multiscape50 | 2.2020 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:kp-labs-leopard-dpu | 73.6460 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:bct-xact-15 | 80.6040 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:aac-clyde-space-kryten-m3 | 2.2020 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:satlab-srx-8 | 80.6040 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:gomspace-nanopower-bpx-100wh | 100.4640 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | rail+x+y | 38.7960 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | rail+x-y | 75.4980 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | rail-x+y | 99.4040 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | rail-x-y | 99.4040 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | harness0 | 35.2960 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | bracket:aac-clyde-space-starbuck-nano | 78.9960 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | bracket:aac-clyde-space-pulsar-utrx | 2.2020 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | bracket:simera-sense-multiscape50 | 2.2020 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | bracket:kp-labs-leopard-dpu | 78.9960 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | bracket:bct-xact-15 | 124.9040 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | bracket:aac-clyde-space-kryten-m3 | 46.5020 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | bracket:satlab-srx-8 | 124.9040 | 1.200 |
+| skyfox-labs-pinav-ng-fm (SkyFox Labs piNAV-NG/FM (Flight Model)) | bracket:gomspace-nanopower-bpx-100wh | 144.7640 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | rail+x+y | 14.0160 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | rail+x-y | 14.0160 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | rail-x+y | 99.4040 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | rail-x-y | 99.4040 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | harness0 | 10.5160 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:aac-clyde-space-starbuck-nano | 8.0320 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:aac-clyde-space-pulsar-utrx | 2.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:skyfox-labs-pinav-ng-fm | 2.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:kp-labs-leopard-dpu | 2.3120 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:bct-xact-15 | 2.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:aac-clyde-space-kryten-m3 | 2.3120 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:satlab-srx-8 | 2.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:gomspace-nanopower-bpx-100wh | 22.0620 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | rail+x+y | 112.2080 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | rail+x-y | 112.2080 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | rail-x+y | 39.2980 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | rail-x-y | 1.2020 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | harness0 | 108.7080 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | bracket:aac-clyde-space-starbuck-nano | 2.2020 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | bracket:aac-clyde-space-pulsar-utrx | 42.7960 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | bracket:skyfox-labs-pinav-ng-fm | 52.3920 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | bracket:simera-sense-multiscape50 | 42.7960 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | bracket:bct-xact-15 | 2.2020 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | bracket:aac-clyde-space-kryten-m3 | 42.7960 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | bracket:satlab-srx-8 | 42.7960 | 1.200 |
+| kp-labs-leopard-dpu (KP Labs Leopard DPU (Data Processing Unit)) | bracket:gomspace-nanopower-bpx-100wh | 42.7960 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | rail+x+y | 36.4980 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | rail+x-y | 10.0060 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | rail-x+y | 99.2940 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | rail-x-y | 99.2940 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | harness0 | 6.5060 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | bracket:aac-clyde-space-starbuck-nano | 74.7140 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | bracket:aac-clyde-space-pulsar-utrx | 80.6040 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | bracket:skyfox-labs-pinav-ng-fm | 124.9040 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | bracket:simera-sense-multiscape50 | 39.9960 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | bracket:kp-labs-leopard-dpu | 2.2020 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | bracket:aac-clyde-space-kryten-m3 | 39.9960 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | bracket:satlab-srx-8 | 39.9960 | 1.200 |
+| bct-xact-15 (Blue Canyon Technologies XACT-15) | bracket:gomspace-nanopower-bpx-100wh | 39.9960 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | rail+x+y | 112.2080 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | rail+x-y | 112.2080 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | rail-x+y | 1.2020 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | rail-x-y | 80.9880 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | harness0 | 108.7080 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:aac-clyde-space-starbuck-nano | 84.4860 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:aac-clyde-space-pulsar-utrx | 2.2020 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:skyfox-labs-pinav-ng-fm | 46.5020 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:simera-sense-multiscape50 | 2.3120 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:kp-labs-leopard-dpu | 84.4860 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:bct-xact-15 | 84.4860 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:satlab-srx-8 | 2.2020 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:gomspace-nanopower-bpx-100wh | 8.0920 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | rail+x+y | 17.0060 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | rail+x-y | 64.4980 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | rail-x+y | 99.2940 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | rail-x-y | 99.2940 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | harness0 | 13.5060 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:aac-clyde-space-starbuck-nano | 74.7140 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:aac-clyde-space-pulsar-utrx | 80.6040 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:skyfox-labs-pinav-ng-fm | 124.9040 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:simera-sense-multiscape50 | 2.2020 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:kp-labs-leopard-dpu | 67.9960 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:bct-xact-15 | 67.9960 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:aac-clyde-space-kryten-m3 | 2.2020 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:gomspace-nanopower-bpx-100wh | 5.0920 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | rail+x+y | 115.0980 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | rail+x-y | 115.0980 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | rail-x+y | 1.2020 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | rail-x-y | 45.4980 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | harness0 | 111.5980 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:aac-clyde-space-starbuck-nano | 94.5740 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:aac-clyde-space-pulsar-utrx | 100.4640 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:skyfox-labs-pinav-ng-fm | 144.7640 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:simera-sense-multiscape50 | 22.0620 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:kp-labs-leopard-dpu | 48.9960 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:bct-xact-15 | 48.9960 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:aac-clyde-space-kryten-m3 | 8.0920 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:satlab-srx-8 | 5.0920 | 1.200 |
+
+## Lemma 5 — every part is fixed to the chassis
+
+The inner wall planes are x = -111.150 and 111.150, y = -48.000 and 48.000 mm; the end plates are at z = -181.000 and 181.000 mm; the corner rails are frame items. Every bracket's reserved box has its target face on one of these planes, or on the face of a corner rail it overlaps, so each bracket is fixed to chassis structure and never to another part. Every part except the PC/104 boards and edge-on boards has a bracket, and a bracket may touch only the parts it holds (its exemptions are exactly those parts).
+
+> **Arithmetic.** All inequalities are evaluated in float64 from the original float32 STL vertices and the integer-µm poses. Rounding allowance: poses are exact multiples of 1 µm; every certified gap above exceeds the required value by more than the 1e-9 mm comparison tolerance, and cover pieces carry their δ = 0.1 µm inflation explicitly.
+
+---
+Independent check: run `python check_certificate.py certificate.json <folder with the STL files>`. It uses only the Python standard library, reloads the original STL files, verifies their SHA-256, re-applies every transform and re-evaluates every inequality above.

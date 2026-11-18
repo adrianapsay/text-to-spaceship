@@ -1,0 +1,30 @@
+{
+  "format": "t2s-brief/1",
+  "id": "user-parts-3u-custom-obc-board",
+  "title": "3U beacon with our own flight computer board",
+  "category": "user_parts",
+  "difficulty": 2,
+  "mission_summary": "Our student team built its own flight computer board and we want to fly it in a 3U CubeSat that sends a radio beacon and housekeeping data from low Earth orbit.",
+  "form_factor": "3U",
+  "required_parts": [
+    {"stl_path": "data/synthetic/pcb_obc.stl", "mass_g": 45, "name": "Team-built OBC board", "qty": 1, "slot": "obc", "subsystem": "obc"},
+    {"catalog_id": "aac-clyde-space-pulsar-utrx", "qty": 1, "slot": "radio_ttc", "subsystem": "comms"},
+    {"catalog_id": "isispace-vhf-uhf-antenna-1u-3u", "qty": 1, "subsystem": "comms"},
+    {"catalog_id": "aac-clyde-space-starbuck-nano", "qty": 1, "slot": "eps", "subsystem": "power"},
+    {"catalog_id": "aac-clyde-space-optimus-40", "qty": 1, "slot": "battery", "subsystem": "power"}
+  ],
+  "constraints": {
+    "max_mass_kg": 4.0,
+    "com_offset_max_mm": 40.0,
+    "required_subsystems": ["comms", "power", "obc", "structure"]
+  },
+  "preferences": {
+    "cost_performance": 0.3,
+    "note": "Cheap student mission."
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "The custom board is 90 x 90 x 1.6 mm (45 g) and fits the 3U frame (about 100 x 100 x 340 mm); the catalog parts add about 0.6 kg, far under the 4 kg limit."
+  },
+  "notes": "Checked with trimesh: data/synthetic/pcb_obc.stl is watertight, 90 x 90 x 1.6 mm, 12,646 mm3 (units mm). The 45 g mass is a user assumption for a populated board (bare FR4 of that volume is under 25 g). Catalog masses: radio 0.100 kg, antenna 0.090 kg (external, not packed), EPS 0.092 kg, battery 0.360 kg; total about 0.69 kg before structure (3U frame about 0.39 kg) and harness, so well under 4 kg. Catalog board footprints are about 96 x 90 mm, so each fits across the 100 x 100 mm section. Expected V3 baseline result: unsupported, because V3 cannot take STL user parts (recorded as not certified, never as a rejection). Easiest user_parts brief; the point is a plain mix of one user part with catalog parts."
+}

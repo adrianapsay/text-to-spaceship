@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 23462,
+ "stop_reason": "end_turn",
+ "session_id": "df4fdbd2-c5f1-4926-ba48-1fc102728037",
+ "total_cost_usd": 0.2713814,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 55738,
+  "cache_read_input_tokens": 233554,
+  "output_tokens": 2503,
+  "output_tokens_details": {
+   "thinking_tokens": 93
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 55738,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1085,
+    "cache_read_input_tokens": 44404,
+    "cache_creation_input_tokens": 17953,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 17953
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 2503,
+   "cacheReadInputTokens": 233554,
+   "cacheCreationInputTokens": 55738,
+   "webSearchRequests": 0,
+   "costUSD": 0.2713814,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 93,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 55738,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 12,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I could not get a certified layout for this brief. The engine's verdict for the run is `no_certified_layout`, and none of the 11 variants passed every check.\n\n**What I ran**\n- The first run packed 6 variants (V1 and V4, seeds 1\u20133, budget 2000). I then added 5 more V4 variants (seeds 1\u20135, budget 10000).\n- The packed parts are the Dragonfly Aerospace Gecko, the GomSpace NanoMind A3200 and the custom PC/104 payload adapter plate. The frame is the Builder's pick, the AAC Clyde Space Zaphod 3U.\n- `validate_brief` timed out twice. `start_run` reported the brief as valid, so I went ahead with the run.\n\n**Best variants**\nThe best variants pass 7 of 9 checks, with no variant above that. These are v4-s1, v4-s2, v4-s3, v4-s4, v4-s5 and the three 10000-eval reruns (v4-s1-r2, v4-s2-r2, v4-s3-r2). In every one:\n- `layout_validated` fails. The measured status is INFEASIBLE against a limit of VALIDATED. The Gecko \"cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0))\". The engine marks this failure `conclusive: false`.\n- `engineering_violations` fails. The measured value is 1 violation against a limit of 0, and it is the same Gecko mounting problem. The engine marks this failure `conclusive: false`.\n\nThe other seven checks pass in those variants: `all_parts_placed`, `form_factor`, `required_parts`, `required_subsystems`, `max_mass_kg` (1.058 kg against 3 kg), `com_offset_max_mm` (about 11 to 13 mm against 40 mm) and `min_clearance_mm` (at least 2.202 mm against 2 mm).\n\n**V1 variants**\nThe three V1 variants (v1-s1, v1-s2, v1-s3) each pass 5 of 9 checks. Four checks fail in each of them:\n- `all_parts_placed` fails because V1 placed 2 of 3 units and left out the Gecko. It is `conclusive: false`.\n- `layout_validated` fails with status REJECTED against VALIDATED, and it is `conclusive: false`.\n- `engineering_violations` fails with 2 violations against a limit of 0. These are that the adapter plate can't be mounted, and that the centre of mass sits 128.1 mm off along z against \u00b170 mm. It is `conclusive: false`.\n- `com_offset_max_mm` fails at 129.79 mm against 40 mm. It is `conclusive: false`.\n\n**Why I'm stopping here**\nEvery failure is marked `conclusive: false`, and the engine's own note says the search \"is not a proof that none exists.\" I have not shown that the brief is impossible. I only found that the packers' placements all block the Gecko's mounting. `explain_check` gave no fix hint. I did not try hand-placed poses with `propose_layout`, which is the remaining option.\n\nRUN_ID: run-20261115-082045-c0f4\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 1568,
+ "type": "result",
+ "duration_ms": 198357,
+ "ttft_stream_ms": 911,
+ "time_to_request_ms": 38,
+ "first_content_frame_ms": 911,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

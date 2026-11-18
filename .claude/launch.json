@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app-v3",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "call D:\\text-to-spaceship-v3\\tools\\env.cmd && cd /d D:\\text-to-spaceship-v3\\backend && uv run python run_server.py --project default"],
+      "port": 8768
+    },
+    {
+      "name": "app-v3-verify",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "call D:\\text-to-spaceship-v3\\tools\\env.cmd && cd /d D:\\text-to-spaceship-v3\\backend && uv run python run_server.py --project v3verify --port 8769 --islands 3 --no-search"],
+      "port": 8769
+    },
+    {
+      "name": "frontend-v3",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "call D:\\text-to-spaceship-v3\\tools\\env.cmd && cd /d D:\\text-to-spaceship-v3\\frontend && npm run dev -- --port 5175"],
+      "port": 5175
+    }
+  ]
+}

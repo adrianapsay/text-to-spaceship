@@ -1,0 +1,2707 @@
+{
+ "format": "t2s-bench-results/1",
+ "config": "v4-rules",
+ "date": "2026-11-15",
+ "started_at": "2026-11-15T07:37:17-08:00",
+ "records": [
+  {
+   "id": "custom-part-3u-payload-adapter-plate",
+   "title": "3U imager on a custom PC/104 adapter plate",
+   "category": "user_parts",
+   "difficulty": 3,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "The plate is 90.17 x 95.89 x 2.5 mm and 50 g, the PC/104 footprint, which real 3U stacks carry across the section; with the camera (0.5 kg, 65 x 90 x 105 mm), the OBC (24 g), the antenna (90 g, external) and the lightest 3U frame (394 g) the total is about 1.06 kg, far under 3 kg.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. Dragonfly Aerospace Gecko cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "1 engineering violation. Dragonfly Aerospace Gecko cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. Dragonfly Aerospace Gecko cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).",
+     "measured": "INFEASIBLE",
+     "limit": "VALIDATED",
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "1 engineering violation. Dragonfly Aerospace Gecko cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).",
+     "measured": 1,
+     "limit": 0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 3 packed units are placed.",
+     "measured": 3,
+     "limit": 3
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 4 required units are in the design, in the asked quantities.",
+     "measured": 4,
+     "limit": 4
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (payload, obc, structure) has a part.",
+     "measured": "payload, obc, structure",
+     "limit": "payload, obc, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 1.058 kg (0.574 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+     "measured": 1.0581,
+     "limit": 3.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 11.2 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 11.25,
+     "limit": 40.0
+    },
+    {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "detail": "The smallest gap between packed parts is at least 2.202 mm, between PC/104 payload adapter plate and Dragonfly Aerospace Gecko, and the brief asks for 2 mm.",
+     "measured": 2.202,
+     "limit": 2.0
+    }
+   ],
+   "constraints_met_share": 0.7778,
+   "iterations": 6,
+   "wall_time_s": 138.86,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-073858-3757",
+    "brief_sha256": "8641749bc79f1ebabc4a78fc73d091993bce9d57ff9da728211da1b42e7fcdcd",
+    "run_wall_s": 103.97,
+    "variants": [
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 9,
+      "fill_pct": 22.3,
+      "mass_kg": 1.0581,
+      "com_offset_mm": 11.25
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 9,
+      "fill_pct": 22.3,
+      "mass_kg": 1.0581,
+      "com_offset_mm": 12.64
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 9,
+      "fill_pct": 22.3,
+      "mass_kg": 1.0581,
+      "com_offset_mm": 13.18
+     },
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 9,
+      "fill_pct": 1.3,
+      "mass_kg": 1.0581,
+      "com_offset_mm": 129.79
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 9,
+      "fill_pct": 1.3,
+      "mass_kg": 1.0581,
+      "com_offset_mm": 129.79
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 9,
+      "fill_pct": 1.3,
+      "mass_kg": 1.0581,
+      "com_offset_mm": 129.79
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 70,
+    "reported_variant_id": "v4-s1",
+    "reported_variant_packer": "V4",
+    "service_certified": false
+   },
+   "brief_sha256": "9cd43320a0bf3401999743a6a64da37d772b28d727262b5786f7f5b5a97c1820"
+  },
+  {
+   "id": "custom-part-3u-pc104-standoffs",
+   "title": "3U demo with four custom PC/104 standoffs",
+   "category": "user_parts",
+   "difficulty": 1,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Each standoff is 6.9 x 6.0 x 15.24 mm and under 1 g; with two small catalog boards (49 g), the antenna (90 g, external) and the lightest 3U frame (394 g) the total is about 0.54 kg, far under 3 kg, with ample room in a 3U.",
+   "outcome": "certified",
+   "certified": true,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). GomSpace NanoMind A3200, Spacemanic Celeste are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+     "measured": "VALIDATED",
+     "limit": "VALIDATED"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 6 packed units are placed.",
+     "measured": 6,
+     "limit": 6
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 7 required units are in the design, in the asked quantities.",
+     "measured": 7,
+     "limit": 7
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (obc, gnss, structure) has a part.",
+     "measured": "obc, gnss, structure",
+     "limit": "obc, gnss, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 0.537 kg (0.053 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+     "measured": 0.5368,
+     "limit": 3.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 25.1 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 25.07,
+     "limit": 40.0
+    },
+    {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "detail": "The smallest gap between packed parts is at least 2.202 mm, between GomSpace NanoMind A3200 and PC/104 hex standoff, 15.24 mm, and the brief asks for 2 mm.",
+     "measured": 2.202,
+     "limit": 2.0
+    }
+   ],
+   "constraints_met_share": 1.0,
+   "iterations": 6,
+   "wall_time_s": 20.35,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-073943-4c17",
+    "brief_sha256": "88b0402f3e6456829eb2ec93d238cffdf1148a0511b3d491eb6b537135c6dd9f",
+    "run_wall_s": 18.2,
+    "variants": [
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "fill_pct": 1.4,
+      "mass_kg": 0.5367999999999999,
+      "com_offset_mm": 25.07
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "fill_pct": 1.4,
+      "mass_kg": 0.5367999999999999,
+      "com_offset_mm": 25.57
+     },
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 9,
+      "fill_pct": 1.4,
+      "mass_kg": 0.5367999999999999,
+      "com_offset_mm": 78.44
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 9,
+      "fill_pct": 1.4,
+      "mass_kg": 0.5367999999999999,
+      "com_offset_mm": 78.44
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 9,
+      "fill_pct": 1.4,
+      "mass_kg": 0.5367999999999999,
+      "com_offset_mm": 78.44
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 9,
+      "fill_pct": 1.4,
+      "mass_kg": 0.5367999999999999,
+      "com_offset_mm": 50.6
+     }
+    ],
+    "verdict": "certified",
+    "best_variant_id": "v4-s1",
+    "events": 71,
+    "reported_variant_id": "v4-s1",
+    "reported_variant_packer": "V4",
+    "service_certified": true
+   },
+   "brief_sha256": "34b242135d81ff166e97a0917206a0160f679c7a8a567df758835d1a8812f4b3"
+  },
+  {
+   "id": "custom-part-3u-printed-l-brackets",
+   "title": "3U navigation demo with two printed L-brackets",
+   "category": "user_parts",
+   "difficulty": 2,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Each bracket is 40 x 30 x 30 mm and 16 g; with two small catalog boards (65 x 40 and 67 x 42 mm, 49 g together), the antenna (90 g, external) and the lightest 3U frame (394 g) the total is about 0.57 kg, far under 3 kg, and the packed parts use a small share of a 3U interior.",
+   "outcome": "certified",
+   "certified": true,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). GomSpace NanoMind A3200, Spacemanic Celeste are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+     "measured": "VALIDATED",
+     "limit": "VALIDATED"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 4 packed units are placed.",
+     "measured": 4,
+     "limit": 4
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (obc, gnss, structure) has a part.",
+     "measured": "obc, gnss, structure",
+     "limit": "obc, gnss, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+     "measured": 0.5649,
+     "limit": 3.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 21.1 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 21.13,
+     "limit": 40.0
+    },
+    {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "detail": "The smallest gap between packed parts is at least 2.201 mm, between Printed L-bracket 40 x 30 x 30 mm and Spacemanic Celeste, and the brief asks for 2 mm.",
+     "measured": 2.201,
+     "limit": 2.0
+    }
+   ],
+   "constraints_met_share": 1.0,
+   "iterations": 6,
+   "wall_time_s": 68.01,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074036-3da5",
+    "brief_sha256": "c38437da5643fc7e9cc1dd3c5ea02b2ecc9fcb7f37ab307aaee899ef53fb73cb",
+    "run_wall_s": 54.56,
+    "variants": [
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "fill_pct": 1.8,
+      "mass_kg": 0.5649,
+      "com_offset_mm": 21.13
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "fill_pct": 1.8,
+      "mass_kg": 0.5649,
+      "com_offset_mm": 12.32
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 9,
+      "checks_total": 9,
+      "fill_pct": 1.8,
+      "mass_kg": 0.5649,
+      "com_offset_mm": 18.24
+     },
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 9,
+      "fill_pct": 1.8,
+      "mass_kg": 0.5649,
+      "com_offset_mm": 80.67
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 9,
+      "fill_pct": 1.8,
+      "mass_kg": 0.5649,
+      "com_offset_mm": 80.67
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 9,
+      "fill_pct": 1.8,
+      "mass_kg": 0.5649,
+      "com_offset_mm": 80.67
+     }
+    ],
+    "verdict": "certified",
+    "best_variant_id": "v4-s1",
+    "events": 71,
+    "reported_variant_id": "v4-s1",
+    "reported_variant_packer": "V4",
+    "service_certified": true
+   },
+   "brief_sha256": "fa1395fb94ad1bdd78ed2027b64c6f9f38ef80caa375075d740a21e19f5ea8d2"
+  },
+  {
+   "id": "deployables-12u-eo-xband-wings",
+   "title": "12U imager with solar wings, deployable UHF antenna and X-band downlink",
+   "category": "deployables",
+   "difficulty": 4,
+   "form_factor": "12U",
+   "expected_feasible": true,
+   "expected_reason": "The Builder design totals about 6.3 kg without the two deployable panels; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 7.6 to 7.9 kg against the 14 kg limit (the CubeSat Design Specification's 12U limit is 24 kg). Internal parts use about 23 % of the 12U frame, and every packed part has a published size that reaches V3's 12U Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "max_mass_kg",
+     "detail": "The total mass cannot be computed because the catalog publishes no mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array).",
+     "conclusive": false,
+     "inconclusive_reason": "the proposer's parts or unpublished masses"
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). Every packed part is an IDEALIZED box of its catalog size (simplified shape), so the gaps are proved for the boxes, not the real shapes.",
+     "measured": "VALIDATED",
+     "limit": "VALIDATED"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 8 packed units are placed.",
+     "measured": 8,
+     "limit": 8
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 12U envelope the brief asks for.",
+     "measured": "12U",
+     "limit": "12U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 12 required units are in the design, in the asked quantities.",
+     "measured": 12,
+     "limit": 12
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (payload, adcs, power, comms, obc, propulsion, structure) has a part.",
+     "measured": "payload, adcs, power, comms, obc, propulsion, structure",
+     "limit": "payload, adcs, power, comms, obc, propulsion, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "The total mass cannot be computed because the catalog publishes no mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array).",
+     "limit": 14.0,
+     "inconclusive_reason": "the proposer's parts or unpublished masses",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 43.6 mm from the envelope centre, and the brief allows 160 mm.",
+     "measured": 43.59,
+     "limit": 160.0
+    }
+   ],
+   "constraints_met_share": 0.875,
+   "iterations": 6,
+   "wall_time_s": 8.56,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074105-6af1",
+    "brief_sha256": "8b55a297f9ccd5b0e80c91d406bffd603df4ea18d50bd35ad51290468a27138a",
+    "run_wall_s": 8.56,
+    "variants": [
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 8,
+      "fill_pct": 23.0,
+      "mass_kg": 6.001100000000001,
+      "com_offset_mm": 43.59
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 8,
+      "fill_pct": 23.0,
+      "mass_kg": 6.001100000000001,
+      "com_offset_mm": 48.57
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 8,
+      "fill_pct": 23.0,
+      "mass_kg": 6.001100000000001,
+      "com_offset_mm": 43.84
+     },
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 8,
+      "fill_pct": 23.0,
+      "mass_kg": 6.001100000000001,
+      "com_offset_mm": 9.96
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 8,
+      "fill_pct": 23.0,
+      "mass_kg": 6.001100000000001,
+      "com_offset_mm": 13.26
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 8,
+      "fill_pct": 23.0,
+      "mass_kg": 6.001100000000001,
+      "com_offset_mm": 15.5
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 64,
+    "reported_variant_id": "v1-s1",
+    "reported_variant_packer": "V1",
+    "service_certified": false
+   },
+   "brief_sha256": "ddcf1785ff266b4e30922d17d219da27dc0d8caa667e4726201da20591ec2438"
+  },
+  {
+   "id": "deployables-6u-eo-fold-out-array",
+   "title": "6U multispectral camera demo with one fold-out solar array",
+   "category": "deployables",
+   "difficulty": 2,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "The Builder design totals about 2.8 kg without the deployable panel; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 3.4 to 3.5 kg against the 9 kg limit (the CubeSat Design Specification's 6U limit is 12 kg). Internal parts use about 26 % of V3's 6U usable volume (about 7.66 L), and every named part with a published size reaches V3's 6U Stage 2 frame model.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": "The catalog publishes no full size for cubespace-magnetorquer-cr0004-g2, so V4 cannot draw its shape.",
+   "info": {},
+   "brief_sha256": "c58c3fb2a19fb4e81587d990a00be2c3acb70f2032f24227d5557c9be023e473"
+  },
+  {
+   "id": "deployables-6u-iot-two-wings-uhf",
+   "title": "6U IoT relay with two solar wings and a deployable UHF antenna",
+   "category": "deployables",
+   "difficulty": 3,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "The Builder design totals about 2.9 kg without the two deployable panels; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 4.2 to 4.4 kg against the 8 kg limit (the CubeSat Design Specification's 6U limit is 12 kg). Internal parts use about 17 % of V3's 6U usable volume, and every named part with a published size reaches V3's 6U Stage 2 frame model.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": "The catalog publishes no full size for cubespace-magnetorquer-cr0004-g2, so V4 cannot draw its shape.",
+   "info": {},
+   "brief_sha256": "f3aa99dbe223e927cf9ab75a61895947da2697d7c576be585c296085c265dfb8"
+  },
+  {
+   "id": "infeasible-3u-mass-cap-1kg",
+   "title": "Camera heavier than the whole mass cap",
+   "category": "infeasible",
+   "difficulty": 1,
+   "form_factor": "3U",
+   "expected_feasible": false,
+   "expected_reason": "The MultiScape100 alone has a catalog mass of 1.26 kg, which is already above the 1.0 kg cap before any structure, power, radio or computer is added. The 3U structure alone (AAC Zaphod 3U, 0.394 kg) would push the total to at least 1.654 kg.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": true,
+   "reason_matches_expected": true,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is REJECTED, not VALIDATED, with 3 problems. The packer could not place Simera Sense MultiScape100, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists."
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "2 engineering violations. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). The centre of mass of the packed parts (frame and external hardware excluded) sits 123.4 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "1 of 5 packed units are placed. The packer could not place Simera Sense MultiScape100, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists."
+    },
+    {
+     "check": "max_mass_kg",
+     "detail": "Total mass is 2.744 kg (2.065 kg packed, 0.285 kg external, 0.394 kg frame) against a 1 kg limit. The brief's own parts and the lightest frame already weigh at least 1.654 kg, so every design for this brief is over the limit."
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is REJECTED, not VALIDATED, with 3 problems. The packer could not place Simera Sense MultiScape100, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.",
+     "measured": "REJECTED",
+     "limit": "VALIDATED"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "2 engineering violations. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). The centre of mass of the packed parts (frame and external hardware excluded) sits 123.4 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+     "measured": 2,
+     "limit": 0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "1 of 5 packed units are placed. The packer could not place Simera Sense MultiScape100, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.",
+     "measured": 1,
+     "limit": 5
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "The required unit is in the design.",
+     "measured": 1,
+     "limit": 1
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (payload, power, comms) has a part.",
+     "measured": "payload, power, comms",
+     "limit": "payload, power, comms"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "Total mass is 2.744 kg (2.065 kg packed, 0.285 kg external, 0.394 kg frame) against a 1 kg limit. The brief's own parts and the lightest frame already weigh at least 1.654 kg, so every design for this brief is over the limit.",
+     "measured": 2.744,
+     "limit": 1.0
+    }
+   ],
+   "constraints_met_share": 0.4286,
+   "iterations": 6,
+   "wall_time_s": 0.93,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074113-3fde",
+    "brief_sha256": "6007e345aef1b9229c7466b98ba4d030f422548a159167e80d294ee358e6e01f",
+    "run_wall_s": 0.92,
+    "variants": [
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 4.8,
+      "mass_kg": 2.744,
+      "com_offset_mm": 127.42
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 4.8,
+      "mass_kg": 2.744,
+      "com_offset_mm": 127.42
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 4.8,
+      "mass_kg": 2.744,
+      "com_offset_mm": 127.42
+     },
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 0.0,
+      "mass_kg": 2.744,
+      "com_offset_mm": null
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 0.0,
+      "mass_kg": 2.744,
+      "com_offset_mm": null
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 0.0,
+      "mass_kg": 2.744,
+      "com_offset_mm": null
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 59,
+    "reported_variant_id": "v1-s1",
+    "reported_variant_packer": "V1",
+    "service_certified": false
+   },
+   "brief_sha256": "491f414362583e0ff6c3843208ac3c7c20f1d503b472ca34b8c5a19b8dfab657"
+  },
+  {
+   "id": "infeasible-3u-multiscape200",
+   "title": "12U-class telescope forced into a 3U",
+   "category": "infeasible",
+   "difficulty": 2,
+   "form_factor": "3U",
+   "expected_feasible": false,
+   "expected_reason": "The MultiScape200 Dual-Use alone weighs 9.3 kg and measures 339 x 216 x 216 mm. That is heavier than the 6 kg 3U mass guideline (CDS Rev 14.1) and twice as wide as the 100 x 100 mm 3U envelope, so no 3U layout can hold it.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": true,
+   "reason_matches_expected": true,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is REJECTED, not VALIDATED, with 3 problems. The packer could not place Simera Sense MultiScape200 Dual-Use, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape200 Dual-Use (339 x 216 x 216 mm) fits the bare envelope of a 3U in none of its 24 orientations, so no layout of the brief's parts exists."
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "2 engineering violations. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). The centre of mass of the packed parts (frame and external hardware excluded) sits 123.4 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "1 of 5 packed units are placed. The packer could not place Simera Sense MultiScape200 Dual-Use, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape200 Dual-Use (339 x 216 x 216 mm) fits the bare envelope of a 3U in none of its 24 orientations, so no layout of the brief's parts exists."
+    },
+    {
+     "check": "max_mass_kg",
+     "detail": "Total mass is 10.919 kg (10.105 kg packed, 0.420 kg external, 0.394 kg frame) against a 6 kg limit. The brief's own parts and the lightest frame already weigh at least 9.694 kg, so every design for this brief is over the limit."
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is REJECTED, not VALIDATED, with 3 problems. The packer could not place Simera Sense MultiScape200 Dual-Use, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape200 Dual-Use (339 x 216 x 216 mm) fits the bare envelope of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.",
+     "measured": "REJECTED",
+     "limit": "VALIDATED"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "2 engineering violations. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). The centre of mass of the packed parts (frame and external hardware excluded) sits 123.4 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+     "measured": 2,
+     "limit": 0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "1 of 5 packed units are placed. The packer could not place Simera Sense MultiScape200 Dual-Use, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape200 Dual-Use (339 x 216 x 216 mm) fits the bare envelope of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.",
+     "measured": 1,
+     "limit": 5
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "The required unit is in the design.",
+     "measured": 1,
+     "limit": 1
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (payload, power, comms) has a part.",
+     "measured": "payload, power, comms",
+     "limit": "payload, power, comms"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "Total mass is 10.919 kg (10.105 kg packed, 0.420 kg external, 0.394 kg frame) against a 6 kg limit. The brief's own parts and the lightest frame already weigh at least 9.694 kg, so every design for this brief is over the limit.",
+     "measured": 10.919,
+     "limit": 6.0
+    }
+   ],
+   "constraints_met_share": 0.4286,
+   "iterations": 6,
+   "wall_time_s": 0.94,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074114-a42c",
+    "brief_sha256": "9d27559f7f9d9aa3cbd817becf98537e69ee31000c5b10da104fe98cbe2886c4",
+    "run_wall_s": 0.92,
+    "variants": [
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 4.8,
+      "mass_kg": 10.919,
+      "com_offset_mm": 127.42
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 4.8,
+      "mass_kg": 10.919,
+      "com_offset_mm": 127.42
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 4.8,
+      "mass_kg": 10.919,
+      "com_offset_mm": 127.42
+     },
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 0.0,
+      "mass_kg": 10.919,
+      "com_offset_mm": null
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 0.0,
+      "mass_kg": 10.919,
+      "com_offset_mm": null
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 3,
+      "checks_total": 7,
+      "fill_pct": 0.0,
+      "mass_kg": 10.919,
+      "com_offset_mm": null
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 59,
+    "reported_variant_id": "v1-s1",
+    "reported_variant_packer": "V1",
+    "service_certified": false
+   },
+   "brief_sha256": "057dc86f1d2b50110a5944761836be9261db108ec676d9b7e08d0ccb0f86e3cf"
+  },
+  {
+   "id": "infeasible-3u-two-multiscape100",
+   "title": "Two long cameras in one 3U",
+   "category": "infeasible",
+   "difficulty": 3,
+   "form_factor": "3U",
+   "expected_feasible": false,
+   "expected_reason": "Each MultiScape100 measures 176.5 x 98.3 x 98.3 mm. The 3U envelope is 100 x 100 x 340.5 mm, so only one camera fits across the 100 mm width and they must be stacked end to end. Two cameras need 2 x 176.5 = 353 mm, which is 12.5 mm more than the 340.5 mm length, before any other part is placed.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": true,
+   "reason_matches_expected": true,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is REJECTED, not VALIDATED, with 3 problems. The packer could not place Simera Sense MultiScape100, Simera Sense MultiScape100, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists."
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "2 engineering violations. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). The centre of mass of the packed parts (frame and external hardware excluded) sits 123.4 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "1 of 6 packed units are placed. The packer could not place Simera Sense MultiScape100, Simera Sense MultiScape100, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists."
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is REJECTED, not VALIDATED, with 3 problems. The packer could not place Simera Sense MultiScape100, Simera Sense MultiScape100, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.",
+     "measured": "REJECTED",
+     "limit": "VALIDATED"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "2 engineering violations. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). The centre of mass of the packed parts (frame and external hardware excluded) sits 123.4 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+     "measured": 2,
+     "limit": 0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "1 of 6 packed units are placed. The packer could not place Simera Sense MultiScape100, Simera Sense MultiScape100, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur). Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.",
+     "measured": 1,
+     "limit": 6
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 2 required units are in the design, in the asked quantities.",
+     "measured": 2,
+     "limit": 2
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (payload, power, comms) has a part.",
+     "measured": "payload, power, comms",
+     "limit": "payload, power, comms"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 4.004 kg (3.325 kg packed, 0.285 kg external, 0.394 kg frame) against a 6 kg limit.",
+     "measured": 4.004,
+     "limit": 6.0
+    }
+   ],
+   "constraints_met_share": 0.5714,
+   "iterations": 6,
+   "wall_time_s": 0.91,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074115-eeb9",
+    "brief_sha256": "5199c294b55eb28eb88a61781e21a168282d7ee9a3991c7da238e7235922aca3",
+    "run_wall_s": 0.9,
+    "variants": [
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 7,
+      "fill_pct": 4.8,
+      "mass_kg": 4.0040000000000004,
+      "com_offset_mm": 127.42
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 7,
+      "fill_pct": 4.8,
+      "mass_kg": 4.0040000000000004,
+      "com_offset_mm": 127.42
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 7,
+      "fill_pct": 4.8,
+      "mass_kg": 4.0040000000000004,
+      "com_offset_mm": 127.42
+     },
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 7,
+      "fill_pct": 0.0,
+      "mass_kg": 4.0040000000000004,
+      "com_offset_mm": null
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 7,
+      "fill_pct": 0.0,
+      "mass_kg": 4.0040000000000004,
+      "com_offset_mm": null
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 7,
+      "fill_pct": 0.0,
+      "mass_kg": 4.0040000000000004,
+      "com_offset_mm": null
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 59,
+    "reported_variant_id": "v1-s1",
+    "reported_variant_packer": "V1",
+    "service_certified": false
+   },
+   "brief_sha256": "bca19a5d35885706518ad4d5f36965a07762e09b83737f21eb062226aea05ada"
+  },
+  {
+   "id": "simple-1u-camera-demo",
+   "title": "1U student camera demo",
+   "category": "simple",
+   "difficulty": 4,
+   "form_factor": "1U",
+   "expected_feasible": true,
+   "expected_reason": "The six parts stack to about 100 mm of the 113.5 mm 1U outer rail length and weigh about 0.75 kg, under a 1.33 kg cap (the older CDS Rev 13 1U value; Rev 14.1 allows 2.0 kg). V3 packs only 3U, 6U and 12U, so the runner is expected to record this as unsupported by V3.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": "V4 packs only 3U, 6U and 12U, and the brief asks for 1U.",
+   "info": {},
+   "brief_sha256": "3417302a84107865b4cd0f4cfe88f0149b8d4f1d4cbd9e36d98fb9ce33593764"
+  },
+  {
+   "id": "simple-2u-gnss-demo",
+   "title": "2U GNSS receiver technology demo",
+   "category": "simple",
+   "difficulty": 3,
+   "form_factor": "2U",
+   "expected_feasible": true,
+   "expected_reason": "The eight parts weigh about 1.3 kg and take about 1.3 L of the 2U interior (about 2.2 L), under a 2.66 kg cap (the older CDS Rev 13 2U value; Rev 14.1 allows 4.0 kg). V3 packs only 3U, 6U and 12U, so the runner is expected to record this as unsupported by V3.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": "V4 packs only 3U, 6U and 12U, and the brief asks for 2U.",
+   "info": {},
+   "brief_sha256": "f2536c474fbd5d7f32cc5ae6dc2ccdefffc6a87d7f202c6ce5af0b19d12ba458"
+  },
+  {
+   "id": "simple-3u-amateur-relay",
+   "title": "3U amateur radio relay with catalog parts",
+   "category": "simple",
+   "difficulty": 1,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Every part is small and published in the catalog, and the V3 Builder sizes this mission as a 3U at about 1.5 kg, well inside the 6 kg 3U guideline.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+     "measured": "INFEASIBLE",
+     "limit": "VALIDATED",
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+     "measured": 1,
+     "limit": 0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 3 packed units are placed.",
+     "measured": 3,
+     "limit": 3
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 4 required units are in the design, in the asked quantities.",
+     "measured": 4,
+     "limit": 4
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (comms, power, obc, structure) has a part.",
+     "measured": "comms, power, obc, structure",
+     "limit": "comms, power, obc, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+     "measured": 0.968,
+     "limit": 4.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 26.1 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 26.12,
+     "limit": 40.0
+    }
+   ],
+   "constraints_met_share": 0.75,
+   "iterations": 6,
+   "wall_time_s": 2.59,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074116-6122",
+    "brief_sha256": "dfe50831a9a67f6f388ac8991277398253e48331ac53391eae4c10bc6fd64135",
+    "run_wall_s": 2.59,
+    "variants": [
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 13.5,
+      "mass_kg": 0.968,
+      "com_offset_mm": 26.12
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 13.5,
+      "mass_kg": 0.968,
+      "com_offset_mm": 25.46
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 13.5,
+      "mass_kg": 0.968,
+      "com_offset_mm": 25.65
+     },
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 0.6,
+      "mass_kg": 0.968,
+      "com_offset_mm": 152.98
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 0.6,
+      "mass_kg": 0.968,
+      "com_offset_mm": 152.98
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 0.6,
+      "mass_kg": 0.968,
+      "com_offset_mm": 152.98
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 64,
+    "reported_variant_id": "v4-s1",
+    "reported_variant_packer": "V4",
+    "service_certified": false
+   },
+   "brief_sha256": "59de9b8b8c969378d6946ca0dfc578080429fd9d890a7298a70d7915fabd0d96"
+  },
+  {
+   "id": "simple-3u-camera-tech-demo",
+   "title": "3U wide-angle camera technology demo",
+   "category": "simple",
+   "difficulty": 2,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Five small catalog parts (about 0.51 kg) and the Builder's picks give a Builder mass budget of about 1.7 kg against the 5 kg cap, and the internal parts use about 25 % of the 3U's 3044 cm3 usable volume. Every named part has a published size that fits V3's Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-x) \u2014 not within reach).",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "1 engineering violation. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-x) \u2014 not within reach).",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-x) \u2014 not within reach).",
+     "measured": "INFEASIBLE",
+     "limit": "VALIDATED",
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "1 engineering violation. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-x) \u2014 not within reach).",
+     "measured": 1,
+     "limit": 0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 4 packed units are placed.",
+     "measured": 4,
+     "limit": 4
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (payload, adcs, power, comms, obc, structure) has a part.",
+     "measured": "payload, adcs, power, comms, obc, structure",
+     "limit": "payload, adcs, power, comms, obc, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 0.923 kg (0.454 kg packed, 0.075 kg external, 0.394 kg frame) against a 5 kg limit.",
+     "measured": 0.923,
+     "limit": 5.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 37.1 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 37.05,
+     "limit": 40.0
+    }
+   ],
+   "constraints_met_share": 0.75,
+   "iterations": 6,
+   "wall_time_s": 3.78,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074119-00e1",
+    "brief_sha256": "f2555925f461775c9e9402291c0b5142997ce73caf77c390b45e08811fddcaec",
+    "run_wall_s": 3.78,
+    "variants": [
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 18.2,
+      "mass_kg": 0.923,
+      "com_offset_mm": 37.05
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 18.2,
+      "mass_kg": 0.923,
+      "com_offset_mm": 34.11
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 18.2,
+      "mass_kg": 0.923,
+      "com_offset_mm": 28.42
+     },
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 5.5,
+      "mass_kg": 0.923,
+      "com_offset_mm": 91.87
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 5.5,
+      "mass_kg": 0.923,
+      "com_offset_mm": 91.87
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 5.5,
+      "mass_kg": 0.923,
+      "com_offset_mm": 91.87
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 64,
+    "reported_variant_id": "v4-s1",
+    "reported_variant_packer": "V4",
+    "service_certified": false
+   },
+   "brief_sha256": "15c3c7bc76bba48a7f962f6869310cb0f46926c1ebdd3c7f262bd39f42e6b0ea"
+  },
+  {
+   "id": "simple-3u-iot-relay",
+   "title": "3U store-and-forward IoT data relay",
+   "category": "simple",
+   "difficulty": 2,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Seven small catalog parts totalling about 1.0 kg and about 1.1 L fit a 3U (3.4 L interior, 6 kg guideline) with wide margin.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is INFEASIBLE, not VALIDATED, with 2 problems. AAC Clyde Space OPTIMUS-40 cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach).",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "2 engineering violations. AAC Clyde Space OPTIMUS-40 cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). AAC Clyde Space STARBUCK-NANO cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is INFEASIBLE, not VALIDATED, with 2 problems. AAC Clyde Space OPTIMUS-40 cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach).",
+     "measured": "INFEASIBLE",
+     "limit": "VALIDATED",
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "2 engineering violations. AAC Clyde Space OPTIMUS-40 cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). AAC Clyde Space STARBUCK-NANO cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).",
+     "measured": 2,
+     "limit": 0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 5 packed units are placed.",
+     "measured": 5,
+     "limit": 5
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 7 required units are in the design, in the asked quantities.",
+     "measured": 7,
+     "limit": 7
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (comms, power, obc, structure) has a part.",
+     "measured": "comms, power, obc, structure",
+     "limit": "comms, power, obc, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 1.373 kg (0.829 kg packed, 0.150 kg external, 0.394 kg frame) against a 4 kg limit.",
+     "measured": 1.373,
+     "limit": 4.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 16.5 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 16.46,
+     "limit": 40.0
+    }
+   ],
+   "constraints_met_share": 0.75,
+   "iterations": 6,
+   "wall_time_s": 4.22,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074123-2914",
+    "brief_sha256": "5d68ab4ea7b6864a37a14e6e85966baf196c1d7963763162232788fac21298cb",
+    "run_wall_s": 4.21,
+    "variants": [
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 23.2,
+      "mass_kg": 1.373,
+      "com_offset_mm": 16.46
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 23.2,
+      "mass_kg": 1.373,
+      "com_offset_mm": 11.95
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 23.2,
+      "mass_kg": 1.373,
+      "com_offset_mm": 58.27
+     },
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 5.5,
+      "mass_kg": 1.373,
+      "com_offset_mm": 91.87
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 5.5,
+      "mass_kg": 1.373,
+      "com_offset_mm": 91.87
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 5.5,
+      "mass_kg": 1.373,
+      "com_offset_mm": 91.87
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 64,
+    "reported_variant_id": "v4-s1",
+    "reported_variant_packer": "V4",
+    "service_certified": false
+   },
+   "brief_sha256": "873338a8e56c3ac5fda069ae244abb27a932ec060cc380305350a85b776e85c9"
+  },
+  {
+   "id": "simple-6u-multispectral-demo",
+   "title": "6U multispectral camera demo with star tracker",
+   "category": "simple",
+   "difficulty": 3,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "The nine parts total about 3.1 kg (Builder mass budget about 4.7 kg with its own picks) against the 10 kg cap, and the internal parts use about 32 % of V3's 6U usable volume (about 7.66 L). Every part with a published size fits V3's 6U Stage 2 frame model.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": "The catalog publishes no full size for cubespace-magnetorquer-cr0004-g2, so V4 cannot draw its shape.",
+   "info": {},
+   "brief_sha256": "218d00776ef736804b6f1ab59633e17f31ffe51059ea9858cdfe605ecf56372d"
+  },
+  {
+   "id": "tight-fit-3u-battery-bank-relay",
+   "title": "3U message relay with a four-battery bank and three radios",
+   "category": "tight_fit",
+   "difficulty": 4,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Four BPX batteries (4 x 93 x 86 x 41 mm = 1312 cm3, 2.0 kg) plus three radios fill about 63 % of the 3U's 3044 cm3 usable volume, under the Builder's 70 % limit, and the Builder's mass budget is about 4.1 kg against the 6 kg 3U guideline.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is REJECTED, not VALIDATED, with 10 problems. GomSpace NanoPower BPX 100 Wh sits -15.308 mm from a wall where 1.2 mm is needed.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "7 engineering violations. The layout reaches 58.7 mm past the usable length (beyond the end plate). Satlab SRX-8 X-band Transmitter cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). GomSpace NanoPower BPX 100 Wh cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "7 of 8 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur).",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is REJECTED, not VALIDATED, with 10 problems. GomSpace NanoPower BPX 100 Wh sits -15.308 mm from a wall where 1.2 mm is needed.",
+     "measured": "REJECTED",
+     "limit": "VALIDATED",
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "7 engineering violations. The layout reaches 58.7 mm past the usable length (beyond the end plate). Satlab SRX-8 X-band Transmitter cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). GomSpace NanoPower BPX 100 Wh cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).",
+     "measured": 7,
+     "limit": 0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "7 of 8 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur).",
+     "measured": 7,
+     "limit": 8,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 7 required units are in the design, in the asked quantities.",
+     "measured": 7,
+     "limit": 7
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (comms, power, obc, structure) has a part.",
+     "measured": "comms, power, obc, structure",
+     "limit": "comms, power, obc, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 3.071 kg (2.677 kg packed, 0.000 kg external, 0.394 kg frame) against a 6 kg limit.",
+     "measured": 3.071,
+     "limit": 6.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 12.1 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 12.13,
+     "limit": 40.0
+    }
+   ],
+   "constraints_met_share": 0.625,
+   "iterations": 6,
+   "wall_time_s": 5.92,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074127-72d2",
+    "brief_sha256": "c99424891ce4d3fa43fa8bdddc363ae11a18014465dd80ca129531b8ceea38df",
+    "run_wall_s": 5.91,
+    "variants": [
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "mass_kg": 3.071,
+      "com_offset_mm": 12.13
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "mass_kg": 3.071,
+      "com_offset_mm": 12.13
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "mass_kg": 3.071,
+      "com_offset_mm": 4.24
+     },
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 45.2,
+      "mass_kg": 3.071,
+      "com_offset_mm": 4.16
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 45.2,
+      "mass_kg": 3.071,
+      "com_offset_mm": 7.89
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 39.1,
+      "mass_kg": 3.071,
+      "com_offset_mm": 11.44
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 64,
+    "reported_variant_id": "v1-s1",
+    "reported_variant_packer": "V1",
+    "service_certified": false
+   },
+   "brief_sha256": "81bdef8525f872702335f5a0650f153af83a075652297824da47f14f7f0b4d7e"
+  },
+  {
+   "id": "tight-fit-3u-wide-swath-imager",
+   "title": "3U wide-angle camera demo with a battery bank and X-band downlink",
+   "category": "tight_fit",
+   "difficulty": 4,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "The xCAM C3D wide-angle camera (95 x 91 x 27 mm, 0.085 kg), the SRX-8 X-band transmitter, three BPX 100 Wh batteries (93 x 86 x 41 mm each) and the Builder's wheels, radio, OBC and EPS fill about 63 % of the 3U's 3044 cm3 usable volume, under the Builder's 70 % limit, and the Builder mass budget is about 3.5 kg against the 6 kg cap.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is REJECTED, not VALIDATED, with 1 problem. The packer could not place XCAM (XCAM Scientific) C3D CubeSat Camera, GomSpace NanoPower BPX 100 Wh.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "7 of 9 packed units are placed. The packer could not place XCAM (XCAM Scientific) C3D CubeSat Camera, GomSpace NanoPower BPX 100 Wh.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is REJECTED, not VALIDATED, with 1 problem. The packer could not place XCAM (XCAM Scientific) C3D CubeSat Camera, GomSpace NanoPower BPX 100 Wh.",
+     "measured": "REJECTED",
+     "limit": "VALIDATED",
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "7 of 9 packed units are placed. The packer could not place XCAM (XCAM Scientific) C3D CubeSat Camera, GomSpace NanoPower BPX 100 Wh.",
+     "measured": 7,
+     "limit": 9,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (payload, adcs, power, comms, obc, structure) has a part.",
+     "measured": "payload, adcs, power, comms, obc, structure",
+     "limit": "payload, adcs, power, comms, obc, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 2.678 kg (2.269 kg packed, 0.015 kg external, 0.394 kg frame) against a 6 kg limit.",
+     "measured": 2.678,
+     "limit": 6.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 18.1 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 18.09,
+     "limit": 40.0
+    }
+   ],
+   "constraints_met_share": 0.75,
+   "iterations": 6,
+   "wall_time_s": 7.61,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074133-66ae",
+    "brief_sha256": "2bd48ce84cb8a52c7a065cfaf88d4b13f2932fd0ce560fac4d4b088d0eadf050",
+    "run_wall_s": 7.61,
+    "variants": [
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 36.8,
+      "mass_kg": 2.6780000000000004,
+      "com_offset_mm": 18.09
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 6,
+      "checks_total": 8,
+      "fill_pct": 36.8,
+      "mass_kg": 2.6780000000000004,
+      "com_offset_mm": 11.97
+     },
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 48.0,
+      "mass_kg": 2.6780000000000004,
+      "com_offset_mm": 19.2
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 48.0,
+      "mass_kg": 2.6780000000000004,
+      "com_offset_mm": 15.61
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 48.0,
+      "mass_kg": 2.6780000000000004,
+      "com_offset_mm": 24.66
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 38.7,
+      "mass_kg": 2.6780000000000004,
+      "com_offset_mm": 17.42
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 64,
+    "reported_variant_id": "v4-s1",
+    "reported_variant_packer": "V4",
+    "service_certified": false
+   },
+   "brief_sha256": "82bda67c273ceb012aa6ce6cf60f186ab179ff5e7ef05c2d25bc787b3a13ffd8"
+  },
+  {
+   "id": "tight-fit-6u-thruster-relay",
+   "title": "6U message relay with a thruster and a large battery bank",
+   "category": "tight_fit",
+   "difficulty": 4,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "A Dawn CubeDrive 0.8U (80 x 96 x 96 mm, 1.275 kg), eleven BPX 100 Wh batteries (93 x 86 x 41 mm, 0.5 kg each), three radios and the Builder's bus parts fill about 65 % of V3's 6U usable volume (about 7.66 L), under the Builder's 70 % limit. The Builder mass budget is about 9.7 kg without the two deployable panels it adds; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 11.0 to 11.2 kg, under the 12 kg cap, so mass is tight as well.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": "The catalog publishes no full size for cubespace-magnetorquer-cr0004-g2, so V4 cannot draw its shape.",
+   "info": {},
+   "brief_sha256": "aed5766835200741cc6138d849fdc52a71d2f366db96430278eae74c2288f103"
+  },
+  {
+   "id": "user-parts-3u-adcs-library-rods-science-module",
+   "title": "3U with library torque rods and our ellipsoid module",
+   "category": "user_parts",
+   "difficulty": 4,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Total parts mass is about 1.3 kg plus a 0.39 kg frame, under 4 kg, and the largest pieces (152 mm rods, 50 x 50 x 30 mm wheels) fit the 100 x 100 x 340 mm 3U with about 40 percent of its volume used by bounding boxes.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.61,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": "Library parts (cubespace_cubetorquer_cr0020) are not supported in V4 yet.",
+   "info": {},
+   "brief_sha256": "3a9a11ac4ec587ef69f48654b8e8f37009876a881c7e81d135d733eadd44820d"
+  },
+  {
+   "id": "user-parts-3u-custom-obc-board",
+   "title": "3U beacon with our own flight computer board",
+   "category": "user_parts",
+   "difficulty": 2,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "The custom board is 90 x 90 x 1.6 mm (45 g) and fits the 3U frame (about 100 x 100 x 340 mm); the catalog parts add about 0.6 kg, far under the 4 kg limit.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "layout_validated",
+     "detail": "The layout is REJECTED, not VALIDATED, with 3 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "2 engineering violations. Team-built OBC board cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). The centre of mass of the packed parts (frame and external hardware excluded) sits 122.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "1 of 4 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    },
+    {
+     "check": "com_offset_max_mm",
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 128.3 mm from the envelope centre, and the brief allows 40 mm.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "The layout is REJECTED, not VALIDATED, with 3 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40.",
+     "measured": "REJECTED",
+     "limit": "VALIDATED",
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "2 engineering violations. Team-built OBC board cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). The centre of mass of the packed parts (frame and external hardware excluded) sits 122.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+     "measured": 2,
+     "limit": 0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "1 of 4 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40.",
+     "measured": 1,
+     "limit": 4,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (comms, power, obc, structure) has a part.",
+     "measured": "comms, power, obc, structure",
+     "limit": "comms, power, obc, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 1.081 kg (0.597 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+     "measured": 1.081,
+     "limit": 4.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 128.3 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 128.29,
+     "limit": 40.0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.5,
+   "iterations": 6,
+   "wall_time_s": 1.07,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074141-c101",
+    "brief_sha256": "6682ca92db683f432b1c8d257e48eb80369aff5f49b17aa03d5e678ae231c7f7",
+    "run_wall_s": 1.01,
+    "variants": [
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 0.4,
+      "mass_kg": 1.081,
+      "com_offset_mm": 128.29
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 0.4,
+      "mass_kg": 1.081,
+      "com_offset_mm": 128.29
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 0.4,
+      "mass_kg": 1.081,
+      "com_offset_mm": 128.29
+     },
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 0.0,
+      "mass_kg": 1.081,
+      "com_offset_mm": null
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 0.0,
+      "mass_kg": 1.081,
+      "com_offset_mm": null
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 0.0,
+      "mass_kg": 1.081,
+      "com_offset_mm": null
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 64,
+    "reported_variant_id": "v1-s1",
+    "reported_variant_packer": "V1",
+    "service_certified": false
+   },
+   "brief_sha256": "89d80cbb9026b07781e894ec1a216f14299dee8443b433c105d1b79b347c80e4"
+  },
+  {
+   "id": "user-parts-6u-hex-sensor-imager",
+   "title": "6U imager with our own hex sensor housing",
+   "category": "user_parts",
+   "difficulty": 3,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "Total payload, ADCS and bus parts weigh about 2.3 kg plus a 6U frame near 0.67 kg, under the 9 kg limit, and every part has a published or measured size that fits inside V3's 6U frame (226.3 x 100 x 366 mm outer).",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "com_offset_max_mm",
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 63.8 mm from the envelope centre, and the brief allows 50 mm.",
+     "conclusive": false,
+     "inconclusive_reason": "search found none"
+    }
+   ],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). Dragonfly Aerospace Gecko, Blue Canyon Technologies XACT-15, Satlab SRS-4 Full-duplex High-speed S-band Transceiver, GomSpace NanoMind A3200, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40 are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+     "measured": "VALIDATED",
+     "limit": "VALIDATED"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 7 packed units are placed.",
+     "measured": 7,
+     "limit": 7
+    },
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "The layout is packed in the 6U envelope the brief asks for.",
+     "measured": "6U",
+     "limit": "6U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 7 required units are in the design, in the asked quantities.",
+     "measured": 7,
+     "limit": 7
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (payload, adcs, comms, power, obc, structure) has a part.",
+     "measured": "payload, adcs, comms, power, obc, structure",
+     "limit": "payload, adcs, comms, power, obc, structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 2.934 kg (2.269 kg packed, 0.000 kg external, 0.665 kg frame) against a 9 kg limit.",
+     "measured": 2.934,
+     "limit": 9.0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 63.8 mm from the envelope centre, and the brief allows 50 mm.",
+     "measured": 63.82,
+     "limit": 50.0,
+     "inconclusive_reason": "search found none",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.875,
+   "iterations": 6,
+   "wall_time_s": 7.5,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-074142-b8ca",
+    "brief_sha256": "2878a6ceb1d246444ab967dfaca7efa780aaf4c429751cc4678303211d30bb81",
+    "run_wall_s": 7.41,
+    "variants": [
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 8,
+      "fill_pct": 23.2,
+      "mass_kg": 2.934,
+      "com_offset_mm": 63.82
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 8,
+      "fill_pct": 23.2,
+      "mass_kg": 2.934,
+      "com_offset_mm": 61.75
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 7,
+      "checks_total": 8,
+      "fill_pct": 23.2,
+      "mass_kg": 2.934,
+      "com_offset_mm": 64.37
+     },
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 11.4,
+      "mass_kg": 2.934,
+      "com_offset_mm": 96.51
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 11.4,
+      "mass_kg": 2.934,
+      "com_offset_mm": 96.51
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 4,
+      "checks_total": 8,
+      "fill_pct": 11.4,
+      "mass_kg": 2.934,
+      "com_offset_mm": 96.51
+     }
+    ],
+    "verdict": "no_certified_layout",
+    "best_variant_id": null,
+    "events": 64,
+    "reported_variant_id": "v4-s1",
+    "reported_variant_packer": "V4",
+    "service_certified": false
+   },
+   "brief_sha256": "c23b647071e018f8d3471f63a5b3bf51af06d4e22a294d129a017e07a546ebd5"
+  }
+ ],
+ "backend": {
+  "name": "v4",
+  "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)",
+  "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+  "llm": false,
+  "budget_evals": 2000,
+  "wall_limit_s": 120.0,
+  "feedback": "structured",
+  "proposer": "rules (brief catalog parts, V3 Builder fill; deterministic)",
+  "packers": [
+   "V1",
+   "V4"
+  ],
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "stage2_model": "V3 coordinator defaults (service.context.build_context)",
+  "transport": "t2s_v4.service in process",
+  "data_dir": "<scratch>/bench-data",
+  "preflight": {
+   "data_dir": "<scratch>/bench-data"
+  }
+ },
+ "runner": {
+  "timeout_s": 1200.0,
+  "grace_s": 120.0,
+  "only": null,
+  "briefs_dir": "<worktree>/benchmarks/briefs",
+  "python": "3.14.8",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "argv": [
+   "--backend",
+   "v4",
+   "--config",
+   "v4-rules",
+   "--date",
+   "2026-11-15",
+   "--fresh"
+  ]
+ },
+ "disclaimer": "Results are concept-level: a certified layout passed the checks listed here (geometry, Builder compatibility and the brief's constraints) and nothing more. Launch loads, vibration, thermal, power over an orbit and pointing are not checked. Nothing here is flight-ready.",
+ "not_run": [],
+ "headline": {
+  "feasible_briefs": 18,
+  "feasible_certified": 2,
+  "feasible_certified_pct": 11.1,
+  "infeasible_briefs": 3,
+  "infeasible_correctly_rejected": 3,
+  "infeasible_correctly_rejected_pct": 100.0,
+  "infeasible_wrongly_certified": 0,
+  "infeasible_with_expected_reason": 3,
+  "infeasible_rejected_for_expected_reason": 3,
+  "unsupported": 7,
+  "errors": 0,
+  "timeouts": 0,
+  "feasible_certified_pct_of_supported": 18.2,
+  "constraints_met_share_mean": 0.7201,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "wall_time_s": 271.9
+ },
+ "updated_at": "2026-11-15T07:41:49-08:00",
+ "finished_at": "2026-11-15T07:41:49-08:00"
+}

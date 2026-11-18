@@ -1,0 +1,144 @@
+{
+ "validate": {
+  "ok": true,
+  "errors": [],
+  "brief_sha256": "057dc86f1d2b50110a5944761836be9261db108ec676d9b7e08d0ccb0f86e3cf",
+  "unsupported_reason": null
+ },
+ "start_run": {
+  "run_id": "run-20261115-044403-806c",
+  "brief_rev": 1,
+  "job_id": "job-run-20261115-044403-806c-1"
+ },
+ "get_run": {
+  "run_id": "run-20261115-044403-806c",
+  "status": "done",
+  "verdict": "no_certified_layout",
+  "brief_rev": 1,
+  "best_variant_id": null,
+  "last_seq": 38
+ },
+ "verdict_reason": "None of the 6 variants passed every check. The checks that failed most often were layout_validated (3 of 6), required_subsystems (3 of 6), max_mass_kg (3 of 6). 3 failed without a layout. Simera Sense MultiScape200 Dual-Use (339 x 216 x 216 mm) is larger than the 3U envelope in every orientation, so no packer can place it. required_subsystems, max_mass_kg fail in every variant whatever the layout, so no layout of these parts can be certified.",
+ "compare_variants": {
+  "run_id": "run-20261115-044403-806c",
+  "brief_rev": 1,
+  "rows": [
+   {
+    "variant_id": "v1-s1",
+    "certified": false,
+    "checks_passed": 2,
+    "checks_total": 7,
+    "fill_pct": 0.0,
+    "mass_kg": 9.694,
+    "com_offset_mm": null,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 1,
+    "status": "done",
+    "verdict": "not_certified"
+   },
+   {
+    "variant_id": "v1-s2",
+    "certified": false,
+    "checks_passed": 2,
+    "checks_total": 7,
+    "fill_pct": 0.0,
+    "mass_kg": 9.694,
+    "com_offset_mm": null,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 2,
+    "status": "done",
+    "verdict": "not_certified"
+   },
+   {
+    "variant_id": "v1-s3",
+    "certified": false,
+    "checks_passed": 2,
+    "checks_total": 7,
+    "fill_pct": 0.0,
+    "mass_kg": 9.694,
+    "com_offset_mm": null,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 3,
+    "status": "done",
+    "verdict": "not_certified"
+   },
+   {
+    "variant_id": "v4-s1",
+    "certified": false,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "fill_pct": null,
+    "mass_kg": null,
+    "com_offset_mm": null,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 1,
+    "status": "failed",
+    "verdict": "no_certified_layout"
+   },
+   {
+    "variant_id": "v4-s2",
+    "certified": false,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "fill_pct": null,
+    "mass_kg": null,
+    "com_offset_mm": null,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 2,
+    "status": "failed",
+    "verdict": "no_certified_layout"
+   },
+   {
+    "variant_id": "v4-s3",
+    "certified": false,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "fill_pct": null,
+    "mass_kg": null,
+    "com_offset_mm": null,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 3,
+    "status": "failed",
+    "verdict": "no_certified_layout"
+   }
+  ]
+ },
+ "certified_count": 0,
+ "variants": 6,
+ "wall_s": 2.4,
+ "run_dir": "<home>/berkeley-capstone/text-to-spaceship/.worktrees/v4-core/v4/data/runs/run-20261115-044403-806c",
+ "events_path": "<home>/berkeley-capstone/text-to-spaceship/.worktrees/v4-core/v4/data/runs/run-20261115-044403-806c/events.jsonl",
+ "events_written": 38,
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+  "Fields of view are not enforced: Simera Sense MultiScape200 Dual-Use must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: Simera Sense MultiScape200 Dual-Use.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked."
+ ]
+}

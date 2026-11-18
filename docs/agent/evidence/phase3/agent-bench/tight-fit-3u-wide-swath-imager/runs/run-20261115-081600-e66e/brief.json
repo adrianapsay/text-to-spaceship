@@ -1,0 +1,46 @@
+{
+  "format": "t2s-brief/1",
+  "id": "tight-fit-3u-wide-swath-imager",
+  "title": "3U wide-angle camera demo with a battery bank and X-band downlink",
+  "category": "tight_fit",
+  "difficulty": 4,
+  "mission_summary": "A 3U CubeSat technology demonstration that flies a wide-angle camera to take test pictures of large areas of Earth, with an X-band transmitter to send them down quickly and a large battery bank for long imaging passes.",
+  "form_factor": "3U",
+  "required_parts": [
+    {
+      "catalog_id": "xcam-c3d",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "payload"
+    },
+    {
+      "catalog_id": "satlab-srx-8",
+      "qty": 1,
+      "slot": "radio_data",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "gomspace-nanopower-bpx-100wh",
+      "qty": 3,
+      "slot": "battery",
+      "subsystem": "power"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 6.0,
+    "com_offset_max_mm": 40.0,
+    "required_subsystems": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+    ]
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "The xCAM C3D wide-angle camera (95 x 91 x 27 mm, 0.085 kg), the SRX-8 X-band transmitter, three BPX 100 Wh batteries (93 x 86 x 41 mm each) and the Builder's wheels, radio, OBC and EPS fill about 63 % of the 3U's 3044 cm3 usable volume, under the Builder's 70 % limit, and the Builder mass budget is about 3.5 kg against the 6 kg cap."
+  },
+  "notes": "Tight-fit brief, difficulty 4. The earlier version used the MultiScape50 (120.5 x 95.88 x 90.17 mm), which fits only the idealized Stage 1 rail envelope of a 3U (95.88 mm is more than the 93.6 mm room of V3's Stage 2 frame model). The Dragonfly Gecko and Mantis reach Stage 2 in a 3U but fail the Builder's thermal check (10 to 30 C range), so the xCAM C3D is used, and the volume freed goes to two more batteries. Internal parts (catalog): xCAM C3D 233 cm3; SRX-8 93 x 87.2 x 22 mm (178 cm3, 0.30 kg); 3 x BPX 100 Wh (984 cm3, 1.5 kg); the Builder adds three Rocket Lab RW-0.01 wheels (50 x 50 x 30 mm each), a PULSAR-UTRX UHF radio, a NanoMind A3200 OBC, a STARBUCK-NANO EPS and three CubeSpace CR0004 magnetorquer rods (no full published size: V3 packs them as 20 mm placeholder cubes). The 3U inner box is 96 x 96 x 336.5 mm with 8.5 mm corner rails, 3044 cm3 usable; a fourth BPX would take the fill to about 74 % and break the 70 % rule. Trap: a wildfire or land-imaging wording makes the Builder ask for a 10 to 30 m pixel that no 3U-sized camera in the catalog meets, and fine pointing makes it pick an integrated ADCS that does not reach Stage 2 in a 3U, so the mission is a technology demo. Concept-level only: no optics, pointing, thermal, vibration or power-over-orbit analysis. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: none yet. V3 starts a sent project at the idealized Stage 1, and the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.md) found no Stage 2 VALIDATED layout in its 60 s search (that file gives each brief's outcome). Earlier \"VALIDATED\" claims were Stage 1 layouts."
+}

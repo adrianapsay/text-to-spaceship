@@ -1,0 +1,681 @@
+{
+ "run_id": "run-20261115-144619-c022",
+ "variant_id": "v1-s1",
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V1",
+ "seed": 1,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "gomspace-nanomind-a3200",
+   "spacemanic-celeste",
+   "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "user-printed-l-bracket-40-x-30-x-30-mm.2"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest where a bracket can reach it, against the parts already placed. Afterwards every part moved 25.7 mm along +Z to bring the centre of mass toward the middle, so each frame shows the part where it finally sits.",
+  "frames": [
+   {
+    "part_id": "gomspace-nanomind-a3200",
+    "pose": {
+     "part_id": "gomspace-nanomind-a3200",
+     "orient": 2,
+     "position_mm": [
+      -7.798,
+      41.448,
+      -121.314
+     ],
+     "world_min_mm": [
+      -40.298,
+      37.898,
+      -141.314
+     ],
+     "world_max_mm": [
+      24.702,
+      44.998,
+      -101.314
+     ]
+    },
+    "note": "First of 4. GomSpace NanoMind A3200 goes in from z -141.3 to -101.3 mm, fixed to the +y wall."
+   },
+   {
+    "part_id": "spacemanic-celeste",
+    "pose": {
+     "part_id": "spacemanic-celeste",
+     "orient": 2,
+     "position_mm": [
+      -6.798,
+      41.248,
+      -78.112
+     ],
+     "world_min_mm": [
+      -40.298,
+      37.498,
+      -99.112
+     ],
+     "world_max_mm": [
+      26.702,
+      44.998,
+      -57.112
+     ]
+    },
+    "note": "Second of 4. Spacemanic Celeste goes in from z -99.1 to -57.1 mm, fixed to the +y wall."
+   },
+   {
+    "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+    "pose": {
+     "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "orient": 2,
+     "position_mm": [
+      -20.298,
+      29.998,
+      -39.91
+     ],
+     "world_min_mm": [
+      -40.298,
+      14.998,
+      -54.91
+     ],
+     "world_max_mm": [
+      -0.298,
+      44.998,
+      -24.91
+     ]
+    },
+    "note": "Third of 4. Printed L-bracket 40 x 30 x 30 mm goes in from z -54.9 to -24.9 mm, fixed to the +y wall."
+   },
+   {
+    "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+    "pose": {
+     "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "orient": 2,
+     "position_mm": [
+      -20.298,
+      29.998,
+      -7.708
+     ],
+     "world_min_mm": [
+      -40.298,
+      14.998,
+      -22.708
+     ],
+     "world_max_mm": [
+      -0.298,
+      44.998,
+      7.292
+     ]
+    },
+    "note": "Fourth of 4. Printed L-bracket 40 x 30 x 30 mm goes in from z -22.7 to 7.3 mm, fixed to the +y wall."
+   }
+  ]
+ },
+ "search": {
+  "evals_total": 2016.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 24.0,
+    "score": {
+     "cv": 2.4170377826748597,
+     "g": 0.32961996792150017
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -131.293
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -146.293
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -116.293
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -99.091
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -114.091
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -84.091
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -60.889
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -81.889
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -39.889
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -17.687
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -37.687
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       2.313
+      ]
+     }
+    },
+    "note": "Improvement 1 of 6, the first layout the search tried. It still has the centre of mass 24.2 mm outside the CDS box."
+   },
+   {
+    "index": 2,
+    "evals": 48.0,
+    "score": {
+     "cv": 2.2826564576033226,
+     "g": 0.32961278731048305
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "gomspace-nanomind-a3200"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -130.064
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -145.064
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -115.064
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -91.862
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -112.862
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -70.862
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -53.66
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -68.66
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -38.66
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -16.458
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -36.458
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       3.542
+      ]
+     }
+    },
+    "note": "Improvement 2 of 6, after 48 evaluations. It still has the centre of mass 22.8 mm outside the CDS box."
+   },
+   {
+    "index": 3,
+    "evals": 96.0,
+    "score": {
+     "cv": 2.2211128407558967,
+     "g": 0.3296128515806518
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -121.611
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -142.611
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -100.611
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -83.409
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -98.409
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -68.409
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -46.207
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -66.207
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -26.207
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -9.005
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -24.005
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       5.995
+      ]
+     }
+    },
+    "note": "Improvement 3 of 6, after 96 evaluations. It still has the centre of mass 22.2 mm outside the CDS box."
+   },
+   {
+    "index": 4,
+    "evals": 144.0,
+    "score": {
+     "cv": 2.2211128407558967,
+     "g": 0.32960845791857724
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -128.839
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -143.839
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -113.839
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -90.637
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -111.637
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -69.637
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -47.435
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -67.435
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -27.435
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -10.233
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -25.233
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       4.767
+      ]
+     }
+    },
+    "note": "Improvement 4 of 6, after 144 evaluations. It still has the centre of mass 22.2 mm outside the CDS box."
+   },
+   {
+    "index": 5,
+    "evals": 240.0,
+    "score": {
+     "cv": 2.2211128407558953,
+     "g": 0.32961784752956996
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -120.386
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -141.386
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -99.386
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -77.184
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -97.184
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -57.184
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -39.982
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -54.982
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -24.982
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -7.78
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -22.78
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       7.22
+      ]
+     }
+    },
+    "note": "Improvement 5 of 6, after 240 evaluations. It still has the centre of mass 22.2 mm outside the CDS box."
+   },
+   {
+    "index": 6,
+    "evals": 288.0,
+    "score": {
+     "cv": 2.2211128407558953,
+     "g": 0.32961772193980315
+    },
+    "placed": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2"
+    ],
+    "poses": {
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -121.314
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -141.314
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -101.314
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -78.112
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -99.112
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -57.112
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -39.91
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -54.91
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -24.91
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -7.708
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -22.708
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       7.292
+      ]
+     }
+    },
+    "note": "Improvement 6 of 6, after 288 evaluations. It still has the centre of mass 22.2 mm outside the CDS box."
+   }
+  ],
+  "recorded": 6,
+  "kept": 6,
+  "dropped": 0,
+  "how": "The V1 packer builds one layout per part order (largest smallest side first, then random orders), trying every allowed orientation of each part, and keeps the best. An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out, parts no bracket can hold, length past the end plate, centre of mass outside the CDS box), then by a lower weighted score. The search spent 2,016 evaluations (box-decode equivalents) and found 6 improvements. All 6 are kept."
+ }
+}

@@ -1,0 +1,750 @@
+{
+ "valid": true,
+ "violations": [],
+ "containment": [
+  {
+   "part": "skyfox-labs-pinav-ng-fm",
+   "ok": true,
+   "margin_lo_mm": [
+    6.50200076293946,
+    80.798,
+    0.001999618530277303
+   ],
+   "margin_hi_mm": [
+    142.29800076293947,
+    1.8019999999999996,
+    313.8979996185303
+   ]
+  },
+  {
+   "part": "satlab-srx-8",
+   "ok": true,
+   "margin_lo_mm": [
+    79.804,
+    69.798,
+    0.0020015258789101154
+   ],
+   "margin_hi_mm": [
+    47.096000000000004,
+    1.8019999999999996,
+    272.39800152587895
+   ]
+  },
+  {
+   "part": "gomspace-nanopower-bpx-100wh",
+   "ok": true,
+   "margin_lo_mm": [
+    6.501999999999995,
+    50.798,
+    89.40400000000001
+   ],
+   "margin_hi_mm": [
+    120.398,
+    1.8019999999999925,
+    184.19600000000003
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.2020007629394485,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 43.70199961853028,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 2.202001525878913,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "statics": [
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 136.99800076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 136.99800076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.2020007629394627,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 75.49799999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 133.49800076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.2020007629394485,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 43.70199961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 41.79600000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 64.49799999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 74.504,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 74.504,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 38.29600000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 2.2020007629394485,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 2.202001525878913,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 115.09800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 115.09800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 45.498000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 111.59800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 43.70199961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.202001525878913,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "static_pairs": [
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 136.99800076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 136.99800076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 1.2020007629394627,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49799999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 133.49800076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "bracket:satlab-srx-8",
+   "level": "AABB",
+   "gap_lb_mm": 2.2020007629394485,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "AABB",
+   "gap_lb_mm": 43.70199961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 41.79600000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49799999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 74.504,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49799999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 38.29600000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "AABB",
+   "gap_lb_mm": 2.202001525878913,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 115.09800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 115.09800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 111.59800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "levels": {
+  "G0": 3,
+  "G1": 0,
+  "G2": 0,
+  "G3": 0,
+  "G4": 0,
+  "OVERLAP": 0,
+  "INDETERMINATE": 0
+ },
+ "static_boxes": {
+  "rail+x+y": {
+   "kind": "rail",
+   "lo": [
+    104.65,
+    41.5,
+    -181.0
+   ],
+   "hi": [
+    113.15,
+    50.0,
+    181.0
+   ]
+  },
+  "rail+x-y": {
+   "kind": "rail",
+   "lo": [
+    104.65,
+    -50.0,
+    -181.0
+   ],
+   "hi": [
+    113.15,
+    -41.5,
+    181.0
+   ]
+  },
+  "rail-x+y": {
+   "kind": "rail",
+   "lo": [
+    -113.15,
+    41.5,
+    -181.0
+   ],
+   "hi": [
+    -104.65,
+    50.0,
+    181.0
+   ]
+  },
+  "rail-x-y": {
+   "kind": "rail",
+   "lo": [
+    -113.15,
+    -50.0,
+    -181.0
+   ],
+   "hi": [
+    -104.65,
+    -41.5,
+    181.0
+   ]
+  },
+  "harness0": {
+   "kind": "harness",
+   "lo": [
+    101.15,
+    -41.5,
+    -181.0
+   ],
+   "hi": [
+    111.15,
+    41.5,
+    181.0
+   ]
+  },
+  "bracket:skyfox-labs-pinav-ng-fm": {
+   "kind": "bracket",
+   "lo": [
+    -103.44799923706054,
+    44.998,
+    -179.79800038146973
+   ],
+   "hi": [
+    -32.34800076293945,
+    48.0,
+    -134.09799961853028
+   ]
+  },
+  "bracket:satlab-srx-8": {
+   "kind": "bracket",
+   "lo": [
+    -30.146,
+    44.998,
+    -179.7979984741211
+   ],
+   "hi": [
+    62.854,
+    48.0,
+    -92.59800152587891
+   ]
+  },
+  "bracket:gomspace-nanopower-bpx-100wh": {
+   "kind": "bracket",
+   "lo": [
+    -103.44800000000001,
+    44.998000000000005,
+    -90.396
+   ],
+   "hi": [
+    -10.448000000000008,
+    48.0,
+    -4.396000000000001
+   ]
+  }
+ },
+ "envelope_bounds": {
+  "lo": [
+   -109.95,
+   -46.8,
+   -179.8
+  ],
+  "hi": [
+   109.95,
+   46.8,
+   179.8
+  ]
+ },
+ "inner_mm": {
+  "lo": [
+   -111.15,
+   -48.0,
+   -181.0
+  ],
+  "hi": [
+   111.15,
+   48.0,
+   181.0
+  ]
+ },
+ "feasible": true,
+ "container": null,
+ "meta": {
+  "mode": "default",
+  "overflow_mm": 0.0,
+  "unmounted": [],
+  "mounts": {
+   "skyfox-labs-pinav-ng-fm": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   },
+   "satlab-srx-8": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   },
+   "gomspace-nanopower-bpx-100wh": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   }
+  },
+  "brackets": [
+   {
+    "name": "bracket:skyfox-labs-pinav-ng-fm",
+    "pid": "skyfox-labs-pinav-ng-fm",
+    "mass_kg": 0.009418877200000004,
+    "reserve": [
+     -103.44799923706054,
+     44.998,
+     -179.79800038146973,
+     -32.34800076293945,
+     48.0,
+     -134.09799961853028
+    ]
+   },
+   {
+    "name": "bracket:satlab-srx-8",
+    "pid": "satlab-srx-8",
+    "mass_kg": 0.009418877200000004,
+    "reserve": [
+     -30.146,
+     44.998,
+     -179.7979984741211,
+     62.854,
+     48.0,
+     -92.59800152587891
+    ]
+   },
+   {
+    "name": "bracket:gomspace-nanopower-bpx-100wh",
+    "pid": "gomspace-nanopower-bpx-100wh",
+    "mass_kg": 0.009418877199999993,
+    "reserve": [
+     -103.44800000000001,
+     44.998000000000005,
+     -90.396,
+     -10.448000000000008,
+     48.0,
+     -4.396000000000001
+    ]
+   }
+  ],
+  "com_shift_mm": 0.0,
+  "dropped": []
+ },
+ "poses": [
+  [
+   "skyfox-labs-pinav-ng-fm",
+   2,
+   [
+    -67.898,
+    39.498,
+    -156.948
+   ]
+  ],
+  [
+   "satlab-srx-8",
+   2,
+   [
+    16.354,
+    33.998,
+    -136.198
+   ]
+  ],
+  [
+   "gomspace-nanopower-bpx-100wh",
+   2,
+   [
+    -56.948,
+    24.498,
+    -47.396
+   ]
+  ]
+ ],
+ "unplaced": [
+  "bct-xact-15",
+  "aac-clyde-space-pulsar-utrx",
+  "aac-clyde-space-kryten-m3",
+  "simera-sense-multiscape50",
+  "kp-labs-leopard-dpu",
+  "aac-clyde-space-starbuck-nano"
+ ],
+ "world": {
+  "skyfox-labs-pinav-ng-fm": [
+   [
+    -103.44799923706054,
+    33.998,
+    -179.79800038146973
+   ],
+   [
+    -32.34800076293945,
+    44.998,
+    -134.09799961853028
+   ]
+  ],
+  "satlab-srx-8": [
+   [
+    -30.146,
+    22.997999999999998,
+    -179.7979984741211
+   ],
+   [
+    62.854,
+    44.998,
+    -92.59800152587891
+   ]
+  ],
+  "gomspace-nanopower-bpx-100wh": [
+   [
+    -103.44800000000001,
+    3.998000000000001,
+    -90.396
+   ],
+   [
+    -10.448,
+    44.998000000000005,
+    -4.396000000000001
+   ]
+  ]
+ },
+ "mass": {
+  "skyfox-labs-pinav-ng-fm": {
+   "mass_kg": 0.024,
+   "com_mm": [
+    -67.898,
+    39.498,
+    -156.948
+   ]
+  },
+  "satlab-srx-8": {
+   "mass_kg": 0.3,
+   "com_mm": [
+    16.354,
+    33.998,
+    -136.198
+   ]
+  },
+  "gomspace-nanopower-bpx-100wh": {
+   "mass_kg": 0.5,
+   "com_mm": [
+    -56.948,
+    24.498,
+    -47.396
+   ]
+  }
+ },
+ "volume_mm3": {
+  "simera-sense-multiscape50": 1041782.6508018913,
+  "kp-labs-leopard-dpu": 408110.13707164145,
+  "aac-clyde-space-kryten-m3": 47641.671871314225,
+  "bct-xact-15": 500000.0,
+  "aac-clyde-space-starbuck-nano": 140071.70392071368,
+  "gomspace-nanopower-bpx-100wh": 327918.0,
+  "satlab-srx-8": 178411.19375610352,
+  "aac-clyde-space-pulsar-utrx": 141264.00329589844,
+  "skyfox-labs-pinav-ng-fm": 35741.9698296356
+ },
+ "overlap_dirs": {},
+ "certificate": null,
+ "validate_s": 0.005334874998879968
+}

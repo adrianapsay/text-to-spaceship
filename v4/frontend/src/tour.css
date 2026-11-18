@@ -1,0 +1,132 @@
+/* The tour (TourScreen.tsx): one full-bleed model on paper in a soft pool of light, a title top left, a one-line
+   legend top right, and one caption card at the bottom left with the step counter and a segmented progress bar.
+   The tour's accent (story.ts ACCENT) marks only what the step is about. */
+.tour {
+  --tour-accent: #d4622a;
+  position: fixed; inset: 0; overflow: hidden; color: var(--p-ink);
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 42%, #fffaf2 0%, rgba(255, 250, 242, 0) 70%),
+    linear-gradient(180deg, #f9f3e8 0%, var(--p-paper) 55%, #efe5d4 100%);
+}
+.tour-msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 400 15px/1.4 var(--sans); color: var(--p-ink-2); }
+.tour-stage { position: absolute; inset: 0; }
+
+.tour-top {
+  position: absolute; z-index: 3; top: 30px; left: 40px; right: 40px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; pointer-events: none;
+}
+.tour-title { margin: 0; font: 650 22px/1.2 var(--p-display); letter-spacing: -0.01em; }
+.tour-sub { margin: 4px 0 0; font: 500 11px/1.3 var(--p-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-ink-3); }
+.tour-legend {
+  display: flex; align-items: center; gap: 10px; margin: 4px 0 0; font: 400 13.5px/1.3 var(--sans); color: var(--p-ink-2);
+  animation: tour-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.tour-mark { flex: none; display: inline-block; }
+.tour-mark-swatch { width: 14px; height: 14px; border-radius: 2px; background: var(--tour-accent); }
+.tour-mark-arrow { width: 26px; height: 10px; background: linear-gradient(var(--tour-accent), var(--tour-accent)) left center / 18px 3px no-repeat; position: relative; }
+.tour-mark-arrow::after { content: ''; position: absolute; right: 0; top: 0; border-left: 9px solid var(--tour-accent); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.tour-mark-dashed { width: 18px; height: 12px; outline: 1.5px dashed var(--tour-accent); outline-offset: -1.5px; background: color-mix(in srgb, var(--tour-accent) 14%, transparent); }
+.tour-mark-ring { width: 14px; height: 14px; box-shadow: inset 0 0 0 1.5px var(--p-keep); }
+
+.tour-h { margin: 12px 0 0; font: 650 30px/1.15 var(--p-display); letter-spacing: -0.015em; text-wrap: balance; }
+.tour-line { margin: 8px 0 0; max-width: 68ch; font: 400 17px/1.45 var(--sans); color: var(--p-ink-2); text-wrap: pretty; }
+.tour-checked { margin: 10px 0 0; font: 400 13px/1.4 var(--sans); color: var(--p-ink-2); }
+.tour-k { margin-right: 6px; font: 500 11px/1.3 var(--p-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-ink-3); }
+@keyframes tour-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes tour-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .tour-legend { animation: none; }
+}
+@media (max-width: 700px) {
+  .tour-top { left: 16px; right: 16px; top: 16px; flex-direction: column; gap: 8px; }
+  .tour-h { font-size: 22px; }
+  .tour-line { font-size: 15px; }
+}
+
+/* tags beside what they point at, on a short leader with a dot on the point (TourTags) */
+.tour-tags { position: absolute; inset: 0; z-index: 2; pointer-events: none; animation: tour-fade 0.6s 0.25s ease-out both; }
+.tour-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tour-leaders line { stroke: var(--p-ink); stroke-width: 1.25; }
+.tour-leaders circle { fill: #fffcf6; stroke: var(--tour-accent); stroke-width: 2; }
+.tour-tag {
+  position: absolute; left: 0; top: 0; max-width: 300px; padding: 10px 14px 11px; border-radius: 5px;
+  background: rgba(255, 252, 246, 0.96); box-shadow: 0 8px 22px -12px rgba(60, 45, 20, 0.35), inset 0 0 0 1px rgba(24, 33, 61, 0.08);
+  transition: opacity 0.3s ease-out;
+}
+.tour-tag-t { margin: 0; font: 600 15px/1.25 var(--sans); color: var(--p-ink); }
+.tour-tag-v { display: flex; align-items: center; gap: 8px; margin: 7px 0 0; font: 500 11.5px/1 var(--p-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-ink-3); }
+.tour-tag-v b { padding: 4px 7px; font: 600 15px/1 var(--p-mono); letter-spacing: 0; text-transform: none; color: var(--p-ink); box-shadow: inset 0 0 0 1.25px var(--p-ink); border-radius: 2px; font-variant-numeric: tabular-nums; }
+.tour-tag-s { margin: 6px 0 0; font: 400 13px/1.35 var(--sans); color: var(--p-ink-2); }
+.tour-tag[data-status='ok'] .tour-tag-t::before, .tour-tag[data-status='unchecked'] .tour-tag-t::before, .tour-tag[data-status='fail'] .tour-tag-t::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 7px 1px 0; border-radius: 50%; vertical-align: middle;
+}
+.tour-tag[data-status='ok'] .tour-tag-t::before { background: var(--p-ok); }
+.tour-tag[data-status='fail'] .tour-tag-t::before { background: var(--p-err); }
+.tour-tag[data-status='unchecked'] .tour-tag-t::before { box-shadow: inset 0 0 0 1.5px var(--p-ink-3); }
+@keyframes tour-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tour-tags { animation: none; } }
+
+/* the caption: no card; a large step number beside the title, the text on the paper over a soft fade, and the stage
+   ruler under it, one tick per step grouped under the pipeline's stage names, filling in the accent as the tour plays */
+.tour-cap {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 70px 48px 30px;
+  background: linear-gradient(180deg, rgba(247, 239, 224, 0) 0%, rgba(247, 239, 224, 0.92) 42%, rgba(244, 235, 219, 0.98) 100%);
+  animation: tour-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.tc-head { display: flex; align-items: flex-start; gap: 28px; max-width: 1180px; }
+.tc-n { flex: none; display: flex; align-items: baseline; gap: 8px; margin: 2px 0 0; }
+.tc-n b { font: 650 64px/0.9 var(--p-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--p-ink); }
+.tc-n span { font: 500 13px/1 var(--p-mono); letter-spacing: 0.06em; color: var(--p-ink-3); }
+.tc-text { min-width: 0; padding-left: 28px; box-shadow: inset 1px 0 0 var(--p-rule); }
+.tc-text .tour-h { margin-top: 0; }
+.tc-ruler { display: flex; gap: 14px; margin-top: 22px; }
+.tc-seg { min-width: 0; flex-basis: 0; }
+.tc-ticks { position: relative; display: flex; height: 12px; box-shadow: inset 0 -1px 0 var(--p-ink-3); }
+.tc-ticks span { position: relative; flex: 1; box-shadow: inset 1px 0 0 var(--p-ink-3); }
+.tc-ticks span:last-child { box-shadow: inset 1px 0 0 var(--p-ink-3), inset -1px 0 0 var(--p-ink-3); }
+.tc-ticks span[data-on='done']::after, .tc-ticks span b { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--tour-accent); }
+.tc-ticks span b { transform-origin: left; animation: tour-fill linear both; }
+.tc-label { margin: 8px 0 0; font: 500 10.5px/1.2 var(--p-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc-seg[data-on='now'] .tc-label { color: var(--p-ink); }
+.tc-seg[data-on='done'] .tc-label { color: var(--p-ink-2); }
+@media (prefers-reduced-motion: reduce) { .tour-cap { animation: none; } .tc-ticks span b { animation: none; transform: scaleX(1); } }
+@media (max-width: 700px) {
+  .tour-cap { padding: 50px 16px 16px; }
+  .tc-head { gap: 14px; }
+  .tc-n b { font-size: 40px; }
+  .tc-text { padding-left: 14px; }
+}
+
+/* the agents demo: the conversation as Claude Code showed it, in a terminal beside the model; lines come in one
+   after another, and the panel is as tall as what it holds */
+.tour[data-agents] .tour-cap { left: 600px; padding-left: 40px; }
+.tour-term {
+  position: absolute; z-index: 3; left: 40px; top: 112px; width: 520px; max-height: calc(100% - 148px); overflow: hidden;
+  border-radius: 8px; background: #121110; color: #e9e4dd;
+  box-shadow: 0 18px 40px -18px rgba(30, 22, 10, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  animation: tour-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent); mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+}
+.tt-bar { display: flex; align-items: center; gap: 7px; margin: 0; padding: 11px 14px; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.07); font: 500 11.5px/1 var(--p-mono); letter-spacing: 0.04em; color: #8f8a84; }
+.tt-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3633; }
+.tt-bar span { margin-left: 8px; }
+.tt-body { padding: 14px 18px 44px; font: 500 13px/1.55 var(--p-mono); }   /* the bottom fade covers this padding unless the lines overflow */
+.tt-body p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tt-agent, .tt-call, .tt-msg, .tt-prompt, .tt-more { animation: tour-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tt-agent { color: #f4efe8; }
+.tt-dot { color: #7fb08a; }
+.tt-call { margin-top: 10px; }
+.tt-call b, .tt-agent b { font-weight: 600; color: #f4efe8; }
+.tt-reason { padding-left: 18px; color: #e3cf9f; }
+.tt-res { padding-left: 18px; color: #8f8a84; }
+.tt-more { margin-top: 10px !important; padding-left: 18px; color: #8f8a84; }
+.tt-msg { margin-top: 14px; padding-left: 14px; box-shadow: inset 2px 0 0 #3a3633; color: #d9d3cb; font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+.tt-msg p + p { margin-top: 6px; }
+.tt-prompt { color: #f4efe8; font-size: 14px; }
+.tt-prompt span { color: #8f8a84; }
+.tt-later { margin-top: 14px !important; }
+.tt-call:nth-of-type(1) { animation-delay: 0.3s; } .tt-call:nth-of-type(2) { animation-delay: 0.75s; }
+.tt-call:nth-of-type(3) { animation-delay: 1.2s; } .tt-call:nth-of-type(4) { animation-delay: 1.65s; }
+.tt-call:nth-of-type(5) { animation-delay: 2.1s; } .tt-more { animation-delay: 2.5s; } .tt-msg { animation-delay: 2.8s; }
+.tt-later { animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) { .tour-term, .tt-agent, .tt-call, .tt-msg, .tt-prompt, .tt-more { animation: none; } }

@@ -1,0 +1,29 @@
+Run run-20261115-180434-4822 started (V1 and V4 packers, 3 seeds each). Conceptual design only, not flight-qualified.
+Watch it at http://127.0.0.1:8769/?run=run-20261115-180434-4822 (while the V4 app runs on this data folder).
+  No imported CAD for GomSpace NanoCom AX100, GomSpace NanoPower BPX 100 Wh, KP Labs Leopard DPU (Data Processing Unit), SkyFox Labs piNAV-NG/FM (Flight Model), XCAM (XCAM Scientific) C3D CubeSat Camera, Xiphos (Epiq Solutions) Q7 processor card (flight model Q7S), so each is a box of its catalog dimensions (IDEALIZED, simplified shape).
+  The parts go in the brief's custom container, UAV avionics bay, a plain box 300 x 200 x 120 mm inside. It is not a CubeSat frame, so V4 packs and checks without V3's Stage 2 frame model, and the CubeSat checks are listed under Not checked yet.
+  v1-s3 packed by V1 seed 3: 6 parts placed.
+  v1-s3 is certified: all 8 checks pass.
+  v1-s1 packed by V1 seed 1: 6 parts placed.
+  v1-s1 is certified: all 8 checks pass.
+  v1-s2 packed by V1 seed 2: 6 parts placed.
+  v1-s2 is certified: all 8 checks pass.
+  v4-s3 packed by V4 seed 3: 6 parts placed.
+  v4-s3 is certified: all 8 checks pass.
+  v4-s2 packed by V4 seed 2: 6 parts placed.
+  v4-s2 is certified: all 8 checks pass.
+  v4-s1 packed by V4 seed 1: 6 parts placed.
+  v4-s1 is certified: all 8 checks pass.
+  Run finished in 1.8 s with 6 of 6 variants certified; v1-s1 ranks first, tied on fill with 5 others (a tie goes by variant id).
+
+Certified for this container only (UAV avionics bay, 300 x 200 x 120 mm inside), not as a CubeSat. v1-s1 passes all 8 checks that apply (6 of 6 variants certified).
+  v1-s1    Certified      8 of 8 checks pass, fill 15.2%, 1.383 kg, CoM 38.71 mm off centre, smallest gap at least 3.002 mm
+  v1-s2    Certified      8 of 8 checks pass, fill 15.2%, 1.383 kg, CoM 38.71 mm off centre, smallest gap at least 3.002 mm
+  v1-s3    Certified      8 of 8 checks pass, fill 15.2%, 1.383 kg, CoM 38.71 mm off centre, smallest gap at least 3.002 mm
+  v4-s1    Certified      8 of 8 checks pass, fill 15.2%, 1.383 kg, CoM 36.42 mm off centre, smallest gap at least 3.002 mm
+  v4-s2    Certified      8 of 8 checks pass, fill 15.2%, 1.383 kg, CoM 37.78 mm off centre, smallest gap at least 3.002 mm
+  v4-s3    Certified      8 of 8 checks pass, fill 15.2%, 1.383 kg, CoM 37.14 mm off centre, smallest gap at least 3.002 mm
+  IDEALIZED boxes of catalog size (simplified shape) stand in for gomspace-nanocom-ax100, gomspace-nanopower-bpx-100wh, kp-labs-leopard-dpu, skyfox-labs-pinav-ng-fm, xcam-c3d, xiphos-q7, so their clearances are proved for the box, not the real shape.
+
+Conceptual design only, not flight-qualified. Not checked yet. Loads and vibration. Thermal. Power. Harness routing. Fields of view. Insertion order. This is a custom container, UAV avionics bay, a plain box 300 x 200 x 120 mm inside, not a CubeSat frame. The CubeSat checks do not apply and were not run. They are V3's Stage 2 frame model (corner rails, 2 mm walls, end plates, harness channel, PC/104 stack), bracket mounting and the CDS centre-of-mass box. The container's walls (2 mm) only set the outer size that is drawn; their strength and mass are not modelled, and the mass limit does not count them. How each part is fixed to the container (brackets, rails, fasteners) is not checked. Each part's centre of mass is taken at the centre of its geometry (uniform density), because the makers do not publish centres of mass. Simplified shapes stand in for GomSpace NanoCom AX100, GomSpace NanoPower BPX 100 Wh, KP Labs Leopard DPU (Data Processing Unit), SkyFox Labs piNAV-NG/FM (Flight Model), XCAM (XCAM Scientific) C3D CubeSat Camera, Xiphos (Epiq Solutions) Q7 processor card (flight model Q7S), which have no imported CAD.
+Run folder v4/data/demo/runs/run-20261115-180434-4822 (66 events) in 2.65 s.

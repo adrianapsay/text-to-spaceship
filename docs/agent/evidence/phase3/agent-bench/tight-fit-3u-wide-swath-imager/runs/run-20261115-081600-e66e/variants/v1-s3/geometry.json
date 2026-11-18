@@ -1,0 +1,1734 @@
+{
+ "valid": false,
+ "violations": [
+  "gomspace-nanopower-bpx-100wh.3 outside the enclosure by 32.7100 mm",
+  "gomspace-nanomind-a3200 outside the enclosure by 74.9120 mm",
+  "rocket-lab-rw-0-01.2 outside the enclosure by 127.1140 mm"
+ ],
+ "containment": [
+  {
+   "part": "satlab-srx-8",
+   "ok": true,
+   "margin_lo_mm": [
+    6.501999999999995,
+    0.001999999999995339,
+    0.002001525878938537
+   ],
+   "margin_hi_mm": [
+    65.098,
+    0.597999999999999,
+    246.8980015258789
+   ]
+  },
+  {
+   "part": "rocket-lab-rw-0-01.1",
+   "ok": true,
+   "margin_lo_mm": [
+    32.504,
+    61.798,
+    0.0020000000000095497
+   ],
+   "margin_hi_mm": [
+    11.095999999999997,
+    1.8019999999999925,
+    284.098
+   ]
+  },
+  {
+   "part": "gomspace-nanopower-bpx-100wh.2",
+   "ok": true,
+   "margin_lo_mm": [
+    32.504,
+    0.001999999999995339,
+    52.20400000000001
+   ],
+   "margin_hi_mm": [
+    20.095999999999997,
+    0.597999999999999,
+    195.89600000000002
+   ]
+  },
+  {
+   "part": "gomspace-nanopower-bpx-100wh.1",
+   "ok": true,
+   "margin_lo_mm": [
+    6.501999999999995,
+    0.001999999999995339,
+    140.406
+   ],
+   "margin_hi_mm": [
+    46.098,
+    0.597999999999999,
+    107.69400000000002
+   ]
+  },
+  {
+   "part": "rocket-lab-rw-0-01.3",
+   "ok": true,
+   "margin_lo_mm": [
+    6.501999999999995,
+    61.798,
+    228.608
+   ],
+   "margin_hi_mm": [
+    37.098,
+    1.8019999999999925,
+    55.492000000000004
+   ]
+  },
+  {
+   "part": "gomspace-nanopower-bpx-100wh.3",
+   "ok": false,
+   "margin_lo_mm": [
+    6.501999999999995,
+    0.001999999999995339,
+    280.81
+   ],
+   "margin_hi_mm": [
+    46.098,
+    0.597999999999999,
+    -32.70999999999998
+   ]
+  },
+  {
+   "part": "gomspace-nanomind-a3200",
+   "ok": false,
+   "margin_lo_mm": [
+    6.501999999999995,
+    84.6980000476837,
+    369.012
+   ],
+   "margin_hi_mm": [
+    22.098,
+    1.8020000476837126,
+    -74.91199999999998
+   ]
+  },
+  {
+   "part": "rocket-lab-rw-0-01.2",
+   "ok": false,
+   "margin_lo_mm": [
+    6.501999999999995,
+    61.798,
+    411.214
+   ],
+   "margin_hi_mm": [
+    37.098,
+    1.8019999999999925,
+    -127.11399999999998
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "a": "satlab-srx-8",
+   "b": "rocket-lab-rw-0-01.1",
+   "level": "G0",
+   "gap_lb_mm": 4.001999999999999,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "gomspace-nanopower-bpx-100wh.2",
+   "level": "G0",
+   "gap_lb_mm": 4.001999999999999,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "gomspace-nanopower-bpx-100wh.1",
+   "level": "G0",
+   "gap_lb_mm": 53.2040015258789,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 141.4060015258789,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "gomspace-nanopower-bpx-100wh.3",
+   "level": "G0",
+   "gap_lb_mm": 193.60800152587888,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 281.8100015258789,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 324.0120015258789,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "gomspace-nanopower-bpx-100wh.2",
+   "level": "G0",
+   "gap_lb_mm": 2.201999999999998,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "gomspace-nanopower-bpx-100wh.1",
+   "level": "G0",
+   "gap_lb_mm": 90.404,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 178.606,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "gomspace-nanopower-bpx-100wh.3",
+   "level": "G0",
+   "gap_lb_mm": 230.808,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 319.01,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 361.212,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "gomspace-nanopower-bpx-100wh.1",
+   "level": "G0",
+   "gap_lb_mm": 2.2020000000000053,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 90.40400000000001,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "gomspace-nanopower-bpx-100wh.3",
+   "level": "G0",
+   "gap_lb_mm": 142.606,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 230.808,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 273.01,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 2.2020000000000053,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "gomspace-nanopower-bpx-100wh.3",
+   "level": "G0",
+   "gap_lb_mm": 54.40399999999999,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 142.606,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 184.808,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "gomspace-nanopower-bpx-100wh.3",
+   "level": "G0",
+   "gap_lb_mm": 2.201999999999984,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 90.40399999999998,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 132.606,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.201999999999998,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 44.403999999999996,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 2.201999999999998,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "statics": [
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 59.798,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 59.798,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 56.298,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:rocket-lab-rw-0-01.1",
+   "level": "G0",
+   "gap_lb_mm": 4.001999999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 141.4060015258789,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 281.8100015258789,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 324.0120015258789,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 5.795999999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 56.498000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 27.204,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 56.498000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 2.2959999999999994,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "bracket:rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 178.606,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 319.01,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.1",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 361.212,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 14.796,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 14.796,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 27.204,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 27.204,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 11.296,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "bracket:rocket-lab-rw-0-01.1",
+   "level": "G0",
+   "gap_lb_mm": 2.201999999999998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "bracket:rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 90.40400000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 230.808,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.2",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 273.01,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 40.798,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 40.798,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 37.298,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "bracket:rocket-lab-rw-0-01.1",
+   "level": "G0",
+   "gap_lb_mm": 90.404,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "bracket:rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 2.2020000000000053,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 142.606,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.1",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 184.808,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 31.798000000000002,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 56.498000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 56.498000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 28.298000000000002,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "bracket:rocket-lab-rw-0-01.1",
+   "level": "G0",
+   "gap_lb_mm": 178.606,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 90.40399999999998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.3",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 132.606,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 40.798,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 40.798,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 37.298,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "bracket:rocket-lab-rw-0-01.1",
+   "level": "G0",
+   "gap_lb_mm": 230.808,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "bracket:rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 2.201999999999984,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.201999999999998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh.3",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 44.403999999999996,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 33.71199999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.39800004768372,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 33.71199999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.39800004768372,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 33.71199999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:rocket-lab-rw-0-01.1",
+   "level": "G0",
+   "gap_lb_mm": 319.01,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 90.40399999999998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "G0",
+   "gap_lb_mm": 2.201999999999998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.2",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 75.91399999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.2",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 75.91399999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.2",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 75.91399999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.2",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 75.91399999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.2",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 75.91399999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.2",
+   "b": "bracket:rocket-lab-rw-0-01.1",
+   "level": "G0",
+   "gap_lb_mm": 361.212,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.2",
+   "b": "bracket:rocket-lab-rw-0-01.3",
+   "level": "G0",
+   "gap_lb_mm": 132.606,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "rocket-lab-rw-0-01.2",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.201999999999998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "static_pairs": [
+  {
+   "a": "bracket:rocket-lab-rw-0-01.1",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 5.795999999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.1",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.1",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 27.204,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.1",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.1",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 3.4980000000000047,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.1",
+   "b": "bracket:rocket-lab-rw-0-01.3",
+   "level": "AABB",
+   "gap_lb_mm": 178.606,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.1",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "AABB",
+   "gap_lb_mm": 319.01,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.1",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "AABB",
+   "gap_lb_mm": 361.212,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.3",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 31.798000000000002,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.3",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.3",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.3",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.3",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 28.298000000000002,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.3",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "AABB",
+   "gap_lb_mm": 90.40399999999998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.3",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "AABB",
+   "gap_lb_mm": 132.606,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 33.71199999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49799995231629,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 33.71199999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49799995231629,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 33.71199999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "bracket:rocket-lab-rw-0-01.2",
+   "level": "AABB",
+   "gap_lb_mm": 2.201999999999998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.2",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 75.91399999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.2",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.2",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 75.91399999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.2",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:rocket-lab-rw-0-01.2",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 75.91399999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "levels": {
+  "G0": 28,
+  "G1": 0,
+  "G2": 0,
+  "G3": 0,
+  "G4": 0,
+  "OVERLAP": 0,
+  "INDETERMINATE": 0
+ },
+ "static_boxes": {
+  "rail+x+y": {
+   "kind": "rail",
+   "lo": [
+    41.5,
+    41.5,
+    -168.25
+   ],
+   "hi": [
+    50.0,
+    50.0,
+    168.25
+   ]
+  },
+  "rail+x-y": {
+   "kind": "rail",
+   "lo": [
+    41.5,
+    -50.0,
+    -168.25
+   ],
+   "hi": [
+    50.0,
+    -41.5,
+    168.25
+   ]
+  },
+  "rail-x+y": {
+   "kind": "rail",
+   "lo": [
+    -50.0,
+    41.5,
+    -168.25
+   ],
+   "hi": [
+    -41.5,
+    50.0,
+    168.25
+   ]
+  },
+  "rail-x-y": {
+   "kind": "rail",
+   "lo": [
+    -50.0,
+    -50.0,
+    -168.25
+   ],
+   "hi": [
+    -41.5,
+    -41.5,
+    168.25
+   ]
+  },
+  "harness0": {
+   "kind": "harness",
+   "lo": [
+    38.0,
+    -41.5,
+    -168.25
+   ],
+   "hi": [
+    48.0,
+    41.5,
+    168.25
+   ]
+  },
+  "bracket:rocket-lab-rw-0-01.1": {
+   "kind": "bracket",
+   "lo": [
+    -14.296,
+    44.998000000000005,
+    -167.048
+   ],
+   "hi": [
+    35.704,
+    48.0,
+    -117.048
+   ]
+  },
+  "bracket:rocket-lab-rw-0-01.3": {
+   "kind": "bracket",
+   "lo": [
+    -40.298,
+    44.998000000000005,
+    61.55800000000001
+   ],
+   "hi": [
+    9.701999999999998,
+    48.0,
+    111.558
+   ]
+  },
+  "bracket:gomspace-nanomind-a3200": {
+   "kind": "bracket",
+   "lo": [
+    -40.298,
+    44.997999952316285,
+    201.962
+   ],
+   "hi": [
+    24.701999999999998,
+    48.0,
+    241.962
+   ]
+  },
+  "bracket:rocket-lab-rw-0-01.2": {
+   "kind": "bracket",
+   "lo": [
+    -40.298,
+    44.998000000000005,
+    244.164
+   ],
+   "hi": [
+    9.701999999999998,
+    48.0,
+    294.164
+   ]
+  }
+ },
+ "envelope_bounds": {
+  "lo": [
+   -46.8,
+   -46.8,
+   -167.05
+  ],
+  "hi": [
+   46.8,
+   46.8,
+   167.05
+  ]
+ },
+ "inner_mm": {
+  "lo": [
+   -48.0,
+   -48.0,
+   -168.25
+  ],
+  "hi": [
+   48.0,
+   48.0,
+   168.25
+  ]
+ },
+ "feasible": false,
+ "meta": {
+  "mode": "default",
+  "overflow_mm": 127.11399999999998,
+  "unmounted": [
+   "satlab-srx-8",
+   "gomspace-nanopower-bpx-100wh.2",
+   "gomspace-nanopower-bpx-100wh.1",
+   "gomspace-nanopower-bpx-100wh.3"
+  ],
+  "mounts": {
+   "satlab-srx-8": {
+    "ok": false,
+    "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach"
+   },
+   "rocket-lab-rw-0-01.1": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   },
+   "gomspace-nanopower-bpx-100wh.2": {
+    "ok": false,
+    "how": "every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)"
+   },
+   "gomspace-nanopower-bpx-100wh.1": {
+    "ok": false,
+    "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach"
+   },
+   "rocket-lab-rw-0-01.3": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   },
+   "gomspace-nanopower-bpx-100wh.3": {
+    "ok": false,
+    "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach"
+   },
+   "gomspace-nanomind-a3200": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   },
+   "rocket-lab-rw-0-01.2": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   }
+  },
+  "brackets": [
+   {
+    "name": "bracket:rocket-lab-rw-0-01.1",
+    "pid": "rocket-lab-rw-0-01.1",
+    "mass_kg": 0.009418877199999993,
+    "reserve": [
+     -14.296,
+     44.998000000000005,
+     -167.048,
+     35.704,
+     48.0,
+     -117.048
+    ]
+   },
+   {
+    "name": "bracket:rocket-lab-rw-0-01.3",
+    "pid": "rocket-lab-rw-0-01.3",
+    "mass_kg": 0.009418877199999993,
+    "reserve": [
+     -40.298,
+     44.998000000000005,
+     61.55800000000001,
+     9.701999999999998,
+     48.0,
+     111.558
+    ]
+   },
+   {
+    "name": "bracket:gomspace-nanomind-a3200",
+    "pid": "gomspace-nanomind-a3200",
+    "mass_kg": 0.009418877273366164,
+    "reserve": [
+     -40.298,
+     44.997999952316285,
+     201.962,
+     24.701999999999998,
+     48.0,
+     241.962
+    ]
+   },
+   {
+    "name": "bracket:rocket-lab-rw-0-01.2",
+    "pid": "rocket-lab-rw-0-01.2",
+    "mass_kg": 0.009418877199999993,
+    "reserve": [
+     -40.298,
+     44.998000000000005,
+     244.164,
+     9.701999999999998,
+     48.0,
+     294.164
+    ]
+   }
+  ],
+  "com_shift_mm": 0.0,
+  "dropped": []
+ },
+ "poses": [
+  [
+   "satlab-srx-8",
+   12,
+   [
+    -29.298,
+    -0.298,
+    -123.448
+   ]
+  ],
+  [
+   "rocket-lab-rw-0-01.1",
+   2,
+   [
+    10.704,
+    29.998,
+    -142.048
+   ]
+  ],
+  [
+   "gomspace-nanopower-bpx-100wh.2",
+   12,
+   [
+    6.204,
+    -0.298,
+    -71.846
+   ]
+  ],
+  [
+   "gomspace-nanopower-bpx-100wh.1",
+   12,
+   [
+    -19.798,
+    -0.298,
+    16.356
+   ]
+  ],
+  [
+   "rocket-lab-rw-0-01.3",
+   2,
+   [
+    -15.298,
+    29.998,
+    86.558
+   ]
+  ],
+  [
+   "gomspace-nanopower-bpx-100wh.3",
+   12,
+   [
+    -19.798,
+    -0.298,
+    156.76
+   ]
+  ],
+  [
+   "gomspace-nanomind-a3200",
+   2,
+   [
+    -7.798,
+    41.448,
+    221.962
+   ]
+  ],
+  [
+   "rocket-lab-rw-0-01.2",
+   2,
+   [
+    -15.298,
+    29.998,
+    269.164
+   ]
+  ]
+ ],
+ "unplaced": [
+  "xcam-c3d"
+ ],
+ "world": {
+  "satlab-srx-8": [
+   [
+    -40.298,
+    -46.798,
+    -167.04799847412107
+   ],
+   [
+    -18.298,
+    46.202,
+    -79.8480015258789
+   ]
+  ],
+  "rocket-lab-rw-0-01.1": [
+   [
+    -14.296,
+    14.998000000000001,
+    -167.048
+   ],
+   [
+    35.704,
+    44.998000000000005,
+    -117.048
+   ]
+  ],
+  "gomspace-nanopower-bpx-100wh.2": [
+   [
+    -14.296,
+    -46.798,
+    -114.846
+   ],
+   [
+    26.704,
+    46.202,
+    -28.846000000000004
+   ]
+  ],
+  "gomspace-nanopower-bpx-100wh.1": [
+   [
+    -40.298,
+    -46.798,
+    -26.644
+   ],
+   [
+    0.7020000000000017,
+    46.202,
+    59.356
+   ]
+  ],
+  "rocket-lab-rw-0-01.3": [
+   [
+    -40.298,
+    14.998000000000001,
+    61.55800000000001
+   ],
+   [
+    9.702,
+    44.998000000000005,
+    111.558
+   ]
+  ],
+  "gomspace-nanopower-bpx-100wh.3": [
+   [
+    -40.298,
+    -46.798,
+    113.75999999999999
+   ],
+   [
+    0.7020000000000017,
+    46.202,
+    199.76
+   ]
+  ],
+  "gomspace-nanomind-a3200": [
+   [
+    -40.298,
+    37.898000047683716,
+    201.962
+   ],
+   [
+    24.701999999999998,
+    44.997999952316285,
+    241.962
+   ]
+  ],
+  "rocket-lab-rw-0-01.2": [
+   [
+    -40.298,
+    14.998000000000001,
+    244.164
+   ],
+   [
+    9.702,
+    44.998000000000005,
+    294.164
+   ]
+  ]
+ },
+ "mass": {
+  "satlab-srx-8": {
+   "mass_kg": 0.3,
+   "com_mm": [
+    -29.298,
+    -0.298,
+    -123.448
+   ]
+  },
+  "rocket-lab-rw-0-01.1": {
+   "mass_kg": 0.12,
+   "com_mm": [
+    10.704,
+    29.998,
+    -142.048
+   ]
+  },
+  "gomspace-nanopower-bpx-100wh.2": {
+   "mass_kg": 0.5,
+   "com_mm": [
+    6.204,
+    -0.298,
+    -71.846
+   ]
+  },
+  "gomspace-nanopower-bpx-100wh.1": {
+   "mass_kg": 0.5,
+   "com_mm": [
+    -19.798,
+    -0.298,
+    16.356
+   ]
+  },
+  "rocket-lab-rw-0-01.3": {
+   "mass_kg": 0.12,
+   "com_mm": [
+    -15.298,
+    29.998,
+    86.558
+   ]
+  },
+  "gomspace-nanopower-bpx-100wh.3": {
+   "mass_kg": 0.5,
+   "com_mm": [
+    -19.798,
+    -0.298,
+    156.76
+   ]
+  },
+  "gomspace-nanomind-a3200": {
+   "mass_kg": 0.024,
+   "com_mm": [
+    -7.798,
+    41.448,
+    221.962
+   ]
+  },
+  "rocket-lab-rw-0-01.2": {
+   "mass_kg": 0.12,
+   "com_mm": [
+    -15.298,
+    29.998,
+    269.164
+   ]
+  }
+ },
+ "volume_mm3": {
+  "xcam-c3d": 233415.0,
+  "satlab-srx-8": 178411.19375610352,
+  "gomspace-nanopower-bpx-100wh.1": 327918.0,
+  "gomspace-nanopower-bpx-100wh.2": 327918.0,
+  "gomspace-nanopower-bpx-100wh.3": 327918.0,
+  "rocket-lab-rw-0-01.1": 75000.0,
+  "rocket-lab-rw-0-01.2": 75000.0,
+  "rocket-lab-rw-0-01.3": 75000.0,
+  "gomspace-nanomind-a3200": 18459.999752044678
+ },
+ "overlap_dirs": {},
+ "certificate": null,
+ "validate_s": 0.016971750184893608
+}

@@ -1,0 +1,629 @@
+{
+ "variant_id": "v1-s3",
+ "run_id": "run-20261116-050414-8cdf",
+ "brief_rev": 1,
+ "packer": "V1",
+ "seed": 3,
+ "form_factor": "6U",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 4,
+ "checks_total": 7,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": false,
+   "sentence": "The certifier found 2 problems with this layout. The packer could not place Simera Sense MultiScape50, KP Labs Leopard DPU (Data Processing Unit), AAC Clyde Space KRYTEN-M3, Blue Canyon Technologies XACT-15, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur).",
+   "measured": "REJECTED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [
+    "aac-clyde-space-kryten-m3",
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-starbuck-nano",
+    "bct-xact-15",
+    "gomspace-nanopower-bpx-100wh",
+    "kp-labs-leopard-dpu",
+    "satlab-srx-8",
+    "simera-sense-multiscape50",
+    "skyfox-labs-pinav-ng-fm"
+   ],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": false
+  },
+  {
+   "check": "engineering_violations",
+   "passed": false,
+   "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 82.9 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+   "measured": 1,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [
+    "gomspace-nanopower-bpx-100wh",
+    "satlab-srx-8",
+    "skyfox-labs-pinav-ng-fm"
+   ],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": false
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": false,
+   "sentence": "3 of 9 packed units are placed. The packer could not place Simera Sense MultiScape50, KP Labs Leopard DPU (Data Processing Unit), AAC Clyde Space KRYTEN-M3, Blue Canyon Technologies XACT-15, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur).",
+   "measured": 3,
+   "limit": 9,
+   "unit": "parts",
+   "parts": [
+    "simera-sense-multiscape50",
+    "kp-labs-leopard-dpu",
+    "aac-clyde-space-kryten-m3",
+    "bct-xact-15",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "level": null,
+   "source": "packer result",
+   "conclusive": false
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 6U envelope the brief asks for.",
+   "measured": "6U",
+   "limit": "6U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 16 required units are in the design, in the asked quantities.",
+   "measured": 16,
+   "limit": 16,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 4.589 kg (3.211 kg packed, 0.713 kg external, 0.665 kg frame) against a 12 kg limit.",
+   "measured": 4.5892,
+   "limit": 12.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+   "conclusive": null
+  },
+  {
+   "check": "min_clearance_mm",
+   "passed": true,
+   "sentence": "The smallest gap between packed parts is at least 2.202 mm, between SkyFox Labs piNAV-NG/FM (Flight Model) and Satlab SRX-8 X-band Transmitter, and the brief asks for 2.2 mm.",
+   "measured": 2.202,
+   "limit": 2.2,
+   "unit": "mm",
+   "parts": [
+    "skyfox-labs-pinav-ng-fm",
+    "satlab-srx-8"
+   ],
+   "level": "G0",
+   "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+   "conclusive": null
+  }
+ ],
+ "failures": [
+  {
+   "check": "layout_validated",
+   "parts": [
+    "simera-sense-multiscape50",
+    "kp-labs-leopard-dpu",
+    "aac-clyde-space-kryten-m3",
+    "bct-xact-15",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": 3,
+   "limit": 9,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "skyfox-labs-pinav-ng-fm",
+    "satlab-srx-8",
+    "gomspace-nanopower-bpx-100wh"
+   ],
+   "measured": 82.92,
+   "limit": 70.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+z",
+    "mm": 12.92,
+    "direction": null
+   }
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "skyfox-labs-pinav-ng-fm",
+    "satlab-srx-8",
+    "gomspace-nanopower-bpx-100wh"
+   ],
+   "measured": 82.92,
+   "limit": 70.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+z",
+    "mm": 12.92,
+    "direction": null
+   }
+  },
+  {
+   "check": "all_parts_placed",
+   "parts": [
+    "simera-sense-multiscape50",
+    "kp-labs-leopard-dpu",
+    "aac-clyde-space-kryten-m3",
+    "bct-xact-15",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": 3,
+   "limit": 9,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  }
+ ],
+ "metrics": {
+  "fill_pct": 7.3,
+  "mass_kg": 4.5891,
+  "mass_packed_kg": 3.211,
+  "mass_external_kg": 0.7131,
+  "mass_frame_kg": 0.665,
+  "mass_limit_kg": 12.0,
+  "com_mm": [
+   -30.579,
+   28.394,
+   -82.918
+  ],
+  "com_offset_mm": 92.83,
+  "min_clearance_mm": 2.202,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "skyfox-labs-pinav-ng-fm",
+   "satlab-srx-8"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "skyfox-labs-pinav-ng-fm",
+   "orient": 2,
+   "position_mm": [
+    -67.898,
+    39.498,
+    -156.948
+   ],
+   "world_min_mm": [
+    -103.448,
+    33.998,
+    -179.798
+   ],
+   "world_max_mm": [
+    -32.348,
+    44.998,
+    -134.098
+   ]
+  },
+  {
+   "part_id": "satlab-srx-8",
+   "orient": 2,
+   "position_mm": [
+    16.354,
+    33.998,
+    -136.198
+   ],
+   "world_min_mm": [
+    -30.146,
+    22.998,
+    -179.798
+   ],
+   "world_max_mm": [
+    62.854,
+    44.998,
+    -92.598
+   ]
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh",
+   "orient": 2,
+   "position_mm": [
+    -56.948,
+    24.498,
+    -47.396
+   ],
+   "world_min_mm": [
+    -103.448,
+    3.998,
+    -90.396
+   ],
+   "world_max_mm": [
+    -10.448,
+    44.998,
+    -4.396
+   ]
+  }
+ ],
+ "unplaced": [
+  "simera-sense-multiscape50",
+  "kp-labs-leopard-dpu",
+  "aac-clyde-space-kryten-m3",
+  "bct-xact-15",
+  "aac-clyde-space-starbuck-nano",
+  "aac-clyde-space-pulsar-utrx"
+ ],
+ "pairs": [
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 43.702,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 136.998,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 136.998,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 75.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 133.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 43.702,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 41.796,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 64.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 74.504,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 74.504,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 38.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 115.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 115.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 45.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 111.598,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 43.702,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  }
+ ],
+ "levels": {
+  "G0": 3
+ },
+ "violations": [
+  "The centre of mass of the packed parts (frame and external hardware excluded) sits 82.9 mm off centre along z, outside the CDS box of plus or minus 70 mm."
+ ],
+ "budget_evals": 2000,
+ "evals_used": 2016,
+ "setup_s": 0.697,
+ "pack_s": 0.235,
+ "certify_s": 0.006,
+ "bom": [
+  {
+   "part_id": "gomspace-nanostructure-6u",
+   "name": "GomSpace NanoStructure 6U (NanoStruct 6U, Mk2)",
+   "qty": 1,
+   "mass_kg": 0.665,
+   "line_mass_kg": 0.665,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanostructure-6u-Mk2-1060779-12-EXT.pdf",
+   "role": "frame",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "simera-sense-multiscape50",
+   "name": "Simera Sense MultiScape50",
+   "qty": 1,
+   "mass_kg": 0.51,
+   "line_mass_kg": 0.51,
+   "vendor": "Simera Sense",
+   "source_url": "https://simera-sense.com/products/multiscape50/",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "kp-labs-leopard-dpu",
+   "name": "KP Labs Leopard DPU (Data Processing Unit)",
+   "qty": 1,
+   "mass_kg": 0.725,
+   "line_mass_kg": 0.725,
+   "vendor": "KP Labs",
+   "source_url": "https://cdn.prod.website-files.com/667174a549d8e1e151191810/6ac5f9e3220fcdb0d97a88b8_Leopard%20DPU%20Datasheet_2026.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-kryten-m3",
+   "name": "AAC Clyde Space KRYTEN-M3",
+   "qty": 1,
+   "mass_kg": 0.07,
+   "line_mass_kg": 0.07,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Kryten.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "bct-xact-15",
+   "name": "Blue Canyon Technologies XACT-15",
+   "qty": 1,
+   "mass_kg": 0.89,
+   "line_mass_kg": 0.89,
+   "vendor": "Blue Canyon Technologies",
+   "source_url": "https://www.bluecanyontech.com/wp-content/uploads/ADCS-2026.pdf",
+   "role": "packed",
+   "mass_source": "catalog S2"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "qty": 1,
+   "mass_kg": 0.092,
+   "line_mass_kg": 0.092,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "qty": 1,
+   "mass_kg": 0.5,
+   "line_mass_kg": 0.5,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "satlab-srx-8",
+   "name": "Satlab SRX-8 X-band Transmitter",
+   "qty": 1,
+   "mass_kg": 0.3,
+   "line_mass_kg": 0.3,
+   "vendor": "Satlab",
+   "source_url": "https://www.satlab.com/resources/SL-PRO-DS-SRX-8-1.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "endurosat-x-band-patch-array-2x2",
+   "name": "EnduroSat X-Band Patch Antenna – 2x2 Patch Array variant",
+   "qty": 1,
+   "mass_kg": 0.02315,
+   "line_mass_kg": 0.02315,
+   "vendor": "EnduroSat",
+   "source_url": "https://www.endurosat.com/products/x-band-patch-antenna/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "qty": 1,
+   "mass_kg": 0.1,
+   "line_mass_kg": 0.1,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "qty": 1,
+   "mass_kg": 0.09,
+   "line_mass_kg": 0.09,
+   "vendor": "ISISPACE",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "skyfox-labs-pinav-ng-fm",
+   "name": "SkyFox Labs piNAV-NG/FM (Flight Model)",
+   "qty": 1,
+   "mass_kg": 0.024,
+   "line_mass_kg": 0.024,
+   "vendor": "SkyFox Labs",
+   "source_url": "https://www.skyfoxlabs.com/pdf/piNAV-NG_Datasheet_with_Eval_Kit.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-solar-panel-3u-xl",
+   "name": "ISISPACE Satellite Solar Panels – 3U(XL) body-mounted",
+   "qty": 4,
+   "mass_kg": 0.15,
+   "line_mass_kg": 0.6,
+   "vendor": "ISISPACE",
+   "source_url": "https://isispace.nl/product/small-satellite-solar-panels/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  }
+ ]
+}

@@ -1,0 +1,1184 @@
+{
+ "variant_id": "v4-s3",
+ "run_id": "run-20261115-082817-2cd7",
+ "brief_rev": 1,
+ "packer": "V4",
+ "seed": 3,
+ "form_factor": "6U",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 7,
+ "checks_total": 8,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": true,
+   "sentence": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). Dragonfly Aerospace Gecko, Blue Canyon Technologies XACT-15, Satlab SRS-4 Full-duplex High-speed S-band Transceiver, GomSpace NanoMind A3200, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40 are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+   "measured": "VALIDATED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": null
+  },
+  {
+   "check": "engineering_violations",
+   "passed": true,
+   "sentence": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+   "measured": 0,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": null
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": true,
+   "sentence": "All 7 packed units are placed.",
+   "measured": 7,
+   "limit": 7,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "packer result",
+   "conclusive": null
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 6U envelope the brief asks for.",
+   "measured": "6U",
+   "limit": "6U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 7 required units are in the design, in the asked quantities.",
+   "measured": 7,
+   "limit": 7,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "sentence": "Every required subsystem (payload, adcs, comms, power, obc, structure) has a part.",
+   "measured": "payload, adcs, comms, power, obc, structure",
+   "limit": "payload, adcs, comms, power, obc, structure",
+   "unit": "subsystems",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.required_subsystems",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 2.934 kg (2.269 kg packed, 0.000 kg external, 0.665 kg frame) against a 9 kg limit.",
+   "measured": 2.934,
+   "limit": 9.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+   "conclusive": null
+  },
+  {
+   "check": "com_offset_max_mm",
+   "passed": false,
+   "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 64.4 mm from the envelope centre, and the brief allows 50 mm.",
+   "measured": 64.37,
+   "limit": 50.0,
+   "unit": "mm",
+   "parts": [
+    "user-team-hex-sensor-housing",
+    "gomspace-nanomind-a3200",
+    "aac-clyde-space-starbuck-nano",
+    "satlab-srs-4",
+    "bct-xact-15",
+    "dragonfly-aerospace-gecko",
+    "aac-clyde-space-optimus-40"
+   ],
+   "level": null,
+   "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+   "conclusive": false
+  }
+ ],
+ "failures": [
+  {
+   "check": "com_offset_max_mm",
+   "parts": [
+    "user-team-hex-sensor-housing",
+    "gomspace-nanomind-a3200",
+    "aac-clyde-space-starbuck-nano",
+    "satlab-srs-4",
+    "bct-xact-15",
+    "dragonfly-aerospace-gecko",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": 64.37,
+   "limit": 50.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+z",
+    "mm": 16.75,
+    "direction": null
+   }
+  }
+ ],
+ "metrics": {
+  "fill_pct": 23.2,
+  "mass_kg": 2.934,
+  "mass_packed_kg": 2.269,
+  "mass_external_kg": 0.0,
+  "mass_frame_kg": 0.665,
+  "mass_limit_kg": 9.0,
+  "com_mm": [
+   -28.878,
+   -3.569,
+   -57.413
+  ],
+  "com_offset_mm": 64.37,
+  "min_clearance_mm": 2.202,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "satlab-srs-4",
+   "bct-xact-15"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "user-team-hex-sensor-housing",
+   "orient": 14,
+   "position_mm": [
+    -83.148,
+    -20.298,
+    -154.344
+   ],
+   "world_min_mm": [
+    -108.148,
+    -40.298,
+    -177.438
+   ],
+   "world_max_mm": [
+    -58.148,
+    -0.298,
+    -131.25
+   ]
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "orient": 18,
+   "position_mm": [
+    -83.448,
+    41.448,
+    -144.938
+   ],
+   "world_min_mm": [
+    -103.448,
+    37.898,
+    -177.438
+   ],
+   "world_max_mm": [
+    -63.448,
+    44.998,
+    -112.438
+   ]
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "orient": 2,
+   "position_mm": [
+    -13.301,
+    36.898,
+    -132.353
+   ],
+   "world_min_mm": [
+    -61.246,
+    28.798,
+    -177.438
+   ],
+   "world_max_mm": [
+    34.644,
+    44.998,
+    -87.268
+   ]
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "orient": 7,
+   "position_mm": [
+    -12.346,
+    -36.248,
+    -130.938
+   ],
+   "world_min_mm": [
+    -55.946,
+    -44.998,
+    -177.438
+   ],
+   "world_max_mm": [
+    31.254,
+    -27.498,
+    -84.438
+   ]
+  },
+  {
+   "part_id": "bct-xact-15",
+   "orient": 3,
+   "position_mm": [
+    -53.448,
+    -19.998,
+    -32.236
+   ],
+   "world_min_mm": [
+    -103.448,
+    -44.998,
+    -82.236
+   ],
+   "world_max_mm": [
+    -3.448,
+    5.002,
+    17.764
+   ]
+  },
+  {
+   "part_id": "dragonfly-aerospace-gecko",
+   "orient": 17,
+   "position_mm": [
+    43.754,
+    12.498,
+    -32.566
+   ],
+   "world_min_mm": [
+    -1.246,
+    -20.002,
+    -85.066
+   ],
+   "world_max_mm": [
+    88.754,
+    44.998,
+    19.934
+   ]
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "orient": 18,
+   "position_mm": [
+    -58.363,
+    31.323,
+    -37.121
+   ],
+   "world_min_mm": [
+    -103.448,
+    17.648,
+    -85.066
+   ],
+   "world_max_mm": [
+    -13.278,
+    44.998,
+    10.824
+   ]
+  }
+ ],
+ "unplaced": [],
+ "pairs": [
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 38.196,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 29.096,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 49.014,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 56.902,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 46.184,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 65.396,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 32.896,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 62.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 27.372,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 56.296,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 23.796,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 7.496,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 45.146,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 12.646,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 12.032,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 162.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 162.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 41.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 159.298,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 45.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 45.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "bracket:satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 4.7,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 49.014,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "bracket:dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 56.902,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-hex-sensor-housing",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 46.184,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 168.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 168.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.398,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 164.598,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:user-team-hex-sensor-housing",
+   "level": "G0",
+   "gap_lb_mm": 38.196,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 82.896,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 82.896,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 62.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 27.372,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 70.006,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 70.298,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 43.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 70.298,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 66.506,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:user-team-hex-sensor-housing",
+   "level": "G0",
+   "gap_lb_mm": 46.902,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 73.796,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 73.796,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 73.396,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 73.396,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 68.998,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 48.704,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 69.896,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:user-team-hex-sensor-housing",
+   "level": "G0",
+   "gap_lb_mm": 52.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 72.496,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 72.496,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 72.496,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 72.496,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 108.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 108.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 36.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 104.598,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:user-team-hex-sensor-housing",
+   "level": "G0",
+   "gap_lb_mm": 49.014,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 39.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 39.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 39.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 39.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 15.896,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 21.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 103.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 103.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 12.396,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "bracket:user-team-hex-sensor-housing",
+   "level": "G0",
+   "gap_lb_mm": 106.902,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 62.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "bracket:satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 24.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 24.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "dragonfly-aerospace-gecko",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 12.032,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 117.928,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 117.928,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 59.148,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 114.428,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:user-team-hex-sensor-housing",
+   "level": "G0",
+   "gap_lb_mm": 46.184,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 27.372,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 62.646,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 62.646,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:dragonfly-aerospace-gecko",
+   "level": "G0",
+   "gap_lb_mm": 12.032,
+   "required_mm": 1.2,
+   "ok": true
+  }
+ ],
+ "levels": {
+  "G0": 21
+ },
+ "violations": [],
+ "budget_evals": 2000,
+ "evals_used": 2000,
+ "setup_s": 0.77,
+ "pack_s": 5.027,
+ "certify_s": 0.014,
+ "bom": [
+  {
+   "part_id": "dragonfly-aerospace-gecko",
+   "name": "Dragonfly Aerospace Gecko",
+   "qty": 1,
+   "mass_kg": 0.5,
+   "line_mass_kg": 0.5,
+   "vendor": "Dragonfly Aerospace",
+   "source_url": "https://dragonflyaerospace.com/products/gecko/",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "bct-xact-15",
+   "name": "Blue Canyon Technologies XACT-15",
+   "qty": 1,
+   "mass_kg": 0.89,
+   "line_mass_kg": 0.89,
+   "vendor": "Blue Canyon Technologies",
+   "source_url": "https://www.bluecanyontech.com/wp-content/uploads/ADCS-2026.pdf",
+   "role": "packed",
+   "mass_source": "catalog S2"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "qty": 1,
+   "mass_kg": 0.253,
+   "line_mass_kg": 0.253,
+   "vendor": "Satlab",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "qty": 1,
+   "mass_kg": 0.024,
+   "line_mass_kg": 0.024,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "qty": 1,
+   "mass_kg": 0.092,
+   "line_mass_kg": 0.092,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "qty": 1,
+   "mass_kg": 0.36,
+   "line_mass_kg": 0.36,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "user-team-hex-sensor-housing",
+   "name": "Team hex sensor housing",
+   "qty": 1,
+   "mass_kg": 0.15,
+   "line_mass_kg": 0.15,
+   "vendor": "user-supplied",
+   "source_url": null,
+   "role": "packed",
+   "mass_source": "user"
+  },
+  {
+   "part_id": "gomspace-nanostructure-6u",
+   "name": "GomSpace NanoStructure 6U (NanoStruct 6U, Mk2)",
+   "qty": 1,
+   "mass_kg": 0.665,
+   "line_mass_kg": 0.665,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanostructure-6u-Mk2-1060779-12-EXT.pdf",
+   "role": "frame",
+   "mass_source": "catalog S1"
+  }
+ ]
+}

@@ -1,0 +1,363 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261115-142907-dd93",
+ "created_at": "2026-11-15T14:29:07.529242-08:00",
+ "finished_at": "2026-11-15T14:29:09.148589-08:00",
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "custom-container-uav-avionics-bay",
+  "title": "Avionics bay of a small survey UAV",
+  "category": "custom_container",
+  "difficulty": 2,
+  "mission_summary": "Arrange the avionics bay of a small fixed-wing survey UAV: a GNSS receiver, a telemetry radio, a flight computer, an image-processing computer, a battery and a downward camera, balanced fore and aft so the plane stays trimmed.",
+  "form_factor": "choose",
+  "container": {
+   "name": "UAV avionics bay",
+   "inner_mm": [
+    300,
+    200,
+    120
+   ],
+   "wall_mm": 2,
+   "com_box_mm": [
+    15,
+    15,
+    60
+   ]
+  },
+  "required_parts": [
+   {
+    "catalog_id": "skyfox-labs-pinav-ng-fm",
+    "qty": 1,
+    "subsystem": "gnss"
+   },
+   {
+    "catalog_id": "gomspace-nanocom-ax100",
+    "qty": 1,
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "xiphos-q7",
+    "qty": 1,
+    "subsystem": "obc"
+   },
+   {
+    "catalog_id": "kp-labs-leopard-dpu",
+    "qty": 1,
+    "subsystem": "obc"
+   },
+   {
+    "catalog_id": "gomspace-nanopower-bpx-100wh",
+    "qty": 1,
+    "subsystem": "power"
+   },
+   {
+    "catalog_id": "xcam-c3d",
+    "qty": 1,
+    "subsystem": "payload"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 2.0,
+   "min_clearance_mm": 3.0,
+   "required_subsystems": [
+    "gnss",
+    "comms",
+    "obc",
+    "power",
+    "payload"
+   ]
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "Six catalog parts of about 1.4 kg and 1.1 litres go in a 300 x 200 x 120 mm bay (7.2 litres) with room to keep 3 mm between parts and the centre of mass within 15 mm of the bay centre fore-aft and side to side."
+  },
+  "notes": "Custom container example for other teams (the plane team asked to arrange the inside of their plane with T2S, 2026-11-12 check-in). x runs fore-aft, y side to side, z up; the parts pack from the bay floor (-z). The com_box_mm keeps the centre of mass within 15 mm of the bay centre in x and y and anywhere in height. The parts are real Builder catalog parts (space-grade, used here as stand-ins); a team would normally bring its own parts as user STL parts with their masses. Concept-level: no vibration, thermal, wiring or camera field of view is checked."
+ },
+ "brief_sha256": "d303211858cd7ba296d6e5ec6c18be79563ded61be91b4c24078c04ba2ec773e",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "custom",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "certified",
+ "verdict_reason": null,
+ "best_variant_id": "v1-s1",
+ "envelope": {
+  "form_factor": "custom",
+  "envelope_mm": [
+   300.0,
+   200.0,
+   120.0
+  ],
+  "lo_mm": [
+   -150.0,
+   -100.0,
+   -60.0
+  ],
+  "hi_mm": [
+   150.0,
+   100.0,
+   60.0
+  ],
+  "com_box_mm": [
+   15.0,
+   15.0,
+   60.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 3.0,
+  "source": "the brief's container (a plain rectangular box, not a CubeSat frame)",
+  "container": {
+   "name": "UAV avionics bay",
+   "inner_mm": [
+    300.0,
+    200.0,
+    120.0
+   ],
+   "wall_mm": 2.0,
+   "outer_mm": [
+    304.0,
+    204.0,
+    124.0
+   ],
+   "cubesat": false
+  }
+ },
+ "parts": [
+  {
+   "part_id": "skyfox-labs-pinav-ng-fm",
+   "catalog_id": "skyfox-labs-pinav-ng-fm",
+   "name": "SkyFox Labs piNAV-NG/FM (Flight Model)",
+   "vendor": "SkyFox Labs",
+   "category": "gnss",
+   "subsystem": "gnss",
+   "role": "packed",
+   "mass_kg": 0.024,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.skyfoxlabs.com/pdf/piNAV-NG_Datasheet_with_Eval_Kit.pdf",
+   "dimensions_mm": [
+    71.099998,
+    45.7,
+    11.0
+   ],
+   "bbox_min_mm": [
+    -35.549999,
+    -22.85,
+    -5.5
+   ],
+   "bbox_max_mm": [
+    35.549999,
+    22.85,
+    5.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanocom-ax100",
+   "catalog_id": "gomspace-nanocom-ax100",
+   "name": "GomSpace NanoCom AX100",
+   "vendor": "GomSpace",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.0245,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanocom-ax100.pdf",
+   "dimensions_mm": [
+    65.0,
+    40.0,
+    6.5
+   ],
+   "bbox_min_mm": [
+    -32.5,
+    -20.0,
+    -3.25
+   ],
+   "bbox_max_mm": [
+    32.5,
+    20.0,
+    3.25
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "xiphos-q7",
+   "catalog_id": "xiphos-q7",
+   "name": "Xiphos (Epiq Solutions) Q7 processor card (flight model Q7S)",
+   "vendor": "Xiphos (Epiq Solutions)",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.024,
+   "mass_source": "catalog S1",
+   "source_url": "https://xiphos.com/hubfs/Xiphos-2023/PDFs/Xiphos%20-%20Resources/Xiphos%20-%20Spec%20sheets/Xiphos%20-%20Datasheet%20-%20Q7.pdf?hsLang=en",
+   "dimensions_mm": [
+    78.0,
+    43.0,
+    9.0
+   ],
+   "bbox_min_mm": [
+    -39.0,
+    -21.5,
+    -4.5
+   ],
+   "bbox_max_mm": [
+    39.0,
+    21.5,
+    4.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "kp-labs-leopard-dpu",
+   "catalog_id": "kp-labs-leopard-dpu",
+   "name": "KP Labs Leopard DPU (Data Processing Unit)",
+   "vendor": "KP Labs",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.725,
+   "mass_source": "catalog S1",
+   "source_url": "https://cdn.prod.website-files.com/667174a549d8e1e151191810/6ac5f9e3220fcdb0d97a88b8_Leopard%20DPU%20Datasheet_2026.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    47.2
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -23.6
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    23.6
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh",
+   "catalog_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "vendor": "GomSpace",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.5,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    86.0,
+    41.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.0,
+    -20.5
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.0,
+    20.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "xcam-c3d",
+   "catalog_id": "xcam-c3d",
+   "name": "XCAM (XCAM Scientific) C3D CubeSat Camera",
+   "vendor": "XCAM (XCAM Scientific)",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 0.085,
+   "mass_source": "catalog S1",
+   "source_url": "https://xcamscientific.com/c3d-cubesat-camera",
+   "dimensions_mm": [
+    95.0,
+    91.0,
+    27.0
+   ],
+   "bbox_min_mm": [
+    -47.5,
+    -45.5,
+    -13.5
+   ],
+   "bbox_max_mm": [
+    47.5,
+    45.5,
+    13.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  }
+ ],
+ "not_checked_yet": [
+  "Loads and vibration",
+  "Thermal",
+  "Power",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "This is a custom container, UAV avionics bay, a plain box 300 x 200 x 120 mm inside, not a CubeSat frame. The CubeSat checks do not apply and were not run. They are V3's Stage 2 frame model (corner rails, 2 mm walls, end plates, harness channel, PC/104 stack), bracket mounting and the CDS centre-of-mass box.",
+  "The container's walls (2 mm) only set the outer size that is drawn; their strength and mass are not modelled, and the mass limit does not count them.",
+  "How each part is fixed to the container (brackets, rails, fasteners) is not checked.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density), because the makers do not publish centres of mass.",
+  "Simplified shapes stand in for GomSpace NanoCom AX100, GomSpace NanoPower BPX 100 Wh, KP Labs Leopard DPU (Data Processing Unit), SkyFox Labs piNAV-NG/FM (Flight Model), XCAM (XCAM Scientific) C3D CubeSat Camera, Xiphos (Epiq Solutions) Q7 processor card (flight model Q7S), which have no imported CAD."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 1.62
+}

@@ -1,0 +1,3102 @@
+{
+ "run_id": "run-20261115-144619-c022",
+ "status": "done",
+ "verdict": "certified",
+ "brief_rev": 1,
+ "best_variant_id": "v4-s1",
+ "events": [
+  {
+   "seq": 1,
+   "ts": "2026-11-15T14:46:19.433460-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "brief",
+   "kind": "brief.validated",
+   "actor": {
+    "role": "system",
+    "who": "validate_brief",
+    "model": null
+   },
+   "variant_id": null,
+   "summary": "Brief is valid.",
+   "data": {
+    "ok": true,
+    "brief_id": "custom-part-3u-printed-l-brackets",
+    "brief_sha256": "fa1395fb94ad1bdd78ed2027b64c6f9f38ef80caa375075d740a21e19f5ea8d2",
+    "errors": [],
+    "unsupported_reason": null
+   },
+   "evidence": [
+    {
+     "kind": "file",
+     "ref": "brief.json",
+     "sha256": "fa1395fb94ad1bdd78ed2027b64c6f9f38ef80caa375075d740a21e19f5ea8d2",
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 12.782,
+   "supersedes": null
+  },
+  {
+   "seq": 2,
+   "ts": "2026-11-15T14:46:19.433811-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "parts",
+   "kind": "parts.chosen",
+   "actor": {
+    "role": "proposer",
+    "who": "rules",
+    "model": null
+   },
+   "variant_id": null,
+   "summary": "Chose 4 packed units, 1 external and 1 frame.",
+   "data": {
+    "parts": [
+     {
+      "catalog_id": "gomspace-nanomind-a3200",
+      "qty": 1,
+      "role": "packed",
+      "subsystem": "obc",
+      "shape": "idealized_box",
+      "source": "brief",
+      "reason": null
+     },
+     {
+      "catalog_id": "spacemanic-celeste",
+      "qty": 1,
+      "role": "packed",
+      "subsystem": "gnss",
+      "shape": "idealized_box",
+      "source": "brief",
+      "reason": null
+     },
+     {
+      "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "qty": 1,
+      "role": "external",
+      "subsystem": "comms",
+      "shape": "idealized_box",
+      "source": "brief",
+      "reason": null
+     },
+     {
+      "catalog_id": "user-printed-l-bracket-40-x-30-x-30-mm",
+      "qty": 2,
+      "role": "packed",
+      "subsystem": "structure",
+      "shape": "cad",
+      "source": "user",
+      "reason": "The brief's own part: the mesh in v4/cad/examples/out/l_bracket.stl with the 15.964 g the user gives for one unit."
+     },
+     {
+      "catalog_id": "aac-clyde-space-zaphod-3u",
+      "qty": 1,
+      "role": "frame",
+      "subsystem": "structure",
+      "shape": "idealized_box",
+      "source": "builder",
+      "reason": "The brief names no 3U frame, so the rules proposer takes V3's Builder pick for the structure slot (not packed)."
+     }
+    ],
+    "reason": "The rules proposer takes the brief's catalog parts as given, takes Printed L-bracket 40 x 30 x 30 mm x2 (v4/cad/examples/out/l_bracket.stl, 15.964 g each) as the user's own part (the STL mesh, packed, with the mass the user gives), adds V3's Builder pick for the 3U frame (aac-clyde-space-zaphod-3u) because the brief names none. External hardware is not packed, and the frame is not packed."
+   },
+   "evidence": [],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 3,
+   "ts": "2026-11-15T14:46:19.434017-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "parts",
+   "kind": "note",
+   "actor": {
+    "role": "system",
+    "who": "engine adapter",
+    "model": null
+   },
+   "variant_id": null,
+   "summary": "No imported CAD for GomSpace NanoMind A3200, Spacemanic Celeste, so each is a box of its catalog dimensions (IDEALIZED, simplified shape).",
+   "data": {
+    "text": "No imported CAD for GomSpace NanoMind A3200, Spacemanic Celeste, so each is a box of its catalog dimensions (IDEALIZED, simplified shape)."
+   },
+   "evidence": [],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 4,
+   "ts": "2026-11-15T14:46:47.093336-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "pack",
+   "kind": "variant.packed",
+   "actor": {
+    "role": "engine",
+    "who": "V1 packer",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 packed by V1 seed 3: 4 parts placed.",
+   "data": {
+    "packer": "V1",
+    "seed": 3,
+    "status": "done",
+    "budget_evals": 2000,
+    "evals_used": 2016,
+    "setup_s": 0.806,
+    "pack_s": 0.538,
+    "placed": 4,
+    "unplaced": [],
+    "fill_pct": null
+   },
+   "evidence": [
+    {
+     "kind": "variant",
+     "ref": "variants/v1-s3/variant.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 1.344,
+   "supersedes": null
+  },
+  {
+   "seq": 5,
+   "ts": "2026-11-15T14:46:47.097522-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 layout_validated fails. The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+   "data": {
+    "result": {
+     "check": "layout_validated",
+     "passed": false,
+     "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+     "measured": "INFEASIBLE",
+     "limit": "VALIDATED",
+     "unit": "status",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "level": null,
+     "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+     "conclusive": false
+    },
+    "failure": {
+     "check": "layout_validated",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1"
+     ],
+     "measured": 39.86,
+     "limit": 20.0,
+     "unit": "mm",
+     "level": null,
+     "hint": {
+      "axis": "-y",
+      "mm": 19.86,
+      "direction": null
+     }
+    }
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "layout_validated",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 6,
+   "ts": "2026-11-15T14:46:47.097892-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+   "data": {
+    "result": {
+     "check": "engineering_violations",
+     "passed": false,
+     "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+     "measured": 1,
+     "limit": 0,
+     "unit": "violations",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "level": null,
+     "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+     "conclusive": false
+    },
+    "failure": {
+     "check": "engineering_violations",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1"
+     ],
+     "measured": 39.86,
+     "limit": 20.0,
+     "unit": "mm",
+     "level": null,
+     "hint": {
+      "axis": "-y",
+      "mm": 19.86,
+      "direction": null
+     }
+    }
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "engineering_violations",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 7,
+   "ts": "2026-11-15T14:46:47.098153-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 all_parts_placed passes. All 4 packed units are placed.",
+   "data": {
+    "result": {
+     "check": "all_parts_placed",
+     "passed": true,
+     "sentence": "All 4 packed units are placed.",
+     "measured": 4,
+     "limit": 4,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "packer result",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "all_parts_placed",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 8,
+   "ts": "2026-11-15T14:46:47.098876-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+   "data": {
+    "result": {
+     "check": "form_factor",
+     "passed": true,
+     "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U",
+     "unit": "size",
+     "parts": [],
+     "level": null,
+     "source": "brief form_factor",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "form_factor",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 9,
+   "ts": "2026-11-15T14:46:47.099329-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 required_parts passes. All 5 required units are in the design, in the asked quantities.",
+   "data": {
+    "result": {
+     "check": "required_parts",
+     "passed": true,
+     "sentence": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "brief required_parts",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_parts",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 10,
+   "ts": "2026-11-15T14:46:47.099661-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 required_subsystems passes. Every required subsystem (obc, gnss, structure) has a part.",
+   "data": {
+    "result": {
+     "check": "required_subsystems",
+     "passed": true,
+     "sentence": "Every required subsystem (obc, gnss, structure) has a part.",
+     "measured": "obc, gnss, structure",
+     "limit": "obc, gnss, structure",
+     "unit": "subsystems",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.required_subsystems",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_subsystems",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 11,
+   "ts": "2026-11-15T14:46:47.099896-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 max_mass_kg passes. Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+   "data": {
+    "result": {
+     "check": "max_mass_kg",
+     "passed": true,
+     "sentence": "Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+     "measured": 0.5649,
+     "limit": 3.0,
+     "unit": "kg",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "max_mass_kg",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 12,
+   "ts": "2026-11-15T14:46:47.100135-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 com_offset_max_mm fails. The centre of mass of the packed parts (frame and external hardware excluded) is 80.7 mm from the envelope centre, and the brief allows 40 mm.",
+   "data": {
+    "result": {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 80.7 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 80.67,
+     "limit": 40.0,
+     "unit": "mm",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1"
+     ],
+     "level": null,
+     "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+     "conclusive": false
+    },
+    "failure": {
+     "check": "com_offset_max_mm",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1"
+     ],
+     "measured": 80.67,
+     "limit": 40.0,
+     "unit": "mm",
+     "level": null,
+     "hint": {
+      "axis": "+z",
+      "mm": 69.5,
+      "direction": null
+     }
+    }
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "com_offset_max_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 13,
+   "ts": "2026-11-15T14:46:47.100375-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 min_clearance_mm passes. The smallest gap between packed parts is at least 2.202 mm, between GomSpace NanoMind A3200 and Spacemanic Celeste, and the brief asks for 2 mm.",
+   "data": {
+    "result": {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "sentence": "The smallest gap between packed parts is at least 2.202 mm, between GomSpace NanoMind A3200 and Spacemanic Celeste, and the brief asks for 2 mm.",
+     "measured": 2.202,
+     "limit": 2.0,
+     "unit": "mm",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste"
+     ],
+     "level": "G0",
+     "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "min_clearance_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 14,
+   "ts": "2026-11-15T14:46:47.100659-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "certify.verdict",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s3",
+   "summary": "v1-s3 is not certified: 6 of 9 checks pass.",
+   "data": {
+    "certified": false,
+    "verdict": "not_certified",
+    "checks_passed": 6,
+    "checks_total": 9,
+    "failed_checks": [
+     "layout_validated",
+     "engineering_violations",
+     "com_offset_max_mm"
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "file",
+     "ref": "variants/v1-s3/failure_report.md",
+     "sha256": null,
+     "note": null
+    },
+    {
+     "kind": "file",
+     "ref": "variants/v1-s3/geometry.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.012,
+   "supersedes": null
+  },
+  {
+   "seq": 15,
+   "ts": "2026-11-15T14:46:47.100998-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "pack",
+   "kind": "variant.packed",
+   "actor": {
+    "role": "engine",
+    "who": "V1 packer",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 packed by V1 seed 2: 4 parts placed.",
+   "data": {
+    "packer": "V1",
+    "seed": 2,
+    "status": "done",
+    "budget_evals": 2000,
+    "evals_used": 2016,
+    "setup_s": 0.788,
+    "pack_s": 0.566,
+    "placed": 4,
+    "unplaced": [],
+    "fill_pct": null
+   },
+   "evidence": [
+    {
+     "kind": "variant",
+     "ref": "variants/v1-s2/variant.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 1.354,
+   "supersedes": null
+  },
+  {
+   "seq": 16,
+   "ts": "2026-11-15T14:46:47.103465-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 layout_validated fails. The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+   "data": {
+    "result": {
+     "check": "layout_validated",
+     "passed": false,
+     "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+     "measured": "INFEASIBLE",
+     "limit": "VALIDATED",
+     "unit": "status",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "level": null,
+     "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+     "conclusive": false
+    },
+    "failure": {
+     "check": "layout_validated",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "measured": 39.86,
+     "limit": 20.0,
+     "unit": "mm",
+     "level": null,
+     "hint": {
+      "axis": "-y",
+      "mm": 19.86,
+      "direction": null
+     }
+    }
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "layout_validated",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 17,
+   "ts": "2026-11-15T14:46:47.103747-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+   "data": {
+    "result": {
+     "check": "engineering_violations",
+     "passed": false,
+     "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+     "measured": 1,
+     "limit": 0,
+     "unit": "violations",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "level": null,
+     "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+     "conclusive": false
+    },
+    "failure": {
+     "check": "engineering_violations",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "measured": 39.86,
+     "limit": 20.0,
+     "unit": "mm",
+     "level": null,
+     "hint": {
+      "axis": "-y",
+      "mm": 19.86,
+      "direction": null
+     }
+    }
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "engineering_violations",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 18,
+   "ts": "2026-11-15T14:46:47.104380-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 all_parts_placed passes. All 4 packed units are placed.",
+   "data": {
+    "result": {
+     "check": "all_parts_placed",
+     "passed": true,
+     "sentence": "All 4 packed units are placed.",
+     "measured": 4,
+     "limit": 4,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "packer result",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "all_parts_placed",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 19,
+   "ts": "2026-11-15T14:46:47.104816-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+   "data": {
+    "result": {
+     "check": "form_factor",
+     "passed": true,
+     "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U",
+     "unit": "size",
+     "parts": [],
+     "level": null,
+     "source": "brief form_factor",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "form_factor",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 20,
+   "ts": "2026-11-15T14:46:47.105075-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 required_parts passes. All 5 required units are in the design, in the asked quantities.",
+   "data": {
+    "result": {
+     "check": "required_parts",
+     "passed": true,
+     "sentence": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "brief required_parts",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_parts",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 21,
+   "ts": "2026-11-15T14:46:47.105304-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 required_subsystems passes. Every required subsystem (obc, gnss, structure) has a part.",
+   "data": {
+    "result": {
+     "check": "required_subsystems",
+     "passed": true,
+     "sentence": "Every required subsystem (obc, gnss, structure) has a part.",
+     "measured": "obc, gnss, structure",
+     "limit": "obc, gnss, structure",
+     "unit": "subsystems",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.required_subsystems",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_subsystems",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 22,
+   "ts": "2026-11-15T14:46:47.105514-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 max_mass_kg passes. Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+   "data": {
+    "result": {
+     "check": "max_mass_kg",
+     "passed": true,
+     "sentence": "Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+     "measured": 0.5649,
+     "limit": 3.0,
+     "unit": "kg",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "max_mass_kg",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 23,
+   "ts": "2026-11-15T14:46:47.105740-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 com_offset_max_mm fails. The centre of mass of the packed parts (frame and external hardware excluded) is 80.7 mm from the envelope centre, and the brief allows 40 mm.",
+   "data": {
+    "result": {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 80.7 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 80.67,
+     "limit": 40.0,
+     "unit": "mm",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "level": null,
+     "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+     "conclusive": false
+    },
+    "failure": {
+     "check": "com_offset_max_mm",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "measured": 80.67,
+     "limit": 40.0,
+     "unit": "mm",
+     "level": null,
+     "hint": {
+      "axis": "+z",
+      "mm": 69.5,
+      "direction": null
+     }
+    }
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "com_offset_max_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 24,
+   "ts": "2026-11-15T14:46:47.106004-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 min_clearance_mm passes. The smallest gap between packed parts is at least 2.202 mm, between GomSpace NanoMind A3200 and Spacemanic Celeste, and the brief asks for 2 mm.",
+   "data": {
+    "result": {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "sentence": "The smallest gap between packed parts is at least 2.202 mm, between GomSpace NanoMind A3200 and Spacemanic Celeste, and the brief asks for 2 mm.",
+     "measured": 2.202,
+     "limit": 2.0,
+     "unit": "mm",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste"
+     ],
+     "level": "G0",
+     "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "min_clearance_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 25,
+   "ts": "2026-11-15T14:46:47.106259-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "certify.verdict",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s2",
+   "summary": "v1-s2 is not certified: 6 of 9 checks pass.",
+   "data": {
+    "certified": false,
+    "verdict": "not_certified",
+    "checks_passed": 6,
+    "checks_total": 9,
+    "failed_checks": [
+     "layout_validated",
+     "engineering_violations",
+     "com_offset_max_mm"
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "file",
+     "ref": "variants/v1-s2/failure_report.md",
+     "sha256": null,
+     "note": null
+    },
+    {
+     "kind": "file",
+     "ref": "variants/v1-s2/geometry.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.008,
+   "supersedes": null
+  },
+  {
+   "seq": 26,
+   "ts": "2026-11-15T14:46:47.106581-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "pack",
+   "kind": "variant.packed",
+   "actor": {
+    "role": "engine",
+    "who": "V1 packer",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 packed by V1 seed 1: 4 parts placed.",
+   "data": {
+    "packer": "V1",
+    "seed": 1,
+    "status": "done",
+    "budget_evals": 2000,
+    "evals_used": 2016,
+    "setup_s": 0.769,
+    "pack_s": 0.575,
+    "placed": 4,
+    "unplaced": [],
+    "fill_pct": null
+   },
+   "evidence": [
+    {
+     "kind": "variant",
+     "ref": "variants/v1-s1/variant.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 1.344,
+   "supersedes": null
+  },
+  {
+   "seq": 27,
+   "ts": "2026-11-15T14:46:47.108955-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 layout_validated fails. The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+   "data": {
+    "result": {
+     "check": "layout_validated",
+     "passed": false,
+     "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+     "measured": "INFEASIBLE",
+     "limit": "VALIDATED",
+     "unit": "status",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "level": null,
+     "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+     "conclusive": false
+    },
+    "failure": {
+     "check": "layout_validated",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "measured": 39.86,
+     "limit": 20.0,
+     "unit": "mm",
+     "level": null,
+     "hint": {
+      "axis": "-y",
+      "mm": 19.86,
+      "direction": null
+     }
+    }
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "layout_validated",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 28,
+   "ts": "2026-11-15T14:46:47.109478-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+   "data": {
+    "result": {
+     "check": "engineering_violations",
+     "passed": false,
+     "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 39.9 mm off centre along y, outside the CDS box of plus or minus 20 mm.",
+     "measured": 1,
+     "limit": 0,
+     "unit": "violations",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "level": null,
+     "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+     "conclusive": false
+    },
+    "failure": {
+     "check": "engineering_violations",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "measured": 39.86,
+     "limit": 20.0,
+     "unit": "mm",
+     "level": null,
+     "hint": {
+      "axis": "-y",
+      "mm": 19.86,
+      "direction": null
+     }
+    }
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "engineering_violations",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 29,
+   "ts": "2026-11-15T14:46:47.109780-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 all_parts_placed passes. All 4 packed units are placed.",
+   "data": {
+    "result": {
+     "check": "all_parts_placed",
+     "passed": true,
+     "sentence": "All 4 packed units are placed.",
+     "measured": 4,
+     "limit": 4,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "packer result",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "all_parts_placed",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 30,
+   "ts": "2026-11-15T14:46:47.110007-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+   "data": {
+    "result": {
+     "check": "form_factor",
+     "passed": true,
+     "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U",
+     "unit": "size",
+     "parts": [],
+     "level": null,
+     "source": "brief form_factor",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "form_factor",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 31,
+   "ts": "2026-11-15T14:46:47.110203-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 required_parts passes. All 5 required units are in the design, in the asked quantities.",
+   "data": {
+    "result": {
+     "check": "required_parts",
+     "passed": true,
+     "sentence": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "brief required_parts",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_parts",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 32,
+   "ts": "2026-11-15T14:46:47.110565-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 required_subsystems passes. Every required subsystem (obc, gnss, structure) has a part.",
+   "data": {
+    "result": {
+     "check": "required_subsystems",
+     "passed": true,
+     "sentence": "Every required subsystem (obc, gnss, structure) has a part.",
+     "measured": "obc, gnss, structure",
+     "limit": "obc, gnss, structure",
+     "unit": "subsystems",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.required_subsystems",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_subsystems",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 33,
+   "ts": "2026-11-15T14:46:47.111096-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 max_mass_kg passes. Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+   "data": {
+    "result": {
+     "check": "max_mass_kg",
+     "passed": true,
+     "sentence": "Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+     "measured": 0.5649,
+     "limit": 3.0,
+     "unit": "kg",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "max_mass_kg",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 34,
+   "ts": "2026-11-15T14:46:47.111347-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 com_offset_max_mm fails. The centre of mass of the packed parts (frame and external hardware excluded) is 80.7 mm from the envelope centre, and the brief allows 40 mm.",
+   "data": {
+    "result": {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 80.7 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 80.67,
+     "limit": 40.0,
+     "unit": "mm",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "level": null,
+     "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+     "conclusive": false
+    },
+    "failure": {
+     "check": "com_offset_max_mm",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste",
+      "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "user-printed-l-bracket-40-x-30-x-30-mm.2"
+     ],
+     "measured": 80.67,
+     "limit": 40.0,
+     "unit": "mm",
+     "level": null,
+     "hint": {
+      "axis": "+z",
+      "mm": 69.5,
+      "direction": null
+     }
+    }
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "com_offset_max_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 35,
+   "ts": "2026-11-15T14:46:47.111938-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 min_clearance_mm passes. The smallest gap between packed parts is at least 2.202 mm, between GomSpace NanoMind A3200 and Spacemanic Celeste, and the brief asks for 2 mm.",
+   "data": {
+    "result": {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "sentence": "The smallest gap between packed parts is at least 2.202 mm, between GomSpace NanoMind A3200 and Spacemanic Celeste, and the brief asks for 2 mm.",
+     "measured": 2.202,
+     "limit": 2.0,
+     "unit": "mm",
+     "parts": [
+      "gomspace-nanomind-a3200",
+      "spacemanic-celeste"
+     ],
+     "level": "G0",
+     "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "min_clearance_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 36,
+   "ts": "2026-11-15T14:46:47.116569-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "certify.verdict",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v1-s1",
+   "summary": "v1-s1 is not certified: 6 of 9 checks pass.",
+   "data": {
+    "certified": false,
+    "verdict": "not_certified",
+    "checks_passed": 6,
+    "checks_total": 9,
+    "failed_checks": [
+     "layout_validated",
+     "engineering_violations",
+     "com_offset_max_mm"
+    ]
+   },
+   "evidence": [
+    {
+     "kind": "file",
+     "ref": "variants/v1-s1/failure_report.md",
+     "sha256": null,
+     "note": null
+    },
+    {
+     "kind": "file",
+     "ref": "variants/v1-s1/geometry.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.011,
+   "supersedes": null
+  },
+  {
+   "seq": 37,
+   "ts": "2026-11-15T14:46:49.588455-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "pack",
+   "kind": "variant.packed",
+   "actor": {
+    "role": "engine",
+    "who": "V4 packer",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 packed by V4 seed 3: 4 parts placed.",
+   "data": {
+    "packer": "V4",
+    "seed": 3,
+    "status": "done",
+    "budget_evals": 2000,
+    "evals_used": 2000,
+    "setup_s": 0.762,
+    "pack_s": 3.084,
+    "placed": 4,
+    "unplaced": [],
+    "fill_pct": null
+   },
+   "evidence": [
+    {
+     "kind": "variant",
+     "ref": "variants/v4-s3/variant.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 3.846,
+   "supersedes": null
+  },
+  {
+   "seq": 38,
+   "ts": "2026-11-15T14:46:49.592694-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 layout_validated passes. The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). GomSpace NanoMind A3200, Spacemanic Celeste are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+   "data": {
+    "result": {
+     "check": "layout_validated",
+     "passed": true,
+     "sentence": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). GomSpace NanoMind A3200, Spacemanic Celeste are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+     "measured": "VALIDATED",
+     "limit": "VALIDATED",
+     "unit": "status",
+     "parts": [],
+     "level": null,
+     "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "layout_validated",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 39,
+   "ts": "2026-11-15T14:46:49.592920-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 engineering_violations passes. No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+   "data": {
+    "result": {
+     "check": "engineering_violations",
+     "passed": true,
+     "sentence": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+     "measured": 0,
+     "limit": 0,
+     "unit": "violations",
+     "parts": [],
+     "level": null,
+     "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "engineering_violations",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 40,
+   "ts": "2026-11-15T14:46:49.593124-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 all_parts_placed passes. All 4 packed units are placed.",
+   "data": {
+    "result": {
+     "check": "all_parts_placed",
+     "passed": true,
+     "sentence": "All 4 packed units are placed.",
+     "measured": 4,
+     "limit": 4,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "packer result",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "all_parts_placed",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 41,
+   "ts": "2026-11-15T14:46:49.593348-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+   "data": {
+    "result": {
+     "check": "form_factor",
+     "passed": true,
+     "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U",
+     "unit": "size",
+     "parts": [],
+     "level": null,
+     "source": "brief form_factor",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "form_factor",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 42,
+   "ts": "2026-11-15T14:46:49.593539-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 required_parts passes. All 5 required units are in the design, in the asked quantities.",
+   "data": {
+    "result": {
+     "check": "required_parts",
+     "passed": true,
+     "sentence": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "brief required_parts",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_parts",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 43,
+   "ts": "2026-11-15T14:46:49.593811-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 required_subsystems passes. Every required subsystem (obc, gnss, structure) has a part.",
+   "data": {
+    "result": {
+     "check": "required_subsystems",
+     "passed": true,
+     "sentence": "Every required subsystem (obc, gnss, structure) has a part.",
+     "measured": "obc, gnss, structure",
+     "limit": "obc, gnss, structure",
+     "unit": "subsystems",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.required_subsystems",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_subsystems",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 44,
+   "ts": "2026-11-15T14:46:49.594114-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 max_mass_kg passes. Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+   "data": {
+    "result": {
+     "check": "max_mass_kg",
+     "passed": true,
+     "sentence": "Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+     "measured": 0.5649,
+     "limit": 3.0,
+     "unit": "kg",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "max_mass_kg",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 45,
+   "ts": "2026-11-15T14:46:49.594344-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 com_offset_max_mm passes. The centre of mass of the packed parts (frame and external hardware excluded) is 18.2 mm from the envelope centre, and the brief allows 40 mm.",
+   "data": {
+    "result": {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 18.2 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 18.24,
+     "limit": 40.0,
+     "unit": "mm",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "com_offset_max_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 46,
+   "ts": "2026-11-15T14:46:49.594586-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 min_clearance_mm passes. The smallest gap between packed parts is at least 2.202 mm, between Spacemanic Celeste and GomSpace NanoMind A3200, and the brief asks for 2 mm.",
+   "data": {
+    "result": {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "sentence": "The smallest gap between packed parts is at least 2.202 mm, between Spacemanic Celeste and GomSpace NanoMind A3200, and the brief asks for 2 mm.",
+     "measured": 2.202,
+     "limit": 2.0,
+     "unit": "mm",
+     "parts": [
+      "spacemanic-celeste",
+      "gomspace-nanomind-a3200"
+     ],
+     "level": "G0",
+     "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "min_clearance_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 47,
+   "ts": "2026-11-15T14:46:49.594829-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "certify.verdict",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s3",
+   "summary": "v4-s3 is certified: all 9 checks pass.",
+   "data": {
+    "certified": true,
+    "verdict": "certified",
+    "checks_passed": 9,
+    "checks_total": 9,
+    "failed_checks": []
+   },
+   "evidence": [
+    {
+     "kind": "file",
+     "ref": "variants/v4-s3/certificate.json",
+     "sha256": null,
+     "note": null
+    },
+    {
+     "kind": "file",
+     "ref": "variants/v4-s3/proof.md",
+     "sha256": null,
+     "note": null
+    },
+    {
+     "kind": "file",
+     "ref": "variants/v4-s3/geometry.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.008,
+   "supersedes": null
+  },
+  {
+   "seq": 48,
+   "ts": "2026-11-15T14:46:49.652934-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "pack",
+   "kind": "variant.packed",
+   "actor": {
+    "role": "engine",
+    "who": "V4 packer",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 packed by V4 seed 2: 4 parts placed.",
+   "data": {
+    "packer": "V4",
+    "seed": 2,
+    "status": "done",
+    "budget_evals": 2000,
+    "evals_used": 2000,
+    "setup_s": 0.78,
+    "pack_s": 3.13,
+    "placed": 4,
+    "unplaced": [],
+    "fill_pct": null
+   },
+   "evidence": [
+    {
+     "kind": "variant",
+     "ref": "variants/v4-s2/variant.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 3.91,
+   "supersedes": null
+  },
+  {
+   "seq": 49,
+   "ts": "2026-11-15T14:46:49.660162-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 layout_validated passes. The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). GomSpace NanoMind A3200, Spacemanic Celeste are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+   "data": {
+    "result": {
+     "check": "layout_validated",
+     "passed": true,
+     "sentence": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). GomSpace NanoMind A3200, Spacemanic Celeste are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+     "measured": "VALIDATED",
+     "limit": "VALIDATED",
+     "unit": "status",
+     "parts": [],
+     "level": null,
+     "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "layout_validated",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 50,
+   "ts": "2026-11-15T14:46:49.660480-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 engineering_violations passes. No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+   "data": {
+    "result": {
+     "check": "engineering_violations",
+     "passed": true,
+     "sentence": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+     "measured": 0,
+     "limit": 0,
+     "unit": "violations",
+     "parts": [],
+     "level": null,
+     "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "engineering_violations",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 51,
+   "ts": "2026-11-15T14:46:49.660734-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 all_parts_placed passes. All 4 packed units are placed.",
+   "data": {
+    "result": {
+     "check": "all_parts_placed",
+     "passed": true,
+     "sentence": "All 4 packed units are placed.",
+     "measured": 4,
+     "limit": 4,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "packer result",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "all_parts_placed",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 52,
+   "ts": "2026-11-15T14:46:49.660956-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+   "data": {
+    "result": {
+     "check": "form_factor",
+     "passed": true,
+     "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U",
+     "unit": "size",
+     "parts": [],
+     "level": null,
+     "source": "brief form_factor",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "form_factor",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 53,
+   "ts": "2026-11-15T14:46:49.661159-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 required_parts passes. All 5 required units are in the design, in the asked quantities.",
+   "data": {
+    "result": {
+     "check": "required_parts",
+     "passed": true,
+     "sentence": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "brief required_parts",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_parts",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 54,
+   "ts": "2026-11-15T14:46:49.661352-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 required_subsystems passes. Every required subsystem (obc, gnss, structure) has a part.",
+   "data": {
+    "result": {
+     "check": "required_subsystems",
+     "passed": true,
+     "sentence": "Every required subsystem (obc, gnss, structure) has a part.",
+     "measured": "obc, gnss, structure",
+     "limit": "obc, gnss, structure",
+     "unit": "subsystems",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.required_subsystems",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_subsystems",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 55,
+   "ts": "2026-11-15T14:46:49.661535-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 max_mass_kg passes. Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+   "data": {
+    "result": {
+     "check": "max_mass_kg",
+     "passed": true,
+     "sentence": "Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+     "measured": 0.5649,
+     "limit": 3.0,
+     "unit": "kg",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "max_mass_kg",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 56,
+   "ts": "2026-11-15T14:46:49.661752-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 com_offset_max_mm passes. The centre of mass of the packed parts (frame and external hardware excluded) is 12.3 mm from the envelope centre, and the brief allows 40 mm.",
+   "data": {
+    "result": {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 12.3 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 12.32,
+     "limit": 40.0,
+     "unit": "mm",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "com_offset_max_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 57,
+   "ts": "2026-11-15T14:46:49.661928-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 min_clearance_mm passes. The smallest gap between packed parts is at least 2.202 mm, between Printed L-bracket 40 x 30 x 30 mm and GomSpace NanoMind A3200, and the brief asks for 2 mm.",
+   "data": {
+    "result": {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "sentence": "The smallest gap between packed parts is at least 2.202 mm, between Printed L-bracket 40 x 30 x 30 mm and GomSpace NanoMind A3200, and the brief asks for 2 mm.",
+     "measured": 2.202,
+     "limit": 2.0,
+     "unit": "mm",
+     "parts": [
+      "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "gomspace-nanomind-a3200"
+     ],
+     "level": "G0",
+     "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "min_clearance_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 58,
+   "ts": "2026-11-15T14:46:49.662098-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "certify.verdict",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s2",
+   "summary": "v4-s2 is certified: all 9 checks pass.",
+   "data": {
+    "certified": true,
+    "verdict": "certified",
+    "checks_passed": 9,
+    "checks_total": 9,
+    "failed_checks": []
+   },
+   "evidence": [
+    {
+     "kind": "file",
+     "ref": "variants/v4-s2/certificate.json",
+     "sha256": null,
+     "note": null
+    },
+    {
+     "kind": "file",
+     "ref": "variants/v4-s2/proof.md",
+     "sha256": null,
+     "note": null
+    },
+    {
+     "kind": "file",
+     "ref": "variants/v4-s2/geometry.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.008,
+   "supersedes": null
+  },
+  {
+   "seq": 59,
+   "ts": "2026-11-15T14:46:49.990302-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "pack",
+   "kind": "variant.packed",
+   "actor": {
+    "role": "engine",
+    "who": "V4 packer",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 packed by V4 seed 1: 4 parts placed.",
+   "data": {
+    "packer": "V4",
+    "seed": 1,
+    "status": "done",
+    "budget_evals": 2000,
+    "evals_used": 2000,
+    "setup_s": 0.779,
+    "pack_s": 3.459,
+    "placed": 4,
+    "unplaced": [],
+    "fill_pct": null
+   },
+   "evidence": [
+    {
+     "kind": "variant",
+     "ref": "variants/v4-s1/variant.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 4.238,
+   "supersedes": null
+  },
+  {
+   "seq": 60,
+   "ts": "2026-11-15T14:46:49.994705-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 layout_validated passes. The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). GomSpace NanoMind A3200, Spacemanic Celeste are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+   "data": {
+    "result": {
+     "check": "layout_validated",
+     "passed": true,
+     "sentence": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). GomSpace NanoMind A3200, Spacemanic Celeste are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+     "measured": "VALIDATED",
+     "limit": "VALIDATED",
+     "unit": "status",
+     "parts": [],
+     "level": null,
+     "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "layout_validated",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 61,
+   "ts": "2026-11-15T14:46:49.995021-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 engineering_violations passes. No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+   "data": {
+    "result": {
+     "check": "engineering_violations",
+     "passed": true,
+     "sentence": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+     "measured": 0,
+     "limit": 0,
+     "unit": "violations",
+     "parts": [],
+     "level": null,
+     "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "engineering_violations",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 62,
+   "ts": "2026-11-15T14:46:49.995307-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 all_parts_placed passes. All 4 packed units are placed.",
+   "data": {
+    "result": {
+     "check": "all_parts_placed",
+     "passed": true,
+     "sentence": "All 4 packed units are placed.",
+     "measured": 4,
+     "limit": 4,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "packer result",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "all_parts_placed",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 63,
+   "ts": "2026-11-15T14:46:49.995539-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+   "data": {
+    "result": {
+     "check": "form_factor",
+     "passed": true,
+     "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+     "measured": "3U",
+     "limit": "3U",
+     "unit": "size",
+     "parts": [],
+     "level": null,
+     "source": "brief form_factor",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "form_factor",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 64,
+   "ts": "2026-11-15T14:46:49.995820-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 required_parts passes. All 5 required units are in the design, in the asked quantities.",
+   "data": {
+    "result": {
+     "check": "required_parts",
+     "passed": true,
+     "sentence": "All 5 required units are in the design, in the asked quantities.",
+     "measured": 5,
+     "limit": 5,
+     "unit": "parts",
+     "parts": [],
+     "level": null,
+     "source": "brief required_parts",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_parts",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 65,
+   "ts": "2026-11-15T14:46:49.996122-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 required_subsystems passes. Every required subsystem (obc, gnss, structure) has a part.",
+   "data": {
+    "result": {
+     "check": "required_subsystems",
+     "passed": true,
+     "sentence": "Every required subsystem (obc, gnss, structure) has a part.",
+     "measured": "obc, gnss, structure",
+     "limit": "obc, gnss, structure",
+     "unit": "subsystems",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.required_subsystems",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "required_subsystems",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 66,
+   "ts": "2026-11-15T14:46:49.996344-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 max_mass_kg passes. Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+   "data": {
+    "result": {
+     "check": "max_mass_kg",
+     "passed": true,
+     "sentence": "Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+     "measured": 0.5649,
+     "limit": 3.0,
+     "unit": "kg",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "max_mass_kg",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 67,
+   "ts": "2026-11-15T14:46:49.996585-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 com_offset_max_mm passes. The centre of mass of the packed parts (frame and external hardware excluded) is 21.1 mm from the envelope centre, and the brief allows 40 mm.",
+   "data": {
+    "result": {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 21.1 mm from the envelope centre, and the brief allows 40 mm.",
+     "measured": 21.13,
+     "limit": 40.0,
+     "unit": "mm",
+     "parts": [],
+     "level": null,
+     "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "com_offset_max_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 68,
+   "ts": "2026-11-15T14:46:49.996847-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "check.result",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 min_clearance_mm passes. The smallest gap between packed parts is at least 2.201 mm, between Printed L-bracket 40 x 30 x 30 mm and Spacemanic Celeste, and the brief asks for 2 mm.",
+   "data": {
+    "result": {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "sentence": "The smallest gap between packed parts is at least 2.201 mm, between Printed L-bracket 40 x 30 x 30 mm and Spacemanic Celeste, and the brief asks for 2 mm.",
+     "measured": 2.201,
+     "limit": 2.0,
+     "unit": "mm",
+     "parts": [
+      "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "spacemanic-celeste"
+     ],
+     "level": "G3",
+     "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+     "conclusive": null
+    },
+    "failure": null
+   },
+   "evidence": [
+    {
+     "kind": "check",
+     "ref": "min_clearance_mm",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 69,
+   "ts": "2026-11-15T14:46:49.997135-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "certify.verdict",
+   "actor": {
+    "role": "certifier",
+    "who": "certify_layout",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 is certified: all 9 checks pass.",
+   "data": {
+    "certified": true,
+    "verdict": "certified",
+    "checks_passed": 9,
+    "checks_total": 9,
+    "failed_checks": []
+   },
+   "evidence": [
+    {
+     "kind": "file",
+     "ref": "variants/v4-s1/certificate.json",
+     "sha256": null,
+     "note": null
+    },
+    {
+     "kind": "file",
+     "ref": "variants/v4-s1/proof.md",
+     "sha256": null,
+     "note": null
+    },
+    {
+     "kind": "file",
+     "ref": "variants/v4-s1/geometry.json",
+     "sha256": null,
+     "note": null
+    }
+   ],
+   "cost": null,
+   "wall_s": 0.013,
+   "supersedes": null
+  },
+  {
+   "seq": 70,
+   "ts": "2026-11-15T14:46:49.999199-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "certify",
+   "kind": "note",
+   "actor": {
+    "role": "system",
+    "who": "t2s_v4 service",
+    "model": null
+   },
+   "variant_id": null,
+   "summary": "Run finished in 30.6 s with 3 of 6 variants certified; the best is v4-s1.",
+   "data": {
+    "text": "Run finished in 30.6 s with 3 of 6 variants certified; the best is v4-s1."
+   },
+   "evidence": [],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  },
+  {
+   "seq": 71,
+   "ts": "2026-11-15T14:46:49.999888-08:00",
+   "run_id": "run-20261115-144619-c022",
+   "brief_rev": 1,
+   "stage": "output",
+   "kind": "output.made",
+   "actor": {
+    "role": "system",
+    "who": "get_outputs",
+    "model": null
+   },
+   "variant_id": "v4-s1",
+   "summary": "v4-s1 wrote the BOM (5 rows).",
+   "data": {
+    "kind": "bom",
+    "path": "variants/v4-s1/bom.json",
+    "rows": 5
+   },
+   "evidence": [],
+   "cost": null,
+   "wall_s": 0.0,
+   "supersedes": null
+  }
+ ],
+ "last_seq": 71
+}

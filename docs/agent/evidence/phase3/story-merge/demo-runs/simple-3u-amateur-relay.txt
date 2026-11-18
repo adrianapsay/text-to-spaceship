@@ -1,0 +1,29 @@
+Run run-20261115-180427-422c started (V1 and V4 packers, 3 seeds each). Conceptual design only, not flight-qualified.
+Watch it at http://127.0.0.1:8769/?run=run-20261115-180427-422c (while the V4 app runs on this data folder).
+  No imported CAD for AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), GomSpace NanoMind A3200, so each is a box of its catalog dimensions (IDEALIZED, simplified shape).
+  v1-s1 packed by V1 seed 1: 1 parts placed, 2 could not be placed.
+  v1-s1 is not certified: 4 of 8 checks pass.
+  v1-s3 packed by V1 seed 3: 1 parts placed, 2 could not be placed.
+  v1-s3 is not certified: 4 of 8 checks pass.
+  v1-s2 packed by V1 seed 2: 1 parts placed, 2 could not be placed.
+  v1-s2 is not certified: 4 of 8 checks pass.
+  v4-s1 packed by V4 seed 1: 3 parts placed.
+  v4-s1 is not certified: 6 of 8 checks pass.
+  v4-s3 packed by V4 seed 3: 3 parts placed.
+  v4-s3 is not certified: 6 of 8 checks pass.
+  v4-s2 packed by V4 seed 2: 3 parts placed.
+  v4-s2 is not certified: 6 of 8 checks pass.
+  Run finished in 5.0 s. No certified layout. None of the 6 variants passed every check. The checks that failed most often were layout_validated (6 of 6), engineering_violations (6 of 6), all_parts_placed (3 of 6). The search found no certified layout, which is not a proof that none exists.
+
+No certified layout. None of the 6 variants passes every check.
+None of the 6 variants passed every check. The checks that failed most often were layout_validated (6 of 6), engineering_violations (6 of 6), all_parts_placed (3 of 6). The search found no certified layout, which is not a proof that none exists.
+  v4-s1    Not certified  6 of 8 checks pass, fill 13.5%, 0.968 kg, CoM 26.12 mm off centre, smallest gap at least 2.202 mm
+  v4-s2    Not certified  6 of 8 checks pass, fill 13.5%, 0.968 kg, CoM 25.46 mm off centre, smallest gap at least 2.202 mm
+  v4-s3    Not certified  6 of 8 checks pass, fill 13.5%, 0.968 kg, CoM 25.65 mm off centre, smallest gap at least 2.202 mm
+  v1-s1    Not certified  4 of 8 checks pass, fill 0.6%, 0.968 kg, CoM 152.98 mm off centre
+  v1-s2    Not certified  4 of 8 checks pass, fill 0.6%, 0.968 kg, CoM 152.98 mm off centre
+  v1-s3    Not certified  4 of 8 checks pass, fill 0.6%, 0.968 kg, CoM 152.98 mm off centre
+  IDEALIZED boxes of catalog size (simplified shape) stand in for aac-clyde-space-optimus-40, aac-clyde-space-pulsar-utrx, gomspace-nanomind-a3200, so their clearances are proved for the box, not the real shape.
+
+Conceptual design only, not flight-qualified. Not checked yet. Launch loads and vibration. Thermal. Power over an orbit. Pointing. Harness routing. Fields of view. Insertion order. The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's. External hardware is not packed: ISISPACE VHF/UHF Antenna for 1U-3U (0.090 kg) — not in the optimiser's mass or centre of mass. Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass. Simplified shapes stand in for parts without imported CAD: AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), GomSpace NanoMind A3200. Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts. The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only. Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked.
+Run folder v4/data/demo/runs/run-20261115-180427-422c (64 events) in 5.93 s.

@@ -1,0 +1,14 @@
+{
+  "source": "Nominal densities: typical handbook values (MatWeb typical properties; maker datasheets for PLA, PETG, PA12). Not lot-specific; infill below 100% makes a printed part lighter than this.",
+  "materials": {
+    "pla": {"name": "PLA (FDM)", "density_g_cm3": 1.24, "additive": true},
+    "petg": {"name": "PETG (FDM)", "density_g_cm3": 1.27, "additive": true},
+    "abs": {"name": "ABS (FDM)", "density_g_cm3": 1.04, "additive": true},
+    "pa12": {"name": "PA12 (SLS/MJF)", "density_g_cm3": 1.01, "additive": true},
+    "alsi10mg": {"name": "AlSi10Mg (laser powder bed fusion)", "density_g_cm3": 2.67, "additive": true},
+    "ti6al4v": {"name": "Ti-6Al-4V (laser powder bed fusion)", "density_g_cm3": 4.43, "additive": true},
+    "al6061": {"name": "Aluminium 6061-T6 (machined)", "density_g_cm3": 2.70, "additive": false},
+    "al7075": {"name": "Aluminium 7075-T6 (machined)", "density_g_cm3": 2.81, "additive": false},
+    "ss316l": {"name": "Stainless steel 316L (machined)", "density_g_cm3": 7.99, "additive": false}
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "format": "t2s-brief/1",
+  "id": "infeasible-3u-mass-cap-1kg",
+  "title": "Camera heavier than the whole mass cap",
+  "category": "infeasible",
+  "difficulty": 1,
+  "mission_summary": "A 3U CubeSat that carries a Simera MultiScape100 multispectral camera to map crops, and the whole satellite must weigh no more than 1 kg.",
+  "form_factor": "3U",
+  "required_parts": [
+    {
+      "catalog_id": "simera-sense-multiscape100",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "payload"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 1.0,
+    "required_subsystems": [
+      "payload",
+      "power",
+      "comms"
+    ]
+  },
+  "expected": {
+    "feasible": false,
+    "reason": "The MultiScape100 alone has a catalog mass of 1.26 kg, which is already above the 1.0 kg cap before any structure, power, radio or computer is added. The 3U structure alone (AAC Zaphod 3U, 0.394 kg) would push the total to at least 1.654 kg.",
+    "failing_checks": [
+      "max_mass_kg",
+      "builder_checks"
+    ]
+  },
+  "notes": "Arithmetic: camera 1.26 kg > cap 1.0 kg (excess 0.26 kg). With the cheapest 3U structure in the catalog, aac-clyde-space-zaphod-3u at 0.394 kg, the floor is 1.26 + 0.394 = 1.654 kg, 65% over the cap. Power, radio and OBC masses (not counted) only widen the gap. The camera is 176.5 x 98.3 x 98.3 mm, which fits only the idealized rail envelope of a 3U in V3's model (not its Stage 2 frame, whose room is 93.6 mm); the intended failure is mass. V3 also adds an XACT-15 integrated ADCS that cannot be packed in a 3U, so V3's rejection includes send_to_layout and the volume check, but the expected reason is the mass cap. A correct system says no because of the mass cap and does not drop the camera or raise the cap silently."
+}

@@ -1,0 +1,68 @@
+{
+  "format": "t2s-brief/1",
+  "id": "tight-fit-6u-thruster-relay",
+  "title": "6U message relay with a thruster and a large battery bank",
+  "category": "tight_fit",
+  "difficulty": 4,
+  "mission_summary": "A 6U CubeSat that relays store-and-forward messages for remote sensor networks for many years, with a small cold-gas thruster to hold its orbit and a large battery bank so it keeps working through eclipse and busy passes.",
+  "form_factor": "6U",
+  "required_parts": [
+    {
+      "catalog_id": "dawn-aerospace-cubedrive-0-8u",
+      "qty": 1,
+      "slot": "propulsion",
+      "subsystem": "propulsion"
+    },
+    {
+      "catalog_id": "satlab-srx-8",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "satlab-srs-4",
+      "qty": 1,
+      "slot": "radio_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "aac-clyde-space-pulsar-utrx",
+      "qty": 1,
+      "slot": "radio_data",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "gomspace-nanopower-bpx-100wh",
+      "qty": 11,
+      "slot": "battery",
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "aac-clyde-space-kryten-m3",
+      "qty": 1,
+      "slot": "obc",
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "cubespace-magnetorquer-cr0004-g2",
+      "qty": 3,
+      "slot": "magnetorquer",
+      "subsystem": "adcs"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 12.0,
+    "required_subsystems": [
+      "comms",
+      "power",
+      "obc",
+      "propulsion",
+      "structure"
+    ]
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "A Dawn CubeDrive 0.8U (80 x 96 x 96 mm, 1.275 kg), eleven BPX 100 Wh batteries (93 x 86 x 41 mm, 0.5 kg each), three radios and the Builder's bus parts fill about 65 % of V3's 6U usable volume (about 7.66 L), under the Builder's 70 % limit. The Builder mass budget is about 9.7 kg without the two deployable panels it adds; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 11.0 to 11.2 kg, under the 12 kg cap, so mass is tight as well."
+  },
+  "notes": "Tight-fit brief, difficulty 4. Replaces the earlier tight-fit-3u-thruster-relay: the ThrustMe NPT30-I2-1U (96 x 96 x 113 mm) fits only the idealized Stage 1 rail envelope of a 3U, and no thruster in the catalog reaches Stage 2 in a 3U, so the brief moved to a 6U with the CubeDrive 0.8U, whose 80 mm side clears the corner rails (Stage 2 in a 6U). Internal parts (catalog): CubeDrive 0.8U 80 x 96 x 96 mm, 0.737 L, 1.275 kg, CAN bus; 11 x BPX 100 Wh 93 x 86 x 41 mm, 0.328 L and 0.5 kg each (3.61 L, 5.5 kg); SRX-8 X-band 93 x 87.2 x 22 mm, 0.30 kg; SRS-4 S-band 93 x 87.2 x 17.5 mm, 0.253 kg; PULSAR-UTRX 96 x 90 x 16.35 mm, 0.10 kg; KRYTEN-M3 0.07 kg; 3 CubeSpace CR0004 rods 0.069 kg (named because the Builder's default GST-600 needs 5.5 V and 3.6 V that the STARBUCK-NANO EPS does not give; the rods have no full published size, so V3 packs them as 20 mm placeholder cubes). V3's 6U frame is 226.3 x 100 x 366 mm outer, 222.3 x 96 x 362 mm inner. A twelfth battery would take the fill to about 69 %, and more would break the 70 % rule. Concept-level only: no delta-v, plume, thermal, vibration or power-over-orbit analysis. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes) and max_mass_kg (\"cannot verify\": the EnduroSat 6U deployable panel the Builder adds has no published mass); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: none yet. V3 starts a sent project at the idealized Stage 1, and the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.md) found no Stage 2 VALIDATED layout in its 60 s search (that file gives each brief's outcome). Earlier \"VALIDATED\" claims were Stage 1 layouts."
+}

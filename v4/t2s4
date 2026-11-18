@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# t2s4: V4 from the terminal (macOS / Linux). Imports V3 read-only; writes only under v4/data/.
+# Usage: v4/t2s4 run benchmarks/briefs/simple-3u-amateur-relay.json --json    |    v4/t2s4 --help
+# If T2S_TOOLS is already set (tools/env.sh sourced), that toolchain is used; otherwise this repo's tools/env.sh.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+repo="$(cd "$here/.." && pwd)"
+if [ -z "${T2S_TOOLS:-}" ]; then . "$repo/tools/env.sh"; fi
+command -v uv >/dev/null || { echo "First run bash setup.sh (macOS), or install uv: https://docs.astral.sh/uv/" >&2; exit 1; }
+export T2S4_CWD="$PWD"
+export PYTHONPATH="$repo/v4/server:$repo:$repo/backend/src${PYTHONPATH:+:$PYTHONPATH}"
+unset VIRTUAL_ENV
+exec uv run --quiet --frozen --directory "$repo/backend" python -m t2s_v4.cli "$@"

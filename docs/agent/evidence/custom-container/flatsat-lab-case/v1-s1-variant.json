@@ -1,0 +1,852 @@
+{
+ "variant_id": "v1-s1",
+ "run_id": "run-20261115-142913-1932",
+ "brief_rev": 1,
+ "packer": "V1",
+ "seed": 1,
+ "form_factor": "custom",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 5,
+ "checks_total": 7,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": false,
+   "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (external hardware excluded) sits 114.8 mm off centre along x, outside the brief's centre-of-mass box of plus or minus 40 mm.",
+   "measured": "INFEASIBLE",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [
+    "arcsec-sagitta",
+    "bct-xact-15",
+    "cubespace-cubewheel-cw0162.1",
+    "cubespace-cubewheel-cw0162.2",
+    "cubespace-cubewheel-cw0162.3",
+    "gomspace-nanopower-bpx-100wh",
+    "isispace-iceps2-type-a",
+    "satlab-srs-4",
+    "simera-sense-multiscape50",
+    "xiphos-q7"
+   ],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 in the brief's custom container (a plain box; no Stage 2 frame model)",
+   "conclusive": false
+  },
+  {
+   "check": "engineering_violations",
+   "passed": false,
+   "sentence": "1 engineering violation. The centre of mass of the packed parts (external hardware excluded) sits 114.8 mm off centre along x, outside the brief's centre-of-mass box of plus or minus 40 mm.",
+   "measured": 1,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [
+    "arcsec-sagitta",
+    "bct-xact-15",
+    "cubespace-cubewheel-cw0162.1",
+    "cubespace-cubewheel-cw0162.2",
+    "cubespace-cubewheel-cw0162.3",
+    "gomspace-nanopower-bpx-100wh",
+    "isispace-iceps2-type-a",
+    "satlab-srs-4",
+    "simera-sense-multiscape50",
+    "xiphos-q7"
+   ],
+   "level": null,
+   "source": "the brief's centre-of-mass box (container.com_box_mm) on the packed parts; the CubeSat rules (end plate overflow, mounting, the CDS box) do not apply to a custom container",
+   "conclusive": false
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": true,
+   "sentence": "All 10 packed units are placed.",
+   "measured": 10,
+   "limit": 10,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "packer result",
+   "conclusive": null
+  },
+  {
+   "check": "container",
+   "passed": true,
+   "sentence": "The layout is packed in the brief's custom container, Flatsat lab case, a plain box 600 x 400 x 300 mm inside. It is a generic container, not a CubeSat frame, so no CubeSat check applies to it.",
+   "measured": "custom 600 x 400 x 300 mm",
+   "limit": "custom 600 x 400 x 300 mm",
+   "unit": "container",
+   "parts": [],
+   "level": null,
+   "source": "brief container",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 10 required units are in the design, in the asked quantities.",
+   "measured": 10,
+   "limit": 10,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 3.063 kg (3.063 kg packed, 0.000 kg external) against a 6 kg limit. The container's own mass is not counted.",
+   "measured": 3.063,
+   "limit": 6.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware, catalog masses (the container's own mass is not counted)",
+   "conclusive": null
+  },
+  {
+   "check": "min_clearance_mm",
+   "passed": true,
+   "sentence": "The smallest gap between packed parts is at least 10.002 mm, between GomSpace NanoPower BPX 100 Wh and Blue Canyon Technologies XACT-15, and the brief asks for 10 mm.",
+   "measured": 10.002,
+   "limit": 10.0,
+   "unit": "mm",
+   "parts": [
+    "gomspace-nanopower-bpx-100wh",
+    "bct-xact-15"
+   ],
+   "level": "G0",
+   "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+   "conclusive": null
+  }
+ ],
+ "failures": [
+  {
+   "check": "layout_validated",
+   "parts": [
+    "xiphos-q7",
+    "isispace-iceps2-type-a",
+    "cubespace-cubewheel-cw0162.1",
+    "cubespace-cubewheel-cw0162.2",
+    "gomspace-nanopower-bpx-100wh",
+    "satlab-srs-4",
+    "arcsec-sagitta",
+    "cubespace-cubewheel-cw0162.3",
+    "bct-xact-15",
+    "simera-sense-multiscape50"
+   ],
+   "measured": 114.85,
+   "limit": 40.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+x",
+    "mm": 74.85,
+    "direction": null
+   }
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "xiphos-q7",
+    "isispace-iceps2-type-a",
+    "cubespace-cubewheel-cw0162.1",
+    "cubespace-cubewheel-cw0162.2",
+    "gomspace-nanopower-bpx-100wh",
+    "satlab-srs-4",
+    "arcsec-sagitta",
+    "cubespace-cubewheel-cw0162.3",
+    "bct-xact-15",
+    "simera-sense-multiscape50"
+   ],
+   "measured": 114.85,
+   "limit": 40.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+x",
+    "mm": 74.85,
+    "direction": null
+   }
+  }
+ ],
+ "metrics": {
+  "fill_pct": 3.7,
+  "mass_kg": 3.063,
+  "mass_packed_kg": 3.063,
+  "mass_external_kg": 0.0,
+  "mass_frame_kg": 0.0,
+  "mass_limit_kg": 6.0,
+  "com_mm": [
+   -114.848,
+   -77.051,
+   -125.496
+  ],
+  "com_offset_mm": 186.75,
+  "min_clearance_mm": 10.002,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "gomspace-nanopower-bpx-100wh",
+   "bct-xact-15"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "xiphos-q7",
+   "orient": 0,
+   "position_mm": [
+    -259.798,
+    -177.298,
+    -144.298
+   ],
+   "world_min_mm": [
+    -298.798,
+    -198.798,
+    -148.798
+   ],
+   "world_max_mm": [
+    -220.798,
+    -155.798,
+    -139.798
+   ]
+  },
+  {
+   "part_id": "isispace-iceps2-type-a",
+   "orient": 0,
+   "position_mm": [
+    -250.798,
+    -99.796,
+    -135.573
+   ],
+   "world_min_mm": [
+    -298.798,
+    -145.796,
+    -148.798
+   ],
+   "world_max_mm": [
+    -202.798,
+    -53.796,
+    -122.348
+   ]
+  },
+  {
+   "part_id": "cubespace-cubewheel-cw0162.1",
+   "orient": 0,
+   "position_mm": [
+    -169.796,
+    -175.798,
+    -136.798
+   ],
+   "world_min_mm": [
+    -192.796,
+    -198.798,
+    -148.798
+   ],
+   "world_max_mm": [
+    -146.796,
+    -152.798,
+    -124.798
+   ]
+  },
+  {
+   "part_id": "cubespace-cubewheel-cw0162.2",
+   "orient": 0,
+   "position_mm": [
+    -275.798,
+    -20.794,
+    -136.798
+   ],
+   "world_min_mm": [
+    -298.798,
+    -43.794,
+    -148.798
+   ],
+   "world_max_mm": [
+    -252.798,
+    2.206,
+    -124.798
+   ]
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh",
+   "orient": 0,
+   "position_mm": [
+    -90.294,
+    -155.798,
+    -128.298
+   ],
+   "world_min_mm": [
+    -136.794,
+    -198.798,
+    -148.798
+   ],
+   "world_max_mm": [
+    -43.794,
+    -112.798,
+    -107.798
+   ]
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "orient": 0,
+   "position_mm": [
+    -146.296,
+    -59.196,
+    -140.048
+   ],
+   "world_min_mm": [
+    -192.796,
+    -102.796,
+    -148.798
+   ],
+   "world_max_mm": [
+    -99.796,
+    -15.596,
+    -131.298
+   ]
+  },
+  {
+   "part_id": "arcsec-sagitta",
+   "orient": 6,
+   "position_mm": [
+    -273.798,
+    59.708,
+    -126.798
+   ],
+   "world_min_mm": [
+    -298.798,
+    12.208,
+    -148.798
+   ],
+   "world_max_mm": [
+    -248.798,
+    107.208,
+    -104.798
+   ]
+  },
+  {
+   "part_id": "cubespace-cubewheel-cw0162.3",
+   "orient": 0,
+   "position_mm": [
+    -215.796,
+    17.406,
+    -136.798
+   ],
+   "world_min_mm": [
+    -238.796,
+    -5.594,
+    -148.798
+   ],
+   "world_max_mm": [
+    -192.796,
+    40.406,
+    -124.798
+   ]
+  },
+  {
+   "part_id": "bct-xact-15",
+   "orient": 0,
+   "position_mm": [
+    16.208,
+    -148.798,
+    -123.798
+   ],
+   "world_min_mm": [
+    -33.792,
+    -198.798,
+    -148.798
+   ],
+   "world_max_mm": [
+    66.208,
+    -98.798,
+    -98.798
+   ]
+  },
+  {
+   "part_id": "simera-sense-multiscape50",
+   "orient": 0,
+   "position_mm": [
+    -122.544,
+    42.346,
+    -103.713
+   ],
+   "world_min_mm": [
+    -182.794,
+    -5.594,
+    -148.798
+   ],
+   "world_max_mm": [
+    -62.294,
+    90.286,
+    -58.628
+   ]
+  }
+ ],
+ "unplaced": [],
+ "pairs": [
+  {
+   "a": "xiphos-q7",
+   "b": "isispace-iceps2-type-a",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "cubespace-cubewheel-cw0162.1",
+   "level": "G0",
+   "gap_lb_mm": 28.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "cubespace-cubewheel-cw0162.2",
+   "level": "G0",
+   "gap_lb_mm": 112.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 84.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 53.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "arcsec-sagitta",
+   "level": "G0",
+   "gap_lb_mm": 168.006,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "cubespace-cubewheel-cw0162.3",
+   "level": "G0",
+   "gap_lb_mm": 150.204,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 187.006,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "simera-sense-multiscape50",
+   "level": "G0",
+   "gap_lb_mm": 150.204,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "isispace-iceps2-type-a",
+   "b": "cubespace-cubewheel-cw0162.1",
+   "level": "G2",
+   "gap_lb_mm": 12.2093,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "isispace-iceps2-type-a",
+   "b": "cubespace-cubewheel-cw0162.2",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "isispace-iceps2-type-a",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 66.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "isispace-iceps2-type-a",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "isispace-iceps2-type-a",
+   "b": "arcsec-sagitta",
+   "level": "G0",
+   "gap_lb_mm": 66.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "isispace-iceps2-type-a",
+   "b": "cubespace-cubewheel-cw0162.3",
+   "level": "G0",
+   "gap_lb_mm": 48.202,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "isispace-iceps2-type-a",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 169.006,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "isispace-iceps2-type-a",
+   "b": "simera-sense-multiscape50",
+   "level": "G0",
+   "gap_lb_mm": 48.202,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.1",
+   "b": "cubespace-cubewheel-cw0162.2",
+   "level": "G0",
+   "gap_lb_mm": 109.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.1",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.1",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 50.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.1",
+   "b": "arcsec-sagitta",
+   "level": "G0",
+   "gap_lb_mm": 165.006,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.1",
+   "b": "cubespace-cubewheel-cw0162.3",
+   "level": "G0",
+   "gap_lb_mm": 147.204,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.1",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 113.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.1",
+   "b": "simera-sense-multiscape50",
+   "level": "G0",
+   "gap_lb_mm": 147.204,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.2",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 116.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.2",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 60.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.2",
+   "b": "arcsec-sagitta",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.2",
+   "b": "cubespace-cubewheel-cw0162.3",
+   "level": "G0",
+   "gap_lb_mm": 14.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.2",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 219.006,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.2",
+   "b": "simera-sense-multiscape50",
+   "level": "G0",
+   "gap_lb_mm": 70.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "arcsec-sagitta",
+   "level": "G0",
+   "gap_lb_mm": 125.006,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "cubespace-cubewheel-cw0162.3",
+   "level": "G0",
+   "gap_lb_mm": 107.204,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "simera-sense-multiscape50",
+   "level": "G0",
+   "gap_lb_mm": 107.204,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "arcsec-sagitta",
+   "level": "G0",
+   "gap_lb_mm": 56.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "cubespace-cubewheel-cw0162.3",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 66.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "simera-sense-multiscape50",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "arcsec-sagitta",
+   "b": "cubespace-cubewheel-cw0162.3",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "arcsec-sagitta",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 215.006,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "arcsec-sagitta",
+   "b": "simera-sense-multiscape50",
+   "level": "G0",
+   "gap_lb_mm": 66.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.3",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 159.004,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "cubespace-cubewheel-cw0162.3",
+   "b": "simera-sense-multiscape50",
+   "level": "G0",
+   "gap_lb_mm": 10.002,
+   "required_mm": 10.0,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "simera-sense-multiscape50",
+   "level": "G0",
+   "gap_lb_mm": 93.204,
+   "required_mm": 10.0,
+   "ok": true
+  }
+ ],
+ "levels": {
+  "G0": 44,
+  "G2": 1
+ },
+ "violations": [
+  "The centre of mass of the packed parts (external hardware excluded) sits 114.8 mm off centre along x, outside the brief's centre-of-mass box of plus or minus 40 mm."
+ ],
+ "budget_evals": 2000,
+ "evals_used": 2002,
+ "setup_s": 0.271,
+ "pack_s": 0.217,
+ "certify_s": 0.019,
+ "bom": [
+  {
+   "part_id": "bct-xact-15",
+   "name": "Blue Canyon Technologies XACT-15",
+   "qty": 1,
+   "mass_kg": 0.89,
+   "line_mass_kg": 0.89,
+   "vendor": "Blue Canyon Technologies",
+   "source_url": "https://www.bluecanyontech.com/wp-content/uploads/ADCS-2026.pdf",
+   "role": "packed",
+   "mass_source": "catalog S2"
+  },
+  {
+   "part_id": "arcsec-sagitta",
+   "name": "arcsec Sagitta star tracker",
+   "qty": 1,
+   "mass_kg": 0.27,
+   "line_mass_kg": 0.27,
+   "vendor": "arcsec",
+   "source_url": "https://www.arcsec.space/pdf/Sagitta%20Star%20tracker%20datasheet%20V2.1.pdf",
+   "role": "packed",
+   "mass_source": "catalog S2"
+  },
+  {
+   "part_id": "cubespace-cubewheel-cw0162",
+   "name": "CubeSpace CubeWheel CW0162",
+   "qty": 3,
+   "mass_kg": 0.144,
+   "line_mass_kg": 0.432,
+   "vendor": "CubeSpace",
+   "source_url": "https://www.cubespace.co.za/uploads/14b7921b-25a8-4380-a291-f6062826548f.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "qty": 1,
+   "mass_kg": 0.5,
+   "line_mass_kg": 0.5,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-iceps2-type-a",
+   "name": "ISISPACE ICEPS2 Compact Electrical Power System (Type A)",
+   "qty": 1,
+   "mass_kg": 0.184,
+   "line_mass_kg": 0.184,
+   "vendor": "ISISPACE",
+   "source_url": "https://isispace.nl/wp-content/uploads/2025/01/ISIS-ICEPS2-DSH-0001-ICEPS2_Datasheet-01_02.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "qty": 1,
+   "mass_kg": 0.253,
+   "line_mass_kg": 0.253,
+   "vendor": "Satlab",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "xiphos-q7",
+   "name": "Xiphos (Epiq Solutions) Q7 processor card (flight model Q7S)",
+   "qty": 1,
+   "mass_kg": 0.024,
+   "line_mass_kg": 0.024,
+   "vendor": "Xiphos (Epiq Solutions)",
+   "source_url": "https://xiphos.com/hubfs/Xiphos-2023/PDFs/Xiphos%20-%20Resources/Xiphos%20-%20Spec%20sheets/Xiphos%20-%20Datasheet%20-%20Q7.pdf?hsLang=en",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "simera-sense-multiscape50",
+   "name": "Simera Sense MultiScape50",
+   "qty": 1,
+   "mass_kg": 0.51,
+   "line_mass_kg": 0.51,
+   "vendor": "Simera Sense",
+   "source_url": "https://simera-sense.com/products/multiscape50/",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  }
+ ]
+}

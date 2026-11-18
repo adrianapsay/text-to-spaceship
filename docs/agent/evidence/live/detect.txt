@@ -1,0 +1,33 @@
+# DO_NOT_TRACK=1 npx impeccable@4.9.1 detect <url>, run on the dev server (the replayed sample), 2026-11-16
+
+## Final run, three states
+
+<dev server>/?mock=waiting
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+1 anti-pattern found.
+
+<dev server>/?mock=22&mock_hold
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+1 anti-pattern found.
+
+<dev server>/?mock=40&mock_hold
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+1 anti-pattern found.
+
+## Re-run after the conductor's fixes (fuller run, plain notes, one-line callouts, L-section rails), mid-pack
+
+<dev server>/?mock=22&mock_hold
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+1 anti-pattern found.
+
+## Judged false
+
+- cream-palette: the paper ground #f7efe0 is the design system's deliberate choice (DESIGN.md, "Paper system"), taken
+  from the reference sites Adrian set as the standard (Arduino, Drafter). Known false alarm.
+
+## Fixed on the way (first run, mid-pack and waiting)
+
+- undersized-ui-text, 10px "Your agent", "Packer", "Certifier" (the time axis labels): raised to 11px, rows 13px.
+- text-occlusion, legend "Structure" under a callout card at a shorter viewport: the lower callout slots now sit at
+  40% of the stage height in the live view, clear of the legend.
+- kicker-above-heading, "Waiting" above "Waiting for your agent.": the kicker repeated the heading; removed.

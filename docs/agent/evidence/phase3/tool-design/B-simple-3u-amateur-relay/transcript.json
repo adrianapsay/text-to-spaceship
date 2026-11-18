@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 27604,
+ "stop_reason": "end_turn",
+ "session_id": "b2650d6e-b658-4184-966d-7020a2535e9e",
+ "total_cost_usd": 0.18978550000000002,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 36522,
+  "cache_read_input_tokens": 188015,
+  "output_tokens": 2486,
+  "output_tokens_details": {
+   "thinking_tokens": 957
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 36522,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 313,
+    "cache_read_input_tokens": 42027,
+    "cache_creation_input_tokens": 1083,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1083
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 2486,
+   "cacheReadInputTokens": 188015,
+   "cacheCreationInputTokens": 36522,
+   "webSearchRequests": 0,
+   "costUSD": 0.18978550000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 957,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 36522,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine certified my hand-posed layout p1, with 8 of 8 checks passing. The six variants from the automatic run did not certify. The V1 packer variants placed only 1 of 3 parts. The V4 variants passed 6 of 8 checks and failed on centre of mass: 25.1 mm off centre along x, against a limit of \u00b120 mm.\n\nFor p1, I took v4-s1's layout and moved the battery (OPTIMUS-40) and the radio (PULSAR-UTRX) to x = 0. That brought the centre of mass to 7.2 mm from the envelope centre, and the brief allows 40 mm.\n\nThe certifier proved the part gaps for IDEALIZED boxes (simplified shape), not the real part shapes. This is a concept-level design, not flight-ready or flight-qualified.\n\nRUN_ID: run-20261115-063419-9ed8\nVARIANT_ID: p1\nVERDICT: certified",
+ "ttft_ms": 1925,
+ "type": "result",
+ "duration_ms": 28793,
+ "ttft_stream_ms": 1698,
+ "time_to_request_ms": 36,
+ "first_content_frame_ms": 1699,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

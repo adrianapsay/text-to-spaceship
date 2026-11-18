@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "t2s-v4": {
+      "command": "bash",
+      "args": ["v4/t2s4-mcp"]
+    },
+    "text-to-spaceship": {
+      "command": "uv",
+      "args": ["run", "--frozen", "--directory", "backend", "python", "run_mcp.py"],
+      "env": { "T2S_URL": "http://127.0.0.1:8768" }
+    }
+  }
+}

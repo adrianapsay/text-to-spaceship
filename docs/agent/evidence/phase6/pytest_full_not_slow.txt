@@ -1,0 +1,48 @@
+# . tools/env.sh && cd backend && uv run --frozen python -m pytest -m 'not slow' -q -rfEs -p no:cacheprovider --durations=15   (2026-11-15, worktree t2s/p6-fea-log)
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 46%]
+..................................................sss................... [ 62%]
+........................................................................ [ 77%]
+..................................
+[memory] 5000 layouts, 13803 B of JSON each; in memory at most 800 (limit 800 + pinned); memory growth 670 B per layout between 3,000 and 5,000
+............................ss........ [ 93%]
+................................                                         [100%]
+=============================== warnings summary ===============================
+tests/test_frame_bracing.py: 48 warnings
+  <repo>/backend/.venv/lib/python3.14/site-packages/skimage/measure/_marching_cubes_lewiner.py:237: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    ar.shape = shape
+
+tests/test_frame_bracing.py: 2 warnings
+tests/test_gd_design.py: 2 warnings
+tests/test_gd_evaluate.py: 4 warnings
+tests/test_m4_layouts.py: 7 warnings
+  <repo>/backend/.venv/lib/python3.14/site-packages/skimage/measure/_marching_cubes_lewiner.py:213: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    faces.shape = -1, 3
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 15 durations =============================
+203.89s call     tests/test_frame_bracing.py::test_the_frame_bracing_one_piece_job
+45.66s call     tests/test_decoder_mount.py::test_a_higher_bracket_budget_chooses_more_metal_am_brackets_but_keeps_direct_mounts
+45.25s setup    tests/test_com_first.py::test_com_first_centres_the_com_fully_whatever_the_com_key
+41.99s call     tests/test_decoder_mount.py::test_stage2_bracket_aware_decoding_mounts_far_more_parts_and_rods_follow_the_boards
+41.45s setup    tests/test_bom.py::test_parts_plus_hardware_is_the_layout_mass_and_fasteners_are_one_row
+24.71s call     tests/test_gd_evaluate.py::test_baseline_bracket_is_checked_by_both_solvers
+23.95s call     tests/test_m4_layouts.py::test_one_piece_certificate_passes_the_checker
+23.09s call     tests/test_frame_bracing.py::test_the_whole_satellite_check_of_the_per_part_brackets
+22.41s call     tests/test_frame_bracing.py::test_a_piece_that_runs_along_the_walls_passes_the_fit_proof
+22.28s setup    tests/test_m4_layouts.py::test_one_piece_certificate_passes_the_checker
+19.55s call     tests/test_m4_layouts.py::test_two_part_combined_design_checked_by_both_solvers
+19.24s call     tests/test_api.py::test_size_study_runs_in_the_background
+18.03s call     tests/test_search_until_pause.py::test_memory_stays_bounded_for_a_stream_of_5000_layouts
+16.26s call     tests/test_api.py::test_manufacturable_design_runs_and_archives_its_layout
+15.01s call     tests/test_free_rotation.py::test_run_keeps_every_pose_valid_and_never_gets_longer
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_gd_beso.py:71: BESO or CalculiX not installed: need <repo>/tools/beso/beso-5056d301c2675df9ac1af771af4f1cbea642e4ad (calculix/beso commit 5056d30, see 'beso' in tools/toolchain.lock.json) and <repo>/tools/ccx/bin/ccx
+SKIPPED [1] tests/test_gd_beso.py:84: BESO or CalculiX not installed: need <repo>/tools/beso/beso-5056d301c2675df9ac1af771af4f1cbea642e4ad (calculix/beso commit 5056d30, see 'beso' in tools/toolchain.lock.json) and <repo>/tools/ccx/bin/ccx
+SKIPPED [1] tests/test_gd_beso.py:92: BESO or CalculiX not installed: need <repo>/tools/beso/beso-5056d301c2675df9ac1af771af4f1cbea642e4ad (calculix/beso commit 5056d30, see 'beso' in tools/toolchain.lock.json) and <repo>/tools/ccx/bin/ccx
+SKIPPED [2] tests/test_sparse_backends.py:97: Intel MKL (PARDISO) is not available on this machine
+uv run --frozen python -m pytest -m "not slow" -q -rfEs -p no:cacheprovider   860.73s user 57.95s system 107% cpu 14:11.44 total
+EXIT 0

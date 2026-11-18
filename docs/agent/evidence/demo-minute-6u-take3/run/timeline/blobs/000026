@@ -1,0 +1,172 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261116-053726-57fe",
+ "created_at": "2026-11-16T05:37:26.818790-08:00",
+ "finished_at": "2026-11-16T05:37:28.153333-08:00",
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "6u-california-wildfire-imager",
+  "title": "6U California wildfire imager",
+  "category": "simple",
+  "difficulty": 2,
+  "mission_summary": "A 6U CubeSat in low Earth orbit that images California wildfires with a multispectral camera (visible and near-infrared bands for active fire fronts, smoke and burn scars) and downlinks the imagery to ground stations.",
+  "form_factor": "6U",
+  "required_parts": [
+   {
+    "catalog_id": "simera-sense-multiscape100"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 12,
+   "min_clearance_mm": 2.2
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "A 1.26 kg, roughly 1.8U camera plus standard bus parts should fit a 6U with room to spare."
+  }
+ },
+ "brief_sha256": "ec1a7fb64eaa7a0240a8e57fb3b19555111051e82d2b0a249d2e3c34580736f8",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "6U",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "no_certified_layout",
+ "verdict_reason": "None of the 6 variants passed every check. The checks that failed most often were layout check (3 of 6), engineering rules (3 of 6) and all parts placed (3 of 6). 3 failed without a layout. Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the bare 6U rail envelope but not the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances), so the packer cannot place it.",
+ "best_variant_id": null,
+ "envelope": {
+  "form_factor": "6U",
+  "envelope_mm": [
+   226.3,
+   100.0,
+   366.0
+  ],
+  "lo_mm": [
+   -113.15,
+   -50.0,
+   -183.0
+  ],
+  "hi_mm": [
+   113.15,
+   50.0,
+   183.0
+  ],
+  "com_box_mm": [
+   45.0,
+   20.0,
+   70.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 2.2,
+  "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor",
+  "container": null
+ },
+ "parts": [
+  {
+   "part_id": "simera-sense-multiscape100",
+   "catalog_id": "simera-sense-multiscape100",
+   "name": "Simera Sense MultiScape100",
+   "vendor": "Simera Sense",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 1.26,
+   "mass_source": "catalog S1",
+   "source_url": "https://simera-sense.com/products/multiscape100/",
+   "dimensions_mm": [
+    176.5,
+    98.300004,
+    98.300004
+   ],
+   "bbox_min_mm": [
+    -88.25,
+    -49.150002,
+    -49.150002
+   ],
+   "bbox_max_mm": [
+    88.25,
+    49.150002,
+    49.150002
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanostructure-6u",
+   "catalog_id": "gomspace-nanostructure-6u",
+   "name": "GomSpace NanoStructure 6U (NanoStruct 6U, Mk2)",
+   "vendor": "GomSpace",
+   "category": "structure",
+   "subsystem": "structure",
+   "role": "frame",
+   "mass_kg": 0.665,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanostructure-6u-Mk2-1060779-12-EXT.pdf",
+   "dimensions_mm": [
+    340.5,
+    226.3,
+    100.0
+   ],
+   "bbox_min_mm": [
+    -170.25,
+    -113.15,
+    -50.0
+   ],
+   "bbox_max_mm": [
+    170.25,
+    113.15,
+    50.0
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  }
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 6U (NanoStruct 6U, Mk2) (0.665 kg): its geometry and mass are not the catalog's.",
+  "Fields of view are not enforced: Simera Sense MultiScape100 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: Simera Sense MultiScape100.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 1.33
+}

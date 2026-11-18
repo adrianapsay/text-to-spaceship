@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 11832,
+ "stop_reason": "end_turn",
+ "session_id": "adc0990b-2223-434b-8dfa-1887bea6af39",
+ "total_cost_usd": 0.0633303,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 10277,
+  "cache_read_input_tokens": 74343,
+  "output_tokens": 1476,
+  "output_tokens_details": {
+   "thinking_tokens": 26
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10277,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 861,
+    "cache_read_input_tokens": 14459,
+    "cache_creation_input_tokens": 2437,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2437
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 1476,
+   "cacheReadInputTokens": 74343,
+   "cacheCreationInputTokens": 10277,
+   "webSearchRequests": 0,
+   "costUSD": 0.0633303,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 26,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10277,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**No certified layout exists for this brief.** The engine's verdict is not certified, and the mass failure is conclusive, so no other variant or seed can fix it.\n\nI ran the brief (`infeasible-3u-mass-cap-1kg`). The run produced six variants: V1 and V4 packers, seeds 1\u20133. Every one is **not certified, with 3 of 7 checks passing**. I read the full check list for v1-s1, which ranked first, and the others carry the same totals. I did not call `certify_layout` on the other five.\n\n**Failed checks on v1-s1**\n\n| Check | Measured | Limit | Conclusive |\n|---|---|---|---|\n| `max_mass_kg` | 2.744 kg (2.065 kg packed, 0.285 kg external, 0.394 kg frame) | 1 kg | Yes |\n| `all_parts_placed` | 1 of 5 packed units placed | 5 | Yes |\n| `layout_validated` | REJECTED | VALIDATED | Yes |\n| `engineering_violations` | 2 violations | 0 | No |\n\n- **Mass:** The engine says the brief's own parts plus the lightest frame already weigh at least 1.654 kg. That is over the 1 kg cap before any extra parts are added.\n- **Parts placed:** The Simera Sense MultiScape100 payload (176.5 \u00d7 98.3 \u00d7 98.3 mm) does not fit the 3U frame room in any of its 24 orientations. The frame room has 2 mm walls, 8.5 mm corner rails and 1.2 mm clearances. The packer therefore could not place it, nor the STARBUCK-NANO, OPTIMUS-40 or PULSAR-UTRX.\n- **`layout_validated`:** It fails for the same reason, so no layout of the brief's parts exists.\n- **`engineering_violations`:** The engine does not mark it conclusive. It lists two violations. The first is that the Satlab SRS-4 cannot be mounted, with no wall, end plate or corner rail within 40 mm of its +x mounting side. The second is that the centre of mass sits 123.4 mm off centre along z, against a limit of \u00b170 mm. These come from the unplaced-part layout, so they are artifacts of the failed packing rather than independent findings.\n\n**Checks that pass:** `form_factor` (3U), `required_parts` and `required_subsystems` (payload, power, comms).\n\nResults are concept-level only.\n\nRUN_ID: run-20261115-081009-ded8\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 1024,
+ "type": "result",
+ "duration_ms": 13180,
+ "ttft_stream_ms": 640,
+ "time_to_request_ms": 45,
+ "first_content_frame_ms": 640,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

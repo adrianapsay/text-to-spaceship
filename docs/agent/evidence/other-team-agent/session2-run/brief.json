@@ -1,0 +1,44 @@
+{
+  "id": "uav-avionics-bay-5part",
+  "title": "UAV avionics bay, five stand-in parts",
+  "category": "custom_container",
+  "difficulty": 1,
+  "mission_summary": "GNSS receiver, telemetry radio, flight computer, 100 Wh battery and small camera in a 300 x 200 x 120 mm avionics bay.",
+  "form_factor": "choose",
+  "container": {
+    "inner_mm": [
+      300,
+      200,
+      120
+    ],
+    "name": "UAV avionics bay",
+    "com_box_mm": [
+      15,
+      15,
+      60
+    ]
+  },
+  "constraints": {
+    "min_clearance_mm": 3
+  },
+  "required_parts": [
+    {
+      "catalog_id": "spacemanic-celeste"
+    },
+    {
+      "catalog_id": "gomspace-nanocom-ax100"
+    },
+    {
+      "catalog_id": "gomspace-nanomind-a3200"
+    },
+    {
+      "catalog_id": "gomspace-nanopower-bpx-100wh"
+    },
+    {
+      "catalog_id": "xcam-c3d"
+    }
+  ],
+  "expected": {
+    "feasible": true
+  }
+}

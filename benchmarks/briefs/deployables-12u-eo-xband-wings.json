@@ -1,0 +1,101 @@
+{
+  "format": "t2s-brief/1",
+  "id": "deployables-12u-eo-xband-wings",
+  "title": "12U imager with solar wings, deployable UHF antenna and X-band downlink",
+  "category": "deployables",
+  "difficulty": 4,
+  "mission_summary": "A 12U CubeSat that photographs coastlines and ports from low Earth orbit and sends the pictures down quickly over an X-band radio. Commands come over a deployable UHF antenna. It carries two fold-out solar wings and a small thruster to keep its orbit.",
+  "form_factor": "12U",
+  "required_parts": [
+    {
+      "catalog_id": "simera-sense-multiscape100",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "payload"
+    },
+    {
+      "catalog_id": "gomspace-nanostructure-12u",
+      "qty": 1,
+      "slot": "structure",
+      "subsystem": "structure"
+    },
+    {
+      "catalog_id": "aac-clyde-space-pulsar-utrx",
+      "qty": 1,
+      "slot": "radio_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "endurosat-uhf-antenna-2u",
+      "qty": 1,
+      "slot": "antenna_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "satlab-srx-8",
+      "qty": 1,
+      "slot": "radio_data",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "endurosat-x-band-patch-array-2x2",
+      "qty": 1,
+      "slot": "antenna_data",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "aac-clyde-space-kryten-m3",
+      "qty": 1,
+      "slot": "obc",
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "aac-clyde-space-starbuck-nano",
+      "qty": 1,
+      "slot": "eps",
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "aac-clyde-space-optimus-40",
+      "qty": 1,
+      "slot": "battery",
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "endurosat-6u-deployable-solar-panel",
+      "qty": 2,
+      "slot": "solar",
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "thrustme-npt30-i2-1u",
+      "qty": 1,
+      "slot": "propulsion",
+      "subsystem": "propulsion"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 14.0,
+    "com_offset_max_mm": 160.0,
+    "required_subsystems": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "propulsion",
+      "structure"
+    ]
+  },
+  "preferences": {
+    "imaging": 0.8,
+    "mass_capability": 0.5,
+    "lifetime_years": 5,
+    "note": "Pictures should reach the ground the same day."
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "The Builder design totals about 6.3 kg without the two deployable panels; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 7.6 to 7.9 kg against the 14 kg limit (the CubeSat Design Specification's 12U limit is 24 kg). Internal parts use about 23 % of the 12U frame, and every packed part has a published size that reaches V3's 12U Stage 2 frame model."
+  },
+  "notes": "Hard deployables case: 12U with 11 named parts. The earlier version named four EnduroSat parts with no published size (OBC, EPS 1.478 kg, UHF Transceiver II, X-band transmitter), which V3 packs as 20 mm placeholder cubes, so the fit claim was unverified; they are replaced by parts with published sizes. Masses (catalog): MultiScape100 1.26 kg (176.5 x 98.3 x 98.3 mm, Stage 2 in a 12U), PULSAR-UTRX 0.10 kg (96 x 90 x 16.35 mm), SatLab SRX-8 X-band transmitter 0.30 kg (93 x 87.2 x 22 mm, 7.5 to 40 V), KRYTEN-M3 0.07 kg, STARBUCK-NANO EPS 0.092 kg (gives 8.2 and 12 V for the SRX-8 and thruster) with an Optimus-40 battery 0.36 kg, ThrustMe NPT30-I2-1U 1.2 kg (96 x 96 x 113 mm, 12 to 28 V, I2C and CAN), XACT-15 0.89 kg (Builder pick; fine pointing, so no separate magnetorquer), 12U structure 1.496 kg (340.5 x 226.3 x 226.3 mm), EnduroSat UHF antenna 2U 0.21 kg (deployable, external, no published size), 2 x 6U deployable panel 1.31 to 1.54 kg per the maker (external; no catalog mass, so V3 cannot verify max_mass_kg), X-band patch array 0.023 kg (external). Traps and limits: no catalog panel is made for a 12U. The 6U panel (209 x 342 x 8.7 mm; the page does not say whether that is stowed or deployed) is 1.5 mm longer than the 340.5 mm long face, and V3 checks only its thickness because it is external. The Dragonfly cameras fail the Builder's thermal check (10 to 30 C) and the MultiScape200 (339 x 216 x 216 mm, 9.3 kg) fits only the Stage 1 rail envelope of a 12U, so neither is used. The CoM limit of 160 mm is measured from the app's target point (origin) and is loose on purpose. Deployment is not checked. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except max_mass_kg (\"cannot verify\": the EnduroSat 6U deployable panel has no published mass); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.json; V3 starts a sent project at the idealized Stage 1 and the adapter selects Stage 2) found a Stage 2 VALIDATED (ENGINEERING-CONSTRAINED) layout with all 9 packed parts placed and no engineering violation in its 60 s search; that record gives the layout id, stage and metrics. Earlier \"VALIDATED\" claims were Stage 1 layouts."
+}

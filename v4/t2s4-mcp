@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# t2s4-mcp: the V4 MCP server "t2s-v4" on stdio (macOS / Linux), as v4/mcp.json and .mcp.json start it.
+# Imports V3 read-only; writes only under v4/data/ (T2S_V4_DATA moves it). Nothing but MCP may reach stdout.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+repo="$(cd "$here/.." && pwd)"
+if [ -z "${T2S_TOOLS:-}" ]; then . "$repo/tools/env.sh" >&2; fi
+command -v uv >/dev/null || { echo "First run bash setup.sh (macOS), or install uv: https://docs.astral.sh/uv/" >&2; exit 1; }
+export PYTHONPATH="$repo/v4/server:$repo:$repo/backend/src${PYTHONPATH:+:$PYTHONPATH}"
+unset VIRTUAL_ENV
+exec uv run --quiet --frozen --directory "$repo/backend" python -m t2s_v4.mcp_server "$@"

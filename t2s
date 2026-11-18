@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# TEXT-TO-SPACESHIP from the terminal (macOS / Linux). The app must be running (bash start.sh).
+# Usage: ./t2s --help    |    ./t2s design new "A 3U CubeSat that images California wildfires" --defaults
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+. "$here/tools/env.sh"
+command -v uv >/dev/null || { echo "First run bash setup.sh (macOS), or install uv: https://docs.astral.sh/uv/" >&2; exit 1; }
+exec uv run --quiet --frozen --directory "$here/backend" python run_cli.py "$@"

@@ -1,0 +1,80 @@
+{
+  "format": "t2s-brief/1",
+  "id": "fixture-3u-earth-imager",
+  "title": "3U Earth imager with three reaction wheels (V4 fixture)",
+  "category": "simple",
+  "difficulty": 2,
+  "mission_summary": "A 3U CubeSat that takes 5 m class colour images of farmland from a sun-synchronous orbit and downlinks them over UHF.",
+  "form_factor": "3U",
+  "required_parts": [
+    {
+      "catalog_id": "dragonfly-aerospace-gecko",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "payload"
+    },
+    {
+      "catalog_id": "cubespace-cubewheel-cw0162",
+      "qty": 3,
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "aac-clyde-space-optimus-40",
+      "qty": 1,
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "aac-clyde-space-starbuck-nano",
+      "qty": 1,
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "aac-clyde-space-pulsar-utrx",
+      "qty": 1,
+      "slot": "radio_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "gomspace-nanomind-a3200",
+      "qty": 1,
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "spacemanic-celeste",
+      "qty": 1,
+      "subsystem": "gnss"
+    },
+    {
+      "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "qty": 1,
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "aac-clyde-space-zaphod-3u",
+      "qty": 1,
+      "subsystem": "structure"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 3.0,
+    "com_offset_max_mm": 40.0,
+    "min_clearance_mm": 2.0,
+    "required_subsystems": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+    ]
+  },
+  "preferences": {
+    "cost_performance": 0.4,
+    "note": "Student team; keep it simple."
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Nine small catalog parts in a 3U at about 2 kg."
+  },
+  "notes": "V4 contract fixture (v4/fixtures/run-sample). The antenna is external hardware and the frame is not packed."
+}

@@ -1,0 +1,232 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261115-150010-73b7",
+ "created_at": "2026-11-15T15:00:10.837907-08:00",
+ "finished_at": "2026-11-15T15:00:13.719407-08:00",
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "plane-team-bay",
+  "title": "Plane team bay",
+  "category": "custom_container",
+  "difficulty": 1,
+  "mission_summary": "Arrange battery, camera and flight computer in the 250x150x100 mm bay.",
+  "form_factor": "choose",
+  "container": {
+   "name": "Bay",
+   "inner_mm": [
+    250,
+    150,
+    100
+   ]
+  },
+  "required_parts": [
+   {
+    "stl_path": "v4/data/user-parts/plane-team/battery.stl",
+    "mass_g": 300,
+    "name": "Battery",
+    "subsystem": "power"
+   },
+   {
+    "stl_path": "v4/data/user-parts/plane-team/camera.stl",
+    "mass_g": 200,
+    "name": "Camera",
+    "subsystem": "payload"
+   },
+   {
+    "stl_path": "v4/data/user-parts/plane-team/fc.stl",
+    "mass_g": 45,
+    "name": "Flight computer",
+    "subsystem": "obc"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 2,
+   "min_clearance_mm": 3
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "Three small parts in a 5.6 litre bay."
+  }
+ },
+ "brief_sha256": "031cae232a0befd6ecd8ed6b4de06b1426f65462ddad3ef50a04625acd3a6d43",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "custom",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "certified",
+ "verdict_reason": null,
+ "best_variant_id": "v1-s1",
+ "envelope": {
+  "form_factor": "custom",
+  "envelope_mm": [
+   250.0,
+   150.0,
+   100.0
+  ],
+  "lo_mm": [
+   -125.0,
+   -75.0,
+   -50.0
+  ],
+  "hi_mm": [
+   125.0,
+   75.0,
+   50.0
+  ],
+  "com_box_mm": null,
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 3.0,
+  "source": "the brief's container (a plain rectangular box, not a CubeSat frame)",
+  "container": {
+   "name": "Bay",
+   "inner_mm": [
+    250.0,
+    150.0,
+    100.0
+   ],
+   "wall_mm": null,
+   "outer_mm": [
+    250.0,
+    150.0,
+    100.0
+   ],
+   "cubesat": false
+  }
+ },
+ "parts": [
+  {
+   "part_id": "user-battery",
+   "catalog_id": "user-battery",
+   "name": "Battery",
+   "vendor": "user-supplied",
+   "category": "user",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.3,
+   "mass_source": "user",
+   "source_url": null,
+   "dimensions_mm": [
+    80.0,
+    80.0,
+    22.0
+   ],
+   "bbox_min_mm": [
+    -40.0,
+    -40.0,
+    -11.0
+   ],
+   "bbox_max_mm": [
+    40.0,
+    40.0,
+    11.0
+   ],
+   "shape": "cad",
+   "labels": [
+    "user part"
+   ],
+   "source": "user"
+  },
+  {
+   "part_id": "user-camera",
+   "catalog_id": "user-camera",
+   "name": "Camera",
+   "vendor": "user-supplied",
+   "category": "user",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 0.2,
+   "mass_source": "user",
+   "source_url": null,
+   "dimensions_mm": [
+    50.0,
+    50.0,
+    70.0
+   ],
+   "bbox_min_mm": [
+    -25.0,
+    -25.0,
+    -35.0
+   ],
+   "bbox_max_mm": [
+    25.0,
+    25.0,
+    35.0
+   ],
+   "shape": "cad",
+   "labels": [
+    "user part"
+   ],
+   "source": "user"
+  },
+  {
+   "part_id": "user-flight-computer",
+   "catalog_id": "user-flight-computer",
+   "name": "Flight computer",
+   "vendor": "user-supplied",
+   "category": "user",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.045,
+   "mass_source": "user",
+   "source_url": null,
+   "dimensions_mm": [
+    90.0,
+    90.0,
+    1.6
+   ],
+   "bbox_min_mm": [
+    -45.0,
+    -45.0,
+    -0.8
+   ],
+   "bbox_max_mm": [
+    45.0,
+    45.0,
+    0.8
+   ],
+   "shape": "cad",
+   "labels": [
+    "user part"
+   ],
+   "source": "user"
+  }
+ ],
+ "not_checked_yet": [
+  "Loads and vibration",
+  "Thermal",
+  "Power",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "This is a custom container, Bay, a plain box 250 x 150 x 100 mm inside, not a CubeSat frame. The CubeSat checks do not apply and were not run. They are V3's Stage 2 frame model (corner rails, 2 mm walls, end plates, harness channel, PC/104 stack), bracket mounting and the CDS centre-of-mass box.",
+  "The container's walls and their mass are not modelled; parts are checked against its inside faces only, and the mass limit does not count the container.",
+  "How each part is fixed to the container (brackets, rails, fasteners) is not checked.",
+  "No centre-of-mass box is checked, because the brief gives none (container.com_box_mm).",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density), because the makers do not publish centres of mass.",
+  "User parts (Battery, 300 g each, Camera, 200 g each, Flight computer, 45 g each) are checked with the user's STL mesh and the mass the user gives; V4 does not check that mass, the material or where the part looks or connects."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 2.88
+}

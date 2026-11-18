@@ -1,0 +1,600 @@
+{
+ "variant_id": "v4-s1",
+ "run_id": "run-20261115-082538-7f3d",
+ "brief_rev": 1,
+ "packer": "V4",
+ "seed": 1,
+ "form_factor": "3U",
+ "status": "done",
+ "verdict": "certified",
+ "certified": true,
+ "checks_passed": 9,
+ "checks_total": 9,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": true,
+   "sentence": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). GomSpace NanoMind A3200, Spacemanic Celeste are IDEALIZED boxes of catalog size (simplified shape), so for them the gaps are proved for the box, not the real shape.",
+   "measured": "VALIDATED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": null
+  },
+  {
+   "check": "engineering_violations",
+   "passed": true,
+   "sentence": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+   "measured": 0,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": null
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": true,
+   "sentence": "All 4 packed units are placed.",
+   "measured": 4,
+   "limit": 4,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "packer result",
+   "conclusive": null
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+   "measured": "3U",
+   "limit": "3U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 5 required units are in the design, in the asked quantities.",
+   "measured": 5,
+   "limit": 5,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "sentence": "Every required subsystem (obc, gnss, structure) has a part.",
+   "measured": "obc, gnss, structure",
+   "limit": "obc, gnss, structure",
+   "unit": "subsystems",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.required_subsystems",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 0.565 kg (0.081 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.",
+   "measured": 0.5649,
+   "limit": 3.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+   "conclusive": null
+  },
+  {
+   "check": "com_offset_max_mm",
+   "passed": true,
+   "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 21.1 mm from the envelope centre, and the brief allows 40 mm.",
+   "measured": 21.13,
+   "limit": 40.0,
+   "unit": "mm",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+   "conclusive": null
+  },
+  {
+   "check": "min_clearance_mm",
+   "passed": true,
+   "sentence": "The smallest gap between packed parts is at least 2.201 mm, between Printed L-bracket 40 x 30 x 30 mm and Spacemanic Celeste, and the brief asks for 2 mm.",
+   "measured": 2.201,
+   "limit": 2.0,
+   "unit": "mm",
+   "parts": [
+    "user-printed-l-bracket-40-x-30-x-30-mm.2",
+    "spacemanic-celeste"
+   ],
+   "level": "G3",
+   "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+   "conclusive": null
+  }
+ ],
+ "failures": [],
+ "metrics": {
+  "fill_pct": 1.8,
+  "mass_kg": 0.5649,
+  "mass_packed_kg": 0.0809,
+  "mass_external_kg": 0.09,
+  "mass_frame_kg": 0.394,
+  "mass_limit_kg": 3.0,
+  "com_mm": [
+   -18.683,
+   -3.474,
+   -9.249
+  ],
+  "com_offset_mm": 21.13,
+  "min_clearance_mm": 2.201,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "spacemanic-celeste"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "orient": 19,
+   "position_mm": [
+    -25.298,
+    -29.998,
+    -8.156
+   ],
+   "world_min_mm": [
+    -40.298,
+    -44.998,
+    -28.156
+   ],
+   "world_max_mm": [
+    -10.298,
+    -14.998,
+    11.844
+   ]
+  },
+  {
+   "part_id": "spacemanic-celeste",
+   "orient": 13,
+   "position_mm": [
+    -41.248,
+    -3.046,
+    -1.954
+   ],
+   "world_min_mm": [
+    -44.998,
+    -36.546,
+    -22.954
+   ],
+   "world_max_mm": [
+    -37.498,
+    30.454,
+    19.046
+   ]
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "orient": 2,
+   "position_mm": [
+    -7.798,
+    41.448,
+    -8.156
+   ],
+   "world_min_mm": [
+    -40.298,
+    37.898,
+    -28.156
+   ],
+   "world_max_mm": [
+    24.702,
+    44.998,
+    11.844
+   ]
+  },
+  {
+   "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "orient": 19,
+   "position_mm": [
+    6.904,
+    -29.998,
+    -8.156
+   ],
+   "world_min_mm": [
+    -8.096,
+    -44.998,
+    -28.156
+   ],
+   "world_max_mm": [
+    21.904,
+    -14.998,
+    11.844
+   ]
+  }
+ ],
+ "unplaced": [],
+ "pairs": [
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "spacemanic-celeste",
+   "level": "G3",
+   "gap_lb_mm": 2.2012,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 52.896,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 7.444,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "level": "G0",
+   "gap_lb_mm": 29.402,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "level": "G0",
+   "gap_lb_mm": 52.896,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 56.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 51.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 56.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 48.298,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "bracket:spacemanic-celeste",
+   "level": "G0",
+   "gap_lb_mm": 4.7,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 59.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "b": "bracket:user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 78.998,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 78.998,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 11.046,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 4.954,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 75.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "bracket:user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "level": "G0",
+   "gap_lb_mm": 8.452,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 14.544,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "spacemanic-celeste",
+   "b": "bracket:user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "level": "G0",
+   "gap_lb_mm": 29.402,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 16.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.398,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.398,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 13.298,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "level": "G0",
+   "gap_lb_mm": 82.896,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:spacemanic-celeste",
+   "level": "G0",
+   "gap_lb_mm": 7.444,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "level": "G0",
+   "gap_lb_mm": 82.896,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 56.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 19.596,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 56.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 33.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 16.096,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "b": "bracket:user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "b": "bracket:spacemanic-celeste",
+   "level": "G0",
+   "gap_lb_mm": 36.902,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 59.996,
+   "required_mm": 1.2,
+   "ok": true
+  }
+ ],
+ "levels": {
+  "G0": 5,
+  "G3": 1
+ },
+ "violations": [],
+ "budget_evals": 2000,
+ "evals_used": 2000,
+ "setup_s": 0.698,
+ "pack_s": 3.262,
+ "certify_s": 0.013,
+ "bom": [
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "qty": 1,
+   "mass_kg": 0.024,
+   "line_mass_kg": 0.024,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "spacemanic-celeste",
+   "name": "Spacemanic Celeste",
+   "qty": 1,
+   "mass_kg": 0.025,
+   "line_mass_kg": 0.025,
+   "vendor": "Spacemanic",
+   "source_url": "https://spacemanic.com/wp-content/uploads/2026/03/SM-CEL-DS-0002_20.2_Data-Sheet.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "qty": 1,
+   "mass_kg": 0.09,
+   "line_mass_kg": 0.09,
+   "vendor": "ISISPACE",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "user-printed-l-bracket-40-x-30-x-30-mm",
+   "name": "Printed L-bracket 40 x 30 x 30 mm",
+   "qty": 2,
+   "mass_kg": 0.015964,
+   "line_mass_kg": 0.031928,
+   "vendor": "user-supplied",
+   "source_url": null,
+   "role": "packed",
+   "mass_source": "user"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "qty": 1,
+   "mass_kg": 0.394,
+   "line_mass_kg": 0.394,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "role": "frame",
+   "mass_source": "catalog S2"
+  }
+ ]
+}

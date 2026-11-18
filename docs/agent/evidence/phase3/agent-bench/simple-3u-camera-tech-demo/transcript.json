@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 24314,
+ "stop_reason": "end_turn",
+ "session_id": "b543aaba-02b3-4ac0-8d5f-ec522ece747c",
+ "total_cost_usd": 0.2711169,
+ "usage": {
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 52343,
+  "cache_read_input_tokens": 362829,
+  "output_tokens": 2541,
+  "output_tokens_details": {
+   "thinking_tokens": 89
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 52343,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 856,
+    "cache_read_input_tokens": 54495,
+    "cache_creation_input_tokens": 4467,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4467
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 2541,
+   "cacheReadInputTokens": 362829,
+   "cacheCreationInputTokens": 52343,
+   "webSearchRequests": 0,
+   "costUSD": 0.2711169,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 89,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 52343,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 14,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'm done searching. None of the 11 variants certified, so the answer is that I found no certified layout.\n\n**Search.** The first run covered V1 and V4 with seeds 1 to 3 at a 2000-eval budget. I then added five V4 seeds at 20000 evals each. That made 11 variants, and none of them passed every check.\n\n**Failures.** The engine marks every failure below as `conclusive: false`. That means the search didn't find a layout, and the engine doesn't claim none exists. Its own closing note says the same.\n\n- **`layout_validated` (11 of 11 variants):** measured `REJECTED` or `INFEASIBLE`, limit `VALIDATED`.\n  - V4 variants: one part can't be mounted. It is the XCAM C3D camera in v4-s3, v4-s4, v4-s5, v4-s3-r2 and v4-s1-r2. In v4-s1 and v4-s2 it is the Satlab SRS-4. In v4-s2-r2 it is the AAC STARBUCK-NANO.\n  - XCAM and SRS-4 failures give \"no wall, end plate or corner rail within 40 mm in front of its mounting side\". The other mounting failures give \"every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)\".\n  - V1 variants: the packer left the XCAM C3D and the STARBUCK-NANO unplaced (3 problems in total).\n- **`engineering_violations` (11 of 11 variants):** measured 1 violation in each V4 variant (the same mounting failure as above), limit 0.\n  - The 3 V1 variants each had 2 violations. One is that the SRS-4 can't be mounted. The other is a centre of mass 86.9 mm off centre along z, against a limit of \u00b170 mm.\n- **`all_parts_placed` (3 of 11 variants, all V1):** 2 of 4 parts placed, limit 4.\n- **`com_offset_max_mm` (3 of 11 variants, all V1):** 91.87 mm measured, limit 40 mm.\n\n**Best variants.** Every V4 variant passed 6 of 8 checks. Their centre-of-mass offsets were 24.8 to 37.1 mm, against the 40 mm limit. The 3 V1 variants passed only 4 of 8 checks.\n\nIn short, the engine could place all four packed parts, but never in a way that also let each part be mounted.\n\nRUN_ID: run-20261115-081029-4bab\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 1525,
+ "type": "result",
+ "duration_ms": 57156,
+ "ttft_stream_ms": 908,
+ "time_to_request_ms": 38,
+ "first_content_frame_ms": 909,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

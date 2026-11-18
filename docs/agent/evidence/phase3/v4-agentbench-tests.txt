@@ -1,0 +1,14 @@
+Test record for t2s/v4-agentbench (2026-11-15). Commands from backend/ after sourcing tools/env.sh, with
+T2S_V4_DATA set to a scratch folder under v4/data/ (gitignored). v4/cad/.venv was built with uv sync --frozen.
+
+V4 fast:  PYTHONPATH=../v4/server:..:src uv run --frozen python -m pytest ../v4/tests -c ../v4/pytest.ini -o addopts="" -m "not slow" -q
+          195 passed, 1 skipped, 5 deselected in 419.76s (0:06:59)
+          (the skip is the claude-marked real session, test_claude_e2e.py, not run)
+V4 slow:  same command with -m slow
+          5 passed, 196 deselected in 30.52s
+Benchmarks: uv run --frozen pytest tests/test_benchmarks.py -o addopts="" -q
+          79 passed in 2.42s
+
+New tests: v4/tests/test_bench_v4_claude.py (14 fast with a fake claude CLI, 1 slow that re-validates the committed
+design-A relay run from scratch). No real Claude session runs in any test.
+Ruff was not run.

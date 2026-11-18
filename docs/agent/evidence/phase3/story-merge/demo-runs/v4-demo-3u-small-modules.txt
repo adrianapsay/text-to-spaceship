@@ -1,0 +1,28 @@
+Run run-20261115-180419-57e7 started (V1 and V4 packers, 3 seeds each). Conceptual design only, not flight-qualified.
+Watch it at http://127.0.0.1:8769/?run=run-20261115-180419-57e7 (while the V4 app runs on this data folder).
+  No imported CAD for CubeSpace CubeWheel CW0162, Dragonfly Aerospace Gecko, GomSpace NanoCom AX100, GomSpace NanoMind A3200, Spacemanic Celeste, so each is a box of its catalog dimensions (IDEALIZED, simplified shape).
+  v1-s2 packed by V1 seed 2: 4 parts placed, 1 could not be placed.
+  v1-s2 is not certified: 5 of 9 checks pass.
+  v1-s1 packed by V1 seed 1: 4 parts placed, 1 could not be placed.
+  v1-s1 is not certified: 5 of 9 checks pass.
+  v1-s3 packed by V1 seed 3: 4 parts placed, 1 could not be placed.
+  v1-s3 is not certified: 5 of 9 checks pass.
+  v4-s2 packed by V4 seed 2: 5 parts placed.
+  v4-s2 is certified: all 9 checks pass.
+  v4-s1 packed by V4 seed 1: 5 parts placed.
+  v4-s1 is certified: all 9 checks pass.
+  v4-s3 packed by V4 seed 3: 5 parts placed.
+  v4-s3 is certified: all 9 checks pass.
+  Run finished in 6.5 s with 3 of 6 variants certified; v4-s1 ranks first, tied on fill with 2 others (a tie goes by variant id).
+
+Certified. v4-s1 passes all 9 checks (3 of 6 variants certified).
+  v4-s1    Certified      9 of 9 checks pass, fill 24.6%, 1.202 kg, CoM 15.12 mm off centre, smallest gap at least 2.202 mm
+  v4-s2    Certified      9 of 9 checks pass, fill 24.6%, 1.202 kg, CoM 14.06 mm off centre, smallest gap at least 2.202 mm
+  v4-s3    Certified      9 of 9 checks pass, fill 24.6%, 1.202 kg, CoM 14.34 mm off centre, smallest gap at least 2.202 mm
+  v1-s1    Not certified  5 of 9 checks pass, fill 3.7%, 1.202 kg, CoM 59.36 mm off centre, smallest gap at least 2.202 mm
+  v1-s2    Not certified  5 of 9 checks pass, fill 3.7%, 1.202 kg, CoM 59.36 mm off centre, smallest gap at least 2.202 mm
+  v1-s3    Not certified  5 of 9 checks pass, fill 3.7%, 1.202 kg, CoM 59.36 mm off centre, smallest gap at least 2.202 mm
+  IDEALIZED boxes of catalog size (simplified shape) stand in for cubespace-cubewheel-cw0162, dragonfly-aerospace-gecko, gomspace-nanocom-ax100, gomspace-nanomind-a3200, spacemanic-celeste, so their clearances are proved for the box, not the real shape.
+
+Conceptual design only, not flight-qualified. Not checked yet. Launch loads and vibration. Thermal. Power over an orbit. Pointing. Harness routing. Fields of view. Insertion order. The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's. External hardware is not packed: ISISPACE VHF/UHF Antenna for 1U-3U (0.090 kg) — not in the optimiser's mass or centre of mass. Fields of view are not enforced: Dragonfly Aerospace Gecko must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through. Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass. Simplified shapes stand in for parts without imported CAD: CubeSpace CubeWheel CW0162, Dragonfly Aerospace Gecko, GomSpace NanoCom AX100, GomSpace NanoMind A3200, Spacemanic Celeste. Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts. The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only. Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked.
+Run folder v4/data/demo/runs/run-20261115-180419-57e7 (71 events) in 8.3 s.

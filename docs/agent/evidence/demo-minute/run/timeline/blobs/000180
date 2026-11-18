@@ -1,0 +1,16 @@
+# v4-s1 is not certified
+
+3 of 7 checks pass, decided by V4's one gate (benchmarks.runner.score()). No certificate or proof was written for this layout.
+
+## Failed checks
+
+- **layout_validated** fails. The certifier found 3 problems with this layout. The packer could not place Simera Sense MultiScape50, AAC Clyde Space iADCS400, AAC Clyde Space KRYTEN-M3. Simera Sense MultiScape50 (120.5 x 95.88 x 90.17 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.
+- **engineering_violations** fails. 2 engineering violations. AAC Clyde Space STARBUCK-NANO cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) — not within reach). Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).
+- **all_parts_placed** fails. 5 of 8 packed units are placed. The packer could not place Simera Sense MultiScape50, AAC Clyde Space iADCS400, AAC Clyde Space KRYTEN-M3. Simera Sense MultiScape50 (120.5 x 95.88 x 90.17 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.
+- **max_mass_kg** fails. Total mass is 4.194 kg (3.110 kg packed, 0.690 kg external, 0.394 kg frame) against a 4 kg limit.
+
+IDEALIZED boxes of catalog size (simplified shape) stand in for Simera Sense MultiScape50 (simera-sense-multiscape50), AAC Clyde Space iADCS400 (aac-clyde-space-iadcs400), AAC Clyde Space STARBUCK-NANO (aac-clyde-space-starbuck-nano), AAC Clyde Space OPTIMUS-40 (aac-clyde-space-optimus-40), AAC Clyde Space KRYTEN-M3 (aac-clyde-space-kryten-m3), AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur) (aac-clyde-space-pulsar-utrx), Satlab SRS-4 Full-duplex High-speed S-band Transceiver (satlab-srs-4), Spacemanic Celeste (spacemanic-celeste).
+
+V3's Builder recommends parts this design leaves out. V3's Builder also recommends GomSpace NanoPower DSP (Deployable Solar Panels) for the solar panels slot; V4 leaves it out because the catalog publishes no mass for it. Its mass and volume are not in this design, so the mass and centre-of-mass checks do not count it.
+
+Conceptual design only, not flight-qualified.

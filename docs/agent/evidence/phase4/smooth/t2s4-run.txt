@@ -1,0 +1,29 @@
+$ v4/t2s4 run benchmarks/briefs/custom-part-3u-printed-l-brackets.json
+Run run-20261115-073146-991e started (V1 and V4 packers, 3 seeds each). Conceptual design only, not flight-qualified.
+  No imported CAD for GomSpace NanoMind A3200, Spacemanic Celeste, so each is a box of its catalog dimensions (IDEALIZED, simplified shape).
+  v1-s2 packed by V1 seed 2: 4 parts placed.
+  v1-s2 is not certified: 6 of 9 checks pass.
+  v1-s3 packed by V1 seed 3: 4 parts placed.
+  v1-s3 is not certified: 6 of 9 checks pass.
+  v1-s1 packed by V1 seed 1: 4 parts placed.
+  v1-s1 is not certified: 6 of 9 checks pass.
+  v4-s3 packed by V4 seed 3: 4 parts placed.
+  v4-s3 is certified: all 9 checks pass.
+  v4-s2 packed by V4 seed 2: 4 parts placed.
+  v4-s2 is certified: all 9 checks pass.
+  v4-s1 packed by V4 seed 1: 4 parts placed.
+  v4-s1 is certified: all 9 checks pass.
+  Run finished in 32.4 s with 3 of 6 variants certified; the best is v4-s1.
+
+Certified. v4-s1 passes all 9 checks (3 of 6 variants certified).
+  v4-s1    Certified      9 of 9 checks pass, fill 1.8%, 0.565 kg, CoM 21.13 mm off centre, smallest gap at least 2.201 mm
+  v4-s2    Certified      9 of 9 checks pass, fill 1.8%, 0.565 kg, CoM 12.32 mm off centre, smallest gap at least 2.202 mm
+  v4-s3    Certified      9 of 9 checks pass, fill 1.8%, 0.565 kg, CoM 18.24 mm off centre, smallest gap at least 2.202 mm
+  v1-s1    Not certified  6 of 9 checks pass, fill 1.8%, 0.565 kg, CoM 80.67 mm off centre, smallest gap at least 2.202 mm
+  v1-s2    Not certified  6 of 9 checks pass, fill 1.8%, 0.565 kg, CoM 80.67 mm off centre, smallest gap at least 2.202 mm
+  v1-s3    Not certified  6 of 9 checks pass, fill 1.8%, 0.565 kg, CoM 80.67 mm off centre, smallest gap at least 2.202 mm
+  IDEALIZED boxes of catalog size (simplified shape) stand in for gomspace-nanomind-a3200, spacemanic-celeste, so their clearances are proved for the box, not the real shape.
+
+Conceptual design only, not flight-qualified. Not checked yet. Launch loads and vibration. Thermal. Power over an orbit. Pointing. Harness routing. Fields of view. Insertion order. The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's. External hardware is not packed: ISISPACE VHF/UHF Antenna for 1U-3U (0.090 kg) — not in the optimiser's mass or centre of mass. Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass. Simplified shapes stand in for parts without imported CAD: GomSpace NanoMind A3200, Spacemanic Celeste. Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts. The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only. Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked. User parts (Printed L-bracket 40 x 30 x 30 mm) are checked with the user's STL mesh and the mass the user gives; V4 does not check that mass, the material or where the part looks or connects.
+Run folder <T2S_V4_DATA>/runs/run-20261115-073146-991e (71 events) in 73.4 s.
+exit status 0

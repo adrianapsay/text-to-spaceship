@@ -1,0 +1,52 @@
+{
+ "variant_id": "v4-s3",
+ "run_id": "run-20261115-044403-806c",
+ "brief_rev": 1,
+ "packer": "V4",
+ "seed": 3,
+ "form_factor": "3U",
+ "status": "failed",
+ "verdict": "no_certified_layout",
+ "certified": false,
+ "checks_passed": 0,
+ "checks_total": 0,
+ "checks": [],
+ "failures": [],
+ "metrics": null,
+ "placements": [],
+ "unplaced": [],
+ "pairs": [],
+ "levels": {},
+ "violations": [
+  "ValueError: high <= 0"
+ ],
+ "budget_evals": 2000,
+ "evals_used": null,
+ "setup_s": 0.335,
+ "pack_s": null,
+ "certify_s": null,
+ "bom": [
+  {
+   "part_id": "simera-sense-multiscape200-dual-use",
+   "name": "Simera Sense MultiScape200 Dual-Use",
+   "qty": 1,
+   "mass_kg": 9.3,
+   "line_mass_kg": 9.3,
+   "vendor": "Simera Sense",
+   "source_url": "https://simera-sense.com/products/multiscape200-dual-use/",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "qty": 1,
+   "mass_kg": 0.394,
+   "line_mass_kg": 0.394,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "role": "frame",
+   "mass_source": "catalog S2"
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V1",
+ "seed": 1,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "spacemanic-celeste",
+   "satlab-srs-4"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest where a bracket can reach it, against the parts already placed. No centre-of-mass shift followed, so each frame shows the part where the decoder put it. 6 parts could not be placed and are not in the order.",
+  "frames": [
+   {
+    "part_id": "spacemanic-celeste",
+    "pose": {
+     "part_id": "spacemanic-celeste",
+     "orient": 2,
+     "position_mm": [
+      -6.798,
+      41.248,
+      -146.048
+     ],
+     "world_min_mm": [
+      -40.298,
+      37.498,
+      -167.048
+     ],
+     "world_max_mm": [
+      26.702,
+      44.998,
+      -125.048
+     ]
+    },
+    "note": "First of 2. Spacemanic Celeste goes in from z -167.0 to -125.0 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the bottom end plate, against a corner rail. It sets the used length at 43.2 of 336.5 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "end_plate",
+       "id": null,
+       "name": "the bottom end plate",
+       "side": "-z"
+      },
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+     },
+     "length_mm": 43.202,
+     "length_before_mm": null,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -40.298,
+      37.498,
+      -167.048
+     ],
+     "decoded_max_mm": [
+      26.702,
+      44.998,
+      -125.048
+     ]
+    }
+   },
+   {
+    "part_id": "satlab-srs-4",
+    "pose": {
+     "part_id": "satlab-srs-4",
+     "orient": 12,
+     "position_mm": [
+      -31.548,
+      -0.298,
+      -79.246
+     ],
+     "world_min_mm": [
+      -40.298,
+      -46.798,
+      -122.846
+     ],
+     "world_max_mm": [
+      -22.798,
+      46.202,
+      -35.646
+     ]
+    },
+    "note": "Second of 2. Satlab SRS-4 Full-duplex High-speed S-band Transceiver goes in from z -122.8 to -35.6 mm, but no bracket can hold it there.",
+    "why": {
+     "sentence": "Rests on the Spacemanic Celeste, against the near left wall and two corner rails. It raises the used length from 43.2 to 132.6 mm, though no bracket can reach it there.",
+     "touches": [
+      {
+       "what": "wall",
+       "id": null,
+       "name": "the near left wall",
+       "side": "-y"
+      },
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "rail",
+       "id": "rail-x-y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "spacemanic-celeste",
+       "name": "the Spacemanic Celeste",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": false,
+      "to": null,
+      "type": null,
+      "gap_mm": null,
+      "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach"
+     },
+     "length_mm": 132.604,
+     "length_before_mm": 43.202,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -40.298,
+      -46.798,
+      -122.846
+     ],
+     "decoded_max_mm": [
+      -22.798,
+      46.202,
+      -35.646
+     ]
+    }
+   }
+  ],
+  "rule": "The packer puts each part, in this order, at the free corner that keeps the used length shortest (how far the parts reach up from the bottom end plate), and among those the lowest. A spot no bracket can reach counts as worse than any spot one can. Touching means at the clearance it keeps, 2.2 mm between parts and 1.2 mm from a wall or rail.",
+  "shift": null
+ },
+ "search": {
+  "evals_total": 2016.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 24.0,
+    "score": {
+     "cv": 12.403249935553223,
+     "g": 0.1312863735223262
+    },
+    "placed": [
+     "satlab-srs-4",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       -31.548,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -22.798,
+       46.202,
+       -79.848
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -56.646
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -77.646
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -35.646
+      ]
+     }
+    },
+    "note": "Improvement 1 of 2, the first layout the search tried. It still has 6 parts left out, 1 part no bracket can hold and the centre of mass 47.4 mm outside the CDS box along z."
+   },
+   {
+    "index": 2,
+    "evals": 48.0,
+    "score": {
+     "cv": 9.58297952759214,
+     "g": 0.10142657595732361
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "satlab-srs-4"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -125.048
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       -31.548,
+       -0.298,
+       -79.246
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       -22.798,
+       46.202,
+       -35.646
+      ]
+     }
+    },
+    "note": "Improvement 2 of 2, after 48 evaluations. It still has 6 parts left out, 1 part no bracket can hold and the centre of mass 15.2 mm outside the CDS box along z."
+   }
+  ],
+  "recorded": 2,
+  "kept": 2,
+  "dropped": 0,
+  "how": "The Builder packer (internally V1) builds one layout per part order (largest smallest side first, then random orders), trying every allowed orientation of each part, and keeps the best. An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out, parts no bracket can hold, length past the end plate, centre of mass outside the CDS box, as the search estimates them), then by a lower weighted score. Each frame's note measures the centre of mass the certifier's way. The search spent 2,016 evaluations (box-decode equivalents) and found 2 improvements. All 2 are kept."
+ },
+ "record_s": 0.0001
+}

@@ -1,0 +1,54 @@
+# Toolchain binaries and caches (rebuilt from tools/toolchain.lock.json)
+tools/downloads/
+tools/uv/
+tools/node/
+tools/mingit/
+tools/python/
+tools/bin/
+tools/cache/
+tools/uv-tools/
+tools/npm-global/
+tools/ms-playwright/
+tools/gitconfig
+tools/ccx/
+tools/beso/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+
+# Front end
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Runtime data
+cache/
+data/runs/
+data/projects/
+data/gd_contest/*.stl
+*.log
+# FEA run log (backend/src/t2s/fea/runlog.py; T2S_FEA_LOG_DIR moves it): local training data, not committed
+/fea_runs/
+
+# V3 CubeSat Builder: the user's designs, and manufacturer CAD (licensed by its makers: never committed or pushed)
+data/builder/
+
+# Impeccable: commit config.json and design.json only (screenshots, critiques, mocks and caches stay local)
+.impeccable/*
+!.impeccable/config.json
+!.impeccable/design.json
+
+# Agent run: per-subagent git worktrees
+.worktrees/
+
+# Third-party reference screenshots composed beside ours (repo is public): local-only, rebuilt by v4/frontend/e2e/pair-refs.mjs
+docs/agent/evidence/packing-steps/pair-*.png
+docs/agent/evidence/packers/pair-*.png

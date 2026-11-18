@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site renderer</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+// Build-time renderer for the front page. render.mjs opens this page in headless Chromium, calls renderView(spec)
+// for each picture and saves the image. Every placement comes from the run (scene.json from export_scene.py);
+// the only things drawn that the run does not record are the simplified end rings of the frame and the soft shadow.
+import * as THREE from 'three';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+
+// scene/<name>.json, one per run (scene.json is the hero run). Each figure names its scene.
+const scenes = {};
+let scene;  // the scene of the figure being drawn
+async function loadScene(name) {
+  if (!scenes[name]) scenes[name] = await (await fetch(`./scene/${name}.json`)).json();
+  return scenes[name];
+}
+
+const PALETTES = {
+  paper: {
+    sub: { payload: '#c2306f', adcs: '#1b7f55', comms: '#0b7f9c', gnss: '#0b7f9c', obc: '#6d43d9', eps: '#a87a00',
+      battery: '#a87a00', power: '#a87a00', solar: '#a87a00', structure: '#64748b', propulsion: '#c2560c' },
+    unassigned: '#767b85', ink: '#18213d', frame: '#e3dccf', frameEdge: '#18213d', comBox: '#1f519b',
+    shadow: '#5a4a35', shadowOpacity: 0.28, ghost: '#18213d', sky: '#fffaf0', ground: '#d9ccb6',
+  },
+  dark: {
+    sub: { payload: '#e0458a', adcs: '#22a06b', comms: '#0ea5c6', gnss: '#0ea5c6', obc: '#8b5cf6', eps: '#f5b700',
+      battery: '#f5b700', power: '#f5b700', solar: '#f5b700', structure: '#94a3b8', propulsion: '#f97316' },
+    unassigned: '#cbd5e1', ink: '#f6f2ef', frame: '#5b5853', frameEdge: '#a1a1a6', comBox: '#a9b8ff',
+    shadow: '#000000', shadowOpacity: 0.55, ghost: '#f6f2ef', sky: '#e9e6e1', ground: '#2a2724',
+  },
+};
+const DIR = new THREE.Vector3(1, -1, 1).normalize();
+
+function mix(a, b, t) { return new THREE.Color(a).lerp(new THREE.Color(b), t); }
+
+function edgeLines(geom, color, width, res, opacity = 1, dashed = false) {
+  const eg = new THREE.EdgesGeometry(geom, 25);
+  const lg = new LineSegmentsGeometry().fromEdgesGeometry(eg);
+  const m = new LineMaterial({ color, linewidth: width, transparent: opacity < 1, opacity, dashed,
+    dashSize: 3, gapSize: 3, worldUnits: false });
+  m.resolution.copy(res);
+  const l = new LineSegments2(lg, m);
+  if (dashed) l.computeLineDistances();
+  return l;
+}
+
+function boxGeom(lo, hi) {
+  const g = new THREE.BoxGeometry(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+  g.translate((hi[0] + lo[0]) / 2, (hi[1] + lo[1]) / 2, (hi[2] + lo[2]) / 2);
+  return g;
+}
+
+function partGeom(pid, R, t) {
+  const tris = scene.parts[pid].tris;
+  const pos = new Float32Array(tris.length);
+  for (let i = 0; i < tris.length; i += 3) {
+    const x = tris[i], y = tris[i + 1], z = tris[i + 2];
+    pos[i] = R[0] * x + R[1] * y + R[2] * z + t[0];
+    pos[i + 1] = R[3] * x + R[4] * y + R[5] * z + t[1];
+    pos[i + 2] = R[6] * x + R[7] * y + R[8] * z + t[2];
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+function shadowTexture(color) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  const col = new THREE.Color(color);
+  const rgb = `${Math.round(col.r * 255)},${Math.round(col.g * 255)},${Math.round(col.b * 255)}`;
+  g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(0.45, `rgba(${rgb},0.55)`); g.addColorStop(1, `rgba(${rgb},0)`);
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+window.renderView = async function renderView(spec) {
+  scene = await loadScene(spec.scene || 'scene');
+  const P = PALETTES[spec.palette || 'paper'];
+  const W = spec.width, H = spec.height;
+  const res = new THREE.Vector2(W, H);
+  const lw = spec.lineScale || 2;  // render px per CSS px: the page shows these images at half size
+  const s = new THREE.Scene();
+  const env = scene.envelope;
+  const v = scene.variants[spec.variant];
+
+  s.add(new THREE.HemisphereLight(P.sky, P.ground, 1.6));
+  const key = new THREE.DirectionalLight('#fff6e8', 1.9); key.position.set(-300, -200, 500); s.add(key);
+  const fill = new THREE.DirectionalLight('#ffffff', 0.5); fill.position.set(300, 300, 100); s.add(fill);
+  const rim = new THREE.DirectionalLight('#ffffff', 0.35); rim.position.set(400, -500, 200); s.add(rim);
+
+  const show = spec.show || {};
+  const lo = env.lo, hi = env.hi;
+
+  // A custom container: a plain box, drawn as a floor plate and its outline (the run records no walls beyond the box).
+  if (scene.container && show.frame !== false) {
+    const wall = scene.container.wall_mm || 2;
+    const floor = boxGeom([lo[0] - wall, lo[1] - wall, lo[2] - wall], [hi[0] + wall, hi[1] + wall, lo[2]]);
+    s.add(new THREE.Mesh(floor, new THREE.MeshStandardMaterial({ color: P.frame, roughness: 0.9, metalness: 0 })));
+    s.add(edgeLines(floor, P.frameEdge, 0.55 * lw, res, 0.55));
+    s.add(edgeLines(boxGeom(lo, hi), P.frameEdge, 0.8 * lw, res, 0.6));
+  }
+  // The frame: the run's four corner rails, plus simplified end rings (drawing only, labelled as simplified).
+  if (!scene.container && show.frame !== false) {
+    const frameMat = new THREE.MeshStandardMaterial({ color: P.frame, roughness: 0.9, metalness: 0 });
+    const pieces = scene.rails.map((r) => boxGeom(r.lo, r.hi));
+    const ring = 8.5, th = 2.0;
+    for (const z of [lo[2], hi[2] - th]) {
+      pieces.push(boxGeom([lo[0], lo[1], z], [hi[0], lo[1] + ring, z + th]));
+      pieces.push(boxGeom([lo[0], hi[1] - ring, z], [hi[0], hi[1], z + th]));
+      pieces.push(boxGeom([lo[0], lo[1] + ring, z], [lo[0] + ring, hi[1] - ring, z + th]));
+      pieces.push(boxGeom([hi[0] - ring, lo[1] + ring, z], [hi[0], hi[1] - ring, z + th]));
+    }
+    for (const g of pieces) {
+      s.add(new THREE.Mesh(g, frameMat));
+      s.add(edgeLines(g, P.frameEdge, 1.0 * lw * 0.55, res, 0.55));
+    }
+    // The envelope's outer edges, thin.
+    s.add(edgeLines(boxGeom(lo, hi), P.frameEdge, 0.6 * lw, res, 0.35));
+  }
+
+  // Centre-of-mass box (must keep), edges only.
+  if (show.comBox) {
+    const h = env.com_box_half;
+    s.add(edgeLines(boxGeom([-h[0], -h[1], -h[2]], [h[0], h[1], h[2]]), P.comBox, 1.25 * lw, res, 0.9, true));
+  }
+
+  // Ghost outlines of other variants (recorded placements), drawn under the chosen one.
+  for (const gid of spec.ghosts || []) {
+    for (const p of scene.variants[gid].placements) {
+      s.add(edgeLines(partGeom(p.part_id, p.R, p.t), P.ghost, 0.8 * lw, res, 0.38));
+    }
+  }
+
+  // The chosen variant's parts, or the parts laid out in a row (spec.row) beside each other on the ground.
+  const placed = {};
+  if (v && show.parts !== false) {
+    let cursor = 0;
+    const list = spec.row?.order ? spec.row.order.map((id) => v.placements.find((q) => q.part_id === id)) : v.placements;
+    for (const p of list) {
+      let t = p.t;
+      if (spec.row) {
+        const w = p.hi[0] - p.lo[0];
+        t = [spec.row.x0 + cursor + w / 2, spec.row.y, spec.row.z + (p.hi[2] - p.lo[2]) / 2];
+        cursor += w + spec.row.gap;
+      }
+      const sub = scene.parts[p.part_id].subsystem;
+      const col = P.sub[sub] || P.unassigned;
+      const g = partGeom(p.part_id, p.R, t);
+      g.computeBoundingBox();
+      placed[p.part_id] = g.boundingBox;
+      s.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: col, roughness: 0.82, metalness: 0,
+        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })));
+      s.add(edgeLines(g, mix(col, spec.palette === 'dark' ? '#000000' : P.ink, 0.45), 0.9 * lw, res, 1));
+    }
+  }
+
+  // Soft contact shadow under the frame (or under the row).
+  if (show.shadow !== false) {
+    const fx = (hi[0] - lo[0]) * 1.9, fy = (hi[1] - lo[1]) * 1.9;
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(spec.shadowSize?.[0] || fx, spec.shadowSize?.[1] || fy),
+      new THREE.MeshBasicMaterial({ map: shadowTexture(P.shadow), transparent: true, opacity: P.shadowOpacity, depthWrite: false }));
+    const c = spec.shadowAt || [0, 0];
+    sh.position.set(c[0], c[1], (spec.groundZ ?? lo[2]) - 0.4);
+    s.add(sh);
+  }
+
+  // Camera: true isometric, orthographic, Z up; fit spec.fit (a world box) into the image inside spec.margin px.
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 5000);
+  const target = new THREE.Vector3(0, 0, 0);
+  cam.up.set(0, 0, 1);
+  cam.position.copy(target).addScaledVector(DIR, 2000);
+  cam.lookAt(target);
+  cam.updateMatrixWorld();
+  const view = cam.matrixWorldInverse;
+  const f = spec.fit || { lo, hi };
+  let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  for (const x of [f.lo[0], f.hi[0]]) for (const y of [f.lo[1], f.hi[1]]) for (const z of [f.lo[2], f.hi[2]]) {
+    const q = new THREE.Vector3(x, y, z).applyMatrix4(view);
+    minX = Math.min(minX, q.x); maxX = Math.max(maxX, q.x); minY = Math.min(minY, q.y); maxY = Math.max(maxY, q.y);
+  }
+  const m = spec.margin || { l: 40, r: 40, t: 40, b: 40 };
+  const scale = Math.min((W - m.l - m.r) / (maxX - minX), (H - m.t - m.b) / (maxY - minY));
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const ox = (m.l - m.r) / 2 / scale, oy = (m.b - m.t) / 2 / scale;  // shift so the box centres inside the margins
+  cam.left = cx - W / 2 / scale - ox; cam.right = cx + W / 2 / scale - ox;
+  cam.top = cy + H / 2 / scale - oy; cam.bottom = cy - H / 2 / scale - oy;
+  cam.updateProjectionMatrix();
+
+  const canvas = document.createElement('canvas');
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(1); r.setSize(W, H, false); r.setClearColor(0x000000, 0);
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  r.render(s, cam);
+
+  const project = (p) => {
+    const q = new THREE.Vector3(...p).project(cam);
+    return [Math.round(((q.x + 1) / 2) * W * 10) / 10, Math.round(((1 - q.y) / 2) * H * 10) / 10];
+  };
+  const named = {};
+  if (v) {
+    named.com = v.metrics.com_mm;
+    if (v.gap) named.gap = v.gap.pa.map((x, i) => (x + v.gap.pb[i]) / 2), named.gapA = v.gap.pa, named.gapB = v.gap.pb;
+    for (const [pid, bb] of Object.entries(placed)) {
+      named['part:' + pid] = [(bb.min.x + bb.max.x) / 2, (bb.min.y + bb.max.y) / 2, (bb.min.z + bb.max.z) / 2];
+      named['top:' + pid] = [(bb.min.x + bb.max.x) / 2, (bb.min.y + bb.max.y) / 2, bb.max.z];
+    }
+  }
+  named.frameTop = [lo[0], lo[1], hi[2]];
+  named.frameTopFar = [hi[0], hi[1], hi[2]];
+  named.frameBottom = [hi[0], lo[1], lo[2]];
+  const anchors = {};
+  for (const [k, p] of Object.entries({ ...named, ...(spec.points || {}) })) anchors[k] = project(p);
+  const pxPerMm = scale;
+  const out = { image: canvas.toDataURL(spec.format || 'image/webp', 0.92), anchors, pxPerMm };
+  r.dispose();
+  return out;
+};
+window.ready = true;
+</script>
+</body>
+</html>

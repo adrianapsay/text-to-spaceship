@@ -1,0 +1,34 @@
+{
+  "id": "3u-amateur-relay-4kg",
+  "title": "3U amateur radio relay under 4 kg",
+  "category": "simple",
+  "difficulty": 1,
+  "mission_summary": "Relay amateur radio messages from low Earth orbit in a 3U CubeSat under 4 kg.",
+  "form_factor": "3U",
+  "required_parts": [
+    {
+      "catalog_id": "aac-clyde-space-pulsar-utrx"
+    },
+    {
+      "catalog_id": "isispace-vhf-uhf-antenna-1u-3u"
+    },
+    {
+      "catalog_id": "gomspace-nanomind-a3200"
+    },
+    {
+      "catalog_id": "isispace-iceps2-type-a"
+    },
+    {
+      "catalog_id": "isispace-imeps2-battery-pack-pbp"
+    },
+    {
+      "catalog_id": "isispace-solar-panel-3u-xl"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 4
+  },
+  "expected": {
+    "feasible": true
+  }
+}

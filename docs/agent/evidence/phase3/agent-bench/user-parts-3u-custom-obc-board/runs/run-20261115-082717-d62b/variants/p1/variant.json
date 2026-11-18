@@ -1,0 +1,987 @@
+{
+ "variant_id": "p1",
+ "run_id": "run-20261115-082717-d62b",
+ "brief_rev": 1,
+ "packer": "proposed",
+ "seed": null,
+ "form_factor": "3U",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 6,
+ "checks_total": 8,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": false,
+   "sentence": "The layout is REJECTED, not VALIDATED, with 23 problems. rail+x+y and AAC Clyde Space OPTIMUS-40 overlap.",
+   "measured": "REJECTED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-starbuck-nano",
+    "user-team-built-obc-board"
+   ],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": false
+  },
+  {
+   "check": "engineering_violations",
+   "passed": false,
+   "sentence": "4 engineering violations. AAC Clyde Space OPTIMUS-40 cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach). AAC Clyde Space STARBUCK-NANO cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach). AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur) cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach).",
+   "measured": 4,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-starbuck-nano",
+    "user-team-built-obc-board"
+   ],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": false
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": true,
+   "sentence": "All 4 packed units are placed.",
+   "measured": 4,
+   "limit": 4,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "packer result",
+   "conclusive": null
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+   "measured": "3U",
+   "limit": "3U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 5 required units are in the design, in the asked quantities.",
+   "measured": 5,
+   "limit": 5,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+   "measured": "comms, power, obc, structure",
+   "limit": "comms, power, obc, structure",
+   "unit": "subsystems",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.required_subsystems",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 1.081 kg (0.597 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+   "measured": 1.081,
+   "limit": 4.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+   "conclusive": null
+  },
+  {
+   "check": "com_offset_max_mm",
+   "passed": true,
+   "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 14.8 mm from the envelope centre, and the brief allows 40 mm.",
+   "measured": 14.79,
+   "limit": 40.0,
+   "unit": "mm",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+   "conclusive": null
+  }
+ ],
+ "failures": [
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail+x+y",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail+x-y",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail-x+y",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail-x-y",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "harness0",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail+x+y",
+    "aac-clyde-space-starbuck-nano"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail+x-y",
+    "aac-clyde-space-starbuck-nano"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail-x+y",
+    "aac-clyde-space-starbuck-nano"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail-x-y",
+    "aac-clyde-space-starbuck-nano"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "harness0",
+    "aac-clyde-space-starbuck-nano"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail+x+y",
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail+x-y",
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail-x+y",
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "rail-x-y",
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     0.0,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "harness0",
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "harness0",
+    "user-team-built-obc-board"
+   ],
+   "measured": -1.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": "OVERLAP",
+   "hint": {
+    "axis": null,
+    "mm": null,
+    "direction": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": 0.055,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+x",
+    "mm": 1.145,
+    "direction": null
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "aac-clyde-space-starbuck-nano"
+   ],
+   "measured": 0.055,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+x",
+    "mm": 1.145,
+    "direction": null
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": -0.0,
+   "limit": 1.2,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+x",
+    "mm": 1.2,
+    "direction": null
+   }
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "aac-clyde-space-starbuck-nano"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "user-team-built-obc-board"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "aac-clyde-space-starbuck-nano"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "aac-clyde-space-pulsar-utrx"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "user-team-built-obc-board"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  }
+ ],
+ "metrics": {
+  "fill_pct": 18.1,
+  "mass_kg": 1.081,
+  "mass_packed_kg": 0.597,
+  "mass_external_kg": 0.09,
+  "mass_frame_kg": 0.394,
+  "mass_limit_kg": 4.0,
+  "com_mm": [
+   0.0,
+   0.0,
+   -14.792
+  ],
+  "com_offset_mm": 14.79,
+  "min_clearance_mm": 2.525,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "aac-clyde-space-pulsar-utrx",
+   "user-team-built-obc-board"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "orient": 0,
+   "position_mm": [
+    0.0,
+    0.0,
+    -30.0
+   ],
+   "world_min_mm": [
+    -47.945,
+    -45.085,
+    -43.675
+   ],
+   "world_max_mm": [
+    47.945,
+    45.085,
+    -16.325
+   ]
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "orient": 0,
+   "position_mm": [
+    0.0,
+    0.0,
+    -5.5
+   ],
+   "world_min_mm": [
+    -47.945,
+    -45.085,
+    -13.6
+   ],
+   "world_max_mm": [
+    47.945,
+    45.085,
+    2.6
+   ]
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "orient": 0,
+   "position_mm": [
+    0.0,
+    0.0,
+    13.5
+   ],
+   "world_min_mm": [
+    -48.0,
+    -45.0,
+    5.325
+   ],
+   "world_max_mm": [
+    48.0,
+    45.0,
+    21.675
+   ]
+  },
+  {
+   "part_id": "user-team-built-obc-board",
+   "orient": 0,
+   "position_mm": [
+    0.0,
+    0.0,
+    25.0
+   ],
+   "world_min_mm": [
+    -45.0,
+    -45.0,
+    24.2
+   ],
+   "world_max_mm": [
+    45.0,
+    45.0,
+    25.8
+   ]
+  }
+ ],
+ "unplaced": [],
+ "pairs": [
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.725,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 21.65,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "user-team-built-obc-board",
+   "level": "G0",
+   "gap_lb_mm": 40.525,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 2.725,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "user-team-built-obc-board",
+   "level": "G0",
+   "gap_lb_mm": 21.6,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "user-team-built-obc-board",
+   "level": "G0",
+   "gap_lb_mm": 2.525,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail+x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail+x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail-x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail-x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "harness0",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "harness0",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail+x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail+x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail-x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail-x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "harness0",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  },
+  {
+   "a": "user-team-built-obc-board",
+   "b": "rail+x+y",
+   "level": "G3",
+   "gap_lb_mm": 3.4991,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-built-obc-board",
+   "b": "rail+x-y",
+   "level": "G3",
+   "gap_lb_mm": 3.4991,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-built-obc-board",
+   "b": "rail-x+y",
+   "level": "G3",
+   "gap_lb_mm": 3.4991,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-built-obc-board",
+   "b": "rail-x-y",
+   "level": "G3",
+   "gap_lb_mm": 3.4991,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "user-team-built-obc-board",
+   "b": "harness0",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false
+  }
+ ],
+ "levels": {
+  "G0": 6
+ },
+ "violations": [
+  "aac-clyde-space-optimus-40 outside the enclosure by 1.1450 mm",
+  "aac-clyde-space-starbuck-nano outside the enclosure by 1.1450 mm",
+  "aac-clyde-space-pulsar-utrx outside the enclosure by 1.2000 mm",
+  "aac-clyde-space-optimus-40 – rail+x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-optimus-40 – rail+x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-optimus-40 – rail-x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-optimus-40 – rail-x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-optimus-40 – harness0: clearance to harness -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-starbuck-nano – rail+x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-starbuck-nano – rail+x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-starbuck-nano – rail-x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-starbuck-nano – rail-x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-starbuck-nano – harness0: clearance to harness -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx – rail+x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx – rail+x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx – rail-x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx – rail-x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx – harness0: clearance to harness -1.000 mm < required 1.200 mm",
+  "user-team-built-obc-board – harness0: clearance to harness -1.000 mm < required 1.200 mm",
+  "AAC Clyde Space OPTIMUS-40 cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach).",
+  "AAC Clyde Space STARBUCK-NANO cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach).",
+  "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur) cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach).",
+  "Team-built OBC board cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) — not within reach)."
+ ],
+ "budget_evals": 2000,
+ "evals_used": null,
+ "setup_s": null,
+ "pack_s": null,
+ "certify_s": 0.07,
+ "bom": [
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "qty": 1,
+   "mass_kg": 0.1,
+   "line_mass_kg": 0.1,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "qty": 1,
+   "mass_kg": 0.09,
+   "line_mass_kg": 0.09,
+   "vendor": "ISISPACE",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "qty": 1,
+   "mass_kg": 0.092,
+   "line_mass_kg": 0.092,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "qty": 1,
+   "mass_kg": 0.36,
+   "line_mass_kg": 0.36,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "qty": 1,
+   "mass_kg": 0.394,
+   "line_mass_kg": 0.394,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "role": "frame",
+   "mass_source": "catalog S2"
+  },
+  {
+   "part_id": "user-team-built-obc-board",
+   "name": "Team-built OBC board",
+   "qty": 1,
+   "mass_kg": 0.045,
+   "line_mass_kg": 0.045,
+   "vendor": "user-supplied",
+   "source_url": null,
+   "role": "packed",
+   "mass_source": "user"
+  }
+ ]
+}

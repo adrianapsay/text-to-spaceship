@@ -1,0 +1,236 @@
+{
+ "format": "t2s-site-evidence/1",
+ "run_id": "run-20261115-180419-57e7",
+ "brief_id": "v4-demo-3u-small-modules",
+ "verdict": "certified",
+ "best_variant_id": "v4-s1",
+ "form_factor": "3U",
+ "container": null,
+ "budget_evals": 2000,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "created_at": "2026-11-15T18:04:19.397359-08:00",
+ "variants": {
+  "v1-s1": {
+   "packer": "V1",
+   "seed": 1,
+   "certified": false,
+   "checks_passed": 5,
+   "checks_total": 9,
+   "checks_not_applicable": [],
+   "failed": [
+    {
+     "check": "layout_validated",
+     "sentence": "The certifier found 2 problems with this layout. The packer could not place Dragonfly Aerospace Gecko."
+    },
+    {
+     "check": "engineering_violations",
+     "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 35.9 mm off centre along y, outside the CDS box of plus or minus 20 mm."
+    },
+    {
+     "check": "all_parts_placed",
+     "sentence": "4 of 5 packed units are placed. The packer could not place Dragonfly Aerospace Gecko."
+    },
+    {
+     "check": "com_offset_max_mm",
+     "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 59.4 mm from the envelope centre, and the brief allows 40 mm."
+    }
+   ],
+   "mass_kg": 1.2015,
+   "mass_frame_kg": 0.394,
+   "mass_external_kg": 0.09,
+   "com_offset_mm": 59.36,
+   "com_mm": [
+    -13.973,
+    35.864,
+    -45.19
+   ],
+   "min_clearance_mm": 2.202,
+   "fill_pct": 3.7,
+   "evals_used": 2016,
+   "search_improvements": 7,
+   "placements": [
+    "spacemanic-celeste",
+    "gomspace-nanomind-a3200",
+    "gomspace-nanocom-ax100",
+    "cubespace-cubewheel-cw0162"
+   ]
+  },
+  "v1-s2": {
+   "packer": "V1",
+   "seed": 2,
+   "certified": false,
+   "checks_passed": 5,
+   "checks_total": 9,
+   "checks_not_applicable": [],
+   "failed": [
+    {
+     "check": "layout_validated",
+     "sentence": "The certifier found 2 problems with this layout. The packer could not place Dragonfly Aerospace Gecko."
+    },
+    {
+     "check": "engineering_violations",
+     "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 35.9 mm off centre along y, outside the CDS box of plus or minus 20 mm."
+    },
+    {
+     "check": "all_parts_placed",
+     "sentence": "4 of 5 packed units are placed. The packer could not place Dragonfly Aerospace Gecko."
+    },
+    {
+     "check": "com_offset_max_mm",
+     "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 59.4 mm from the envelope centre, and the brief allows 40 mm."
+    }
+   ],
+   "mass_kg": 1.2015,
+   "mass_frame_kg": 0.394,
+   "mass_external_kg": 0.09,
+   "com_offset_mm": 59.36,
+   "com_mm": [
+    -13.973,
+    35.864,
+    -45.19
+   ],
+   "min_clearance_mm": 2.202,
+   "fill_pct": 3.7,
+   "evals_used": 2016,
+   "search_improvements": 5,
+   "placements": [
+    "spacemanic-celeste",
+    "gomspace-nanomind-a3200",
+    "gomspace-nanocom-ax100",
+    "cubespace-cubewheel-cw0162"
+   ]
+  },
+  "v1-s3": {
+   "packer": "V1",
+   "seed": 3,
+   "certified": false,
+   "checks_passed": 5,
+   "checks_total": 9,
+   "checks_not_applicable": [],
+   "failed": [
+    {
+     "check": "layout_validated",
+     "sentence": "The certifier found 2 problems with this layout. The packer could not place Dragonfly Aerospace Gecko."
+    },
+    {
+     "check": "engineering_violations",
+     "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 35.9 mm off centre along y, outside the CDS box of plus or minus 20 mm."
+    },
+    {
+     "check": "all_parts_placed",
+     "sentence": "4 of 5 packed units are placed. The packer could not place Dragonfly Aerospace Gecko."
+    },
+    {
+     "check": "com_offset_max_mm",
+     "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 59.4 mm from the envelope centre, and the brief allows 40 mm."
+    }
+   ],
+   "mass_kg": 1.2015,
+   "mass_frame_kg": 0.394,
+   "mass_external_kg": 0.09,
+   "com_offset_mm": 59.36,
+   "com_mm": [
+    -13.973,
+    35.864,
+    -45.19
+   ],
+   "min_clearance_mm": 2.202,
+   "fill_pct": 3.7,
+   "evals_used": 2016,
+   "search_improvements": 5,
+   "placements": [
+    "spacemanic-celeste",
+    "gomspace-nanomind-a3200",
+    "gomspace-nanocom-ax100",
+    "cubespace-cubewheel-cw0162"
+   ]
+  },
+  "v4-s1": {
+   "packer": "V4",
+   "seed": 1,
+   "certified": true,
+   "checks_passed": 9,
+   "checks_total": 9,
+   "checks_not_applicable": [],
+   "failed": [],
+   "mass_kg": 1.2015,
+   "mass_frame_kg": 0.394,
+   "mass_external_kg": 0.09,
+   "com_offset_mm": 15.12,
+   "com_mm": [
+    -9.575,
+    5.053,
+    -10.552
+   ],
+   "min_clearance_mm": 2.202,
+   "fill_pct": 24.6,
+   "evals_used": 2000,
+   "search_improvements": 19,
+   "placements": [
+    "gomspace-nanomind-a3200",
+    "dragonfly-aerospace-gecko",
+    "cubespace-cubewheel-cw0162",
+    "gomspace-nanocom-ax100",
+    "spacemanic-celeste"
+   ]
+  },
+  "v4-s2": {
+   "packer": "V4",
+   "seed": 2,
+   "certified": true,
+   "checks_passed": 9,
+   "checks_total": 9,
+   "checks_not_applicable": [],
+   "failed": [],
+   "mass_kg": 1.2015,
+   "mass_frame_kg": 0.394,
+   "mass_external_kg": 0.09,
+   "com_offset_mm": 14.06,
+   "com_mm": [
+    -11.265,
+    -3.248,
+    -7.753
+   ],
+   "min_clearance_mm": 2.202,
+   "fill_pct": 24.6,
+   "evals_used": 2000,
+   "search_improvements": 16,
+   "placements": [
+    "dragonfly-aerospace-gecko",
+    "gomspace-nanocom-ax100",
+    "spacemanic-celeste",
+    "cubespace-cubewheel-cw0162",
+    "gomspace-nanomind-a3200"
+   ]
+  },
+  "v4-s3": {
+   "packer": "V4",
+   "seed": 3,
+   "certified": true,
+   "checks_passed": 9,
+   "checks_total": 9,
+   "checks_not_applicable": [],
+   "failed": [],
+   "mass_kg": 1.2015,
+   "mass_frame_kg": 0.394,
+   "mass_external_kg": 0.09,
+   "com_offset_mm": 14.34,
+   "com_mm": [
+    -8.415,
+    -6.399,
+    -9.693
+   ],
+   "min_clearance_mm": 2.202,
+   "fill_pct": 24.6,
+   "evals_used": 2000,
+   "search_improvements": 10,
+   "placements": [
+    "gomspace-nanocom-ax100",
+    "gomspace-nanomind-a3200",
+    "cubespace-cubewheel-cw0162",
+    "spacemanic-celeste",
+    "dragonfly-aerospace-gecko"
+   ]
+  }
+ }
+}

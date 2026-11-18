@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 12577,
+ "stop_reason": "end_turn",
+ "session_id": "b213b0d8-06ba-4166-b322-100c1122e909",
+ "total_cost_usd": 0.0641322,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 10203,
+  "cache_read_input_tokens": 74022,
+  "output_tokens": 1589,
+  "output_tokens_details": {
+   "thinking_tokens": 59
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 10203,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1001,
+    "cache_read_input_tokens": 14473,
+    "cache_creation_input_tokens": 2349,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2349
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 1589,
+   "cacheReadInputTokens": 74022,
+   "cacheCreationInputTokens": 10203,
+   "webSearchRequests": 0,
+   "costUSD": 0.0641322,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 59,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 10203,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The brief cannot be certified. No variant of this run is certified, and the engine says no layout of the brief's parts exists.\n\n**Why.** The brief requires two Simera Sense MultiScape100 units, each 176.5 x 98.3 x 98.3 mm. That fits the bare 3U rail envelope. It does not fit the 3U frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) in any of its 24 orientations, so the packer cannot place either unit.\n\n**Variants.** All six variants (v1-s1 to v1-s3, v4-s1 to v4-s3) are not certified, each with 4 of 7 checks passing. I ran `certify_layout` only on v1-s1. The other five rows come from `compare_variants`, which gives the pass counts but not the individual failures.\n\n**Failing checks, from v1-s1:**\n\n| Check | Measured | Limit | Conclusive |\n|---|---|---|---|\n| `layout_validated` | REJECTED | VALIDATED | Yes |\n| `all_parts_placed` | 1 of 6 packed units placed | 6 | Yes |\n| `engineering_violations` | 2 violations | 0 | No |\n\n- **`layout_validated`:** it is REJECTED with 3 problems. They are the MultiScape100 not fitting the frame room, plus the two engineering violations below.\n- **`all_parts_placed`:** the unplaced units are both MultiScape100s, STARBUCK-NANO, OPTIMUS-40 and PULSAR-UTRX.\n- **`engineering_violations`, first violation:** the Satlab SRS-4 cannot be mounted, because no wall, end plate or corner rail is within 40 mm in front of its +x mounting side.\n- **`engineering_violations`, second violation:** the centre of mass is 123.4 mm off centre along z, against a limit of \u00b170 mm (the CDS box). The detail line gives 123.45 mm against 70 mm.\n\nThe two engineering violations are not marked conclusive. They come from a layout in which most parts were never placed, so they are not independent evidence. The conclusive failures are `layout_validated` and `all_parts_placed`, both driven by the MultiScape100 size.\n\n**Checks that pass:** `form_factor` (3U), `required_parts` (2 of 2), `required_subsystems` (payload, power, comms) and `max_mass_kg` (4.004 kg against a 6 kg limit).\n\nI did not try other sizes or custom layouts. The size mismatch is geometric, so I expect no repacking in 3U to change it. A larger form factor would not satisfy this brief, since the `form_factor` check requires 3U.\n\nRUN_ID: run-20261115-081332-d092\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 1005,
+ "type": "result",
+ "duration_ms": 13798,
+ "ttft_stream_ms": 633,
+ "time_to_request_ms": 45,
+ "first_content_frame_ms": 633,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,452 @@
+{
+ "variant_id": "v1-s1",
+ "run_id": "run-20261115-180434-4822",
+ "brief_rev": 1,
+ "packer": "V1",
+ "seed": 1,
+ "form_factor": "custom",
+ "status": "done",
+ "verdict": "certified",
+ "certified": true,
+ "checks_passed": 8,
+ "checks_total": 8,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": true,
+   "sentence": "The certifier proved every part at least 3 mm from every other part and at least 1.2 mm from the inside faces of the custom container (UAV avionics bay, a plain box 300 x 200 x 120 mm inside). It is a plain box, so no CubeSat frame rules apply. Every packed part is an IDEALIZED box of its catalog size (simplified shape), so the gaps are proved for the boxes, not the real shapes.",
+   "measured": "VALIDATED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 in the brief's custom container (a plain box; no Stage 2 frame model)",
+   "conclusive": null
+  },
+  {
+   "check": "engineering_violations",
+   "passed": true,
+   "sentence": "No engineering violation. The centre of mass of the packed parts (external hardware excluded) is inside the brief's centre-of-mass box of plus or minus 15 x 15 x 60 mm. The CubeSat rules (end plate, mounting, CDS box) do not apply to a custom container.",
+   "measured": 0,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [],
+   "level": null,
+   "source": "the brief's centre-of-mass box (container.com_box_mm) on the packed parts; the CubeSat rules (end plate overflow, mounting, the CDS box) do not apply to a custom container",
+   "conclusive": null
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": true,
+   "sentence": "All 6 packed units are placed.",
+   "measured": 6,
+   "limit": 6,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "packer result",
+   "conclusive": null
+  },
+  {
+   "check": "container",
+   "passed": true,
+   "sentence": "The layout is packed for the brief's custom container, UAV avionics bay, a plain box 300 x 200 x 120 mm inside. It is a generic container, not a CubeSat frame, so no CubeSat check applies to it. Whether every part sits inside it is the layout_validated check.",
+   "measured": "custom 300 x 200 x 120 mm",
+   "limit": "custom 300 x 200 x 120 mm",
+   "unit": "container",
+   "parts": [],
+   "level": null,
+   "source": "brief container",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 6 required units are in the design, in the asked quantities.",
+   "measured": 6,
+   "limit": 6,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "sentence": "Every required subsystem (gnss, comms, obc, power, payload) has a part.",
+   "measured": "gnss, comms, obc, power, payload",
+   "limit": "gnss, comms, obc, power, payload",
+   "unit": "subsystems",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.required_subsystems",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 1.383 kg (1.383 kg packed, 0.000 kg external) against a 2 kg limit. The container's own mass is not counted.",
+   "measured": 1.3825,
+   "limit": 2.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware, catalog masses (the container's own mass is not counted)",
+   "conclusive": null
+  },
+  {
+   "check": "min_clearance_mm",
+   "passed": true,
+   "sentence": "The smallest gap between packed parts is at least 3.002 mm, between GomSpace NanoCom AX100 and SkyFox Labs piNAV-NG/FM (Flight Model), and the brief asks for 3 mm.",
+   "measured": 3.002,
+   "limit": 3.0,
+   "unit": "mm",
+   "parts": [
+    "gomspace-nanocom-ax100",
+    "skyfox-labs-pinav-ng-fm"
+   ],
+   "level": "G0",
+   "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+   "conclusive": null
+  }
+ ],
+ "failures": [],
+ "metrics": {
+  "fill_pct": 15.2,
+  "mass_kg": 1.3825,
+  "mass_packed_kg": 1.3825,
+  "mass_external_kg": 0.0,
+  "mass_frame_kg": 0.0,
+  "mass_limit_kg": 2.0,
+  "com_mm": [
+   6.532,
+   -4.025,
+   -37.947
+  ],
+  "com_offset_mm": 38.71,
+  "min_clearance_mm": 3.002,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "gomspace-nanocom-ax100",
+   "skyfox-labs-pinav-ng-fm"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "xiphos-q7",
+   "orient": 0,
+   "position_mm": [
+    -109.798,
+    -77.298,
+    -54.298
+   ],
+   "world_min_mm": [
+    -148.798,
+    -98.798,
+    -58.798
+   ],
+   "world_max_mm": [
+    -70.798,
+    -55.798,
+    -49.798
+   ]
+  },
+  {
+   "part_id": "gomspace-nanocom-ax100",
+   "orient": 0,
+   "position_mm": [
+    -116.298,
+    -32.796,
+    -55.548
+   ],
+   "world_min_mm": [
+    -148.798,
+    -52.796,
+    -58.798
+   ],
+   "world_max_mm": [
+    -83.798,
+    -12.796,
+    -52.298
+   ]
+  },
+  {
+   "part_id": "xcam-c3d",
+   "orient": 0,
+   "position_mm": [
+    -20.296,
+    -53.298,
+    -45.298
+   ],
+   "world_min_mm": [
+    -67.796,
+    -98.798,
+    -58.798
+   ],
+   "world_max_mm": [
+    27.204,
+    -7.798,
+    -31.798
+   ]
+  },
+  {
+   "part_id": "skyfox-labs-pinav-ng-fm",
+   "orient": 0,
+   "position_mm": [
+    -113.248,
+    13.056,
+    -53.298
+   ],
+   "world_min_mm": [
+    -148.798,
+    -9.794,
+    -58.798
+   ],
+   "world_max_mm": [
+    -77.698,
+    35.906,
+    -47.798
+   ]
+  },
+  {
+   "part_id": "kp-labs-leopard-dpu",
+   "orient": 0,
+   "position_mm": [
+    -26.751,
+    40.289,
+    -35.198
+   ],
+   "world_min_mm": [
+    -74.696,
+    -4.796,
+    -58.798
+   ],
+   "world_max_mm": [
+    21.194,
+    85.374,
+    -11.598
+   ]
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh",
+   "orient": 0,
+   "position_mm": [
+    76.706,
+    -55.798,
+    -38.298
+   ],
+   "world_min_mm": [
+    30.206,
+    -98.798,
+    -58.798
+   ],
+   "world_max_mm": [
+    123.206,
+    -12.798,
+    -17.798
+   ]
+  }
+ ],
+ "unplaced": [],
+ "pairs": [
+  {
+   "a": "xiphos-q7",
+   "b": "gomspace-nanocom-ax100",
+   "level": "G0",
+   "gap_lb_mm": 3.002,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "xcam-c3d",
+   "level": "G0",
+   "gap_lb_mm": 3.002,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 46.004,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 51.002,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "xiphos-q7",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 101.004,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanocom-ax100",
+   "b": "xcam-c3d",
+   "level": "G0",
+   "gap_lb_mm": 16.002,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanocom-ax100",
+   "b": "skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 3.002,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanocom-ax100",
+   "b": "kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 9.102,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanocom-ax100",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 114.004,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 9.902,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 3.002,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 3.002,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 3.002,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 107.904,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 9.012,
+   "required_mm": 3.0,
+   "ok": true
+  }
+ ],
+ "levels": {
+  "G0": 15
+ },
+ "violations": [],
+ "budget_evals": 2000,
+ "evals_used": 2004,
+ "setup_s": 0.295,
+ "pack_s": 0.131,
+ "certify_s": 0.012,
+ "bom": [
+  {
+   "part_id": "skyfox-labs-pinav-ng-fm",
+   "name": "SkyFox Labs piNAV-NG/FM (Flight Model)",
+   "qty": 1,
+   "mass_kg": 0.024,
+   "line_mass_kg": 0.024,
+   "vendor": "SkyFox Labs",
+   "source_url": "https://www.skyfoxlabs.com/pdf/piNAV-NG_Datasheet_with_Eval_Kit.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanocom-ax100",
+   "name": "GomSpace NanoCom AX100",
+   "qty": 1,
+   "mass_kg": 0.0245,
+   "line_mass_kg": 0.0245,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanocom-ax100.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "xiphos-q7",
+   "name": "Xiphos (Epiq Solutions) Q7 processor card (flight model Q7S)",
+   "qty": 1,
+   "mass_kg": 0.024,
+   "line_mass_kg": 0.024,
+   "vendor": "Xiphos (Epiq Solutions)",
+   "source_url": "https://xiphos.com/hubfs/Xiphos-2023/PDFs/Xiphos%20-%20Resources/Xiphos%20-%20Spec%20sheets/Xiphos%20-%20Datasheet%20-%20Q7.pdf?hsLang=en",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "kp-labs-leopard-dpu",
+   "name": "KP Labs Leopard DPU (Data Processing Unit)",
+   "qty": 1,
+   "mass_kg": 0.725,
+   "line_mass_kg": 0.725,
+   "vendor": "KP Labs",
+   "source_url": "https://cdn.prod.website-files.com/667174a549d8e1e151191810/6ac5f9e3220fcdb0d97a88b8_Leopard%20DPU%20Datasheet_2026.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "qty": 1,
+   "mass_kg": 0.5,
+   "line_mass_kg": 0.5,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "xcam-c3d",
+   "name": "XCAM (XCAM Scientific) C3D CubeSat Camera",
+   "qty": 1,
+   "mass_kg": 0.085,
+   "line_mass_kg": 0.085,
+   "vendor": "XCAM (XCAM Scientific)",
+   "source_url": "https://xcamscientific.com/c3d-cubesat-camera",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  }
+ ]
+}

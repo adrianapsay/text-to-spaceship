@@ -1,0 +1,75 @@
+{
+  "format": "t2s-brief/1",
+  "id": "user-parts-6u-hex-sensor-imager",
+  "title": "6U imager with our own hex sensor housing",
+  "category": "user_parts",
+  "difficulty": 3,
+  "mission_summary": "We want a 6U CubeSat that carries a catalog camera for imaging plus our own hexagonal sensor housing as a second instrument, with good pointing and a downlink for the pictures.",
+  "form_factor": "6U",
+  "required_parts": [
+    {
+      "stl_path": "data/synthetic/sensor_housing_hex.stl",
+      "mass_g": 150,
+      "name": "Team hex sensor housing",
+      "qty": 1,
+      "subsystem": "payload"
+    },
+    {
+      "catalog_id": "dragonfly-aerospace-gecko",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "payload"
+    },
+    {
+      "catalog_id": "bct-xact-15",
+      "qty": 1,
+      "slot": "adcs",
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "satlab-srs-4",
+      "qty": 1,
+      "slot": "radio_data",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "gomspace-nanomind-a3200",
+      "qty": 1,
+      "slot": "obc",
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "aac-clyde-space-starbuck-nano",
+      "qty": 1,
+      "slot": "eps",
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "aac-clyde-space-optimus-40",
+      "qty": 1,
+      "slot": "battery",
+      "subsystem": "power"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 9.0,
+    "com_offset_max_mm": 50.0,
+    "required_subsystems": [
+      "payload",
+      "adcs",
+      "comms",
+      "power",
+      "obc",
+      "structure"
+    ]
+  },
+  "preferences": {
+    "imaging": 0.7,
+    "packaging": 0.4
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Total payload, ADCS and bus parts weigh about 2.3 kg plus a 6U frame near 0.67 kg, under the 9 kg limit, and every part has a published or measured size that fits inside V3's 6U frame (226.3 x 100 x 366 mm outer)."
+  },
+  "notes": "Checked with trimesh: data/synthetic/sensor_housing_hex.stl is watertight, 46.2 x 40 x 50 mm, 69,282 mm3 (units mm); 150 g is a user assumption. Gecko camera 65 x 90 x 105 mm, 0.5 kg; XACT-15 100 x 100 x 50 mm, 0.89 kg (the largest piece: its 50 mm side lies across the 96 mm inner thin axis and its two 100 mm sides lie along the 226 mm and 366 mm axes). Catalog masses: SatLab SRS-4 S-band transceiver 0.253 kg (93 x 87.2 x 17.5 mm; it replaces an EnduroSat S-band transceiver that has no published size), OBC 0.024 kg, EPS 0.092 kg, battery 0.36 kg, so about 2.27 kg of parts plus the 0.67 kg frame (aac-clyde-space-zaphod-6u). Bounding boxes sum to about 1.4 L against about 7.66 L usable in V3's 6U (226.3 x 100 x 366 mm outer, 222.3 x 96 x 362 mm inner), so volume is not the constraint. The Dragonfly Gecko fails the V3 Builder's thermal check (10 to 30 C range), which matters only to a backend that runs the Builder. The hex housing has no slot on purpose: V3 slots cannot take it. Expected V3 result: unsupported (STL part; the 6U size itself is one V3 packs)."
+}

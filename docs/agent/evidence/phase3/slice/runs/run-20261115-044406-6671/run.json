@@ -1,0 +1,368 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261115-044406-6671",
+ "created_at": "2026-11-15T04:44:06.765920-08:00",
+ "finished_at": "2026-11-15T04:44:14.489991-08:00",
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "v4-demo-3u-small-modules",
+  "title": "3U imager built from small catalog modules (V4 slice demonstration)",
+  "category": "simple",
+  "difficulty": 1,
+  "mission_summary": "A 3U CubeSat that takes colour images of farmland with a small camera, keeps its attitude with one reaction wheel, knows its position from GNSS and sends data over UHF.",
+  "form_factor": "3U",
+  "required_parts": [
+   {
+    "catalog_id": "dragonfly-aerospace-gecko",
+    "qty": 1,
+    "slot": "payload",
+    "subsystem": "payload"
+   },
+   {
+    "catalog_id": "cubespace-cubewheel-cw0162",
+    "qty": 1,
+    "subsystem": "adcs"
+   },
+   {
+    "catalog_id": "gomspace-nanomind-a3200",
+    "qty": 1,
+    "subsystem": "obc"
+   },
+   {
+    "catalog_id": "spacemanic-celeste",
+    "qty": 1,
+    "subsystem": "gnss"
+   },
+   {
+    "catalog_id": "gomspace-nanocom-ax100",
+    "qty": 1,
+    "slot": "radio_ttc",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+    "qty": 1,
+    "subsystem": "comms"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 3.0,
+   "com_offset_max_mm": 40.0,
+   "min_clearance_mm": 2.0,
+   "required_subsystems": [
+    "payload",
+    "adcs",
+    "comms",
+    "obc",
+    "gnss",
+    "structure"
+   ]
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "Five small catalog modules (about 0.7 kg packed) plus an external antenna and the 3U frame, about 1.2 kg in all, well inside the 3 kg limit and the 3U volume."
+  },
+  "notes": "Added by the V4 core builder to exercise the certify path end to end; it is not one of the Phase 1 benchmark briefs and not a complete mission. It leaves out power on purpose: every EPS and battery in the Builder catalog is a 96 x 90 mm PC/104 board, and as IDEALIZED boxes those boards cannot lie flat between the 8.5 mm corner rails of V3's Stage 2 frame, so they stand on edge 25 mm or more off centre and push the centre of mass of the packed parts outside the CDS box (this is why simple-3u-amateur-relay ends with no certified layout). Concept-level only."
+ },
+ "brief_sha256": "3fe0aaa5d6a02003d1df88117002a4d4cc736b7a62105130e6a7ef51adc59ddb",
+ "brief_rev": 1,
+ "engine_commit": "92f1ef007392a19786b2c149e2400cb6f62c9d07",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "3U",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "certified",
+ "verdict_reason": null,
+ "best_variant_id": "v4-s3",
+ "envelope": {
+  "form_factor": "3U",
+  "envelope_mm": [
+   100.0,
+   100.0,
+   340.5
+  ],
+  "lo_mm": [
+   -50.0,
+   -50.0,
+   -170.25
+  ],
+  "hi_mm": [
+   50.0,
+   50.0,
+   170.25
+  ],
+  "com_box_mm": [
+   20.0,
+   20.0,
+   70.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 2.2,
+  "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+ },
+ "parts": [
+  {
+   "part_id": "dragonfly-aerospace-gecko",
+   "catalog_id": "dragonfly-aerospace-gecko",
+   "name": "Dragonfly Aerospace Gecko",
+   "vendor": "Dragonfly Aerospace",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 0.5,
+   "mass_source": "catalog S1",
+   "source_url": "https://dragonflyaerospace.com/products/gecko/",
+   "dimensions_mm": [
+    65.0,
+    90.0,
+    105.0
+   ],
+   "bbox_min_mm": [
+    -32.5,
+    -45.0,
+    -52.5
+   ],
+   "bbox_max_mm": [
+    32.5,
+    45.0,
+    52.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ]
+  },
+  {
+   "part_id": "cubespace-cubewheel-cw0162",
+   "catalog_id": "cubespace-cubewheel-cw0162",
+   "name": "CubeSpace CubeWheel CW0162",
+   "vendor": "CubeSpace",
+   "category": "reaction_wheel",
+   "subsystem": "adcs",
+   "role": "packed",
+   "mass_kg": 0.144,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.cubespace.co.za/uploads/14b7921b-25a8-4380-a291-f6062826548f.pdf",
+   "dimensions_mm": [
+    46.0,
+    46.0,
+    24.0
+   ],
+   "bbox_min_mm": [
+    -23.0,
+    -23.0,
+    -12.0
+   ],
+   "bbox_max_mm": [
+    23.0,
+    23.0,
+    12.0
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ]
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "catalog_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "vendor": "GomSpace",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.024,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "dimensions_mm": [
+    65.0,
+    40.0,
+    7.1
+   ],
+   "bbox_min_mm": [
+    -32.5,
+    -20.0,
+    -3.55
+   ],
+   "bbox_max_mm": [
+    32.5,
+    20.0,
+    3.55
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ]
+  },
+  {
+   "part_id": "spacemanic-celeste",
+   "catalog_id": "spacemanic-celeste",
+   "name": "Spacemanic Celeste",
+   "vendor": "Spacemanic",
+   "category": "gnss",
+   "subsystem": "gnss",
+   "role": "packed",
+   "mass_kg": 0.025,
+   "mass_source": "catalog S1",
+   "source_url": "https://spacemanic.com/wp-content/uploads/2026/03/SM-CEL-DS-0002_20.2_Data-Sheet.pdf",
+   "dimensions_mm": [
+    67.0,
+    42.0,
+    7.5
+   ],
+   "bbox_min_mm": [
+    -33.5,
+    -21.0,
+    -3.75
+   ],
+   "bbox_max_mm": [
+    33.5,
+    21.0,
+    3.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ]
+  },
+  {
+   "part_id": "gomspace-nanocom-ax100",
+   "catalog_id": "gomspace-nanocom-ax100",
+   "name": "GomSpace NanoCom AX100",
+   "vendor": "GomSpace",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.0245,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanocom-ax100.pdf",
+   "dimensions_mm": [
+    65.0,
+    40.0,
+    6.5
+   ],
+   "bbox_min_mm": [
+    -32.5,
+    -20.0,
+    -3.25
+   ],
+   "bbox_max_mm": [
+    32.5,
+    20.0,
+    3.25
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ]
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "vendor": "ISISPACE",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.09,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "dimensions_mm": [
+    98.0,
+    98.0,
+    7.0
+   ],
+   "bbox_min_mm": [
+    -49.0,
+    -49.0,
+    -3.5
+   ],
+   "bbox_max_mm": [
+    49.0,
+    49.0,
+    3.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ]
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "catalog_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "vendor": "AAC Clyde Space",
+   "category": "structure",
+   "subsystem": "structure",
+   "role": "frame",
+   "mass_kg": 0.394,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "dimensions_mm": [
+    100.0,
+    100.0,
+    340.5
+   ],
+   "bbox_min_mm": [
+    -50.0,
+    -50.0,
+    -170.25
+   ],
+   "bbox_max_mm": [
+    50.0,
+    50.0,
+    170.25
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ]
+  }
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+  "External hardware is not packed: ISISPACE VHF/UHF Antenna for 1U-3U (0.090 kg) — not in the optimiser's mass or centre of mass.",
+  "Fields of view are not enforced: Dragonfly Aerospace Gecko must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: CubeSpace CubeWheel CW0162, Dragonfly Aerospace Gecko, GomSpace NanoCom AX100, GomSpace NanoMind A3200, Spacemanic Celeste.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 7.72
+}

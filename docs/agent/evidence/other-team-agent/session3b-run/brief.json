@@ -1,0 +1,45 @@
+{
+  "format": "t2s-brief/1",
+  "id": "plane-team-bay",
+  "title": "Plane team bay",
+  "category": "custom_container",
+  "difficulty": 1,
+  "mission_summary": "Arrange battery, camera and flight computer in the 250x150x100 mm bay.",
+  "form_factor": "choose",
+  "container": {
+    "name": "Bay",
+    "inner_mm": [
+      250,
+      150,
+      100
+    ]
+  },
+  "required_parts": [
+    {
+      "stl_path": "v4/data/user-parts/plane-team/battery.stl",
+      "mass_g": 300,
+      "name": "Battery",
+      "subsystem": "power"
+    },
+    {
+      "stl_path": "v4/data/user-parts/plane-team/camera.stl",
+      "mass_g": 200,
+      "name": "Camera",
+      "subsystem": "payload"
+    },
+    {
+      "stl_path": "v4/data/user-parts/plane-team/fc.stl",
+      "mass_g": 45,
+      "name": "Flight computer",
+      "subsystem": "obc"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 2,
+    "min_clearance_mm": 3
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Three small parts in a 5.6 litre bay."
+  }
+}

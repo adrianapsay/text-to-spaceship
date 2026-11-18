@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text-to-Spaceship</title>
+<meta name="description" content="Text-to-Spaceship turns a mission brief into a packed layout of real parts and certifies it with deterministic checks, in a CubeSat or a box of your own size. A UC Berkeley MEng capstone with NASA. Conceptual design only, not flight-qualified.">
+<meta name="color-scheme" content="light">
+<script>
+  // The two things that change from week to week. Swap the video here, nowhere else.
+  // The QR code's link is set in tools/qr.mjs (it is drawn at build time). See README.md, "Before you share this".
+  window.T2S_SITE = {
+    demoVideo: '../../docs/agent/evidence/phase3/story/demo.webm',
+    demoPoster: 'assets/demo-poster.webp',
+  };
+</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="assets/renders/figures.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%2318213d'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="#top" aria-label="Text-to-Spaceship, back to the top">
+      <span class="mark-name">Text-to-Spaceship</span>
+      <span class="mark-sub">Brief · Pack · Certify</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#proof">Proof</a>
+      <a href="#variants">Variants</a>
+      <a href="#container">Your own box</a>
+      <a href="#demo">Demo</a>
+      <a href="#status">Status</a>
+    </nav>
+    <a class="btn btn-line" href="#use">Use it from your agent <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero: what it does, on a real certified layout (run-20261115-180419-57e7, variant v4-s1) -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-in">
+    <figure class="fig fig-hero" data-fig="hero">
+      <img class="fig-img" src="assets/renders/hero.webp" width="1600" height="1600"
+        alt="Isometric drawing of a 3U CubeSat frame with five catalog parts packed inside: a camera, a reaction wheel, a flight computer, a radio and a GNSS receiver.">
+      <img class="fig-lines" src="assets/renders/hero.svg" alt="">
+      <ol class="tags">
+        <li class="tag" data-tag="mass"><span class="sq" aria-hidden="true"></span><span class="k">Total mass</span><span class="v">1.20</span><span class="u">kg</span></li>
+        <li class="tag" data-tag="checks"><span class="ok-mark" aria-hidden="true"></span><span class="k">Certified</span><span class="v">9 of 9</span><span class="u">checks</span></li>
+        <li class="tag" data-tag="com"><span class="sq" aria-hidden="true"></span><span class="k">Centre of mass</span><span class="v">15.1</span><span class="u">mm off centre</span></li>
+        <li class="tag" data-tag="gap"><span class="sq" aria-hidden="true"></span><span class="k">Smallest gap at least</span><span class="v">2.20</span><span class="u">mm</span></li>
+      </ol>
+      <ol class="pins" aria-hidden="true">
+        <li>Total mass <span class="v">1.20</span><span class="u">kg</span></li>
+        <li>Certified <span class="v">9 of 9</span><span class="u">checks</span></li>
+        <li>Centre of mass <span class="v">15.1</span><span class="u">mm off centre</span></li>
+        <li>Smallest gap at least <span class="v">2.20</span><span class="u">mm</span></li>
+      </ol>
+    </figure>
+
+    <div class="hero-text">
+      <h1 class="display" id="hero-title">Mission brief in.<br><span class="accent">Certified CubeSat layout out.</span></h1>
+      <div class="hero-side">
+        <p class="lede">Text-to-Spaceship reads a mission brief, picks real catalog parts, packs them into the frame and runs every check the brief calls for. A layout is called certified only when all of them pass.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#use">Use it from your agent <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="#demo">Watch the demo</a>
+        </div>
+        <p class="concept"><span class="dash-ring" aria-hidden="true"></span>Conceptual design only, not flight-qualified.</p>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <ul class="legend" aria-label="Colours in the drawing">
+        <li><span class="sw" style="--c:var(--sub-payload)"></span>Camera</li>
+        <li><span class="sw" style="--c:var(--sub-adcs)"></span>Reaction wheel</li>
+        <li><span class="sw" style="--c:var(--sub-obc)"></span>Flight computer</li>
+        <li><span class="sw" style="--c:var(--sub-comms)"></span>Radio and GNSS</li>
+        <li><span class="sw sw-box"></span>Centre-of-mass box</li>
+      </ul>
+      <p class="cap src">Variant v4-s1 of run-20261115-180419-57e7, drawn simplified. The mass includes the frame and the antenna. <a class="link" href="../../docs/agent/evidence/site/hero-run/README.md">Where these numbers come from</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. How it works, four steps with a picture each, all from the hero run -->
+<section class="sec" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="sec-head">
+      <p class="label"><span class="sq" aria-hidden="true"></span>How it works</p>
+      <h2 class="h2" id="how-title">Four steps, and every one is recorded.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="step-pic brief-sheet" aria-label="The brief for this run">
+          <p class="sheet-head">v4-demo-3u-small-modules.json</p>
+          <blockquote class="sheet-quote">“A 3U CubeSat that takes colour images of farmland with a small camera, keeps its attitude with one reaction wheel, knows its position from GNSS and sends data over UHF.”</blockquote>
+          <dl class="sheet-vals">
+            <div><dt>Size</dt><dd><span class="v">3U</span></dd></div>
+            <div><dt>Mass limit</dt><dd><span class="v">3.00</span><span class="u">kg</span></dd></div>
+            <div><dt>Centre of mass</dt><dd><span class="v">40</span><span class="u">mm max</span></dd></div>
+            <div><dt>Gap</dt><dd><span class="v">2.0</span><span class="u">mm min</span></dd></div>
+          </dl>
+        </div>
+        <p class="step-n">01</p>
+        <h3 class="h3">The brief</h3>
+        <p class="step-line">You state the mission, the parts you must fly and the limits. Your agent can write the brief from plain words.</p>
+      </li>
+      <li class="step">
+        <figure class="fig step-pic" data-fig="step-parts">
+          <img class="fig-img" src="assets/renders/step-parts.webp" width="720" height="720" loading="lazy"
+            alt="The five packed parts side by side: the Gecko camera, the CubeWheel reaction wheel, and three small boards for the flight computer, the radio and the GNSS receiver.">
+          <img class="fig-lines" src="assets/renders/step-parts.svg" alt="">
+          <ol class="tags tags-sm">
+            <li class="tag" data-tag="p-gecko"><span class="sq" style="--c:var(--sub-payload)" aria-hidden="true"></span><span class="k">Gecko camera</span></li>
+            <li class="tag" data-tag="p-wheel"><span class="sq" style="--c:var(--sub-adcs)" aria-hidden="true"></span><span class="k">CubeWheel</span></li>
+            <li class="tag" data-tag="p-boards"><span class="sq" aria-hidden="true"></span><span class="k">Three boards</span></li>
+          </ol>
+        </figure>
+        <p class="step-n">02</p>
+        <h3 class="h3">Parts chosen</h3>
+        <p class="step-line">Catalog parts with published masses and sizes, plus any STL parts you bring. V3’s Builder fills a missing subsystem, here the frame.</p>
+      </li>
+      <li class="step">
+        <figure class="fig step-pic" data-fig="step-search">
+          <img class="fig-img" src="assets/renders/step-search.webp" width="720" height="720" loading="lazy"
+            alt="The 3U frame with the best layout drawn solid and the other recorded layouts drawn as outlines.">
+          <img class="fig-lines" src="assets/renders/step-search.svg" alt="">
+          <ol class="tags tags-sm">
+            <li class="tag" data-tag="s-best"><span class="sq" aria-hidden="true"></span><span class="k">Best layout</span></li>
+            <li class="tag" data-tag="s-ghost"><span class="sq sq-open" aria-hidden="true"></span><span class="k">Other layouts</span></li>
+          </ol>
+        </figure>
+        <p class="step-n">03</p>
+        <h3 class="h3">Packed and searched</h3>
+        <p class="step-line">Two packers with three seeds each. Every search scores about 2,000 candidate layouts of the parts’ boxes and keeps its best, six in all.</p>
+      </li>
+      <li class="step">
+        <figure class="fig step-pic" data-fig="step-check">
+          <img class="fig-img" src="assets/renders/step-check.webp" width="720" height="720" loading="lazy"
+            alt="Close-up of the packed parts with the centre-of-mass symbol inside its dashed box and the smallest gap marked.">
+          <img class="fig-lines" src="assets/renders/step-check.svg" alt="">
+          <ol class="tags tags-sm">
+            <li class="tag" data-tag="c-com"><span class="sq" style="--c:var(--must-keep)" aria-hidden="true"></span><span class="k">Inside its box</span></li>
+            <li class="tag" data-tag="c-gap"><span class="sq" aria-hidden="true"></span><span class="k">Gap</span><span class="v">≥ 2.20</span><span class="u">mm</span></li>
+          </ol>
+        </figure>
+        <p class="step-n">04</p>
+        <h3 class="h3">Checked and certified</h3>
+        <p class="step-line">Every check the brief calls for measures the geometry, nine for this one. Only a layout that passes all of them is certified.</p>
+      </li>
+    </ol>
+    <p class="src src-sec">All four pictures come from run-20261115-180419-57e7. Its brief is a demonstration that leaves out power on purpose, as its notes explain. <a class="link" href="../../docs/agent/evidence/site/hero-run/README.md">See the run’s files</a></p>
+  </div>
+</section>
+
+<!-- 3. The proof: the benchmark headline -->
+<section class="sec sec-proof" id="proof" aria-labelledby="proof-title">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="sec-head">
+      <p class="label"><span class="sq" aria-hidden="true"></span>The proof</p>
+      <h2 class="h2" id="proof-title">Every layout is checked by deterministic rules, <span class="accent">never trusted from the model.</span></h2>
+    </div>
+    <div class="proof">
+      <div class="proof-col">
+        <p class="proof-k">V3 baseline</p>
+        <p class="proof-n"><span class="v-big">0</span><span class="of">of 15</span></p>
+        <p class="proof-what">feasible briefs certified</p>
+        <div class="dots" role="img" aria-label="0 of 15 feasible briefs certified">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="proof-rej"><span class="x-mark" aria-hidden="true"></span>3 of 3 impossible briefs rejected</p>
+      </div>
+      <div class="proof-col">
+        <p class="proof-k">V4 with its rules</p>
+        <p class="proof-n"><span class="v-big">2</span><span class="of">of 18</span></p>
+        <p class="proof-what">feasible briefs certified</p>
+        <div class="dots" role="img" aria-label="2 of 18 feasible briefs certified">
+          <i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="proof-rej"><span class="x-mark" aria-hidden="true"></span>3 of 3 impossible briefs rejected</p>
+      </div>
+      <div class="proof-col">
+        <p class="proof-k">V4 driven by Claude Code</p>
+        <p class="proof-n"><span class="v-big accent">4</span><span class="of">of 18</span></p>
+        <p class="proof-what">feasible briefs certified</p>
+        <div class="dots" role="img" aria-label="4 of 18 feasible briefs certified">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="proof-rej"><span class="x-mark" aria-hidden="true"></span>3 of 3 impossible briefs rejected</p>
+      </div>
+    </div>
+    <div class="proof-note">
+      <p>The model proposes and the rules decide, so an agent can only make V4 find more certified layouts, never pass a bad one. The numbers are still small, because most feasible briefs fail on parts with no published size or on mounting PC/104 boards in a 3U. Claude Code also ran each brief only once.</p>
+      <p class="src">From the benchmark of 21 briefs run on 2026-11-15. V3 ran before the three custom-part briefs existed, so it counts 15. Read the results for <a class="link" href="../../benchmarks/results/2026-11-15-v3-baseline-60s.md">V3</a>, <a class="link" href="../../benchmarks/results/2026-11-15-v4-rules.md">V4 with its rules</a> and <a class="link" href="../../benchmarks/results/2026-11-15-v4-claude-sonnet.md">V4 with Claude Code</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. The variants of the hero run: dark section -->
+<section class="sec sec-dark" id="variants" aria-labelledby="variants-title">
+  <div class="wrap">
+    <div class="rule rule-dark" aria-hidden="true"></div>
+    <div class="dark-head">
+      <h2 class="label label-dark" id="variants-title"><span class="sq" aria-hidden="true"></span>One brief · 6 variants · 3 certified</h2>
+      <p class="dark-note">Two packers, three seeds each. Every variant is checked, and the ones that fail stay on screen. The three certified ones tie on fill, so the first by variant id leads.</p>
+    </div>
+    <ul class="variants">
+      <li class="variant">
+        <figure class="fig" data-fig="variant-v4-s1"><img class="fig-img" src="assets/renders/variant-v4-s1.webp" width="520" height="600" loading="lazy" alt="Variant v4-s1, the camera in the middle of the frame with the boards around it."><img class="fig-lines" src="assets/renders/variant-v4-s1.svg" alt=""></figure>
+        <p class="v-name">V4 packer · seed 1</p>
+        <p class="v-status ok"><span class="ok-mark" aria-hidden="true"></span>Certified, 9 of 9</p>
+        <p class="v-line">Centre of mass 15.1 mm off centre. Shown above.</p>
+      </li>
+      <li class="variant">
+        <figure class="fig" data-fig="variant-v4-s2"><img class="fig-img" src="assets/renders/variant-v4-s2.webp" width="520" height="600" loading="lazy" alt="Variant v4-s2, the camera low in the middle with the boards above it."><img class="fig-lines" src="assets/renders/variant-v4-s2.svg" alt=""></figure>
+        <p class="v-name">V4 packer · seed 2</p>
+        <p class="v-status ok"><span class="ok-mark" aria-hidden="true"></span>Certified, 9 of 9</p>
+        <p class="v-line">Centre of mass 14.1 mm off centre.</p>
+      </li>
+      <li class="variant">
+        <figure class="fig" data-fig="variant-v4-s3"><img class="fig-img" src="assets/renders/variant-v4-s3.webp" width="520" height="600" loading="lazy" alt="Variant v4-s3, the boards low in the frame with the camera above them."><img class="fig-lines" src="assets/renders/variant-v4-s3.svg" alt=""></figure>
+        <p class="v-name">V4 packer · seed 3</p>
+        <p class="v-status ok"><span class="ok-mark" aria-hidden="true"></span>Certified, 9 of 9</p>
+        <p class="v-line">Centre of mass 14.3 mm off centre.</p>
+      </li>
+      <li class="variant">
+        <figure class="fig" data-fig="variant-v1-s1"><img class="fig-img" src="assets/renders/variant-v1-s1.webp" width="520" height="600" loading="lazy" alt="The V1 layout, four parts stacked against one wall with the camera missing."><img class="fig-lines" src="assets/renders/variant-v1-s1.svg" alt=""></figure>
+        <p class="v-name">V1 packer · seeds 1, 2 and 3</p>
+        <p class="v-status bad"><span class="bad-mark" aria-hidden="true"></span>Not certified, 5 of 9</p>
+        <ul class="v-fails">
+          <li>The Gecko camera does not fit, so two checks fail.</li>
+          <li>Centre of mass 59.4 mm off centre, limit&nbsp;40.</li>
+          <li>It is also 15.9 mm outside the CDS box along&nbsp;y.</li>
+        </ul>
+        <p class="v-line">All three seeds end on this same layout.</p>
+      </li>
+    </ul>
+    <p class="src src-dark">Each failure is the certifier’s own sentence, shortened. <a class="link" href="../../docs/agent/evidence/site/hero-run/README.md">Read every check of all six variants</a></p>
+  </div>
+</section>
+
+<!-- 5. Your own box: custom container sizes (run-20261115-180434-4822) -->
+<section class="sec" id="container" aria-labelledby="container-title">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="sec-head">
+      <p class="label"><span class="sq" aria-hidden="true"></span>Your own box</p>
+      <h2 class="h2" id="container-title">Any box size, not only a CubeSat.</h2>
+    </div>
+    <div class="box-row">
+      <div class="box-pic">
+        <figure class="fig fig-box" data-fig="container">
+          <img class="fig-img" src="assets/renders/container.webp" width="1200" height="900" loading="lazy"
+            alt="Isometric drawing of a plain 300 by 200 by 120 millimetre box with six parts packed on its floor: a battery, an image-processing computer, a camera, a flight computer, a radio and a GNSS receiver.">
+          <img class="fig-lines" src="assets/renders/container.svg" alt="">
+          <ol class="tags tags-sm">
+            <li class="tag" data-tag="k-size"><span class="sq" aria-hidden="true"></span><span class="k">Inside</span><span class="v">300 × 200 × 120</span><span class="u">mm</span></li>
+            <li class="tag" data-tag="k-checks"><span class="ok-mark" aria-hidden="true"></span><span class="k">Certified for this box</span><span class="v">8 of 8</span></li>
+          </ol>
+        </figure>
+        <ul class="legend" aria-label="Colours in the drawing">
+          <li><span class="sw" style="--c:var(--sub-power)"></span>Battery</li>
+          <li><span class="sw" style="--c:var(--sub-obc)"></span>Two computers</li>
+          <li><span class="sw" style="--c:var(--sub-payload)"></span>Camera</li>
+          <li><span class="sw" style="--c:var(--sub-comms)"></span>Radio and GNSS</li>
+          <li><span class="sw sw-box"></span>Centre-of-mass box</li>
+        </ul>
+      </div>
+      <div class="box-text">
+        <p class="box-p">Give the inside width, depth and height in millimetres, the gap between parts and a centre-of-mass box. V4 packs your parts into that box and checks them with the same deterministic rules, less the CubeSat ones. The plane team asked for this to arrange a UAV avionics bay.</p>
+        <p class="box-p">A layout that passes is certified for that plain box. It is never a CubeSat certification.</p>
+        <pre class="code code-one"><code>bash v4/t2s4 run benchmarks/briefs/custom-container-uav-avionics-bay.json</code></pre>
+        <p class="src">This bay is run-20261115-180434-4822. All 6 variants are certified for the box, with every gap at least 3 mm. <a class="link" href="../../docs/agent/evidence/site/container-run/README.md">See the bay run’s files</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Use it from your agent: the guide's own commands -->
+<section class="sec" id="use" aria-labelledby="use-title">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="sec-head">
+      <p class="label"><span class="sq" aria-hidden="true"></span>Use it from your agent</p>
+      <h2 class="h2" id="use-title">Your agent can run it today.</h2>
+    </div>
+    <div class="use">
+      <div class="use-code">
+        <p class="mini">In a terminal, as the guide gives it</p>
+        <!-- Repository link goes here: replace the placeholder in the first line once the repository is public. -->
+        <pre class="code" id="quickstart"><code><span class="ln"><span class="c-n">1</span>git clone &lt;repository URL&gt; text-to-spaceship</span><span class="ln"><span class="c-n">2</span>cd text-to-spaceship &amp;&amp; git checkout t2s/v4</span><span class="ln"><span class="c-n">3</span>bash tools/setup-v4.sh</span><span class="ln"><span class="c-n">4</span>claude mcp add --scope user t2s-v4 -- bash "$PWD/v4/t2s4-mcp"</span></code></pre>
+        <button class="btn btn-line btn-sm" type="button" data-copy="quickstart">Copy the four lines</button>
+        <p class="src">Setup keeps everything inside the folder and ends by checking that V4 loads a sample brief.</p>
+      </div>
+      <div class="use-prompt">
+        <p class="mini">Then ask, in your own words</p>
+        <blockquote class="prompt">“Use the t2s-v4 tools to design a 3U CubeSat with a Dragonfly Gecko camera, a CubeWheel, a NanoMind A3200, a Celeste GNSS receiver and a NanoCom AX100 radio, nothing else, under 3 kg. Show me the certified layout and what is not checked yet.”</blockquote>
+        <p class="use-links">
+          <a class="link" href="../../docs/USE-FROM-YOUR-AGENT.md">Read the guide for other teams</a>
+          <a class="link" href="../../docs/MCP.md">See every tool the server offers</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. The one-minute demo: dark section -->
+<section class="sec sec-dark" id="demo" aria-labelledby="demo-title">
+  <div class="wrap">
+    <div class="rule rule-dark" aria-hidden="true"></div>
+    <div class="dark-head">
+      <h2 class="label label-dark" id="demo-title"><span class="sq" aria-hidden="true"></span>The demo</h2>
+      <p class="dark-note">One real run, from the brief to the certified layout, told as the packing story.</p>
+    </div>
+    <div class="video">
+      <video id="demo-video" controls preload="none" playsinline width="1280" height="800" poster="assets/demo-poster.webp">
+        <p>Your browser cannot play this video. <a class="link" href="../../docs/agent/evidence/phase3/story/demo.webm">Download the demo</a>.</p>
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Status and so far (CDFAM) -->
+<section class="sec" id="status" aria-labelledby="status-title">
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="sec-head">
+      <p class="label"><span class="sq" aria-hidden="true"></span>Where it stands</p>
+      <h2 class="h2 sr-only" id="status-title">Status and progress so far</h2>
+      <div class="status">
+        <p class="status-p">V4 turns a brief into a certified 3U, 6U or 12U layout, or one certified for a box of your own size, from the terminal, a local web screen and Claude Code over MCP. It is a concept-level tool, so launch loads, vibration, thermal and power over an orbit are not checked yet.</p>
+        <p class="status-p">So far it has run 21 benchmark briefs, certified 4 of the 18 feasible ones with Claude Code driving and rejected all 3 impossible ones, building from about 70 published catalog parts.</p>
+      </div>
+    </div>
+    <div class="lists">
+      <div>
+        <p class="mini">Works today</p>
+        <ul class="list">
+          <li><span class="ok-mark" aria-hidden="true"></span>Briefs that name catalog parts, and your own STL parts with the mass you give</li>
+          <li><span class="ok-mark" aria-hidden="true"></span>CubeSat frames and plain boxes of any size you give in millimetres</li>
+          <li><span class="ok-mark" aria-hidden="true"></span>Two packers, three seeds each, behind one hard certify gate</li>
+          <li><span class="ok-mark" aria-hidden="true"></span>The same operations from the CLI, a REST API and an MCP server</li>
+          <li><span class="ok-mark" aria-hidden="true"></span>A run record of every event, with proofs for certified layouts</li>
+        </ul>
+      </div>
+      <div>
+        <p class="mini">Not yet</p>
+        <ul class="list">
+          <li><span class="todo-mark" aria-hidden="true"></span>Catalog parts with no published size, such as the CR0004 magnetorquer rods, so four briefs can’t run</li>
+          <li><span class="todo-mark" aria-hidden="true"></span>Mounting PC/104 boards in a 3U, so most 3U briefs aren’t certified</li>
+          <li><span class="todo-mark" aria-hidden="true"></span>Parts from the 436-part library in a brief</li>
+          <li><span class="todo-mark" aria-hidden="true"></span>1U and 2U CubeSat frames</li>
+        </ul>
+      </div>
+    </div>
+    <div class="team">
+      <p>A UC Berkeley MEng capstone, with NASA and the Berkeley Co-Design Lab. The team is mixed EECS and MechE.</p>
+      <!-- Repository link goes here: point this at the public repository once it has one. -->
+      <a class="link" href="../../README.md">Read the README</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 9. Footer: the QR code to this page -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-line">Send this page to anyone.</p>
+    <div class="qr">
+      <img src="assets/qr.svg" width="132" height="132" alt="QR code that opens this page">
+      <p class="mini">Scan to open this page</p>
+      <p class="qr-url"><!-- qr-url -->https://example.invalid/t2s<!-- /qr-url --></p>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>Conceptual design only, not flight-qualified.</p>
+    <p>MIT licence © 2026</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+{
+ "validate": {
+  "ok": true,
+  "errors": [],
+  "brief_sha256": "89d80cbb9026b07781e894ec1a216f14299dee8443b433c105d1b79b347c80e4",
+  "unsupported_reason": null
+ },
+ "start_run": {
+  "run_id": "run-20261115-072311-ad2e",
+  "brief_rev": 1,
+  "job_id": "job-run-20261115-072311-ad2e-1"
+ },
+ "get_run": {
+  "run_id": "run-20261115-072311-ad2e",
+  "status": "done",
+  "verdict": "no_certified_layout",
+  "brief_rev": 1,
+  "best_variant_id": null,
+  "last_seq": 64
+ },
+ "verdict_reason": "None of the 6 variants passed every check. The checks that failed most often were layout_validated (6 of 6), engineering_violations (6 of 6), all_parts_placed (6 of 6). The search found no certified layout, which is not a proof that none exists.",
+ "compare_variants": {
+  "run_id": "run-20261115-072311-ad2e",
+  "brief_rev": 1,
+  "rows": [
+   {
+    "variant_id": "v1-s1",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "fill_pct": 0.4,
+    "mass_kg": 1.081,
+    "com_offset_mm": 128.29,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 1,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v1-s2",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "fill_pct": 0.4,
+    "mass_kg": 1.081,
+    "com_offset_mm": 128.29,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 2,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v1-s3",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "fill_pct": 0.4,
+    "mass_kg": 1.081,
+    "com_offset_mm": 128.29,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 3,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v4-s1",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "fill_pct": 0.0,
+    "mass_kg": 1.081,
+    "com_offset_mm": null,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 1,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v4-s2",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "fill_pct": 0.0,
+    "mass_kg": 1.081,
+    "com_offset_mm": null,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 2,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v4-s3",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "fill_pct": 0.0,
+    "mass_kg": 1.081,
+    "com_offset_mm": null,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 3,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-optimus-40"
+    ]
+   }
+  ]
+ },
+ "certified_count": 0,
+ "variants": 6,
+ "wall_s": 2.52,
+ "run_dir": "<T2S_V4_DATA>/runs/run-20261115-072311-ad2e",
+ "events_path": "<T2S_V4_DATA>/runs/run-20261115-072311-ad2e/events.jsonl",
+ "events_written": 64,
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+  "External hardware is not packed: ISISPACE VHF/UHF Antenna for 1U-3U (0.090 kg) \u2014 not in the optimiser's mass or centre of mass.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked.",
+  "User parts (Team-built OBC board) are checked with the user's STL mesh and the mass the user gives; V4 does not check that mass, the material or where the part looks or connects."
+ ]
+}

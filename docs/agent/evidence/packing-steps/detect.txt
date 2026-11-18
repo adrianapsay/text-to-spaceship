@@ -1,0 +1,40 @@
+# DO_NOT_TRACK=1 npx impeccable@4.9.1 detect, on the running page (V4 API on 127.0.0.1:8821 serving dist/), 2026-11-16
+
+## Real server, the recorded UAV-bay run, step-through open at part 3 (?pack=v1-s1&part=3)
+
+A plain URL scan times out here ("Navigation timeout of 30000 ms exceeded"): the live view long-polls the activity
+feed, so the page never goes network-idle. The page was opened in Chromium with a DevTools port and scanned as shown
+with `detect --cdp 9333`, at 1280 x 800 and 390 x 844. Both widths gave the same four notes:
+
+  [shape-assembled-illustration] inline <svg> scene: 9 primitive shapes, ~362x310px, 9 fill colors
+  [shape-assembled-illustration] inline <svg> scene: 12 primitive shapes, ~362x310px, 12 fill colors
+  [shape-assembled-illustration] inline <svg> scene: 15 primitive shapes, ~362x310px, 12 fill colors
+  [shape-assembled-illustration] inline <svg> scene: 18 primitive shapes, ~362x310px, 12 fill colors
+4 advisory notes.
+
+## Replayed sample, the 3U run with brackets and a shift (?mock=40&mock_hold&pack=v4-s1&part=2 and &part=6)
+
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+1 anti-pattern found. (each)
+
+## Judged false
+
+- shape-assembled-illustration: these are the packing-order strip's thumbnails (IsoSvg), isometric drawings of the
+  recorded part boxes after each step, shown at 60 x 60 px (the 362 x 310 is the viewBox). Each shape is a part
+  box at its recorded pose and each fill is its subsystem colour (the current part teal), so they are data drawings,
+  not clip art. The conversation strip already drew the same kind of thumbnail.
+- cream-palette: the paper ground #f7efe0 is the design system's choice (DESIGN.md, "Paper system"), taken from the
+  reference sites; the same false alarm is recorded in ../live/detect.txt.
+
+## Fixed on the way (found by looking at the rendered page and by the keyboard probe, not by the detector)
+
+- The step-through first fitted the camera to the frame and the waiting parts, which left the frame small; it now fits
+  the frame alone and the next parts stay off-frame (the strip lists them).
+- The callout covered the model; it now keeps to a column on the left that the camera leaves free.
+- Callout titles and strip names were cut off; parts are named without their parentheses, as the sentences do.
+- Phone, the shift step: 43 px of sideways scroll from the counter row; the row now wraps.
+- Arrow keys pressed as the steps arrived were lost; steps now read the count when the key lands.
+- The next-part button became disabled under keyboard focus at the last part and dropped focus to the page; it now
+  uses aria-disabled and keeps focus.
+- The used-length bar showed a length from the bottom end plate on the shift step, after the parts had moved off it;
+  the bar is left out on that step.

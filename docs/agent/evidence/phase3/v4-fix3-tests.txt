@@ -1,0 +1,23 @@
+Test record for t2s/v4-fix3 (V4 review 3 fixes on top of t2s/v4-prove 94ed902), 2026-11-15, macOS arm64.
+All suites run from the worktree, one at a time (nothing heavy in parallel). <main> is the main checkout, <wt> the worktree.
+The CAD environment (v4/cad/.venv) was built in the worktree, so the generate_part tests ran, not skipped.
+
+| Suite | Command | Result |
+|---|---|---|
+| V4 fast | . <main>/tools/env.sh && cd backend && T2S_V4_DATA=<wt>/v4/data/fix3-tests PYTHONPATH=../v4/server:..:src uv run --frozen python -m pytest ../v4/tests -c ../v4/pytest.ini -o addopts="" -m "not slow" -q | 217 passed, 1 skipped, 5 deselected (404 s) |
+| V4 slow | same with -m slow | 5 passed, 218 deselected (31 s) |
+| Benchmarks | cd backend && uv run --frozen pytest tests/test_benchmarks.py -o addopts="" -q | 79 passed (2.3 s) |
+| Frontend | cd v4/frontend && npm ci && npm run typecheck && npx vitest run && npm run build | npm ci ok; typecheck clean; 6 files, 78 tests passed; build ok |
+| V3 backend | cd backend && uv run --frozen pytest -q -x (repo addopts add another -q) | 517 passed, 27 skipped, 0 failed (about 13 min; counted from pytest's progress characters, because -q -q prints no summary line) |
+
+New regression tests: v4/tests/test_review3_fixes.py (rejected generated parts incl. review 3's atk_gen.py as a CAD test,
+mass_g bounds, STL size and triangle caps, the STL check cache, scrub_text, user parts in the proof header and failure
+report); widened test_review2_fixes.py::test_committed_evidence_has_no_local_claude_paths; updated test_partgen.py for
+rejected-part files; vitest cases for the proposed/user chips, "Given by you", the rendered BOM and the DESIGN.md palette.
+
+UI checks for fixes 3 and 8: ui2 screenshots retaken with v4/frontend/e2e/shoot-ui2.mjs against the API serving a fresh
+build (report ui2/shoot-fix3.json: no console errors, no sideways scroll at 1440 and 390 wide); impeccable detector on
+the running app in ui2/detect-fix3.txt (only the known softbox glow, judged false). Not checked: keyboard focus by hand.
+
+Not run: the Claude Code e2e tests (marker claude, need T2S_V4_CLAUDE_E2E=1 and plan usage); the benchmark runs
+themselves (no results were regenerated).

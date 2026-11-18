@@ -1,0 +1,587 @@
+{
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V1",
+ "seed": 2,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "spacemanic-celeste",
+   "gomspace-nanomind-a3200",
+   "gomspace-nanocom-ax100",
+   "cubespace-cubewheel-cw0162"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest where a bracket can reach it, against the parts already placed. No centre-of-mass shift followed, so each frame shows the part where the decoder put it. 1 part could not be placed and is not in the order.",
+  "frames": [
+   {
+    "part_id": "spacemanic-celeste",
+    "pose": {
+     "part_id": "spacemanic-celeste",
+     "orient": 2,
+     "position_mm": [
+      -6.798,
+      41.248,
+      -146.048
+     ],
+     "world_min_mm": [
+      -40.298,
+      37.498,
+      -167.048
+     ],
+     "world_max_mm": [
+      26.702,
+      44.998,
+      -125.048
+     ]
+    },
+    "note": "First of 4. Spacemanic Celeste goes in from z -167.0 to -125.0 mm, fixed to the +y wall."
+   },
+   {
+    "part_id": "gomspace-nanomind-a3200",
+    "pose": {
+     "part_id": "gomspace-nanomind-a3200",
+     "orient": 2,
+     "position_mm": [
+      -7.798,
+      41.448,
+      -102.846
+     ],
+     "world_min_mm": [
+      -40.298,
+      37.898,
+      -122.846
+     ],
+     "world_max_mm": [
+      24.702,
+      44.998,
+      -82.846
+     ]
+    },
+    "note": "Second of 4. GomSpace NanoMind A3200 goes in from z -122.8 to -82.8 mm, fixed to the +y wall."
+   },
+   {
+    "part_id": "gomspace-nanocom-ax100",
+    "pose": {
+     "part_id": "gomspace-nanocom-ax100",
+     "orient": 2,
+     "position_mm": [
+      -7.798,
+      41.748,
+      -60.644
+     ],
+     "world_min_mm": [
+      -40.298,
+      38.498,
+      -80.644
+     ],
+     "world_max_mm": [
+      24.702,
+      44.998,
+      -40.644
+     ]
+    },
+    "note": "Third of 4. GomSpace NanoCom AX100 goes in from z -80.6 to -40.6 mm, fixed to the +y wall."
+   },
+   {
+    "part_id": "cubespace-cubewheel-cw0162",
+    "pose": {
+     "part_id": "cubespace-cubewheel-cw0162",
+     "orient": 2,
+     "position_mm": [
+      -17.298,
+      32.998,
+      -15.442
+     ],
+     "world_min_mm": [
+      -40.298,
+      20.998,
+      -38.442
+     ],
+     "world_max_mm": [
+      5.702,
+      44.998,
+      7.558
+     ]
+    },
+    "note": "Fourth of 4. CubeSpace CubeWheel CW0162 goes in from z -38.4 to 7.6 mm, fixed to the +y wall."
+   }
+  ]
+ },
+ "search": {
+  "evals_total": 2016.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 24.0,
+    "score": {
+     "cv": 6.616126184259523,
+     "g": 0.13700850942282178
+    },
+    "placed": [
+     "cubespace-cubewheel-cw0162",
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "gomspace-nanocom-ax100"
+    ],
+    "poses": {
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -144.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -167.048
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -121.048
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -97.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -118.846
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -76.846
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -54.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -74.644
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -34.644
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -12.442
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -32.442
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       7.558
+      ]
+     }
+    },
+    "note": "Improvement 1 of 5, the first layout the search tried. It still has 1 part left out and the centre of mass 44.0 mm outside the CDS box along z."
+   },
+   {
+    "index": 2,
+    "evals": 48.0,
+    "score": {
+     "cv": 2.7547422671143984,
+     "g": 0.09524937250194661
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "spacemanic-celeste",
+     "cubespace-cubewheel-cw0162",
+     "gomspace-nanomind-a3200"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -147.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -127.048
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -103.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -124.846
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -82.846
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -57.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -80.644
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -34.644
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -12.442
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -32.442
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       7.558
+      ]
+     }
+    },
+    "note": "Improvement 2 of 5, after 48 evaluations. It still has 1 part left out and the centre of mass 15.9 mm outside the CDS box along y."
+   },
+   {
+    "index": 3,
+    "evals": 144.0,
+    "score": {
+     "cv": 2.7547422671143984,
+     "g": 0.09497830006304046
+    },
+    "placed": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste",
+     "cubespace-cubewheel-cw0162",
+     "gomspace-nanocom-ax100"
+    ],
+    "poses": {
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -147.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -167.048
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -127.048
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -103.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -124.846
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -82.846
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -57.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -80.644
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -34.644
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -12.442
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -32.442
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       7.558
+      ]
+     }
+    },
+    "note": "Improvement 3 of 5, after 144 evaluations. It still has 1 part left out and the centre of mass 15.9 mm outside the CDS box along y."
+   },
+   {
+    "index": 4,
+    "evals": 216.0,
+    "score": {
+     "cv": 2.7547422671143984,
+     "g": 0.07632079649231488
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "gomspace-nanocom-ax100",
+     "gomspace-nanomind-a3200",
+     "cubespace-cubewheel-cw0162"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -125.048
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -102.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -122.846
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -82.846
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -60.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -80.644
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -40.644
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -15.442
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -38.442
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       7.558
+      ]
+     }
+    },
+    "note": "Improvement 4 of 5, after 216 evaluations. It still has 1 part left out and the centre of mass 15.9 mm outside the CDS box along y."
+   },
+   {
+    "index": 5,
+    "evals": 888.0,
+    "score": {
+     "cv": 2.7547422671143984,
+     "g": 0.07624390043269763
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "gomspace-nanocom-ax100",
+     "cubespace-cubewheel-cw0162"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -125.048
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -102.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -122.846
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -82.846
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -60.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -80.644
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -40.644
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -15.442
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -38.442
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       7.558
+      ]
+     }
+    },
+    "note": "Improvement 5 of 5, after 888 evaluations. It still has 1 part left out and the centre of mass 15.9 mm outside the CDS box along y."
+   }
+  ],
+  "recorded": 5,
+  "kept": 5,
+  "dropped": 0,
+  "how": "The V1 packer builds one layout per part order (largest smallest side first, then random orders), trying every allowed orientation of each part, and keeps the best. An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out, parts no bracket can hold, length past the end plate, centre of mass outside the CDS box, as the search estimates them), then by a lower weighted score. Each frame's note measures the centre of mass the certifier's way. The search spent 2,016 evaluations (box-decode equivalents) and found 5 improvements. All 5 are kept."
+ },
+ "record_s": 0.0002
+}

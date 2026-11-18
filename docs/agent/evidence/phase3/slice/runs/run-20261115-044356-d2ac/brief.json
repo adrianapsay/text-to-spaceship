@@ -1,0 +1,29 @@
+{
+  "format": "t2s-brief/1",
+  "id": "simple-3u-amateur-relay",
+  "title": "3U amateur radio relay with catalog parts",
+  "category": "simple",
+  "difficulty": 1,
+  "mission_summary": "A 3U CubeSat that relays amateur radio messages for ham operators around the world from low Earth orbit.",
+  "form_factor": "3U",
+  "required_parts": [
+    {"catalog_id": "aac-clyde-space-pulsar-utrx", "qty": 1, "slot": "radio_ttc", "subsystem": "comms"},
+    {"catalog_id": "isispace-vhf-uhf-antenna-1u-3u", "qty": 1, "subsystem": "comms"},
+    {"catalog_id": "gomspace-nanomind-a3200", "qty": 1, "subsystem": "obc"},
+    {"catalog_id": "aac-clyde-space-optimus-40", "qty": 1, "subsystem": "power"}
+  ],
+  "constraints": {
+    "max_mass_kg": 4.0,
+    "com_offset_max_mm": 40.0,
+    "required_subsystems": ["comms", "power", "obc", "structure"]
+  },
+  "preferences": {
+    "cost_performance": 0.3,
+    "note": "Keep it cheap; this is a student mission."
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Every part is small and published in the catalog, and the V3 Builder sizes this mission as a 3U at about 1.5 kg, well inside the 6 kg 3U guideline."
+  },
+  "notes": "Model brief for writers. All four parts are Builder catalog parts; the radio names its slot because a radio could also fill radio_data or payload. The antenna is external hardware, so it is listed as not packed and does not need room inside the frame."
+}

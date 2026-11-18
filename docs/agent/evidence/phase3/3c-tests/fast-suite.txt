@@ -1,0 +1,6 @@
+$ PYTHONPATH=../v4/server:..:src uv run --frozen python -m pytest ../v4/tests -c ../v4/pytest.ini -o addopts="" -m "not slow" -q -rs
+.............................s.......................................... [ 58%]
+...................................................                      [100%]
+=========================== short test summary info ============================
+SKIPPED [1] ../v4/tests/test_claude_e2e.py:90: real Claude Code session; set T2S_V4_CLAUDE_E2E=1 (uses Claude plan usage)
+122 passed, 1 skipped, 4 deselected in 72.56s (0:01:12)

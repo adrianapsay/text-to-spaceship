@@ -1,0 +1,2460 @@
+{
+ "valid": true,
+ "violations": [],
+ "containment": [
+  {
+   "part": "aac-clyde-space-starbuck-nano",
+   "ok": true,
+   "margin_lo_mm": [
+    6.502000915527347,
+    1.8019996185302674,
+    0.0020003051757839785
+   ],
+   "margin_hi_mm": [
+    123.22800091552735,
+    75.59799961853028,
+    263.7080003051758
+   ]
+  },
+  {
+   "part": "aac-clyde-space-pulsar-utrx",
+   "ok": true,
+   "margin_lo_mm": [
+    6.501999999999995,
+    75.44799980926513,
+    0.0020000000000095497
+   ],
+   "margin_hi_mm": [
+    117.398,
+    1.8019998092651335,
+    269.598
+   ]
+  },
+  {
+   "part": "skyfox-labs-pinav-ng-fm",
+   "ok": true,
+   "margin_lo_mm": [
+    98.87399961853028,
+    1.8019999999999996,
+    0.0020007629394740434
+   ],
+   "margin_hi_mm": [
+    75.32599961853028,
+    80.798,
+    288.49800076293945
+   ]
+  },
+  {
+   "part": "gomspace-nanopower-bpx-100wh",
+   "ok": true,
+   "margin_lo_mm": [
+    98.874,
+    1.8019999999999925,
+    73.304
+   ],
+   "margin_hi_mm": [
+    28.025999999999996,
+    50.798,
+    200.29600000000002
+   ]
+  },
+  {
+   "part": "kp-labs-leopard-dpu",
+   "ok": true,
+   "margin_lo_mm": [
+    6.502000305175784,
+    44.59799961853027,
+    161.50600091552735
+   ],
+   "margin_hi_mm": [
+    117.50800030517578,
+    1.8019996185302745,
+    107.92400091552736
+   ]
+  },
+  {
+   "part": "aac-clyde-space-kryten-m3",
+   "ok": true,
+   "margin_lo_mm": [
+    6.502000305175784,
+    1.801999885559077,
+    161.50600091552735
+   ],
+   "margin_hi_mm": [
+    117.50800030517578,
+    86.28799988555909,
+    107.92400091552736
+   ]
+  },
+  {
+   "part": "satlab-srx-8",
+   "ok": true,
+   "margin_lo_mm": [
+    104.70400152587891,
+    69.798,
+    0.0020000000000095497
+   ],
+   "margin_hi_mm": [
+    27.99600152587891,
+    1.8019999999999996,
+    266.598
+   ]
+  },
+  {
+   "part": "bct-xact-15",
+   "ok": true,
+   "margin_lo_mm": [
+    104.594,
+    41.798,
+    161.506
+   ],
+   "margin_hi_mm": [
+    15.305999999999997,
+    1.8019999999999925,
+    98.09400000000001
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 57.445999427795414,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 2.202000534057616,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 2.202000915527343,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 65.61400122070313,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 65.61400122070313,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 51.795999618530274,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 65.6140003051758,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 62.645999809265135,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 32.645999809265135,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 71.50400091552734,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 71.50400091552734,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.202001525878906,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 71.504,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 2.2020007629394343,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 90.40400167846678,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 90.40400167846678,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 56.995999999999995,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 90.40400076293945,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "kp-labs-leopard-dpu",
+   "level": "G2",
+   "gap_lb_mm": 2.841552860979169,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 2.2020009155273463,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 26.996,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.2020000000000017,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 37.28599950408936,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 68.50400091552734,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.2020003051757797,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 68.50400091552734,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 34.48599988555908,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 68.504,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "statics": [
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 117.92800091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 117.92800091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 70.29799961853027,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.20200091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 114.42800091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 73.79599980926514,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 2.2020005340576176,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 2.20200091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 73.79599999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 65.61400122070313,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 73.79599961853027,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 73.79599961853029,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 112.09800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 112.09800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 70.14799980926514,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 108.59800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 73.64600019073487,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 73.64599980926513,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 73.64599980926513,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 71.50400091552734,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 73.64599992370606,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.202001525878906,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 71.504,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 75.49799999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 70.02599961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 93.57399961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 93.57399961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 66.52599961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202000534057616,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 78.99600019073486,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 2.2020007629394343,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 90.40400167846678,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 90.40400167846678,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 78.996,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "skyfox-labs-pinav-ng-fm",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 90.40400076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 45.498000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 22.726,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 93.57400000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 93.57400000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 19.226,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202000915527343,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 48.99600019073486,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 2.2020007629394343,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 48.99600038146973,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 2.202000915527343,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 48.995999999999995,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanopower-bpx-100wh",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 48.99600000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 112.20800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 112.20800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.2020003051757868,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 39.29799961853027,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 108.70800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 65.61400122070313,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 71.50400091552734,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 90.40400167846678,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 42.795999618530274,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 42.7959997329712,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 68.50400091552734,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "kp-labs-leopard-dpu",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.202000305175787,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 112.20800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 112.20800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 80.98799988555908,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.2020003051757868,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 108.70800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 65.61400122070313,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 84.48600007629395,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 90.40400167846678,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 2.2020009155273534,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 84.4860002670288,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 84.48599988555908,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 84.4859998855591,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 22.696001525878913,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 64.49799999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 99.40400152587891,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 99.40400152587891,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 19.196001525878913,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 67.99600038146973,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 2.202001525878913,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 67.996,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 67.99600000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 68.50400091552734,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 68.50400091552734,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 68.504,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 10.006,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 36.498000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 99.29400000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 99.29400000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 6.506,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 65.6140003051758,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 71.504,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "G0",
+   "gap_lb_mm": 90.40400076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "G0",
+   "gap_lb_mm": 39.99600000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "G0",
+   "gap_lb_mm": 2.2020003051757797,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 39.99600011444092,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 68.504,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "static_pairs": [
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 117.92800091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 117.92800091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49800038146972,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 1.20200091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 114.42800091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "AABB",
+   "gap_lb_mm": 89.9960005722046,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "AABB",
+   "gap_lb_mm": 2.2020005340576176,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "AABB",
+   "gap_lb_mm": 2.20200091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "AABB",
+   "gap_lb_mm": 65.61400122070313,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "bracket:satlab-srx-8",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600038146973,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "bracket:bct-xact-15",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600038146974,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 112.09800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 112.09800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 1.2019999999999982,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49800019073487,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 108.59800000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "bracket:skyfox-labs-pinav-ng-fm",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600019073486,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600019073486,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "AABB",
+   "gap_lb_mm": 71.50400091552734,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600030517578,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "bracket:satlab-srx-8",
+   "level": "AABB",
+   "gap_lb_mm": 2.202001525878913,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-pulsar-utrx",
+   "b": "bracket:bct-xact-15",
+   "level": "AABB",
+   "gap_lb_mm": 71.504,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49799999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 70.02599961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 93.57399961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 93.57399961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 66.52599961853028,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "bracket:gomspace-nanopower-bpx-100wh",
+   "level": "AABB",
+   "gap_lb_mm": 2.2020007629394343,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "AABB",
+   "gap_lb_mm": 90.40400167846678,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "AABB",
+   "gap_lb_mm": 90.40400167846678,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "bracket:satlab-srx-8",
+   "level": "AABB",
+   "gap_lb_mm": 89.996,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:skyfox-labs-pinav-ng-fm",
+   "b": "bracket:bct-xact-15",
+   "level": "AABB",
+   "gap_lb_mm": 90.40400076293945,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 86.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 22.726,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 93.57400000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 93.57400000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 19.226,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "bracket:kp-labs-leopard-dpu",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600038146973,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "AABB",
+   "gap_lb_mm": 2.20200091552735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "bracket:satlab-srx-8",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanopower-bpx-100wh",
+   "b": "bracket:bct-xact-15",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:kp-labs-leopard-dpu",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 112.20800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:kp-labs-leopard-dpu",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 112.20800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:kp-labs-leopard-dpu",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 1.2020003051757868,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:kp-labs-leopard-dpu",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49800038146972,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:kp-labs-leopard-dpu",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 108.70800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:kp-labs-leopard-dpu",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600049591064,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:kp-labs-leopard-dpu",
+   "b": "bracket:satlab-srx-8",
+   "level": "AABB",
+   "gap_lb_mm": 68.50400091552734,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:kp-labs-leopard-dpu",
+   "b": "bracket:bct-xact-15",
+   "level": "AABB",
+   "gap_lb_mm": 2.202000305175787,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-kryten-m3",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 112.20800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-kryten-m3",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 112.20800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-kryten-m3",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49800011444091,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-kryten-m3",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 1.2020003051757868,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-kryten-m3",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 108.70800030517579,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-kryten-m3",
+   "b": "bracket:satlab-srx-8",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600011444092,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-kryten-m3",
+   "b": "bracket:bct-xact-15",
+   "level": "AABB",
+   "gap_lb_mm": 89.99600011444093,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 22.696001525878913,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49799999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 99.40400152587891,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 99.40400152587891,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 19.196001525878913,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:satlab-srx-8",
+   "b": "bracket:bct-xact-15",
+   "level": "AABB",
+   "gap_lb_mm": 68.504,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:bct-xact-15",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 10.006,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:bct-xact-15",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:bct-xact-15",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 99.29400000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:bct-xact-15",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 99.29400000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:bct-xact-15",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 6.506,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "levels": {
+  "G0": 27,
+  "G1": 0,
+  "G2": 1,
+  "G3": 0,
+  "G4": 0,
+  "OVERLAP": 0,
+  "INDETERMINATE": 0
+ },
+ "static_boxes": {
+  "rail+x+y": {
+   "kind": "rail",
+   "lo": [
+    104.65,
+    41.5,
+    -181.0
+   ],
+   "hi": [
+    113.15,
+    50.0,
+    181.0
+   ]
+  },
+  "rail+x-y": {
+   "kind": "rail",
+   "lo": [
+    104.65,
+    -50.0,
+    -181.0
+   ],
+   "hi": [
+    113.15,
+    -41.5,
+    181.0
+   ]
+  },
+  "rail-x+y": {
+   "kind": "rail",
+   "lo": [
+    -113.15,
+    41.5,
+    -181.0
+   ],
+   "hi": [
+    -104.65,
+    50.0,
+    181.0
+   ]
+  },
+  "rail-x-y": {
+   "kind": "rail",
+   "lo": [
+    -113.15,
+    -50.0,
+    -181.0
+   ],
+   "hi": [
+    -104.65,
+    -41.5,
+    181.0
+   ]
+  },
+  "harness0": {
+   "kind": "harness",
+   "lo": [
+    101.15,
+    -41.5,
+    -181.0
+   ],
+   "hi": [
+    111.15,
+    41.5,
+    181.0
+   ]
+  },
+  "bracket:aac-clyde-space-starbuck-nano": {
+   "kind": "bracket",
+   "lo": [
+    -103.44799908447266,
+    -48.0,
+    -179.79799969482423
+   ],
+   "hi": [
+    -13.278000915527343,
+    -44.99800038146973,
+    -83.90800030517579
+   ]
+  },
+  "bracket:aac-clyde-space-pulsar-utrx": {
+   "kind": "bracket",
+   "lo": [
+    -103.44800000000001,
+    44.998000190734864,
+    -179.798
+   ],
+   "hi": [
+    -7.4480000000000075,
+    48.0,
+    -89.798
+   ]
+  },
+  "bracket:skyfox-labs-pinav-ng-fm": {
+   "kind": "bracket",
+   "lo": [
+    -11.076000381469726,
+    -48.0,
+    -179.79799923706054
+   ],
+   "hi": [
+    34.62400038146973,
+    -44.998,
+    -108.69800076293944
+   ]
+  },
+  "bracket:gomspace-nanopower-bpx-100wh": {
+   "kind": "bracket",
+   "lo": [
+    -11.075999999999993,
+    -48.0,
+    -106.49600000000001
+   ],
+   "hi": [
+    81.924,
+    -44.998000000000005,
+    -20.49600000000001
+   ]
+  },
+  "bracket:kp-labs-leopard-dpu": {
+   "kind": "bracket",
+   "lo": [
+    -103.44799969482422,
+    44.99800038146972,
+    -18.29399908447266
+   ],
+   "hi": [
+    -7.558000305175781,
+    48.0,
+    71.87599908447265
+   ]
+  },
+  "bracket:aac-clyde-space-kryten-m3": {
+   "kind": "bracket",
+   "lo": [
+    -103.44799969482422,
+    -48.0,
+    -18.29399908447266
+   ],
+   "hi": [
+    -7.558000305175781,
+    -44.99800011444092,
+    71.87599908447265
+   ]
+  },
+  "bracket:satlab-srx-8": {
+   "kind": "bracket",
+   "lo": [
+    -5.2459984741210945,
+    44.998,
+    -179.798
+   ],
+   "hi": [
+    81.9539984741211,
+    48.0,
+    -86.798
+   ]
+  },
+  "bracket:bct-xact-15": {
+   "kind": "bracket",
+   "lo": [
+    -5.3559999999999945,
+    44.998000000000005,
+    -18.293999999999997
+   ],
+   "hi": [
+    94.644,
+    48.0,
+    81.706
+   ]
+  }
+ },
+ "envelope_bounds": {
+  "lo": [
+   -109.95,
+   -46.8,
+   -179.8
+  ],
+  "hi": [
+   109.95,
+   46.8,
+   179.8
+  ]
+ },
+ "inner_mm": {
+  "lo": [
+   -111.15,
+   -48.0,
+   -181.0
+  ],
+  "hi": [
+   111.15,
+   48.0,
+   181.0
+  ]
+ },
+ "feasible": true,
+ "container": null,
+ "meta": {
+  "mode": "default",
+  "overflow_mm": 0.0,
+  "unmounted": [],
+  "mounts": {
+   "aac-clyde-space-starbuck-nano": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the -y wall (3.0 mm)"
+   },
+   "aac-clyde-space-pulsar-utrx": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   },
+   "skyfox-labs-pinav-ng-fm": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the -y wall (3.0 mm)"
+   },
+   "gomspace-nanopower-bpx-100wh": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the -y wall (3.0 mm)"
+   },
+   "kp-labs-leopard-dpu": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   },
+   "aac-clyde-space-kryten-m3": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the -y wall (3.0 mm)"
+   },
+   "satlab-srx-8": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   },
+   "bct-xact-15": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   }
+  },
+  "brackets": [
+   {
+    "name": "bracket:aac-clyde-space-starbuck-nano",
+    "pid": "aac-clyde-space-starbuck-nano",
+    "mass_kg": 0.009418876613070674,
+    "reserve": [
+     -103.44799908447266,
+     -48.0,
+     -179.79799969482423,
+     -13.278000915527343,
+     -44.99800038146973,
+     -83.90800030517579
+    ]
+   },
+   {
+    "name": "bracket:aac-clyde-space-pulsar-utrx",
+    "pid": "aac-clyde-space-pulsar-utrx",
+    "mass_kg": 0.00941887690653534,
+    "reserve": [
+     -103.44800000000001,
+     44.998000190734864,
+     -179.798,
+     -7.4480000000000075,
+     48.0,
+     -89.798
+    ]
+   },
+   {
+    "name": "bracket:skyfox-labs-pinav-ng-fm",
+    "pid": "skyfox-labs-pinav-ng-fm",
+    "mass_kg": 0.009418877200000004,
+    "reserve": [
+     -11.076000381469726,
+     -48.0,
+     -179.79799923706054,
+     34.62400038146973,
+     -44.998,
+     -108.69800076293944
+    ]
+   },
+   {
+    "name": "bracket:gomspace-nanopower-bpx-100wh",
+    "pid": "gomspace-nanopower-bpx-100wh",
+    "mass_kg": 0.009418877199999993,
+    "reserve": [
+     -11.075999999999993,
+     -48.0,
+     -106.49600000000001,
+     81.924,
+     -44.998000000000005,
+     -20.49600000000001
+    ]
+   },
+   {
+    "name": "bracket:kp-labs-leopard-dpu",
+    "pid": "kp-labs-leopard-dpu",
+    "mass_kg": 0.009418876613070684,
+    "reserve": [
+     -103.44799969482422,
+     44.99800038146972,
+     -18.29399908447266,
+     -7.558000305175781,
+     48.0,
+     71.87599908447265
+    ]
+   },
+   {
+    "name": "bracket:aac-clyde-space-kryten-m3",
+    "pid": "aac-clyde-space-kryten-m3",
+    "mass_kg": 0.009418877023921201,
+    "reserve": [
+     -103.44799969482422,
+     -48.0,
+     -18.29399908447266,
+     -7.558000305175781,
+     -44.99800011444092,
+     71.87599908447265
+    ]
+   },
+   {
+    "name": "bracket:satlab-srx-8",
+    "pid": "satlab-srx-8",
+    "mass_kg": 0.009418877200000004,
+    "reserve": [
+     -5.2459984741210945,
+     44.998,
+     -179.798,
+     81.9539984741211,
+     48.0,
+     -86.798
+    ]
+   },
+   {
+    "name": "bracket:bct-xact-15",
+    "pid": "bct-xact-15",
+    "mass_kg": 0.009418877199999993,
+    "reserve": [
+     -5.3559999999999945,
+     44.998000000000005,
+     -18.293999999999997,
+     94.644,
+     48.0,
+     81.706
+    ]
+   }
+  ],
+  "com_shift_mm": 0.0,
+  "dropped": []
+ },
+ "poses": [
+  [
+   "aac-clyde-space-starbuck-nano",
+   19,
+   [
+    -58.363,
+    -36.898,
+    -131.853
+   ]
+  ],
+  [
+   "aac-clyde-space-pulsar-utrx",
+   2,
+   [
+    -55.448,
+    36.823,
+    -134.798
+   ]
+  ],
+  [
+   "skyfox-labs-pinav-ng-fm",
+   7,
+   [
+    11.774,
+    -39.498,
+    -144.248
+   ]
+  ],
+  [
+   "gomspace-nanopower-bpx-100wh",
+   3,
+   [
+    35.424,
+    -24.498,
+    -63.496
+   ]
+  ],
+  [
+   "kp-labs-leopard-dpu",
+   2,
+   [
+    -55.503,
+    21.398,
+    26.791
+   ]
+  ],
+  [
+   "aac-clyde-space-kryten-m3",
+   3,
+   [
+    -55.503,
+    -42.243,
+    26.791
+   ]
+  ],
+  [
+   "satlab-srx-8",
+   18,
+   [
+    38.354,
+    33.998,
+    -133.298
+   ]
+  ],
+  [
+   "bct-xact-15",
+   22,
+   [
+    44.644,
+    19.998,
+    31.706
+   ]
+  ]
+ ],
+ "unplaced": [
+  "simera-sense-multiscape100"
+ ],
+ "world": {
+  "aac-clyde-space-starbuck-nano": [
+   [
+    -103.44799908447266,
+    -44.99800038146973,
+    -179.79799969482423
+   ],
+   [
+    -13.278000915527343,
+    -28.797999618530277,
+    -83.90800030517579
+   ]
+  ],
+  "aac-clyde-space-pulsar-utrx": [
+   [
+    -103.44800000000001,
+    28.647999809265137,
+    -179.798
+   ],
+   [
+    -7.448,
+    44.998000190734864,
+    -89.798
+   ]
+  ],
+  "skyfox-labs-pinav-ng-fm": [
+   [
+    -11.076000381469727,
+    -44.998,
+    -179.79799923706054
+   ],
+   [
+    34.62400038146973,
+    -33.998,
+    -108.69800076293944
+   ]
+  ],
+  "gomspace-nanopower-bpx-100wh": [
+   [
+    -11.076,
+    -44.998000000000005,
+    -106.49600000000001
+   ],
+   [
+    81.924,
+    -3.998000000000001,
+    -20.496000000000002
+   ]
+  ],
+  "kp-labs-leopard-dpu": [
+   [
+    -103.44799969482422,
+    -2.202000381469727,
+    -18.293999084472656
+   ],
+   [
+    -7.558000305175781,
+    44.99800038146972,
+    71.87599908447265
+   ]
+  ],
+  "aac-clyde-space-kryten-m3": [
+   [
+    -103.44799969482422,
+    -44.99800011444092,
+    -18.293999084472656
+   ],
+   [
+    -7.558000305175781,
+    -39.487999885559084,
+    71.87599908447265
+   ]
+  ],
+  "satlab-srx-8": [
+   [
+    -5.2459984741210945,
+    22.997999999999998,
+    -179.798
+   ],
+   [
+    81.9539984741211,
+    44.998,
+    -86.798
+   ]
+  ],
+  "bct-xact-15": [
+   [
+    -5.356000000000002,
+    -5.001999999999999,
+    -18.294
+   ],
+   [
+    94.644,
+    44.998000000000005,
+    81.706
+   ]
+  ]
+ },
+ "mass": {
+  "aac-clyde-space-starbuck-nano": {
+   "mass_kg": 0.092,
+   "com_mm": [
+    -58.363,
+    -36.898,
+    -131.853
+   ]
+  },
+  "aac-clyde-space-pulsar-utrx": {
+   "mass_kg": 0.1,
+   "com_mm": [
+    -55.448,
+    36.823,
+    -134.798
+   ]
+  },
+  "skyfox-labs-pinav-ng-fm": {
+   "mass_kg": 0.024,
+   "com_mm": [
+    11.774,
+    -39.498,
+    -144.248
+   ]
+  },
+  "gomspace-nanopower-bpx-100wh": {
+   "mass_kg": 0.5,
+   "com_mm": [
+    35.424,
+    -24.498,
+    -63.496
+   ]
+  },
+  "kp-labs-leopard-dpu": {
+   "mass_kg": 0.725,
+   "com_mm": [
+    -55.503,
+    21.398,
+    26.791
+   ]
+  },
+  "aac-clyde-space-kryten-m3": {
+   "mass_kg": 0.07,
+   "com_mm": [
+    -55.503,
+    -42.243,
+    26.791
+   ]
+  },
+  "satlab-srx-8": {
+   "mass_kg": 0.3,
+   "com_mm": [
+    38.354,
+    33.998,
+    -133.298
+   ]
+  },
+  "bct-xact-15": {
+   "mass_kg": 0.89,
+   "com_mm": [
+    44.644,
+    19.998,
+    31.706
+   ]
+  }
+ },
+ "volume_mm3": {
+  "simera-sense-multiscape100": 1705500.1908956922,
+  "kp-labs-leopard-dpu": 408110.13707164145,
+  "aac-clyde-space-kryten-m3": 47641.671871314225,
+  "bct-xact-15": 500000.0,
+  "aac-clyde-space-starbuck-nano": 140071.70392071368,
+  "gomspace-nanopower-bpx-100wh": 327918.0,
+  "satlab-srx-8": 178411.19375610352,
+  "aac-clyde-space-pulsar-utrx": 141264.00329589844,
+  "skyfox-labs-pinav-ng-fm": 35741.9698296356
+ },
+ "overlap_dirs": {},
+ "certificate": null,
+ "validate_s": 0.0147703749989887
+}

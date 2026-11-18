@@ -1,0 +1,255 @@
+{
+ "variant_id": "v1-s1",
+ "run_id": "run-20261115-150010-73b7",
+ "brief_rev": 1,
+ "packer": "V1",
+ "seed": 1,
+ "form_factor": "custom",
+ "status": "done",
+ "verdict": "certified",
+ "certified": true,
+ "checks_passed": 7,
+ "checks_total": 7,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": true,
+   "sentence": "The certifier proved every part at least 3 mm from every other part and at least 1.2 mm from the inside faces of the custom container (Bay, a plain box 250 x 150 x 100 mm inside), VALIDATED for a plain box with no CubeSat frame rules.",
+   "measured": "VALIDATED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 in the brief's custom container (a plain box; no Stage 2 frame model)",
+   "conclusive": null
+  },
+  {
+   "check": "engineering_violations",
+   "passed": true,
+   "sentence": "No engineering violation applies here. A custom container has no CubeSat frame, mounting or CDS centre-of-mass rules, and the brief gives no centre-of-mass box, so only the geometry and the brief's own limits are checked.",
+   "measured": 0,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [],
+   "level": null,
+   "source": "the brief's centre-of-mass box (container.com_box_mm) on the packed parts; the CubeSat rules (end plate overflow, mounting, the CDS box) do not apply to a custom container",
+   "conclusive": null
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": true,
+   "sentence": "All 3 packed units are placed.",
+   "measured": 3,
+   "limit": 3,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "packer result",
+   "conclusive": null
+  },
+  {
+   "check": "container",
+   "passed": true,
+   "sentence": "The layout is packed in the brief's custom container, Bay, a plain box 250 x 150 x 100 mm inside. It is a generic container, not a CubeSat frame, so no CubeSat check applies to it.",
+   "measured": "custom 250 x 150 x 100 mm",
+   "limit": "custom 250 x 150 x 100 mm",
+   "unit": "container",
+   "parts": [],
+   "level": null,
+   "source": "brief container",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 3 required units are in the design, in the asked quantities.",
+   "measured": 3,
+   "limit": 3,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 0.545 kg (0.545 kg packed, 0.000 kg external) against a 2 kg limit. The container's own mass is not counted.",
+   "measured": 0.545,
+   "limit": 2.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware, catalog masses (the container's own mass is not counted)",
+   "conclusive": null
+  },
+  {
+   "check": "min_clearance_mm",
+   "passed": true,
+   "sentence": "The smallest gap between packed parts is at least 3.002 mm, between Flight computer and Battery, and the brief asks for 3 mm.",
+   "measured": 3.002,
+   "limit": 3.0,
+   "unit": "mm",
+   "parts": [
+    "user-flight-computer",
+    "user-battery"
+   ],
+   "level": "G0",
+   "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+   "conclusive": null
+  }
+ ],
+ "failures": [],
+ "metrics": {
+  "fill_pct": 7.7,
+  "mass_kg": 0.545,
+  "mass_packed_kg": 0.545,
+  "mass_external_kg": 0.0,
+  "mass_frame_kg": 0.0,
+  "mass_limit_kg": 2.0,
+  "com_mm": [
+   -37.696,
+   -34.861,
+   -33.503
+  ],
+  "com_offset_mm": 61.31,
+  "min_clearance_mm": 3.002,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "user-flight-computer",
+   "user-battery"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "user-camera",
+   "orient": 2,
+   "position_mm": [
+    -98.798,
+    -38.798,
+    -23.798
+   ],
+   "world_min_mm": [
+    -123.798,
+    -73.798,
+    -48.798
+   ],
+   "world_max_mm": [
+    -73.798,
+    -3.798,
+    1.202
+   ]
+  },
+  {
+   "part_id": "user-flight-computer",
+   "orient": 0,
+   "position_mm": [
+    -78.798,
+    15.037,
+    -47.998
+   ],
+   "world_min_mm": [
+    -123.798,
+    -29.963,
+    -48.798
+   ],
+   "world_max_mm": [
+    -33.798,
+    60.037,
+    -47.198
+   ]
+  },
+  {
+   "part_id": "user-battery",
+   "orient": 0,
+   "position_mm": [
+    9.204,
+    -33.798,
+    -37.798
+   ],
+   "world_min_mm": [
+    -30.796,
+    -73.798,
+    -48.798
+   ],
+   "world_max_mm": [
+    49.204,
+    6.202,
+    -26.798
+   ]
+  }
+ ],
+ "unplaced": [],
+ "pairs": [
+  {
+   "a": "user-camera",
+   "b": "user-flight-computer",
+   "level": "G3",
+   "gap_lb_mm": 3.8347,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "user-camera",
+   "b": "user-battery",
+   "level": "G0",
+   "gap_lb_mm": 43.002,
+   "required_mm": 3.0,
+   "ok": true
+  },
+  {
+   "a": "user-flight-computer",
+   "b": "user-battery",
+   "level": "G0",
+   "gap_lb_mm": 3.002,
+   "required_mm": 3.0,
+   "ok": true
+  }
+ ],
+ "levels": {
+  "G0": 2,
+  "G3": 1
+ },
+ "violations": [],
+ "budget_evals": 2000,
+ "evals_used": 2000,
+ "setup_s": 0.243,
+ "pack_s": 0.127,
+ "certify_s": 0.008,
+ "bom": [
+  {
+   "part_id": "user-battery",
+   "name": "Battery",
+   "qty": 1,
+   "mass_kg": 0.3,
+   "line_mass_kg": 0.3,
+   "vendor": "user-supplied",
+   "source_url": null,
+   "role": "packed",
+   "mass_source": "user"
+  },
+  {
+   "part_id": "user-camera",
+   "name": "Camera",
+   "qty": 1,
+   "mass_kg": 0.2,
+   "line_mass_kg": 0.2,
+   "vendor": "user-supplied",
+   "source_url": null,
+   "role": "packed",
+   "mass_source": "user"
+  },
+  {
+   "part_id": "user-flight-computer",
+   "name": "Flight computer",
+   "qty": 1,
+   "mass_kg": 0.045,
+   "line_mass_kg": 0.045,
+   "vendor": "user-supplied",
+   "source_url": null,
+   "role": "packed",
+   "mass_source": "user"
+  }
+ ]
+}

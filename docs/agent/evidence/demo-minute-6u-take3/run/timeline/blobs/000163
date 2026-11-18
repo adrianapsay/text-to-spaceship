@@ -1,0 +1,153 @@
+# V4 preface to the proof for v4-s1
+
+V4's one gate (benchmarks.runner.score()) certified this layout: all 7 checks pass. Conceptual design only, not flight-qualified.
+
+7 packed part(s) are IDEALIZED boxes of their catalog size (simplified shape): Simera Sense MultiScape50 (simera-sense-multiscape50), AAC Clyde Space KRYTEN-M3 (aac-clyde-space-kryten-m3), Satlab SRX-8 X-band Transmitter (satlab-srx-8), AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur) (aac-clyde-space-pulsar-utrx), AAC Clyde Space STARBUCK-NANO (aac-clyde-space-starbuck-nano), GomSpace NanoPower BPX 100 Wh (gomspace-nanopower-bpx-100wh), AAC Clyde Space iADCS400 (aac-clyde-space-iadcs400). The clearances below are proved for those boxes, not for the real parts.
+
+Insertion order is Not checked yet. Where the proof below speaks of assembly conditions, it means mounting and bracket reserves from V3's Stage 2 model, not the order in which parts go in.
+
+Also Not checked yet: launch loads and vibration, thermal, power over an orbit, pointing, harness routing, fields of view.
+
+---
+# Proof that layout v4-s1 fits — ENGINEERING-CONSTRAINED (Stage 2)
+
+**Theorem.** The parts below occupy pairwise-disjoint regions inside the enclosure, keep the required clearances to each other and to the frame, and satisfy the stated balance and assembly conditions.
+
+## Lemma 1 — every part is inside the enclosure
+
+The admissible region for part vertices is the box x ∈ [-109.950, 109.950], y ∈ [-46.800, 46.800], z ∈ [-179.800, 179.800] mm. A box is convex and every part lies in the convex hull of its own vertices, so if all transformed vertices satisfy the bounds the whole part does.
+
+| Part | tightest margin (mm) | axis |
+|---|---|---|
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | 1.6280 | y |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | 1.8020 | y |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | 1.8020 | y |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | 1.8020 | y |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | 1.8020 | y |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | 1.8020 | y |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | 1.8020 | y |
+
+## Lemma 2 — convex separation
+
+For point sets A, B and a unit vector n: if max over A of n·a ≤ h and min over B of n·b ≥ h + g, then every point of conv(A) is at least g from every point of conv(B). Each part lies in conv(its vertices).
+
+## Lemma 3 — parts with hollows or holes
+
+A part may be cut by planes into cells. Each solid piece (part ∩ cell) lies in the convex hull of the part's surface clipped to the cell, plus any cell corner inside the solid. If every piece pair of two parts is separated by g + 2δ with δ = 0.1 µm (the certified cover inflation), the parts are separated by g.
+
+## Pairwise separation
+
+| Part A | Part B | method | certified gap ≥ (mm) | required (mm) |
+|---|---|---|---|---|
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | hull plane | 2.2020 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | hull plane | 2.2020 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | hull plane | 2.2020 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | hull plane | 2.2020 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 2.2020 | 2.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 2.2020 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | hull plane | 2.2020 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | hull plane | 68.2860 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | hull plane | 57.4460 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 32.7960 | 2.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 32.5320 | 2.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | hull plane | 17.1860 | 2.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | hull plane | 6.3460 | 2.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 5.0820 | 2.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 5.0820 | 2.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | hull plane | 2.2020 | 2.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 32.5320 | 2.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 62.4860 | 2.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | hull plane | 5.0820 | 2.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 51.6460 | 2.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | hull plane | 26.9960 | 2.200 |
+
+## Frame and keep-outs
+
+| Part | item | certified gap ≥ (mm) | required (mm) |
+|---|---|---|---|
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | rail+x+y | 112.2180 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | rail+x-y | 112.2180 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | rail-x+y | 1.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | rail-x-y | 1.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | harness0 | 108.7180 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:aac-clyde-space-starbuck-nano | 2.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:aac-clyde-space-iadcs400 | 2.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:aac-clyde-space-kryten-m3 | 2.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:aac-clyde-space-pulsar-utrx | 2.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:gomspace-nanopower-bpx-100wh | 2.2020 | 1.200 |
+| simera-sense-multiscape50 (Simera Sense MultiScape50) | bracket:satlab-srx-8 | 2.2020 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | rail+x+y | 70.2980 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | rail+x-y | 14.1260 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | rail-x+y | 99.2840 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | rail-x-y | 99.2840 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | harness0 | 10.6260 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:simera-sense-multiscape50 | 2.2020 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:aac-clyde-space-iadcs400 | 2.2020 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:aac-clyde-space-kryten-m3 | 73.7960 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:aac-clyde-space-pulsar-utrx | 73.7960 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:gomspace-nanopower-bpx-100wh | 73.7960 | 1.200 |
+| aac-clyde-space-starbuck-nano (AAC Clyde Space STARBUCK-NANO) | bracket:satlab-srx-8 | 32.5320 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | rail+x+y | 19.1980 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | rail+x-y | 14.6160 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | rail-x+y | 99.2840 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | rail-x-y | 99.2840 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | harness0 | 11.1160 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | bracket:simera-sense-multiscape50 | 2.2020 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | bracket:aac-clyde-space-starbuck-nano | 2.2020 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | bracket:aac-clyde-space-kryten-m3 | 22.6960 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | bracket:aac-clyde-space-pulsar-utrx | 22.6960 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | bracket:gomspace-nanopower-bpx-100wh | 22.6960 | 1.200 |
+| aac-clyde-space-iadcs400 (AAC Clyde Space iADCS400) | bracket:satlab-srx-8 | 5.0820 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | rail+x+y | 14.1260 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | rail+x-y | 80.9880 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | rail-x+y | 99.2840 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | rail-x-y | 99.2840 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | harness0 | 10.6260 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:simera-sense-multiscape50 | 84.4860 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:aac-clyde-space-starbuck-nano | 84.4860 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:aac-clyde-space-iadcs400 | 84.4860 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:aac-clyde-space-pulsar-utrx | 2.2020 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:gomspace-nanopower-bpx-100wh | 32.5320 | 1.200 |
+| aac-clyde-space-kryten-m3 (AAC Clyde Space KRYTEN-M3) | bracket:satlab-srx-8 | 84.4860 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | rail+x+y | 14.0160 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | rail+x-y | 70.1480 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | rail-x+y | 99.2840 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | rail-x-y | 99.2840 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | harness0 | 10.5160 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:simera-sense-multiscape50 | 73.6460 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:aac-clyde-space-starbuck-nano | 73.6460 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:aac-clyde-space-iadcs400 | 73.6460 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:aac-clyde-space-kryten-m3 | 2.2020 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:gomspace-nanopower-bpx-100wh | 5.0820 | 1.200 |
+| aac-clyde-space-pulsar-utrx (AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)) | bracket:satlab-srx-8 | 73.6460 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | rail+x+y | 115.0980 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | rail+x-y | 115.0980 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | rail-x+y | 1.2020 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | rail-x-y | 45.4980 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | harness0 | 111.5980 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:simera-sense-multiscape50 | 48.9960 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:aac-clyde-space-starbuck-nano | 48.9960 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:aac-clyde-space-iadcs400 | 48.9960 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:aac-clyde-space-kryten-m3 | 32.5320 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:aac-clyde-space-pulsar-utrx | 5.0820 | 1.200 |
+| gomspace-nanopower-bpx-100wh (GomSpace NanoPower BPX 100 Wh) | bracket:satlab-srx-8 | 48.9960 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | rail+x+y | 115.0980 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | rail+x-y | 115.0980 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | rail-x+y | 64.4980 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | rail-x-y | 1.2020 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | harness0 | 111.5980 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:simera-sense-multiscape50 | 2.2020 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:aac-clyde-space-starbuck-nano | 32.5320 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:aac-clyde-space-iadcs400 | 5.0820 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:aac-clyde-space-kryten-m3 | 67.9960 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:aac-clyde-space-pulsar-utrx | 67.9960 | 1.200 |
+| satlab-srx-8 (Satlab SRX-8 X-band Transmitter) | bracket:gomspace-nanopower-bpx-100wh | 67.9960 | 1.200 |
+
+## Lemma 5 — every part is fixed to the chassis
+
+The inner wall planes are x = -111.150 and 111.150, y = -48.000 and 48.000 mm; the end plates are at z = -181.000 and 181.000 mm; the corner rails are frame items. Every bracket's reserved box has its target face on one of these planes, or on the face of a corner rail it overlaps, so each bracket is fixed to chassis structure and never to another part. Every part except the PC/104 boards and edge-on boards has a bracket, and a bracket may touch only the parts it holds (its exemptions are exactly those parts).
+
+> **Arithmetic.** All inequalities are evaluated in float64 from the original float32 STL vertices and the integer-µm poses. Rounding allowance: poses are exact multiples of 1 µm; every certified gap above exceeds the required value by more than the 1e-9 mm comparison tolerance, and cover pieces carry their δ = 0.1 µm inflation explicitly.
+
+---
+Independent check: run `python check_certificate.py certificate.json <folder with the STL files>`. It uses only the Python standard library, reloads the original STL files, verifies their SHA-256, re-applies every transform and re-evaluates every inequality above.

@@ -1,0 +1,68 @@
+{
+  "format": "t2s-brief/1",
+  "id": "simple-3u-iot-relay",
+  "title": "3U store-and-forward IoT data relay",
+  "category": "simple",
+  "difficulty": 2,
+  "mission_summary": "A 3U CubeSat that collects readings from remote sensors on the ground, such as weather stations and animal trackers, stores them and forwards them to a ground station when it passes overhead.",
+  "form_factor": "3U",
+  "required_parts": [
+    {
+      "catalog_id": "aac-clyde-space-pulsar-utrx",
+      "qty": 1,
+      "slot": "radio_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "qty": 1,
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "satlab-srs-4",
+      "qty": 1,
+      "slot": "radio_data",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "isispace-s-band-patch-antenna",
+      "qty": 1,
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "gomspace-nanomind-a3200",
+      "qty": 1,
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "aac-clyde-space-starbuck-nano",
+      "qty": 1,
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "aac-clyde-space-optimus-40",
+      "qty": 1,
+      "slot": "battery",
+      "subsystem": "power"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 4.0,
+    "com_offset_max_mm": 40.0,
+    "required_subsystems": [
+      "comms",
+      "power",
+      "obc",
+      "structure"
+    ]
+  },
+  "preferences": {
+    "power_efficiency": 0.6,
+    "lifetime_years": 3
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Seven small catalog parts totalling about 1.0 kg and about 1.1 L fit a 3U (3.4 L interior, 6 kg guideline) with wide margin."
+  },
+  "notes": "Two radios (command radio on radio_ttc, data radio on radio_data) with an antenna each, so this checks that the slot order handles two comms parts. Mass: Pulsar UTRX 0.10 kg (upper bound), ISIS VHF/UHF antenna 0.09, SRS-4 0.253, S-band patch 0.06, NanoMind 0.024, Starbuck Nano 0.092, Optimus-40 0.36 = 0.98 kg. Volumes in mm: UTRX 96x90x16.35 = 0.14 L, SRS-4 93x87.2x17.5 = 0.14 L, Starbuck 95.89x90.17x16.2 = 0.14 L, Optimus-40 95.89x90.17x27.35 = 0.24 L, NanoMind 0.02 L, antennas 98x98x7 = 0.07 L and 80 dia x 5 = 0.03 L; total about 0.8 L of the 3.4 L interior, stacked height about 95 mm of 340. The S-band patch antenna is a surface-mounted part. Peak transmit power (UTRX up to 5.1 W, SRS-4 up to 10.8 W) is not summed because the radios would not transmit at once; the energy margin is not a check here. Concept-level only. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: none yet. V3 starts a sent project at the idealized Stage 1, and the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.md) found no Stage 2 VALIDATED layout in its 60 s search (that file gives each brief's outcome). Earlier \"VALIDATED\" claims were Stage 1 layouts."
+}

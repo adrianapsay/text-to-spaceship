@@ -1,0 +1,17 @@
+t2s/v4-prove test record, 2026-11-15, on the merged tree (t2s/v4 + v4-fix2 + v4-agentbench + v4-ui2, plus the Phase 3f commits).
+Python commands from backend/ after `. tools/env.sh` (main checkout's), with T2S_V4_DATA set to a scratch folder under v4/data/.
+v4/cad/.venv was built with `uv sync --frozen` so the part-generation tests run instead of skipping.
+
+V4 fast:   PYTHONPATH=../v4/server:..:src uv run --frozen python -m pytest ../v4/tests -c ../v4/pytest.ini -o addopts="" -m "not slow" -q
+           199 passed, 1 skipped (the claude-marked real-session test, not run), 5 deselected in 376 s
+           An earlier run of the same suite, while Playwright screenshots ran in parallel, had 1 failure:
+           test_partgen.py::test_runner_catches_a_too_thin_wall reported time_limit instead of min_wall_mm (the sandboxed
+           build123d run hit its time limit under load). test_partgen.py alone then passed 23 of 23, and the clean
+           full run above passed. Treat it as load-sensitive.
+V4 slow:   same command with -m slow
+           5 passed, 200 deselected in 31 s
+Benchmarks: uv run --frozen pytest tests/test_benchmarks.py -o addopts="" -q
+           79 passed
+Frontend:  cd v4/frontend && npm ci && npm run typecheck && npx vitest run && npm run build
+           typecheck passes; vitest 74 of 74 in 6 files; build passes
+Not run:   the claude-marked e2e test, ruff.

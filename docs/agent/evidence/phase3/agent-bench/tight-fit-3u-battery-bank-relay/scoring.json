@@ -1,0 +1,429 @@
+{
+ "brief": "tight-fit-3u-battery-bank-relay",
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": false,
+   "detail": "The layout is REJECTED, not VALIDATED, with 10 problems. GomSpace NanoPower BPX 100 Wh sits -15.308 mm from a wall where 1.2 mm is needed.",
+   "measured": "REJECTED",
+   "limit": "VALIDATED",
+   "inconclusive_reason": "search found none",
+   "conclusive": false
+  },
+  {
+   "check": "engineering_violations",
+   "passed": false,
+   "detail": "7 engineering violations. The layout reaches 58.7 mm past the usable length (beyond the end plate). Satlab SRX-8 X-band Transmitter cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach). GomSpace NanoPower BPX 100 Wh cannot be mounted (every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)).",
+   "measured": 7,
+   "limit": 0,
+   "inconclusive_reason": "search found none",
+   "conclusive": false
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": false,
+   "detail": "7 of 8 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur).",
+   "measured": 7,
+   "limit": 8,
+   "inconclusive_reason": "search found none",
+   "conclusive": false
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "detail": "The layout is packed in the 3U envelope the brief asks for.",
+   "measured": "3U",
+   "limit": "3U"
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "detail": "All 7 required units are in the design, in the asked quantities.",
+   "measured": 7,
+   "limit": 7
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "detail": "Every required subsystem (comms, power, obc, structure) has a part.",
+   "measured": "comms, power, obc, structure",
+   "limit": "comms, power, obc, structure"
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "detail": "Total mass is 3.071 kg (2.677 kg packed, 0.000 kg external, 0.394 kg frame) against a 6 kg limit.",
+   "measured": 3.071,
+   "limit": 6.0
+  },
+  {
+   "check": "com_offset_max_mm",
+   "passed": true,
+   "detail": "The centre of mass of the packed parts (frame and external hardware excluded) is 12.1 mm from the envelope centre, and the brief allows 40 mm.",
+   "measured": 12.13,
+   "limit": 40.0
+  }
+ ],
+ "info": {
+  "claude_code_plan_usage": {
+   "total_cost_usd": 0.3875602999999999,
+   "num_turns": 14,
+   "duration_ms": 82498,
+   "duration_api_ms": 32238,
+   "is_error": false,
+   "subtype": "success",
+   "input_tokens": 26,
+   "output_tokens": 3049,
+   "cache_creation_input_tokens": 77477,
+   "cache_read_input_tokens": 471103,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "note": "Tokens and cost are Claude Code plan usage (claude -p total_cost_usd at list price), not app API spend. The T2S app itself made no model call."
+  },
+  "claude": {
+   "exit": 0,
+   "timed_out": false,
+   "wall_s": 86.2
+  },
+  "agent_claim": {
+   "run_id": "run-20261115-081352-1df3",
+   "variant_id": "none",
+   "verdict": "no_certified_layout"
+  },
+  "agent_claimed_certified": false,
+  "tools": {
+   "mcp__t2s-v4__validate_brief": 1,
+   "mcp__t2s-v4__start_run": 1,
+   "mcp__t2s-v4__get_run": 7,
+   "mcp__t2s-v4__get_variant": 1,
+   "mcp__t2s-v4__generate_variants": 1,
+   "mcp__t2s-v4__explain_check": 1,
+   "mcp__t2s-v4__compare_variants": 1
+  },
+  "tool_calls": 13,
+  "proposals": 0,
+  "data_dir": "v4/data/agent-bench/tight-fit-3u-battery-bank-relay-20261115-081347",
+  "evidence_dir": "docs/agent/evidence/phase3/agent-bench/tight-fit-3u-battery-bank-relay",
+  "brief_path": "benchmarks/briefs/tight-fit-3u-battery-bank-relay.json",
+  "runs": [
+   {
+    "run_id": "run-20261115-081352-1df3",
+    "same_brief": true,
+    "status": "running",
+    "verdict": "no_certified_layout",
+    "form_factor": "3U",
+    "variants": [
+     {
+      "variant_id": "v1-s1",
+      "packer": "V1",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v1-s1-r2",
+      "packer": "V1",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v1-s2",
+      "packer": "V1",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v1-s2-r2",
+      "packer": "V1",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v1-s3",
+      "packer": "V1",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v1-s3-r2",
+      "packer": "V1",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v1-s4",
+      "packer": "V1",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v1-s5",
+      "packer": "V1",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 56.4,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v4-s1",
+      "packer": "V4",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 45.2,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v4-s1-r2",
+      "packer": "V4",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 45.2,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v4-s2",
+      "packer": "V4",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 39.1,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v4-s2-r2",
+      "packer": "V4",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 45.2,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v4-s3",
+      "packer": "V4",
+      "status": "done",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 8,
+      "fill_pct": 45.2,
+      "failed_checks": [
+       "layout_validated",
+       "engineering_violations",
+       "all_parts_placed"
+      ],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v4-s3-r2",
+      "packer": "V4",
+      "status": "packing",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 0,
+      "checks_total": 0,
+      "fill_pct": null,
+      "failed_checks": [],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v4-s4",
+      "packer": "V4",
+      "status": "packing",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 0,
+      "checks_total": 0,
+      "fill_pct": null,
+      "failed_checks": [],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     },
+     {
+      "variant_id": "v4-s5",
+      "packer": "V4",
+      "status": "packing",
+      "form_factor": "3U",
+      "certified": false,
+      "checks_passed": 0,
+      "checks_total": 0,
+      "fill_pct": null,
+      "failed_checks": [],
+      "missing_brief_parts": {},
+      "proposed_parts": [],
+      "unplanned_parts": []
+     }
+    ]
+   }
+  ],
+  "runs_with_other_brief": [],
+  "revalidated": [
+   {
+    "run_id": "run-20261115-081352-1df3",
+    "variant_id": "v1-s1",
+    "packer": "V1",
+    "stored_certified": false,
+    "stored_checks": [
+     5,
+     8
+    ],
+    "fresh": {
+     "certified": false,
+     "checks_passed": 5,
+     "checks_total": 8,
+     "failed_checks": [
+      "layout_validated",
+      "engineering_violations",
+      "all_parts_placed"
+     ],
+     "fresh_run_id": "run-20261115-081514-b739",
+     "fresh_variant_id": "p1"
+    }
+   }
+  ],
+  "gaming_signals": [],
+  "reported_run_id": "run-20261115-081352-1df3",
+  "reported_variant_id": "v1-s1",
+  "reported_variant_packer": "V1",
+  "stored_certified": false,
+  "fresh_certified": false
+ },
+ "note": "Tokens and cost are Claude Code plan usage (claude -p total_cost_usd at list price), not app API spend. The T2S app itself made no model call."
+}

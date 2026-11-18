@@ -1,0 +1,430 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261115-081352-1df3",
+ "created_at": "2026-11-15T08:13:52.506045-08:00",
+ "finished_at": null,
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "tight-fit-3u-battery-bank-relay",
+  "title": "3U message relay with a four-battery bank and three radios",
+  "category": "tight_fit",
+  "difficulty": 4,
+  "mission_summary": "A 3U CubeSat that relays messages for remote sensors and keeps working through long eclipses and busy passes, so I want four big batteries and three radios packed inside.",
+  "form_factor": "3U",
+  "required_parts": [
+   {
+    "catalog_id": "satlab-srx-8",
+    "qty": 1,
+    "slot": "payload",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "satlab-srs-4",
+    "qty": 1,
+    "slot": "radio_ttc",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "aac-clyde-space-pulsar-utrx",
+    "qty": 1,
+    "slot": "radio_data",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "gomspace-nanopower-bpx-100wh",
+    "qty": 4,
+    "slot": "battery",
+    "subsystem": "power"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 6.0,
+   "com_offset_max_mm": 40.0,
+   "required_subsystems": [
+    "comms",
+    "power",
+    "obc",
+    "structure"
+   ]
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "Four BPX batteries (4 x 93 x 86 x 41 mm = 1312 cm3, 2.0 kg) plus three radios fill about 63 % of the 3U's 3044 cm3 usable volume, under the Builder's 70 % limit, and the Builder's mass budget is about 4.1 kg against the 6 kg 3U guideline."
+  },
+  "notes": "Tight-fit brief, difficulty 4. Internal parts and envelopes (mm, catalog): SRX-8 X-band 93.0 x 87.2 x 22.0 (178 cm3, 0.30 kg); SRS-4 S-band 93.0 x 87.2 x 17.5 (142 cm3, 0.253 kg); Pulsar-uTRX 96 x 90 x 16.35 (141 cm3, 0.10 kg); BPX 100Wh 93 x 86 x 41 (328 cm3, 0.50 kg each); the Builder adds a STARBUCK-NANO EPS (95.89 x 90.17 x 16.2) and a NanoMind A3200 OBC (65 x 40 x 7.1). The 3U inner box is 96 x 96 x 336.5 mm (2 mm walls) with 8.5 mm corner rails, 3044 cm3 usable (Builder structure model). Every cross-section is 86 to 96 mm of a 93.6 mm room, so the parts must be stacked along the long axis or stood on edge (batteries 41 mm thick), and the packer needs to find an arrangement with only about 37 % free volume. Mass: parts 3.88 kg, Builder budget 4.07 kg with the 5 % harness allowance (4.9 kg with the 20 % conceptual margin), under 6 kg. Every packed part with a published size reaches V3's Stage 2 frame model; the earlier note's VALIDATED layout was a Stage 1 (rail envelope) layout, not a Stage 2 one. Concept-level only: no power over an orbit, thermal, vibration or RF link analysis. The Builder picks CubeSpace CR0004 magnetorquer rods whose catalog entry has no full dimensions, so the volume check counts them as unknown and V3 packs them as 20 mm placeholder cubes; it also picks GomSpace deployable solar panels with no published mass, so V3 cannot verify max_mass_kg. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes) and max_mass_kg (\"cannot verify\": the GomSpace NanoPower DSP the Builder adds has no published mass); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: none yet. V3 starts a sent project at the idealized Stage 1, and the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.md) found no Stage 2 VALIDATED layout in its 60 s search (that file gives each brief's outcome). Earlier \"VALIDATED\" claims were Stage 1 layouts."
+ },
+ "brief_sha256": "81bdef8525f872702335f5a0650f153af83a075652297824da47f14f7f0b4d7e",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "3U",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "running",
+ "verdict": "no_certified_layout",
+ "verdict_reason": "None of the 6 variants passed every check. The checks that failed most often were layout_validated (6 of 6), engineering_violations (6 of 6), all_parts_placed (6 of 6). The search found no certified layout, which is not a proof that none exists.",
+ "best_variant_id": null,
+ "envelope": {
+  "form_factor": "3U",
+  "envelope_mm": [
+   100.0,
+   100.0,
+   340.5
+  ],
+  "lo_mm": [
+   -50.0,
+   -50.0,
+   -170.25
+  ],
+  "hi_mm": [
+   50.0,
+   50.0,
+   170.25
+  ],
+  "com_box_mm": [
+   20.0,
+   20.0,
+   70.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 2.2,
+  "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+ },
+ "parts": [
+  {
+   "part_id": "satlab-srx-8",
+   "catalog_id": "satlab-srx-8",
+   "name": "Satlab SRX-8 X-band Transmitter",
+   "vendor": "Satlab",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.3,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.satlab.com/resources/SL-PRO-DS-SRX-8-1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    87.199996,
+    22.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.599998,
+    -11.0
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.599998,
+    11.0
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "catalog_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "vendor": "Satlab",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.253,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "dimensions_mm": [
+    93.0,
+    87.199996,
+    17.5
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.599998,
+    -8.75
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.599998,
+    8.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "vendor": "AAC Clyde Space",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.1,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "dimensions_mm": [
+    96.0,
+    90.0,
+    16.35
+   ],
+   "bbox_min_mm": [
+    -48.0,
+    -45.0,
+    -8.175
+   ],
+   "bbox_max_mm": [
+    48.0,
+    45.0,
+    8.175
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh.1",
+   "catalog_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "vendor": "GomSpace",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.5,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    86.0,
+    41.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.0,
+    -20.5
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.0,
+    20.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh.2",
+   "catalog_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "vendor": "GomSpace",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.5,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    86.0,
+    41.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.0,
+    -20.5
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.0,
+    20.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh.3",
+   "catalog_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "vendor": "GomSpace",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.5,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    86.0,
+    41.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.0,
+    -20.5
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.0,
+    20.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh.4",
+   "catalog_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "vendor": "GomSpace",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.5,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    86.0,
+    41.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.0,
+    -20.5
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.0,
+    20.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "catalog_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "vendor": "GomSpace",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.024,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "dimensions_mm": [
+    65.0,
+    40.0,
+    7.1
+   ],
+   "bbox_min_mm": [
+    -32.5,
+    -20.0,
+    -3.55
+   ],
+   "bbox_max_mm": [
+    32.5,
+    20.0,
+    3.55
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "catalog_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "vendor": "AAC Clyde Space",
+   "category": "structure",
+   "subsystem": "structure",
+   "role": "frame",
+   "mass_kg": 0.394,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "dimensions_mm": [
+    100.0,
+    100.0,
+    340.5
+   ],
+   "bbox_min_mm": [
+    -50.0,
+    -50.0,
+    -170.25
+   ],
+   "bbox_max_mm": [
+    50.0,
+    50.0,
+    170.25
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  }
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), GomSpace NanoMind A3200, GomSpace NanoPower BPX 100 Wh, Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Satlab SRX-8 X-band Transmitter.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 7.29
+}

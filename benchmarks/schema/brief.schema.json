@@ -1,0 +1,612 @@
+{
+  "$defs": {
+    "CatalogPart": {
+      "additionalProperties": false,
+      "description": "A part from the V3 Builder catalog (backend/src/t2s/builder/catalog/data/*.json).",
+      "properties": {
+        "catalog_id": {
+          "description": "Builder catalog id, e.g. 'simera-sense-multiscape50'.",
+          "minLength": 1,
+          "title": "Catalog Id",
+          "type": "string"
+        },
+        "qty": {
+          "default": 1,
+          "description": "How many of this part fly.",
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Qty",
+          "type": "integer"
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Builder slot to put a catalog part in (e.g. 'payload', 'radio_data'). Leave empty to use the default slot for the part's category.",
+          "title": "Slot"
+        },
+        "subsystem": {
+          "anyOf": [
+            {
+              "enum": [
+                "payload",
+                "adcs",
+                "power",
+                "comms",
+                "obc",
+                "gnss",
+                "propulsion",
+                "structure"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The part's job on the spacecraft.",
+          "title": "Subsystem"
+        }
+      },
+      "required": [
+        "catalog_id"
+      ],
+      "title": "CatalogPart",
+      "type": "object"
+    },
+    "Constraints": {
+      "additionalProperties": false,
+      "properties": {
+        "com_offset_max_mm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Largest allowed distance from the centre of mass to the target point, mm.",
+          "title": "Com Offset Max Mm"
+        },
+        "max_mass_kg": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Total spacecraft mass limit, kg.",
+          "title": "Max Mass Kg"
+        },
+        "min_clearance_mm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Smallest allowed gap between packed parts, mm.",
+          "title": "Min Clearance Mm"
+        },
+        "required_subsystems": {
+          "description": "Subsystems the design must include.",
+          "items": {
+            "enum": [
+              "payload",
+              "adcs",
+              "power",
+              "comms",
+              "obc",
+              "gnss",
+              "propulsion",
+              "structure"
+            ],
+            "type": "string"
+          },
+          "title": "Required Subsystems",
+          "type": "array"
+        }
+      },
+      "title": "Constraints",
+      "type": "object"
+    },
+    "Container": {
+      "additionalProperties": false,
+      "description": "A custom container: a plain rectangular box the parts are packed into, in place of a CubeSat size. It is not\na CubeSat frame: no rails, end plates, harness channel or brackets are modelled or checked.",
+      "properties": {
+        "com_box_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMinimum": 0,
+                "maximum": 10000.0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional centre-of-mass box: half-widths x, y, z in mm about the container centre, each at most half the inside size. When given, the packed parts' centre of mass must sit inside it.",
+          "title": "Com Box Mm"
+        },
+        "inner_mm": {
+          "description": "Inside size x, y, z in mm, each 10 to 20,000. Parts pack from the -z face; z is the height for a box that sits on a floor.",
+          "items": {
+            "maximum": 20000.0,
+            "minimum": 10.0,
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Inner Mm",
+          "type": "array"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the user calls the container, e.g. 'UAV avionics bay'.",
+          "title": "Name"
+        },
+        "wall_mm": {
+          "anyOf": [
+            {
+              "maximum": 1000.0,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Wall thickness in mm (0 to 1,000). It only sets the outer size that is drawn; the walls' strength and mass are not modelled.",
+          "title": "Wall Mm"
+        }
+      },
+      "required": [
+        "inner_mm"
+      ],
+      "title": "Container",
+      "type": "object"
+    },
+    "Expected": {
+      "additionalProperties": false,
+      "properties": {
+        "failing_checks": {
+          "description": "Optional: check names (runner vocabulary) whose failure is the right reason to reject an infeasible brief.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Failing Checks",
+          "type": "array"
+        },
+        "feasible": {
+          "description": "Whether a correct system can deliver a certified layout.",
+          "title": "Feasible",
+          "type": "boolean"
+        },
+        "reason": {
+          "default": "",
+          "description": "Why. Required for infeasible briefs: the 'no' a correct system gives.",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feasible"
+      ],
+      "title": "Expected",
+      "type": "object"
+    },
+    "LibraryPart": {
+      "additionalProperties": false,
+      "description": "A part from Dadmehr's 436-part library (satellite_parts/catalog.csv on dadmehr_real_parts_database).",
+      "properties": {
+        "library_id": {
+          "description": "Library part id as search_parts_library returns it.",
+          "minLength": 1,
+          "title": "Library Id",
+          "type": "string"
+        },
+        "qty": {
+          "default": 1,
+          "description": "How many of this part fly.",
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Qty",
+          "type": "integer"
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Builder slot to put a catalog part in (e.g. 'payload', 'radio_data'). Leave empty to use the default slot for the part's category.",
+          "title": "Slot"
+        },
+        "subsystem": {
+          "anyOf": [
+            {
+              "enum": [
+                "payload",
+                "adcs",
+                "power",
+                "comms",
+                "obc",
+                "gnss",
+                "propulsion",
+                "structure"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The part's job on the spacecraft.",
+          "title": "Subsystem"
+        }
+      },
+      "required": [
+        "library_id"
+      ],
+      "title": "LibraryPart",
+      "type": "object"
+    },
+    "Preferences": {
+      "additionalProperties": false,
+      "description": "Soft wishes. Trade sliders run 0 to 1 (the V3 Builder's own sliders); none of these is a pass/fail check.",
+      "properties": {
+        "cost_performance": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0 lowest cost, 1 best performance.",
+          "title": "Cost Performance"
+        },
+        "imaging": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0 just meet it, 1 sharpest.",
+          "title": "Imaging"
+        },
+        "lifetime_years": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 15,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mission lifetime override, years.",
+          "title": "Lifetime Years"
+        },
+        "mass_capability": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0 lightest, 1 most capable.",
+          "title": "Mass Capability"
+        },
+        "note": {
+          "default": "",
+          "description": "Anything else the user would like, in plain words.",
+          "title": "Note",
+          "type": "string"
+        },
+        "packaging": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0 ignore volume, 1 smallest parts.",
+          "title": "Packaging"
+        },
+        "power_efficiency": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0 ignore power, 1 least power.",
+          "title": "Power Efficiency"
+        },
+        "reliability_cost": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "0 single string, 1 redundant.",
+          "title": "Reliability Cost"
+        }
+      },
+      "title": "Preferences",
+      "type": "object"
+    },
+    "UserPart": {
+      "additionalProperties": false,
+      "description": "A part the user supplies as a mesh, with its mass.",
+      "properties": {
+        "mass_g": {
+          "description": "Mass of one unit in grams (finite, at most 100 kg).",
+          "exclusiveMinimum": 0,
+          "maximum": 100000.0,
+          "title": "Mass G",
+          "type": "number"
+        },
+        "name": {
+          "description": "What the user calls the part.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "qty": {
+          "default": 1,
+          "description": "How many of this part fly.",
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Qty",
+          "type": "integer"
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Builder slot to put a catalog part in (e.g. 'payload', 'radio_data'). Leave empty to use the default slot for the part's category.",
+          "title": "Slot"
+        },
+        "stl_path": {
+          "description": "Repo-relative path to an .stl file (mm units).",
+          "title": "Stl Path",
+          "type": "string"
+        },
+        "subsystem": {
+          "anyOf": [
+            {
+              "enum": [
+                "payload",
+                "adcs",
+                "power",
+                "comms",
+                "obc",
+                "gnss",
+                "propulsion",
+                "structure"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The part's job on the spacecraft.",
+          "title": "Subsystem"
+        }
+      },
+      "required": [
+        "stl_path",
+        "mass_g",
+        "name"
+      ],
+      "title": "UserPart",
+      "type": "object"
+    }
+  },
+  "$id": "https://text-to-spaceship.local/benchmarks/brief.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "enum": [
+        "simple",
+        "tight_fit",
+        "deployables",
+        "user_parts",
+        "infeasible",
+        "custom_container"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "constraints": {
+      "$ref": "#/$defs/Constraints"
+    },
+    "container": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Container"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "A custom container (plain rectangular box) to pack into instead of a CubeSat size; set form_factor to 'choose'."
+    },
+    "difficulty": {
+      "description": "1 easy to 5 hard.",
+      "maximum": 5,
+      "minimum": 1,
+      "title": "Difficulty",
+      "type": "integer"
+    },
+    "expected": {
+      "$ref": "#/$defs/Expected"
+    },
+    "form_factor": {
+      "description": "CubeSat size, or 'choose' to let the system pick. With a container it must be 'choose': the container sets the room.",
+      "enum": [
+        "1U",
+        "1.5U",
+        "2U",
+        "3U",
+        "6U",
+        "12U",
+        "choose"
+      ],
+      "title": "Form Factor",
+      "type": "string"
+    },
+    "format": {
+      "const": "t2s-brief/1",
+      "default": "t2s-brief/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "id": {
+      "description": "Slug; the file is briefs/<id>.json.",
+      "title": "Id",
+      "type": "string"
+    },
+    "mission_summary": {
+      "description": "The mission in plain words, as a user would write it.",
+      "minLength": 10,
+      "title": "Mission Summary",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "preferences": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Preferences"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "required_parts": {
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CatalogPart"
+          },
+          {
+            "$ref": "#/$defs/LibraryPart"
+          },
+          {
+            "$ref": "#/$defs/UserPart"
+          }
+        ],
+        "description": "One of {catalog_id}, {library_id} or {stl_path, mass_g, name}, plus qty and optional slot/subsystem."
+      },
+      "title": "Required Parts",
+      "type": "array"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "category",
+    "difficulty",
+    "mission_summary",
+    "form_factor",
+    "expected"
+  ],
+  "title": "T2S design brief (t2s-brief/1)",
+  "type": "object"
+}

@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 35264,
+ "stop_reason": "end_turn",
+ "session_id": "70ec9f66-edb7-409f-80d7-1fcc5a8ecda7",
+ "total_cost_usd": 0.269937,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 50283,
+  "cache_read_input_tokens": 283210,
+  "output_tokens": 4044,
+  "output_tokens_details": {
+   "thinking_tokens": 1506
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 50283,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 712,
+    "cache_read_input_tokens": 48978,
+    "cache_creation_input_tokens": 1305,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1305
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 4044,
+   "cacheReadInputTokens": 283210,
+   "cacheCreationInputTokens": 50283,
+   "webSearchRequests": 0,
+   "costUSD": 0.269937,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1506,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 50283,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 12,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The brief now has a certified layout, variant p2 in run `run-20261115-075911-48e7`. The engine's verdict is certified, with 8 of 8 checks passing.\n\nThe automatic run produced no certified variant:\n- **V1 variants (v1-s1, v1-s2, v1-s3):** each passed 4 of 8 checks. They placed only 1 of 3 packed parts and left the PULSAR-UTRX and OPTIMUS-40 unplaced.\n- **V4 variants (v4-s1, v4-s2, v4-s3):** each passed 6 of 8 checks. The only real problem was the centre of mass of the packed parts, 25.1 mm off centre along x against the \u00b120 mm CDS box. `layout_validated` and `engineering_violations` both failed on that one problem, and the engine did not mark either failure as conclusive.\n\nI then fixed this by hand:\n- **p1 (flat stack):** it failed, with 6 of 8 checks passing. The boards overlapped the corner rails and had no wall within 40 mm of their mounting side.\n- **p2:** I kept v4-s1's on-edge poses and moved the OPTIMUS-40 and PULSAR-UTRX toward the centre along x, to -12 mm and -10 mm. The NanoMind stayed where the packer put it.\n\np2 results:\n- **Centre of mass:** the check measures 13.45 mm from the envelope centre against the brief's 40 mm limit, and the x offset is inside the \u00b120 mm CDS box.\n- **Mass:** 0.968 kg against a 4 kg limit.\n- **Clearances:** at least 2.2 mm between parts and 1.2 mm to walls, rails and the harness channel.\n\nThe three packed parts are IDEALIZED boxes of their catalog sizes (simplified shape), so the gaps are proved for the boxes, not the real shapes. This is a concept-level design only, not flight-qualified. I did not call `get_outputs`, so there is no bill of materials yet.\n\nRUN_ID: run-20261115-075911-48e7\nVARIANT_ID: p2\nVERDICT: certified",
+ "ttft_ms": 1711,
+ "type": "result",
+ "duration_ms": 36525,
+ "ttft_stream_ms": 1102,
+ "time_to_request_ms": 46,
+ "first_content_frame_ms": 1103,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

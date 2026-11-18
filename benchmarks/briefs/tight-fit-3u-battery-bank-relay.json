@@ -1,0 +1,50 @@
+{
+  "format": "t2s-brief/1",
+  "id": "tight-fit-3u-battery-bank-relay",
+  "title": "3U message relay with a four-battery bank and three radios",
+  "category": "tight_fit",
+  "difficulty": 4,
+  "mission_summary": "A 3U CubeSat that relays messages for remote sensors and keeps working through long eclipses and busy passes, so I want four big batteries and three radios packed inside.",
+  "form_factor": "3U",
+  "required_parts": [
+    {
+      "catalog_id": "satlab-srx-8",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "satlab-srs-4",
+      "qty": 1,
+      "slot": "radio_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "aac-clyde-space-pulsar-utrx",
+      "qty": 1,
+      "slot": "radio_data",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "gomspace-nanopower-bpx-100wh",
+      "qty": 4,
+      "slot": "battery",
+      "subsystem": "power"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 6.0,
+    "com_offset_max_mm": 40.0,
+    "required_subsystems": [
+      "comms",
+      "power",
+      "obc",
+      "structure"
+    ]
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Four BPX batteries (4 x 93 x 86 x 41 mm = 1312 cm3, 2.0 kg) plus three radios fill about 63 % of the 3U's 3044 cm3 usable volume, under the Builder's 70 % limit, and the Builder's mass budget is about 4.1 kg against the 6 kg 3U guideline."
+  },
+  "notes": "Tight-fit brief, difficulty 4. Internal parts and envelopes (mm, catalog): SRX-8 X-band 93.0 x 87.2 x 22.0 (178 cm3, 0.30 kg); SRS-4 S-band 93.0 x 87.2 x 17.5 (142 cm3, 0.253 kg); Pulsar-uTRX 96 x 90 x 16.35 (141 cm3, 0.10 kg); BPX 100Wh 93 x 86 x 41 (328 cm3, 0.50 kg each); the Builder adds a STARBUCK-NANO EPS (95.89 x 90.17 x 16.2) and a NanoMind A3200 OBC (65 x 40 x 7.1). The 3U inner box is 96 x 96 x 336.5 mm (2 mm walls) with 8.5 mm corner rails, 3044 cm3 usable (Builder structure model). Every cross-section is 86 to 96 mm of a 93.6 mm room, so the parts must be stacked along the long axis or stood on edge (batteries 41 mm thick), and the packer needs to find an arrangement with only about 37 % free volume. Mass: parts 3.88 kg, Builder budget 4.07 kg with the 5 % harness allowance (4.9 kg with the 20 % conceptual margin), under 6 kg. Every packed part with a published size reaches V3's Stage 2 frame model; the earlier note's VALIDATED layout was a Stage 1 (rail envelope) layout, not a Stage 2 one. Concept-level only: no power over an orbit, thermal, vibration or RF link analysis. The Builder picks CubeSpace CR0004 magnetorquer rods whose catalog entry has no full dimensions, so the volume check counts them as unknown and V3 packs them as 20 mm placeholder cubes; it also picks GomSpace deployable solar panels with no published mass, so V3 cannot verify max_mass_kg. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes) and max_mass_kg (\"cannot verify\": the GomSpace NanoPower DSP the Builder adds has no published mass); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: none yet. V3 starts a sent project at the idealized Stage 1, and the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.md) found no Stage 2 VALIDATED layout in its 60 s search (that file gives each brief's outcome). Earlier \"VALIDATED\" claims were Stage 1 layouts."
+}

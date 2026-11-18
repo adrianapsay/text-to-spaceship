@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 25773,
+ "stop_reason": "end_turn",
+ "session_id": "c877e6af-6783-42d3-9c1e-ddef98e1322f",
+ "total_cost_usd": 0.24712250000000002,
+ "usage": {
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 46171,
+  "cache_read_input_tokens": 353565,
+  "output_tokens": 2703,
+  "output_tokens_details": {
+   "thinking_tokens": 164
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 46171,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 991,
+    "cache_read_input_tokens": 49270,
+    "cache_creation_input_tokens": 3520,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3520
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 2703,
+   "cacheReadInputTokens": 353565,
+   "cacheCreationInputTokens": 46171,
+   "webSearchRequests": 0,
+   "costUSD": 0.24712250000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 164,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 46171,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 14,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I could not get a certified layout for this brief. The engine's verdict is `no_certified_layout`.\n\nThe brief (`simple-3u-iot-relay`) is valid. The run packed it into a 3U envelope with five packed parts (PULSAR-UTRX, SRS-4, NanoMind A3200, STARBUCK-NANO, OPTIMUS-40), two external antennas and the Zaphod 3U frame. The engine's built-in run covered 6 variants (V1 and V4, seeds 1 to 3). I then added 10 more at a 20,000-eval budget (V1 and V4, seeds 1 to 5). 15 of the 16 variants were scored and none certified. The last one, `v4-s5`, was still packing when I stopped.\n\n**Best variants** (V4 seeds 1, 2 and 4, and the r2 reruns of seeds 1 and 2 and seed 3): 6 of 8 checks pass. These variants get all five parts placed and the centre of mass inside the limit.\n\n**Checks that fail on those variants**\n- **`layout_validated`:** the status is INFEASIBLE against a limit of VALIDATED. The engine reports two mounting problems, OPTIMUS-40 and STARBUCK-NANO. Marked conclusive: false.\n- **`engineering_violations`:** measured 2 against a limit of 0. Marked conclusive: false.\n  - OPTIMUS-40 cannot be mounted. There is no wall, end plate or corner rail within 40 mm in front of its +x mounting side.\n  - STARBUCK-NANO cannot be mounted. Every bracket path is blocked, and the cheapest one (a sheet to the +x wall) is blocked by `harness0`.\n\n**Other variants**\n- **V4 seed 3 (`v4-s3`):** 5 of 8 pass. It also fails `com_offset_max_mm`, with the centre of mass 58.27 mm off centre against a 40 mm limit. Not conclusive.\n- **All V1 variants:** 4 of 8 pass. They place only 2 of 5 parts, so `all_parts_placed` fails at 2 against a limit of 5 and `layout_validated` is REJECTED. Their centre of mass is 91.87 mm off against 40 mm, and `engineering_violations` is 2 against 0 (SRS-4 can't be mounted, and the centre of mass is outside the CDS box). None of these is marked conclusive.\n\nThe engine marks none of these failures as conclusive. It also says a failed search is not proof that no certified layout exists. The OPTIMUS-40 and STARBUCK-NANO mounting failures repeated on every V4 variant, including the larger-budget ones. That suggests the cause is how those two parts fit the frame, not packer luck. I didn't test that with custom poses or a different frame.\n\nRUN_ID: run-20261115-081210-ba37\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 1924,
+ "type": "result",
+ "duration_ms": 62306,
+ "ttft_stream_ms": 1289,
+ "time_to_request_ms": 39,
+ "first_content_frame_ms": 1290,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

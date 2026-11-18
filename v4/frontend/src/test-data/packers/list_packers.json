@@ -1,0 +1,727 @@
+{
+ "run_id": "run-20261115-180419-57e7",
+ "packers": [
+  {
+   "id": "V1",
+   "name": "Builder",
+   "algorithm": "Constructive multistart",
+   "family": "constructive",
+   "how": "The builder builds one layout per part order, first with the parts whose smallest side is largest, then in random orders. Each part goes in its best-fitting spot in every orientation, and the best layout is kept.",
+   "good_at": "Simple, fast and easy to follow, so it is the baseline every search has to beat. In the packer benchmark it had the best median score in 4 of 16 blocks, more than any other packer.",
+   "bad_at": "It never learns from the layouts it already tried, so where it is not first it is usually last. Its median rank across the 16 blocks is 9 of 9, and its mean rank (6.50) is the worst.",
+   "runs_in_v4": true,
+   "why_not": null,
+   "default": true,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Mean rank 6.50 of 9 over 16 problem-and-weighting blocks (lower is better); the middle half of its block ranks runs from 1.75 to 9, and it was first in 4 of 16. Tested pair by pair against the relay over 17 blocks, the result was inconclusive in 10 and the relay better in 7. Inside the CubeSat frame (all 19 parts, the benchmark problem closest to this app's), 0 of 10 runs found a layout that broke no rule, so every score there carries the penalty for broken rules. Its median score was 1016.35, the middle half of its runs from 1016.12 to 1016.96. Against the relay there the test was the relay better (A12 1, 95 % CI 1 to 1, Holm p 0.006).",
+     "numbers": {
+      "mean_rank": 6.5,
+      "rank_q1": 1.75,
+      "rank_median": 9.0,
+      "rank_q3": 9.0,
+      "rank_best": 1.0,
+      "rank_worst": 9.0,
+      "blocks": 16,
+      "of": 9,
+      "wins": 4,
+      "hypervolume": 0.16118490928202664,
+      "vs_hybrid": {
+       "hybrid better": 7,
+       "inconclusive": 10
+      },
+      "i2": {
+       "runs": 10,
+       "feasible": 0,
+       "median_g": 1016.35,
+       "iqr_g": [
+        1016.12,
+        1016.96
+       ],
+       "median_L_mm": 407.5,
+       "median_runtime_s": 226.1,
+       "vs_hybrid": {
+        "verdict": "hybrid better",
+        "a12": 1.0,
+        "a12_ci": [
+         1.0,
+         1.0
+        ],
+        "p_holm": 0.006
+       }
+      }
+     }
+    },
+    {
+     "source": "v4-briefs",
+     "sentence": "0 of its 42 variants on 14 briefs were certified. On average its layouts passed 57 % of their checks.",
+     "numbers": {
+      "briefs": 14,
+      "variants": 42,
+      "done": 42,
+      "certified": 0,
+      "briefs_certified": [],
+      "only_packer_certified": [],
+      "mean_checks_share": 0.567
+     }
+    },
+    {
+     "source": "this-run",
+     "sentence": "0 of 3 layouts certified; the best passed 5 of 9 checks; 6,048 evaluations in 1.5 s of packing, 17 recorded improvements.",
+     "numbers": {
+      "variants": [
+       {
+        "variant_id": "v1-s1",
+        "seed": 1,
+        "status": "done",
+        "certified": false,
+        "checks_passed": 5,
+        "checks_total": 9,
+        "fill_pct": 3.7,
+        "evals_used": 2016,
+        "pack_s": 0.518,
+        "improvements": 7
+       },
+       {
+        "variant_id": "v1-s2",
+        "seed": 2,
+        "status": "done",
+        "certified": false,
+        "checks_passed": 5,
+        "checks_total": 9,
+        "fill_pct": 3.7,
+        "evals_used": 2016,
+        "pack_s": 0.482,
+        "improvements": 5
+       },
+       {
+        "variant_id": "v1-s3",
+        "seed": 3,
+        "status": "done",
+        "certified": false,
+        "checks_passed": 5,
+        "checks_total": 9,
+        "fill_pct": 3.7,
+        "evals_used": 2016,
+        "pack_s": 0.497,
+        "improvements": 5
+       }
+      ],
+      "certified": 0,
+      "done": 3,
+      "best_checks": 5,
+      "best_fill_pct": 3.7,
+      "evals_used": 6048,
+      "pack_s": 1.497,
+      "improvements": 17
+     }
+    }
+   ]
+  },
+  {
+   "id": "V2",
+   "name": "Breeder",
+   "algorithm": "BRKGA (biased random-key genetic algorithm)",
+   "family": "genetic search",
+   "how": "The breeder is a genetic search. It keeps 60 candidates, each a list of numbers that sets the part order and orientations, and every generation it keeps the best, breeds children that lean toward a best parent and adds random newcomers.",
+   "good_at": "Searches widely with no tuning per brief. It is the base the search adds its polishing to.",
+   "bad_at": "It does not polish its best layouts. In the packer benchmark it never had the best median score in a block (mean rank 5.88 of 9).",
+   "runs_in_v4": true,
+   "why_not": null,
+   "default": false,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Mean rank 5.88 of 9 over 16 problem-and-weighting blocks (lower is better); the middle half of its block ranks runs from 4.25 to 7, and it was first in 0 of 16. Tested pair by pair against the relay over 16 blocks, the result was inconclusive in 16. It was not run inside the CubeSat frame.",
+     "numbers": {
+      "mean_rank": 5.875,
+      "rank_q1": 4.25,
+      "rank_median": 6.5,
+      "rank_q3": 7.0,
+      "rank_best": 2.0,
+      "rank_worst": 8.0,
+      "blocks": 16,
+      "of": 9,
+      "wins": 0,
+      "hypervolume": 0.4597828689709918,
+      "vs_hybrid": {
+       "inconclusive": 16
+      }
+     }
+    },
+    {
+     "source": "v4-briefs",
+     "sentence": "Not run in the brief benchmark yet (only the builder and the search were).",
+     "numbers": {}
+    },
+    {
+     "source": "nesting-benchmark",
+     "sentence": "Context only, not evidence for the breeder. Its nearest relative there is genetic_algorithm (a genetic algorithm with order crossover, not the breeder's random keys). Free-standing packing of random part sets scored by density, a different problem and different code. Mean rank 4.22 over 18 groups, first in 4, its 99 % interval reaching the leader's in 5 more.",
+     "numbers": {
+      "relative": "genetic_algorithm",
+      "overall": {
+       "algorithm": "genetic_algorithm",
+       "family": "search",
+       "mean_rank": 4.22,
+       "wins": 4,
+       "groups": 18,
+       "mean_score": 0.4067
+      },
+      "groups": 18,
+      "tied_with_leader": 5,
+      "led": 4,
+      "family": "search"
+     }
+    }
+   ]
+  },
+  {
+   "id": "V3",
+   "name": "Climber",
+   "algorithm": "LAHC (late acceptance hill climbing)",
+   "family": "local search",
+   "how": "The climber follows one candidate and changes it a little at a time. It keeps a change when the result is no worse than the candidate of a fixed number of steps ago, so it can climb out of small dips.",
+   "good_at": "Cheap per step, and sometimes the best, first in 3 of 16 blocks of the packer benchmark.",
+   "bad_at": "It follows one candidate, so how well it does swings widely (rank 2.25 to 8 for the middle half of the blocks, mean 5.25 of 9).",
+   "runs_in_v4": true,
+   "why_not": null,
+   "default": false,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Mean rank 5.25 of 9 over 16 problem-and-weighting blocks (lower is better); the middle half of its block ranks runs from 2.25 to 8, and it was first in 3 of 16. Tested pair by pair against the relay over 16 blocks, the result was inconclusive in 15 and the relay better in 1. It was not run inside the CubeSat frame.",
+     "numbers": {
+      "mean_rank": 5.25,
+      "rank_q1": 2.25,
+      "rank_median": 6.0,
+      "rank_q3": 8.0,
+      "rank_best": 1.0,
+      "rank_worst": 9.0,
+      "blocks": 16,
+      "of": 9,
+      "wins": 3,
+      "hypervolume": 0.4586035698215259,
+      "vs_hybrid": {
+       "inconclusive": 15,
+       "hybrid better": 1
+      }
+     }
+    },
+    {
+     "source": "v4-briefs",
+     "sentence": "Not run in the brief benchmark yet (only the builder and the search were).",
+     "numbers": {}
+    },
+    {
+     "source": "nesting-benchmark",
+     "sentence": "Context only, not evidence for the climber. Its nearest relative there is simulated_annealing (simulated annealing, which also accepts some worse moves, unlike the climber). Free-standing packing of random part sets scored by density, a different problem and different code. Mean rank 6.22 over 18 groups, first in 0, its 99 % interval reaching the leader's in 4 more.",
+     "numbers": {
+      "relative": "simulated_annealing",
+      "overall": {
+       "algorithm": "simulated_annealing",
+       "family": "search",
+       "mean_rank": 6.22,
+       "wins": 0,
+       "groups": 18,
+       "mean_score": 0.3981
+      },
+      "groups": 18,
+      "tied_with_leader": 4,
+      "led": 0,
+      "family": "search"
+     }
+    }
+   ]
+  },
+  {
+   "id": "V4",
+   "name": "Search",
+   "algorithm": "BRKGA with local search",
+   "family": "genetic search",
+   "how": "The search runs the breeder's population search and, every generation, tries a few small moves (swap two parts or turn one) on the best two candidates.",
+   "good_at": "Third by mean rank in the packer benchmark (4.13 of 9). On the benchmark's one CubeSat-frame problem it had the lowest median score of the four packers run there, though the pairwise test could not tell it apart from the relay.",
+   "bad_at": "Its small moves need at least two packed parts, so it fails on a one-part brief. Each generation costs more than one try of the builder.",
+   "runs_in_v4": true,
+   "why_not": null,
+   "default": true,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Mean rank 4.13 of 9 over 16 problem-and-weighting blocks (lower is better); the middle half of its block ranks runs from 2.25 to 5, and it was first in 2 of 16. Tested pair by pair against the relay over 17 blocks, the result was inconclusive in 16 and the relay worse in 1. Inside the CubeSat frame (all 19 parts, the benchmark problem closest to this app's), 0 of 10 runs found a layout that broke no rule, so every score there carries the penalty for broken rules. Its median score was 1008.62, the middle half of its runs from 1007.03 to 1009.06. Against the relay there the test was inconclusive (A12 0.34, 95 % CI 0.12 to 0.64, Holm p 0.084).",
+     "numbers": {
+      "mean_rank": 4.125,
+      "rank_q1": 2.25,
+      "rank_median": 4.5,
+      "rank_q3": 5.0,
+      "rank_best": 1.0,
+      "rank_worst": 8.0,
+      "blocks": 16,
+      "of": 9,
+      "wins": 2,
+      "hypervolume": 0.44522589167518706,
+      "vs_hybrid": {
+       "inconclusive": 16,
+       "hybrid worse": 1
+      },
+      "i2": {
+       "runs": 10,
+       "feasible": 0,
+       "median_g": 1008.62,
+       "iqr_g": [
+        1007.03,
+        1009.06
+       ],
+       "median_L_mm": 379.1,
+       "median_runtime_s": 63.2,
+       "vs_hybrid": {
+        "verdict": "inconclusive",
+        "a12": 0.34,
+        "a12_ci": [
+         0.12,
+         0.64
+        ],
+        "p_holm": 0.084
+       }
+      }
+     }
+    },
+    {
+     "source": "v4-briefs",
+     "sentence": "5 of its 42 variants on 14 briefs were certified, on 2 briefs (custom-part-3u-pc104-standoffs and custom-part-3u-printed-l-brackets). It was the only packer to certify custom-part-3u-pc104-standoffs and custom-part-3u-printed-l-brackets. On average its layouts passed 71 % of their checks.",
+     "numbers": {
+      "briefs": 14,
+      "variants": 42,
+      "done": 42,
+      "certified": 5,
+      "briefs_certified": [
+       "custom-part-3u-pc104-standoffs",
+       "custom-part-3u-printed-l-brackets"
+      ],
+      "only_packer_certified": [
+       "custom-part-3u-pc104-standoffs",
+       "custom-part-3u-printed-l-brackets"
+      ],
+      "mean_checks_share": 0.706
+     }
+    },
+    {
+     "source": "nesting-benchmark",
+     "sentence": "Context only, not evidence for the search. Its nearest relative there is genetic_algorithm (a genetic algorithm with order crossover, with no polishing). Free-standing packing of random part sets scored by density, a different problem and different code. Mean rank 4.22 over 18 groups, first in 4, its 99 % interval reaching the leader's in 5 more.",
+     "numbers": {
+      "relative": "genetic_algorithm",
+      "overall": {
+       "algorithm": "genetic_algorithm",
+       "family": "search",
+       "mean_rank": 4.22,
+       "wins": 4,
+       "groups": 18,
+       "mean_score": 0.4067
+      },
+      "groups": 18,
+      "tied_with_leader": 5,
+      "led": 4,
+      "family": "search"
+     }
+    },
+    {
+     "source": "this-run",
+     "sentence": "3 of 3 layouts certified; the best passed 9 of 9 checks; 6,000 evaluations in 12.3 s of packing, 45 recorded improvements.",
+     "numbers": {
+      "variants": [
+       {
+        "variant_id": "v4-s1",
+        "seed": 1,
+        "status": "done",
+        "certified": true,
+        "checks_passed": 9,
+        "checks_total": 9,
+        "fill_pct": 24.6,
+        "evals_used": 2000,
+        "pack_s": 4.069,
+        "improvements": 19
+       },
+       {
+        "variant_id": "v4-s2",
+        "seed": 2,
+        "status": "done",
+        "certified": true,
+        "checks_passed": 9,
+        "checks_total": 9,
+        "fill_pct": 24.6,
+        "evals_used": 2000,
+        "pack_s": 3.969,
+        "improvements": 16
+       },
+       {
+        "variant_id": "v4-s3",
+        "seed": 3,
+        "status": "done",
+        "certified": true,
+        "checks_passed": 9,
+        "checks_total": 9,
+        "fill_pct": 24.6,
+        "evals_used": 2000,
+        "pack_s": 4.217,
+        "improvements": 10
+       }
+      ],
+      "certified": 3,
+      "done": 3,
+      "best_checks": 9,
+      "best_fill_pct": 24.6,
+      "evals_used": 6000,
+      "pack_s": 12.255,
+      "improvements": 45
+     }
+    }
+   ]
+  },
+  {
+   "id": "V5",
+   "name": "Relay",
+   "algorithm": "Island hybrid (two BRKGA with local search, one LAHC, one NSGA-II)",
+   "family": "hybrid",
+   "how": "The relay lets four searches take turns on one budget (two copies of the search, one climber and one trade-off search), and every fourth round the best layout so far is passed to the others.",
+   "good_at": "Second by mean rank in the packer benchmark (3.94 of 9), and the only packer tested pair by pair against every other.",
+   "bad_at": "It failed its pre-registered adoption rule (better on none of the five problems, worse on two), so it was not made the default. It is the hardest to explain.",
+   "runs_in_v4": true,
+   "why_not": null,
+   "default": false,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Mean rank 3.94 of 9 over 16 problem-and-weighting blocks (lower is better); the middle half of its block ranks runs from 3 to 4.75, and it was first in 1 of 16. Inside the CubeSat frame (all 19 parts, the benchmark problem closest to this app's), 0 of 10 runs found a layout that broke no rule, so every score there carries the penalty for broken rules. Its median score was 1008.75, the middle half of its runs from 1007.77 to 1011.22.",
+     "numbers": {
+      "mean_rank": 3.938,
+      "rank_q1": 3.0,
+      "rank_median": 4.0,
+      "rank_q3": 4.75,
+      "rank_best": 1.0,
+      "rank_worst": 8.0,
+      "blocks": 16,
+      "of": 9,
+      "wins": 1,
+      "hypervolume": 0.49994741464235665,
+      "i2": {
+       "runs": 10,
+       "feasible": 0,
+       "median_g": 1008.75,
+       "iqr_g": [
+        1007.77,
+        1011.22
+       ],
+       "median_L_mm": 385.7,
+       "median_runtime_s": 71.3
+      }
+     }
+    },
+    {
+     "source": "v4-briefs",
+     "sentence": "Not run in the brief benchmark yet (only the builder and the search were).",
+     "numbers": {}
+    }
+   ]
+  },
+  {
+   "id": "V6",
+   "name": "Parallel",
+   "algorithm": "Independent portfolio",
+   "family": "hybrid",
+   "how": "The parallel packer runs the relay's four searches on one budget, but they never share layouts and nothing is polished.",
+   "good_at": "A control for the relay that shows what sharing layouts and polishing add. Steady, with block ranks between 3rd and 8th.",
+   "bad_at": "Never the best median in a block of the packer benchmark (mean rank 5.31 of 9).",
+   "runs_in_v4": true,
+   "why_not": null,
+   "default": false,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Mean rank 5.31 of 9 over 16 problem-and-weighting blocks (lower is better); the middle half of its block ranks runs from 3.25 to 7, and it was first in 0 of 16. Tested pair by pair against the relay over 17 blocks, the result was inconclusive in 16 and the relay better in 1. Inside the CubeSat frame (all 19 parts, the benchmark problem closest to this app's), 0 of 10 runs found a layout that broke no rule, so every score there carries the penalty for broken rules. Its median score was 1010.81, the middle half of its runs from 1010.01 to 1011.22. Against the relay there the test was the relay better (A12 0.7, 95 % CI 0.44 to 0.93, Holm p 0.047).",
+     "numbers": {
+      "mean_rank": 5.312,
+      "rank_q1": 3.25,
+      "rank_median": 5.0,
+      "rank_q3": 7.0,
+      "rank_best": 3.0,
+      "rank_worst": 8.0,
+      "blocks": 16,
+      "of": 9,
+      "wins": 0,
+      "hypervolume": 0.49029274698937597,
+      "vs_hybrid": {
+       "inconclusive": 16,
+       "hybrid better": 1
+      },
+      "i2": {
+       "runs": 10,
+       "feasible": 0,
+       "median_g": 1010.81,
+       "iqr_g": [
+        1010.01,
+        1011.22
+       ],
+       "median_L_mm": 407.9,
+       "median_runtime_s": 67.8,
+       "vs_hybrid": {
+        "verdict": "hybrid better",
+        "a12": 0.7,
+        "a12_ci": [
+         0.44,
+         0.93
+        ],
+        "p_holm": 0.047
+       }
+      }
+     }
+    },
+    {
+     "source": "v4-briefs",
+     "sentence": "Not run in the brief benchmark yet (only the builder and the search were).",
+     "numbers": {}
+    }
+   ]
+  },
+  {
+   "id": "V9",
+   "name": "Trade-off",
+   "algorithm": "NSGA-II (multi-objective genetic algorithm)",
+   "family": "multi-objective genetic search",
+   "how": "The trade-off search is a multi-objective genetic search. It keeps a front of layouts that trade length used, centre-of-mass offset and inertia against each other, with rule violations as a constraint.",
+   "good_at": "Best mean rank in the packer benchmark (3.19 of 9), first in 3 of 16 blocks, and the widest spread of good trade-offs (hypervolume 0.73).",
+   "bad_at": "It was not run on the benchmark's CubeSat-frame problem, so there is no evidence for it inside a frame. Its lead over the relay and the search was not tested pair by pair.",
+   "runs_in_v4": true,
+   "why_not": null,
+   "default": false,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Mean rank 3.19 of 9 over 16 problem-and-weighting blocks (lower is better); the middle half of its block ranks runs from 2 to 4.75, and it was first in 3 of 16. Tested pair by pair against the relay over 16 blocks, the result was inconclusive in 15 and the relay worse in 1. It was not run inside the CubeSat frame.",
+     "numbers": {
+      "mean_rank": 3.188,
+      "rank_q1": 2.0,
+      "rank_median": 2.5,
+      "rank_q3": 4.75,
+      "rank_best": 1.0,
+      "rank_worst": 8.0,
+      "blocks": 16,
+      "of": 9,
+      "wins": 3,
+      "hypervolume": 0.725702130650177,
+      "vs_hybrid": {
+       "inconclusive": 15,
+       "hybrid worse": 1
+      }
+     }
+    },
+    {
+     "source": "v4-briefs",
+     "sentence": "Not run in the brief benchmark yet (only the builder and the search were).",
+     "numbers": {}
+    },
+    {
+     "source": "this-run",
+     "sentence": "1 of 1 layout certified; the best passed 9 of 9 checks; 2,000 evaluations in 3.7 s of packing, 12 recorded improvements.",
+     "numbers": {
+      "variants": [
+       {
+        "variant_id": "v9-s1",
+        "seed": 1,
+        "status": "done",
+        "certified": true,
+        "checks_passed": 9,
+        "checks_total": 9,
+        "fill_pct": 24.6,
+        "evals_used": 2000,
+        "pack_s": 3.74,
+        "improvements": 12
+       }
+      ],
+      "certified": 1,
+      "done": 1,
+      "best_checks": 9,
+      "best_fill_pct": 24.6,
+      "evals_used": 2000,
+      "pack_s": 3.74,
+      "improvements": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "V5m",
+   "name": "Mixed relay",
+   "algorithm": "Island hybrid with one height-map island",
+   "family": "hybrid",
+   "how": "The mixed relay is the relay with one of its searches decoding through the height-map decoder, which drops parts onto a surface.",
+   "good_at": "Mean rank 5.06 of 9 in the packer benchmark, first in 2 of 16 blocks.",
+   "bad_at": "It needs the height-map decoder, which exists only for free-standing problems with no frame.",
+   "runs_in_v4": false,
+   "why_not": "It needs the height-map decoder, which exists only for free-standing problems with no frame. This app packs every CubeSat in the frame model (rails, end plates, brackets) and every custom container with the box decoder alone, so there is no height-map decoder to give it.",
+   "default": false,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Mean rank 5.06 of 9 over 16 problem-and-weighting blocks (lower is better); the middle half of its block ranks runs from 3 to 7, and it was first in 2 of 16. Tested pair by pair against the relay over 16 blocks, the result was inconclusive in 12, the relay worse in 2 and the relay better in 2. It was not run inside the CubeSat frame.",
+     "numbers": {
+      "mean_rank": 5.062,
+      "rank_q1": 3.0,
+      "rank_median": 6.0,
+      "rank_q3": 7.0,
+      "rank_best": 1.0,
+      "rank_worst": 8.0,
+      "blocks": 16,
+      "of": 9,
+      "wins": 2,
+      "hypervolume": 0.44248009404548466,
+      "vs_hybrid": {
+       "inconclusive": 12,
+       "hybrid worse": 2,
+       "hybrid better": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "V7",
+   "name": "Drop relay",
+   "algorithm": "Height-map island hybrid",
+   "family": "hybrid",
+   "how": "The drop relay runs the relay's four searches, all decoding through the height-map decoder.",
+   "good_at": "First in 1 of 16 blocks of the packer benchmark.",
+   "bad_at": "Height-map decoder only, which exists only for free-standing problems (mean rank 5.75 of 9).",
+   "runs_in_v4": false,
+   "why_not": "It decodes only through the height-map decoder, and this app builds that decoder neither for the CubeSat frame model nor for custom containers.",
+   "default": false,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Mean rank 5.75 of 9 over 16 problem-and-weighting blocks (lower is better); the middle half of its block ranks runs from 2 to 9, and it was first in 1 of 16. Tested pair by pair against the relay over 16 blocks, the result was inconclusive in 12 and the relay better in 4. It was not run inside the CubeSat frame.",
+     "numbers": {
+      "mean_rank": 5.75,
+      "rank_q1": 2.0,
+      "rank_median": 6.5,
+      "rank_q3": 9.0,
+      "rank_best": 1.0,
+      "rank_worst": 9.0,
+      "blocks": 16,
+      "of": 9,
+      "wins": 1,
+      "hypervolume": 0.38494268796845005,
+      "vs_hybrid": {
+       "inconclusive": 12,
+       "hybrid better": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "CPSAT",
+   "name": "Solver",
+   "algorithm": "CP-SAT (Google OR-Tools constraint solver)",
+   "family": "exact solver",
+   "how": "The solver runs Google OR-Tools' constraint solver on a simplified problem, each part as one box on a 0.1 mm grid.",
+   "good_at": "It can prove a bound, and its layout is checked like any other. On the benchmark's first problem it reached 225.3 mm in 60 s (docs/STATUS.md).",
+   "bad_at": "The bound holds for the boxes, not the true shapes, and it is not one of the packer benchmark's variants.",
+   "runs_in_v4": false,
+   "why_not": "It solves a box-only version of a free-standing problem, with no frame, rails or brackets, so its layouts would not be the problem the certifier checks here.",
+   "default": false,
+   "evidence": [
+    {
+     "source": "v3-benchmark",
+     "sentence": "Not one of the packer benchmark's variants.",
+     "numbers": {}
+    }
+   ]
+  }
+ ],
+ "default": [
+  "V1",
+  "V4"
+ ],
+ "default_reason": {
+  "default": [
+   "V1",
+   "V4"
+  ],
+  "written_down": false,
+  "searched": [
+   "git history of DEFAULT_PACKERS (one commit, d88e0ea, with no reason in its message)",
+   "docs/agent/03-v4-spec.md (says a run launches the builder and the search, 3 tries each, not why)",
+   "docs/agent/03-v4-parity.md (says a run uses the builder and the search at 2000 evaluations, not why)",
+   "docs/agent/PROGRESS.md and docs/agent/T2S-EXECUTION-PLAN.md (the plan asked for packer defaults to be chosen by comparing attempts and recording why the others lost; no such record was found)",
+   "docs/STATUS.md and v4/README.md"
+  ],
+  "basis": "inferred from the evidence, not a recorded decision",
+  "reason": "No recorded reason exists for running the builder and the search by default; this reason is inferred from the evidence. Inside a CubeSat frame the search scored best of the four packers tried there, by a margin too small to call over the relay. No run there found a layout that broke no rule. The relay had failed its adoption rule and is harder to explain. The trade-off search ranks best without a frame but was never run in a frame. The builder is the plain baseline, a different family that shows what the search adds; it was first in 4 of 16 benchmark blocks but ranked last overall. In this app's own brief benchmark since then, the search's layouts were certified 5 times out of 42, the builder's 0 out of 42.",
+  "summary": "Inside a CubeSat frame the Search scored best of the four packers tried there, by a margin too small to call over the Relay, and the Builder is the simple baseline that shows what a search adds. The Trade-off search ranks best without a frame but was never tried inside one.",
+  "numbers": "From the packer benchmark (docs/benchmarks/full-b5000-benchmarks.json), inside the 3U frame with all 19 parts, balanced weighting, 5,000 evaluations and 10 runs each. Median scores (lower is better) were the search 1008.62 (middle half 1007.03 to 1009.06), the relay 1008.75 (middle half 1007.77 to 1011.22), the parallel packer 1010.81 (middle half 1010.01 to 1011.22), the builder 1016.35 (middle half 1016.12 to 1016.96). Every score there carries the penalty for broken rules, which is why they sit near 1,000. The search against the relay gave A12 0.34 (95 % interval 0.12 to 0.64), Holm-corrected p 0.084, so the test could not tell them apart. Without a frame the mean ranks of 9 (lower is better) were the trade-off packer 3.19, the relay 3.94, the search 4.13, the builder 6.50."
+ },
+ "sources": [
+  {
+   "id": "v3-benchmark",
+   "label": "Packer benchmark",
+   "file": "docs/benchmarks/full-b5000-benchmarks.json",
+   "date": "2026-10-22",
+   "measures": "Score g per run (lower is better; length used, centre-of-mass offset and inertia under four weightings), 5,000 box-decode equivalents per run, 10 seeds, on five packing problems.",
+   "instances": [
+    "I1, all 19 parts, Stage 1",
+    "I2, all 19 parts, Stage 2 (default cable mode)",
+    "I3, 8-part subset of the dataset (seed 11)",
+    "I4, 12-part subset of the dataset (seed 12)",
+    "I5, perfect packing: 12 boxes from a 100 x 100 x 200 mm block"
+   ],
+   "headline": "A Friedman test over the 16 free-standing blocks gives p = 0.015, so the packers' ranks do differ overall. Which pairs differ was tested only against the relay.",
+   "caveats": [
+    "Only the builder, the search, the relay and the parallel packer were run inside the CubeSat frame, with one weighting, and no run there found a layout that broke no rule.",
+    "On the perfect-packing problem (optimum at most 200 mm) no packer got within 31 mm of the optimum.",
+    "The relay failed its pre-registered adoption rule.",
+    "Scores are the benchmark's weighted objective, not how often the certifier certified a layout."
+   ]
+  },
+  {
+   "id": "v4-briefs",
+   "label": "Brief benchmark",
+   "file": "benchmarks/results/2026-11-15-v4-rules.json",
+   "date": "2026-11-15",
+   "measures": "Whether the certifier certified each layout of each first-phase brief (the builder and the search, 3 tries each at 2,000 evaluations).",
+   "instances": [
+    "custom-part-3u-payload-adapter-plate",
+    "custom-part-3u-pc104-standoffs",
+    "custom-part-3u-printed-l-brackets",
+    "deployables-12u-eo-xband-wings",
+    "infeasible-3u-mass-cap-1kg",
+    "infeasible-3u-multiscape200",
+    "infeasible-3u-two-multiscape100",
+    "simple-3u-amateur-relay",
+    "simple-3u-camera-tech-demo",
+    "simple-3u-iot-relay",
+    "tight-fit-3u-battery-bank-relay",
+    "tight-fit-3u-wide-swath-imager",
+    "user-parts-3u-custom-obc-board",
+    "user-parts-6u-hex-sensor-imager"
+   ],
+   "headline": "2 of 18 feasible briefs ended certified (11.1 %), 7 of them not supported by this app; 3 of 3 infeasible briefs were correctly rejected.",
+   "caveats": [
+    "Only the builder and the search ran; the other packers have no brief results yet.",
+    "Three tries per packer per brief, so per-brief differences are small samples."
+   ]
+  },
+  {
+   "id": "nesting-benchmark",
+   "label": "Dadmehr's nesting benchmark",
+   "file": "branch dadmehr_nesting_benchmarking, nesting_bench/results/leaderboard.csv (read in place, never changed)",
+   "date": null,
+   "measures": "Dadmehr's offline nesting benchmark (branch dadmehr_nesting_benchmarking). For each part category and part count k it packs n random part sets with every algorithm, free-standing (no container). score is the mean density, parts volume / bounding-box volume, with invalid packings counted as 0: higher is better. ci99 is its 99% confidence interval; an algorithm whose interval reaches the leader's is not shown to be worse (tied_with_leader). aspect_ratio is the box's longest / shortest side; com_offset_pct is the centre of mass's distance from the box centre, as % of the box diagonal; min_gap_mm is the smallest gap between parts (clearance 0.5 mm); seconds is the time per packing. This is not the app's Benchmarks page, which races the app's own optimisers inside a CubeSat envelope.",
+   "instances": [],
+   "headline": "The overall leader is best_of_fast (mean rank 2.33, first in 6 of 18 groups).",
+   "caveats": [
+    "None of its 18 algorithms is one of these packers, so it is context for a family, never evidence for a packer here.",
+    "Free-standing packing (no container) scored by density, not packing inside a CubeSat frame."
+   ]
+  }
+ ],
+ "certifier": "Only the deterministic certifier certifies a layout, whichever packer made it; a packer's benchmark rank is never a verdict."
+}

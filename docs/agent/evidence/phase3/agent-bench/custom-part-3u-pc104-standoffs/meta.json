@@ -1,0 +1,28 @@
+{
+ "brief": "benchmarks/briefs/custom-part-3u-pc104-standoffs.json",
+ "model": "sonnet",
+ "max_turns": 40,
+ "timeout_s": 900.0,
+ "claude_exit": 0,
+ "timed_out": false,
+ "wall_s": 37.3,
+ "allowed_tools": [
+  "mcp__t2s-v4__validate_brief",
+  "mcp__t2s-v4__start_run",
+  "mcp__t2s-v4__generate_variants",
+  "mcp__t2s-v4__propose_layout",
+  "mcp__t2s-v4__certify_layout",
+  "mcp__t2s-v4__compare_variants",
+  "mcp__t2s-v4__explain_check",
+  "mcp__t2s-v4__get_run",
+  "mcp__t2s-v4__get_outputs",
+  "mcp__t2s-v4__get_variant"
+ ],
+ "disallowed_tools": [
+  "mcp__t2s-v4__generate_build_log",
+  "mcp__t2s-v4__generate_part"
+ ],
+ "feedback": "structured",
+ "data_dir": "v4/data/agent-bench/custom-part-3u-pc104-standoffs-20261115-082333",
+ "command": "claude -p --strict-mcp-config --mcp-config v4/mcp.json --tools '' --allowedTools <allowed> --disallowedTools <denied> --model sonnet --max-turns 40 --output-format json (prompt on stdin)"
+}

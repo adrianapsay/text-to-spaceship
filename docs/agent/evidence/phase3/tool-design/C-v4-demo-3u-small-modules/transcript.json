@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 11744,
+ "stop_reason": "end_turn",
+ "session_id": "d77b73d5-fd7a-4b40-a733-f29ca93864ec",
+ "total_cost_usd": 0.1626852,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 35686,
+  "cache_read_input_tokens": 80932,
+  "output_tokens": 1182,
+  "output_tokens_details": {
+   "thinking_tokens": 33
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 35686,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 452,
+    "cache_read_input_tokens": 26577,
+    "cache_creation_input_tokens": 9109,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 9109
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 1182,
+   "cacheReadInputTokens": 80932,
+   "cacheCreationInputTokens": 35686,
+   "webSearchRequests": 0,
+   "costUSD": 0.1626852,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 33,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 35686,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine certified a layout. The run is done with verdict certified, and the best variant is v4-s1, which passes all 9 of 9 checks. The run certified 3 of its 6 variants (v4-s1, v4-s2 and v4-s3, all from the V4 packer). The three V1 variants were not certified, because the V1 packer could not place the Dragonfly Aerospace Gecko.\n\nFor v4-s1:\n- **Parts:** all 5 packed units are placed, and the 3U frame is the AAC Clyde Space Zaphod 3U.\n- **Mass:** total mass is 1.202 kg against a 3 kg limit.\n- **Centre of mass:** it sits 15.1 mm from the envelope centre, and the brief allows 40 mm.\n- **Clearance:** the smallest gap between packed parts is at least 2.202 mm, and the brief asks for 2 mm.\n- **Shape caveat:** every packed part is an IDEALIZED box of its catalog size (simplified shape). The gaps are proved for the boxes, not the real shapes.\n\nThis is a concept-level design from published catalog data, not flight-ready or flight-qualified. The engine also wrote a 7-row BOM for v4-s1.\n\nRUN_ID: run-20261115-063528-18bd\nVARIANT_ID: v4-s1\nVERDICT: certified",
+ "ttft_ms": 1510,
+ "type": "result",
+ "duration_ms": 13949,
+ "ttft_stream_ms": 842,
+ "time_to_request_ms": 40,
+ "first_content_frame_ms": 842,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

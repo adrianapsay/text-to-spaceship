@@ -1,0 +1,6346 @@
+{
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V4",
+ "seed": 1,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "skyfox-labs-pinav-ng-fm",
+   "simera-sense-multiscape50",
+   "bct-xact-15",
+   "aac-clyde-space-pulsar-utrx",
+   "gomspace-nanopower-bpx-100wh",
+   "aac-clyde-space-starbuck-nano",
+   "aac-clyde-space-kryten-m3",
+   "kp-labs-leopard-dpu",
+   "satlab-srx-8"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest where a bracket can reach it, against the parts already placed. Afterwards every part moved 18.4 mm along +Z to bring the centre of mass toward the middle, so each frame shows the part where it finally sits.",
+  "frames": [
+   {
+    "part_id": "skyfox-labs-pinav-ng-fm",
+    "pose": {
+     "part_id": "skyfox-labs-pinav-ng-fm",
+     "orient": 2,
+     "position_mm": [
+      -67.898,
+      39.498,
+      -138.577
+     ],
+     "world_min_mm": [
+      -103.448,
+      33.998,
+      -161.427
+     ],
+     "world_max_mm": [
+      -32.348,
+      44.998,
+      -115.727
+     ]
+    },
+    "note": "First of 9. SkyFox Labs piNAV-NG/FM (Flight Model) goes in from z -161.4 to -115.7 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the bottom end plate, against a corner rail. It sets the used length at 46.9 of 362.0 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "end_plate",
+       "id": null,
+       "name": "the bottom end plate",
+       "side": "-z"
+      },
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the far right wall (3.0 mm)",
+      "target": "+y wall"
+     },
+     "length_mm": 46.902,
+     "length_before_mm": null,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -103.448,
+      33.998,
+      -179.798
+     ],
+     "decoded_max_mm": [
+      -32.348,
+      44.998,
+      -134.098
+     ]
+    }
+   },
+   {
+    "part_id": "simera-sense-multiscape50",
+    "pose": {
+     "part_id": "simera-sense-multiscape50",
+     "orient": 23,
+     "position_mm": [
+      30.104,
+      0.087,
+      -113.487
+     ],
+     "world_min_mm": [
+      -30.146,
+      -44.998,
+      -161.427
+     ],
+     "world_max_mm": [
+      90.354,
+      45.172,
+      -65.547
+     ]
+    },
+    "note": "Second of 9. Simera Sense MultiScape50 goes in from z -161.4 to -65.5 mm, fixed to the near left wall.",
+    "why": {
+     "sentence": "Rests on the bottom end plate, beside the SkyFox Labs piNAV-NG/FM. It raises the used length from 46.9 to 97.1 mm, and its bracket reaches the near left wall.",
+     "touches": [
+      {
+       "what": "end_plate",
+       "id": null,
+       "name": "the bottom end plate",
+       "side": "-z"
+      },
+      {
+       "what": "part",
+       "id": "skyfox-labs-pinav-ng-fm",
+       "name": "the SkyFox Labs piNAV-NG/FM",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the near left wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the near left wall (3.0 mm)",
+      "target": "-y wall"
+     },
+     "length_mm": 97.082,
+     "length_before_mm": 46.902,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -30.146,
+      -44.998,
+      -179.798
+     ],
+     "decoded_max_mm": [
+      90.354,
+      45.172,
+      -83.918
+     ]
+    }
+   },
+   {
+    "part_id": "bct-xact-15",
+    "pose": {
+     "part_id": "bct-xact-15",
+     "orient": 23,
+     "position_mm": [
+      -53.448,
+      -19.998,
+      -13.345
+     ],
+     "world_min_mm": [
+      -103.448,
+      -44.998,
+      -63.345
+     ],
+     "world_max_mm": [
+      -3.448,
+      5.002,
+      36.655
+     ]
+    },
+    "note": "Third of 9. Blue Canyon Technologies XACT-15 goes in from z -63.3 to 36.7 mm, fixed to the near left wall.",
+    "why": {
+     "sentence": "Rests on the Simera Sense MultiScape50, against a corner rail. It raises the used length from 97.1 to 199.3 mm, and its bracket reaches the near left wall.",
+     "touches": [
+      {
+       "what": "rail",
+       "id": "rail-x-y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "simera-sense-multiscape50",
+       "name": "the Simera Sense MultiScape50",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the near left wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the near left wall (3.0 mm)",
+      "target": "-y wall"
+     },
+     "length_mm": 199.284,
+     "length_before_mm": 97.082,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -103.448,
+      -44.998,
+      -81.716
+     ],
+     "decoded_max_mm": [
+      -3.448,
+      5.002,
+      18.284
+     ]
+    }
+   },
+   {
+    "part_id": "aac-clyde-space-pulsar-utrx",
+    "pose": {
+     "part_id": "aac-clyde-space-pulsar-utrx",
+     "orient": 3,
+     "position_mm": [
+      46.754,
+      -36.823,
+      -18.345
+     ],
+     "world_min_mm": [
+      -1.246,
+      -44.998,
+      -63.345
+     ],
+     "world_max_mm": [
+      94.754,
+      -28.648,
+      26.655
+     ]
+    },
+    "note": "Fourth of 9. AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur) goes in from z -63.3 to 26.7 mm, fixed to the near left wall.",
+    "why": {
+     "sentence": "Rests on the Simera Sense MultiScape50, beside the Blue Canyon Technologies XACT-15. It fits within the used length, which stays 199.3 mm, and its bracket reaches the near left wall.",
+     "touches": [
+      {
+       "what": "part",
+       "id": "simera-sense-multiscape50",
+       "name": "the Simera Sense MultiScape50",
+       "side": "-z"
+      },
+      {
+       "what": "part",
+       "id": "bct-xact-15",
+       "name": "the Blue Canyon Technologies XACT-15",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the near left wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the near left wall (3.0 mm)",
+      "target": "-y wall"
+     },
+     "length_mm": 199.284,
+     "length_before_mm": 199.284,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -1.246,
+      -44.998,
+      -81.716
+     ],
+     "decoded_max_mm": [
+      94.754,
+      -28.648,
+      8.284
+     ]
+    }
+   },
+   {
+    "part_id": "gomspace-nanopower-bpx-100wh",
+    "pose": {
+     "part_id": "gomspace-nanopower-bpx-100wh",
+     "orient": 2,
+     "position_mm": [
+      45.254,
+      24.498,
+      -20.345
+     ],
+     "world_min_mm": [
+      -1.246,
+      3.998,
+      -63.345
+     ],
+     "world_max_mm": [
+      91.754,
+      44.998,
+      22.655
+     ]
+    },
+    "note": "Fifth of 9. GomSpace NanoPower BPX 100 Wh goes in from z -63.3 to 22.7 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the Simera Sense MultiScape50, beside the Blue Canyon Technologies XACT-15. It fits within the used length, which stays 199.3 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "part",
+       "id": "simera-sense-multiscape50",
+       "name": "the Simera Sense MultiScape50",
+       "side": "-z"
+      },
+      {
+       "what": "part",
+       "id": "bct-xact-15",
+       "name": "the Blue Canyon Technologies XACT-15",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the far right wall (3.0 mm)",
+      "target": "+y wall"
+     },
+     "length_mm": 199.284,
+     "length_before_mm": 199.284,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -1.246,
+      3.998,
+      -81.716
+     ],
+     "decoded_max_mm": [
+      91.754,
+      44.998,
+      4.284
+     ]
+    }
+   },
+   {
+    "part_id": "aac-clyde-space-starbuck-nano",
+    "pose": {
+     "part_id": "aac-clyde-space-starbuck-nano",
+     "orient": 2,
+     "position_mm": [
+      -55.503,
+      36.898,
+      -18.26
+     ],
+     "world_min_mm": [
+      -103.448,
+      28.798,
+      -63.345
+     ],
+     "world_max_mm": [
+      -7.558,
+      44.998,
+      26.825
+     ]
+    },
+    "note": "Sixth of 9. AAC Clyde Space STARBUCK-NANO goes in from z -63.3 to 26.8 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the Simera Sense MultiScape50, against a corner rail. It fits within the used length, which stays 199.3 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "simera-sense-multiscape50",
+       "name": "the Simera Sense MultiScape50",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the far right wall (3.0 mm)",
+      "target": "+y wall"
+     },
+     "length_mm": 199.284,
+     "length_before_mm": 199.284,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -103.448,
+      28.798,
+      -81.716
+     ],
+     "decoded_max_mm": [
+      -7.558,
+      44.998,
+      8.454
+     ]
+    }
+   },
+   {
+    "part_id": "aac-clyde-space-kryten-m3",
+    "pose": {
+     "part_id": "aac-clyde-space-kryten-m3",
+     "orient": 2,
+     "position_mm": [
+      42.589,
+      42.243,
+      69.942
+     ],
+     "world_min_mm": [
+      -5.356,
+      39.488,
+      24.857
+     ],
+     "world_max_mm": [
+      90.534,
+      44.998,
+      115.027
+     ]
+    },
+    "note": "Seventh of 9. AAC Clyde Space KRYTEN-M3 goes in from z 24.9 to 115.0 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the GomSpace NanoPower BPX 100 Wh, beside the AAC Clyde Space STARBUCK-NANO. It raises the used length from 199.3 to 277.7 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "part",
+       "id": "gomspace-nanopower-bpx-100wh",
+       "name": "the GomSpace NanoPower BPX 100 Wh",
+       "side": "-z"
+      },
+      {
+       "what": "part",
+       "id": "aac-clyde-space-starbuck-nano",
+       "name": "the AAC Clyde Space STARBUCK-NANO",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the far right wall (3.0 mm)",
+      "target": "+y wall"
+     },
+     "length_mm": 277.656,
+     "length_before_mm": 199.284,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -5.356,
+      39.488,
+      6.486
+     ],
+     "decoded_max_mm": [
+      90.534,
+      44.998,
+      96.656
+     ]
+    }
+   },
+   {
+    "part_id": "kp-labs-leopard-dpu",
+    "pose": {
+     "part_id": "kp-labs-leopard-dpu",
+     "orient": 23,
+     "position_mm": [
+      46.699,
+      -21.398,
+      73.942
+     ],
+     "world_min_mm": [
+      -1.246,
+      -44.998,
+      28.857
+     ],
+     "world_max_mm": [
+      94.644,
+      2.202,
+      119.027
+     ]
+    },
+    "note": "Eighth of 9. KP Labs Leopard DPU (Data Processing Unit) goes in from z 28.9 to 119.0 mm, fixed to the near left wall.",
+    "why": {
+     "sentence": "Rests on the AAC Clyde Space PULSAR-UTRX, beside the Blue Canyon Technologies XACT-15. It raises the used length from 277.7 to 281.7 mm, and its bracket reaches the near left wall.",
+     "touches": [
+      {
+       "what": "part",
+       "id": "bct-xact-15",
+       "name": "the Blue Canyon Technologies XACT-15",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "aac-clyde-space-pulsar-utrx",
+       "name": "the AAC Clyde Space PULSAR-UTRX",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the near left wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the near left wall (3.0 mm)",
+      "target": "-y wall"
+     },
+     "length_mm": 281.656,
+     "length_before_mm": 277.656,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -1.246,
+      -44.998,
+      10.486
+     ],
+     "decoded_max_mm": [
+      94.644,
+      2.202,
+      100.656
+     ]
+    }
+   },
+   {
+    "part_id": "satlab-srx-8",
+    "pose": {
+     "part_id": "satlab-srx-8",
+     "orient": 2,
+     "position_mm": [
+      -56.948,
+      33.998,
+      72.627
+     ],
+     "world_min_mm": [
+      -103.448,
+      22.998,
+      29.027
+     ],
+     "world_max_mm": [
+      -10.448,
+      44.998,
+      116.227
+     ]
+    },
+    "note": "Ninth of 9. Satlab SRX-8 X-band Transmitter goes in from z 29.0 to 116.2 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the AAC Clyde Space STARBUCK-NANO, against a corner rail. It fits within the used length, which stays 281.7 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "aac-clyde-space-starbuck-nano",
+       "name": "the AAC Clyde Space STARBUCK-NANO",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the far right wall (3.0 mm)",
+      "target": "+y wall"
+     },
+     "length_mm": 281.656,
+     "length_before_mm": 281.656,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -103.448,
+      22.998,
+      10.656
+     ],
+     "decoded_max_mm": [
+      -10.448,
+      44.998,
+      97.856
+     ]
+    }
+   }
+  ],
+  "rule": "The packer puts each part, in this order, at the free corner that keeps the used length shortest (how far the parts reach up from the bottom end plate), and among those the lowest. A spot no bracket can reach counts as worse than any spot one can. Touching means at the clearance it keeps, 2.2 mm between parts and 1.2 mm from a wall or rail.",
+  "shift": {
+   "mm": 18.371,
+   "axis": "z",
+   "moved": [
+    "skyfox-labs-pinav-ng-fm",
+    "simera-sense-multiscape50",
+    "bct-xact-15",
+    "aac-clyde-space-pulsar-utrx",
+    "gomspace-nanopower-bpx-100wh",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-kryten-m3",
+    "kp-labs-leopard-dpu",
+    "satlab-srx-8"
+   ],
+   "sentence": "After the last part went in, every part moved 18.4 mm together toward the top end plate, to bring the centre of mass toward the middle. The steps show each part where the packer first put it."
+  }
+ },
+ "search": {
+  "evals_total": 2000.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 1.0,
+    "score": {
+     "cv": 13.293097207605324,
+     "g": 0.1662826042223921
+    },
+    "placed": [
+     "gomspace-nanopower-bpx-100wh",
+     "satlab-srx-8",
+     "skyfox-labs-pinav-ng-fm"
+    ],
+    "poses": {
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       24.498,
+       -136.798
+      ],
+      "world_min_mm": [
+       -103.448,
+       3.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       -93.798
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       38.254,
+       33.998,
+       -136.198
+      ],
+      "world_min_mm": [
+       -8.246,
+       22.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       84.754,
+       44.998,
+       -92.598
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -68.746
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -91.596
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       -45.896
+      ]
+     }
+    },
+    "note": "Improvement 1 of 32, the first layout the search tried. It still has 6 parts left out and the centre of mass 64.6 mm outside the CDS box along z."
+   },
+   {
+    "index": 2,
+    "evals": 3.0,
+    "score": {
+     "cv": 9.900787168740598,
+     "g": 0.1831788625998053
+    },
+    "placed": [
+     "gomspace-nanopower-bpx-100wh",
+     "satlab-srx-8",
+     "aac-clyde-space-kryten-m3",
+     "skyfox-labs-pinav-ng-fm",
+     "aac-clyde-space-starbuck-nano"
+    ],
+    "poses": {
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       24.498,
+       -136.798
+      ],
+      "world_min_mm": [
+       -103.448,
+       3.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       -93.798
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       38.254,
+       33.998,
+       -136.198
+      ],
+      "world_min_mm": [
+       -8.246,
+       22.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       84.754,
+       44.998,
+       -92.598
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 19,
+      "position_mm": [
+       -58.363,
+       -42.243,
+       -131.853
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -13.278,
+       -39.488,
+       -83.908
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 18,
+      "position_mm": [
+       -80.598,
+       39.498,
+       -56.046
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -91.596
+      ],
+      "world_max_mm": [
+       -57.748,
+       44.998,
+       -20.496
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 22,
+      "position_mm": [
+       -7.601,
+       36.898,
+       -45.311
+      ],
+      "world_min_mm": [
+       -55.546,
+       28.798,
+       -90.396
+      ],
+      "world_max_mm": [
+       40.344,
+       44.998,
+       -0.226
+      ]
+     }
+    },
+    "note": "Improvement 2 of 32, after 3 evaluations. It still has 4 parts left out and the centre of mass 55.8 mm outside the CDS box along z."
+   },
+   {
+    "index": 3,
+    "evals": 4.0,
+    "score": {
+     "cv": 3.7100098342180514,
+     "g": 0.21978588626898782
+    },
+    "placed": [
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-starbuck-nano",
+     "kp-labs-leopard-dpu",
+     "skyfox-labs-pinav-ng-fm",
+     "satlab-srx-8",
+     "simera-sense-multiscape50"
+    ],
+    "poses": {
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 6,
+      "position_mm": [
+       -60.448,
+       24.498,
+       -133.298
+      ],
+      "world_min_mm": [
+       -103.448,
+       3.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -17.448,
+       44.998,
+       -86.798
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -36.898,
+       -134.713
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -7.558,
+       -28.798,
+       -89.628
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 2,
+      "position_mm": [
+       32.699,
+       21.398,
+       -134.713
+      ],
+      "world_min_mm": [
+       -15.246,
+       -2.202,
+       -179.798
+      ],
+      "world_max_mm": [
+       80.644,
+       44.998,
+       -89.628
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 13,
+      "position_mm": [
+       -102.648,
+       -4.748,
+       -61.746
+      ],
+      "world_min_mm": [
+       -108.148,
+       -40.298,
+       -84.596
+      ],
+      "world_max_mm": [
+       -97.148,
+       30.802,
+       -38.896
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       31.254,
+       33.998,
+       -43.826
+      ],
+      "world_min_mm": [
+       -15.246,
+       22.998,
+       -87.426
+      ],
+      "world_max_mm": [
+       77.754,
+       44.998,
+       -0.226
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 3,
+      "position_mm": [
+       -43.198,
+       0.087,
+       49.916
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       1.976
+      ],
+      "world_max_mm": [
+       17.052,
+       45.172,
+       97.856
+      ]
+     }
+    },
+    "note": "Improvement 3 of 32, after 4 evaluations. It still has 3 parts left out and the centre of mass 7.1 mm outside the CDS box along z."
+   },
+   {
+    "index": 4,
+    "evals": 9.0,
+    "score": {
+     "cv": 3.0746089398931655,
+     "g": 0.2564130669022692
+    },
+    "placed": [
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanopower-bpx-100wh",
+     "satlab-srx-8",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-kryten-m3",
+     "skyfox-labs-pinav-ng-fm",
+     "bct-xact-15"
+    ],
+    "poses": {
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 2,
+      "position_mm": [
+       -55.448,
+       36.823,
+       -134.798
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.648,
+       -179.798
+      ],
+      "world_max_mm": [
+       -7.448,
+       44.998,
+       -89.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       41.254,
+       24.498,
+       -136.798
+      ],
+      "world_min_mm": [
+       -5.246,
+       3.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       87.754,
+       44.998,
+       -93.798
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       41.254,
+       33.998,
+       -47.996
+      ],
+      "world_min_mm": [
+       -5.246,
+       22.998,
+       -91.596
+      ],
+      "world_max_mm": [
+       87.754,
+       44.998,
+       -4.396
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       -55.508,
+       0.087,
+       -27.346
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -87.596
+      ],
+      "world_max_mm": [
+       -7.568,
+       45.172,
+       32.904
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.579,
+       42.243,
+       42.891
+      ],
+      "world_min_mm": [
+       -5.366,
+       39.488,
+       -2.194
+      ],
+      "world_max_mm": [
+       90.524,
+       44.998,
+       87.976
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       57.956
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       35.106
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       80.806
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 22,
+      "position_mm": [
+       -53.448,
+       19.998,
+       140.178
+      ],
+      "world_min_mm": [
+       -103.448,
+       -5.002,
+       90.178
+      ],
+      "world_max_mm": [
+       -3.448,
+       44.998,
+       190.178
+      ]
+     }
+    },
+    "note": "Improvement 4 of 32, after 9 evaluations. It still has 2 parts left out and 10.4 mm past the end plate."
+   },
+   {
+    "index": 5,
+    "evals": 12.0,
+    "score": {
+     "cv": 3.0,
+     "g": 0.21974315763415295
+    },
+    "placed": [
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-starbuck-nano",
+     "simera-sense-multiscape50",
+     "satlab-srx-8",
+     "kp-labs-leopard-dpu",
+     "skyfox-labs-pinav-ng-fm"
+    ],
+    "poses": {
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       24.498,
+       -136.798
+      ],
+      "world_min_mm": [
+       -103.448,
+       3.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       -93.798
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       39.699,
+       36.898,
+       -134.713
+      ],
+      "world_min_mm": [
+       -8.246,
+       28.798,
+       -179.798
+      ],
+      "world_max_mm": [
+       87.644,
+       44.998,
+       -89.628
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 23,
+      "position_mm": [
+       -43.198,
+       0.087,
+       -39.486
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -87.426
+      ],
+      "world_max_mm": [
+       17.052,
+       45.172,
+       8.454
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       54.256
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       10.656
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       97.856
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 2,
+      "position_mm": [
+       39.699,
+       21.398,
+       55.741
+      ],
+      "world_min_mm": [
+       -8.246,
+       -2.202,
+       10.656
+      ],
+      "world_max_mm": [
+       87.644,
+       44.998,
+       100.826
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 18,
+      "position_mm": [
+       42.104,
+       39.498,
+       -51.876
+      ],
+      "world_min_mm": [
+       19.254,
+       33.998,
+       -87.426
+      ],
+      "world_max_mm": [
+       64.954,
+       44.998,
+       -16.326
+      ]
+     }
+    },
+    "note": "Improvement 5 of 32, after 12 evaluations. It still has 3 parts left out."
+   },
+   {
+    "index": 6,
+    "evals": 14.0,
+    "score": {
+     "cv": 1.0,
+     "g": 0.29298744474177546
+    },
+    "placed": [
+     "kp-labs-leopard-dpu",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "bct-xact-15",
+     "satlab-srx-8",
+     "aac-clyde-space-pulsar-utrx"
+    ],
+    "poses": {
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       21.398,
+       -134.713
+      ],
+      "world_min_mm": [
+       -103.448,
+       -2.202,
+       -179.798
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       -89.628
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       41.144,
+       24.498,
+       -136.798
+      ],
+      "world_min_mm": [
+       -5.356,
+       3.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       87.644,
+       44.998,
+       -93.798
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       -46.511
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       -91.596
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       -1.426
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -64.576
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -87.426
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       -41.726
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       -55.508,
+       0.087,
+       20.726
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -39.524
+      ],
+      "world_max_mm": [
+       -7.568,
+       45.172,
+       80.976
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.644,
+       -19.998,
+       -41.596
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -91.596
+      ],
+      "world_max_mm": [
+       94.644,
+       5.002,
+       8.404
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       41.134,
+       33.998,
+       44.376
+      ],
+      "world_min_mm": [
+       -5.366,
+       22.998,
+       0.776
+      ],
+      "world_max_mm": [
+       87.634,
+       44.998,
+       87.976
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       -58.448,
+       36.823,
+       131.178
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.648,
+       83.178
+      ],
+      "world_max_mm": [
+       -13.448,
+       44.998,
+       179.178
+      ]
+     }
+    },
+    "note": "Improvement 6 of 32, after 14 evaluations. It still has 1 part left out."
+   },
+   {
+    "index": 7,
+    "evals": 28.0,
+    "score": {
+     "cv": 1.0,
+     "g": 0.2929512220794643
+    },
+    "placed": [
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srx-8",
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-kryten-m3",
+     "kp-labs-leopard-dpu",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-starbuck-nano"
+    ],
+    "poses": {
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 19,
+      "position_mm": [
+       -58.448,
+       -36.823,
+       -131.798
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -13.448,
+       -28.648,
+       -83.798
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 6,
+      "position_mm": [
+       -59.848,
+       33.998,
+       -133.298
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -16.248,
+       44.998,
+       -86.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 14,
+      "position_mm": [
+       -102.648,
+       -3.596,
+       -144.248
+      ],
+      "world_min_mm": [
+       -108.148,
+       -26.446,
+       -179.798
+      ],
+      "world_max_mm": [
+       -97.148,
+       19.254,
+       -108.698
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 7,
+      "position_mm": [
+       36.694,
+       0.087,
+       -119.548
+      ],
+      "world_min_mm": [
+       -11.246,
+       -44.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       84.634,
+       45.172,
+       -59.298
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       -12.011
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       -57.096
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       33.074
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 19,
+      "position_mm": [
+       -58.363,
+       -21.398,
+       -9.151
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -57.096
+      ],
+      "world_max_mm": [
+       -13.278,
+       2.202,
+       38.794
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       41.144,
+       24.498,
+       -14.096
+      ],
+      "world_min_mm": [
+       -5.356,
+       3.998,
+       -57.096
+      ],
+      "world_max_mm": [
+       87.644,
+       44.998,
+       28.904
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       36.898,
+       76.191
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.798,
+       31.106
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       121.276
+      ]
+     }
+    },
+    "note": "Improvement 7 of 32, after 28 evaluations. It still has 1 part left out."
+   },
+   {
+    "index": 8,
+    "evals": 49.0,
+    "score": {
+     "cv": 1.0,
+     "g": 0.29294992714640206
+    },
+    "placed": [
+     "satlab-srx-8",
+     "gomspace-nanopower-bpx-100wh",
+     "skyfox-labs-pinav-ng-fm",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-kryten-m3",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-pulsar-utrx",
+     "bct-xact-15"
+    ],
+    "poses": {
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       -136.198
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       -92.598
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       -133.298
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       -86.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       27.304,
+       39.498,
+       -156.948
+      ],
+      "world_min_mm": [
+       -8.246,
+       33.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       62.854,
+       44.998,
+       -134.098
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 2,
+      "position_mm": [
+       39.699,
+       21.398,
+       -86.811
+      ],
+      "world_min_mm": [
+       -8.246,
+       -2.202,
+       -131.896
+      ],
+      "world_max_mm": [
+       87.644,
+       44.998,
+       -41.726
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       5.561
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       -39.524
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       50.646
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 19,
+      "position_mm": [
+       29.839,
+       -36.898,
+       -131.853
+      ],
+      "world_min_mm": [
+       -15.246,
+       -44.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       74.924,
+       -28.798,
+       -83.908
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       39.644,
+       36.823,
+       8.476
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.648,
+       -39.524
+      ],
+      "world_max_mm": [
+       84.644,
+       44.998,
+       56.476
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 19,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       10.476
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -39.524
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       60.476
+      ]
+     }
+    },
+    "note": "Improvement 8 of 32, after 49 evaluations. It still has 1 part left out."
+   },
+   {
+    "index": 9,
+    "evals": 119.0,
+    "score": {
+     "cv": 1.0,
+     "g": 0.29294606284979013
+    },
+    "placed": [
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srx-8",
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-kryten-m3",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-starbuck-nano",
+     "gomspace-nanopower-bpx-100wh"
+    ],
+    "poses": {
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 19,
+      "position_mm": [
+       -58.448,
+       -36.823,
+       -131.798
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -13.448,
+       -28.648,
+       -83.798
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 6,
+      "position_mm": [
+       -59.848,
+       33.998,
+       -133.298
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -16.248,
+       44.998,
+       -86.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 14,
+      "position_mm": [
+       -102.648,
+       -3.596,
+       -144.248
+      ],
+      "world_min_mm": [
+       -108.148,
+       -26.446,
+       -179.798
+      ],
+      "world_max_mm": [
+       -97.148,
+       19.254,
+       -108.698
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 7,
+      "position_mm": [
+       36.694,
+       0.087,
+       -119.548
+      ],
+      "world_min_mm": [
+       -11.246,
+       -44.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       84.634,
+       45.172,
+       -59.298
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       -12.011
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       -57.096
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       33.074
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 19,
+      "position_mm": [
+       -58.363,
+       -21.398,
+       -9.151
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -57.096
+      ],
+      "world_max_mm": [
+       -13.278,
+       2.202,
+       38.794
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       36.898,
+       -12.011
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.798,
+       -57.096
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       33.074
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       35.424,
+       24.498,
+       78.276
+      ],
+      "world_min_mm": [
+       -11.076,
+       3.998,
+       35.276
+      ],
+      "world_max_mm": [
+       81.924,
+       44.998,
+       121.276
+      ]
+     }
+    },
+    "note": "Improvement 9 of 32, after 119 evaluations. It still has 1 part left out."
+   },
+   {
+    "index": 10,
+    "evals": 125.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32957803440561956
+    },
+    "placed": [
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-starbuck-nano",
+     "gomspace-nanopower-bpx-100wh",
+     "bct-xact-15",
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-kryten-m3",
+     "satlab-srx-8",
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50"
+    ],
+    "poses": {
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       -122.035
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -167.12
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       -76.95
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 22,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -122.035
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -167.12
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       -76.95
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       37.644,
+       -24.498,
+       -120.62
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -167.12
+      ],
+      "world_max_mm": [
+       80.644,
+       -3.998,
+       -74.12
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -21.918
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -71.918
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       28.082
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       39.644,
+       36.823,
+       -119.12
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.648,
+       -167.12
+      ],
+      "world_max_mm": [
+       84.644,
+       44.998,
+       -71.12
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       -29.663
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       -74.748
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       15.422
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       41.144,
+       33.998,
+       -25.318
+      ],
+      "world_min_mm": [
+       -5.356,
+       22.998,
+       -68.918
+      ],
+      "world_max_mm": [
+       87.644,
+       44.998,
+       18.282
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       40.474
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       17.624
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       63.324
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       46.694,
+       0.087,
+       80.734
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       20.484
+      ],
+      "world_max_mm": [
+       94.634,
+       45.172,
+       140.984
+      ]
+     }
+    },
+    "note": "Improvement 10 of 32, after 125 evaluations. Every part is placed and held and the centre of mass is inside the CDS box, the first such layout shown. Its search score is 0.329578 (lower is better)."
+   },
+   {
+    "index": 11,
+    "evals": 203.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295571909636625
+    },
+    "placed": [
+     "kp-labs-leopard-dpu",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-starbuck-nano",
+     "bct-xact-15",
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-kryten-m3",
+     "satlab-srx-8",
+     "simera-sense-multiscape50",
+     "skyfox-labs-pinav-ng-fm"
+    ],
+    "poses": {
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       21.398,
+       -124.25
+      ],
+      "world_min_mm": [
+       -103.448,
+       -2.202,
+       -169.335
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       -79.165
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       37.644,
+       -24.498,
+       -122.835
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -169.335
+      ],
+      "world_max_mm": [
+       80.644,
+       -3.998,
+       -76.335
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       36.898,
+       -124.25
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.798,
+       -169.335
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       -79.165
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -24.133
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -74.133
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       25.867
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 2,
+      "position_mm": [
+       -55.448,
+       36.823,
+       -31.963
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.648,
+       -76.963
+      ],
+      "world_max_mm": [
+       -7.448,
+       44.998,
+       13.037
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.699,
+       42.243,
+       -31.878
+      ],
+      "world_min_mm": [
+       -5.246,
+       39.488,
+       -76.963
+      ],
+      "world_max_mm": [
+       90.644,
+       44.998,
+       13.207
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 6,
+      "position_mm": [
+       -59.848,
+       33.998,
+       61.739
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       15.239
+      ],
+      "world_max_mm": [
+       -16.248,
+       44.998,
+       108.239
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       46.694,
+       0.087,
+       75.659
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       15.409
+      ],
+      "world_max_mm": [
+       94.634,
+       45.172,
+       135.909
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 15,
+      "position_mm": [
+       -102.648,
+       -17.448,
+       63.619
+      ],
+      "world_min_mm": [
+       -108.148,
+       -40.298,
+       28.069
+      ],
+      "world_max_mm": [
+       -97.148,
+       5.402,
+       99.169
+      ]
+     }
+    },
+    "note": "Improvement 11 of 32, after 203 evaluations. The search score drops by 0.000021 to 0.329557 (lower is better)."
+   },
+   {
+    "index": 12,
+    "evals": 231.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295548385169959
+    },
+    "placed": [
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-starbuck-nano",
+     "gomspace-nanopower-bpx-100wh",
+     "bct-xact-15",
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srx-8",
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-kryten-m3"
+    ],
+    "poses": {
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       -120.846
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -165.931
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       -75.761
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 22,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -120.846
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -165.931
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       -75.761
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       37.644,
+       -24.498,
+       -119.431
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -165.931
+      ],
+      "world_max_mm": [
+       80.644,
+       -3.998,
+       -72.931
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -20.729
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -70.729
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       29.271
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       39.644,
+       36.823,
+       -117.931
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.648,
+       -165.931
+      ],
+      "world_max_mm": [
+       84.644,
+       44.998,
+       -69.931
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       -29.959
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       -73.559
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       13.641
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       27.304,
+       39.498,
+       -44.879
+      ],
+      "world_min_mm": [
+       -8.246,
+       33.998,
+       -67.729
+      ],
+      "world_max_mm": [
+       62.854,
+       44.998,
+       -22.029
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       46.694,
+       0.087,
+       40.423
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       -19.827
+      ],
+      "world_max_mm": [
+       94.634,
+       45.172,
+       100.673
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       60.928
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       15.843
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       106.013
+      ]
+     }
+    },
+    "note": "Improvement 12 of 32, after 231 evaluations. The search score drops by 0.0000024 to 0.329555 (lower is better)."
+   },
+   {
+    "index": 13,
+    "evals": 266.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295384193416202
+    },
+    "placed": [
+     "kp-labs-leopard-dpu",
+     "satlab-srx-8",
+     "aac-clyde-space-starbuck-nano",
+     "gomspace-nanopower-bpx-100wh",
+     "bct-xact-15",
+     "aac-clyde-space-pulsar-utrx",
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-kryten-m3"
+    ],
+    "poses": {
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       -66.882
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -111.967
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       -21.797
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       -68.367
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       -111.967
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       -24.767
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 22,
+      "position_mm": [
+       39.699,
+       36.898,
+       -66.882
+      ],
+      "world_min_mm": [
+       -8.246,
+       28.798,
+       -111.967
+      ],
+      "world_max_mm": [
+       87.644,
+       44.998,
+       -21.797
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       37.644,
+       -24.498,
+       -65.467
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -111.967
+      ],
+      "world_max_mm": [
+       80.644,
+       -3.998,
+       -18.967
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       33.235
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -16.765
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       83.235
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       -58.448,
+       36.823,
+       25.435
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.648,
+       -22.565
+      ],
+      "world_max_mm": [
+       -13.448,
+       44.998,
+       73.435
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       24.304,
+       39.498,
+       3.255
+      ],
+      "world_min_mm": [
+       -11.246,
+       33.998,
+       -19.595
+      ],
+      "world_max_mm": [
+       59.854,
+       44.998,
+       26.105
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       46.694,
+       0.087,
+       88.557
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       28.307
+      ],
+      "world_max_mm": [
+       94.634,
+       45.172,
+       148.807
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       120.722
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       75.637
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       165.807
+      ]
+     }
+    },
+    "note": "Improvement 13 of 32, after 266 evaluations. The search score drops by 0.000016 to 0.329538 (lower is better)."
+   },
+   {
+    "index": 14,
+    "evals": 368.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32952669660719286
+    },
+    "placed": [
+     "simera-sense-multiscape50",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "skyfox-labs-pinav-ng-fm",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-kryten-m3",
+     "bct-xact-15",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       -55.508,
+       0.087,
+       -90.929
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -151.179
+      ],
+      "world_max_mm": [
+       -7.568,
+       45.172,
+       -30.679
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       37.634,
+       -24.498,
+       -104.679
+      ],
+      "world_min_mm": [
+       -5.366,
+       -44.998,
+       -151.179
+      ],
+      "world_max_mm": [
+       80.634,
+       -3.998,
+       -58.179
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       39.634,
+       36.823,
+       -103.179
+      ],
+      "world_min_mm": [
+       -5.366,
+       28.648,
+       -151.179
+      ],
+      "world_max_mm": [
+       84.634,
+       44.998,
+       -55.179
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       42.579,
+       36.898,
+       -7.892
+      ],
+      "world_min_mm": [
+       -5.366,
+       28.798,
+       -52.977
+      ],
+      "world_max_mm": [
+       90.524,
+       44.998,
+       37.193
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -5.627
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -28.477
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       17.223
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       42.579,
+       -21.398,
+       -10.892
+      ],
+      "world_min_mm": [
+       -5.366,
+       -44.998,
+       -55.977
+      ],
+      "world_max_mm": [
+       90.524,
+       2.202,
+       34.193
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       84.48
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       39.395
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       129.565
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       86.395
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       36.395
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       136.395
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       41.144,
+       33.998,
+       82.995
+      ],
+      "world_min_mm": [
+       -5.356,
+       22.998,
+       39.395
+      ],
+      "world_max_mm": [
+       87.644,
+       44.998,
+       126.595
+      ]
+     }
+    },
+    "note": "Improvement 14 of 32, after 368 evaluations. The search score drops by 0.000012 to 0.329527 (lower is better)."
+   },
+   {
+    "index": 15,
+    "evals": 427.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295263018428611
+    },
+    "placed": [
+     "gomspace-nanopower-bpx-100wh",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-starbuck-nano",
+     "kp-labs-leopard-dpu",
+     "bct-xact-15",
+     "skyfox-labs-pinav-ng-fm",
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-kryten-m3",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       -99.778
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -146.278
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       -53.278
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 7,
+      "position_mm": [
+       32.694,
+       0.087,
+       -86.028
+      ],
+      "world_min_mm": [
+       -15.246,
+       -44.998,
+       -146.278
+      ],
+      "world_max_mm": [
+       80.634,
+       45.172,
+       -25.778
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 22,
+      "position_mm": [
+       -55.503,
+       36.898,
+       21.509
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -23.576
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       66.594
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       21.509
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -23.576
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       66.594
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.644,
+       -19.998,
+       26.424
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -23.576
+      ],
+      "world_max_mm": [
+       94.644,
+       5.002,
+       76.424
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -123.428
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -146.278
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       -100.578
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 2,
+      "position_mm": [
+       42.644,
+       36.823,
+       21.424
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.648,
+       -23.576
+      ],
+      "world_max_mm": [
+       90.644,
+       44.998,
+       66.424
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       113.711
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       68.626
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       158.796
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       112.396
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       68.796
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       155.996
+      ]
+     }
+    },
+    "note": "Improvement 15 of 32, after 427 evaluations. The search score drops by 0.00000039 to 0.329526 (lower is better)."
+   },
+   {
+    "index": 16,
+    "evals": 519.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295214312851956
+    },
+    "placed": [
+     "gomspace-nanopower-bpx-100wh",
+     "satlab-srx-8",
+     "bct-xact-15",
+     "aac-clyde-space-pulsar-utrx",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-kryten-m3",
+     "kp-labs-leopard-dpu",
+     "skyfox-labs-pinav-ng-fm"
+    ],
+    "poses": {
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       -57.65
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -104.15
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       -11.15
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       -60.55
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       -104.15
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       -16.95
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       34.754,
+       -19.998,
+       -54.15
+      ],
+      "world_min_mm": [
+       -15.246,
+       -44.998,
+       -104.15
+      ],
+      "world_max_mm": [
+       84.754,
+       5.002,
+       -4.15
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 2,
+      "position_mm": [
+       39.754,
+       36.823,
+       -59.15
+      ],
+      "world_min_mm": [
+       -8.246,
+       28.648,
+       -104.15
+      ],
+      "world_max_mm": [
+       87.754,
+       44.998,
+       -14.15
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       -55.508,
+       0.087,
+       58.302
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -1.948
+      ],
+      "world_max_mm": [
+       -7.568,
+       45.172,
+       118.552
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 18,
+      "position_mm": [
+       39.719,
+       36.898,
+       35.997
+      ],
+      "world_min_mm": [
+       -5.366,
+       28.798,
+       -11.948
+      ],
+      "world_max_mm": [
+       84.804,
+       44.998,
+       83.942
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.579,
+       42.243,
+       131.229
+      ],
+      "world_min_mm": [
+       -5.366,
+       39.488,
+       86.144
+      ],
+      "world_max_mm": [
+       90.524,
+       44.998,
+       176.314
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 19,
+      "position_mm": [
+       39.719,
+       -21.398,
+       45.997
+      ],
+      "world_min_mm": [
+       -5.366,
+       -44.998,
+       -1.948
+      ],
+      "world_max_mm": [
+       84.804,
+       2.202,
+       93.942
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       143.604
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       120.754
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       166.454
+      ]
+     }
+    },
+    "note": "Improvement 16 of 32, after 519 evaluations. The search score drops by 0.0000049 to 0.329521 (lower is better)."
+   },
+   {
+    "index": 17,
+    "evals": 655.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295203211889824
+    },
+    "placed": [
+     "simera-sense-multiscape50",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "bct-xact-15",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "skyfox-labs-pinav-ng-fm",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       -55.508,
+       0.087,
+       -64.999
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -125.249
+      ],
+      "world_max_mm": [
+       -7.568,
+       45.172,
+       -4.749
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       42.579,
+       -21.398,
+       -80.164
+      ],
+      "world_min_mm": [
+       -5.366,
+       -44.998,
+       -125.249
+      ],
+      "world_max_mm": [
+       90.524,
+       2.202,
+       -35.079
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       39.634,
+       36.823,
+       -77.249
+      ],
+      "world_min_mm": [
+       -5.366,
+       28.648,
+       -125.249
+      ],
+      "world_max_mm": [
+       84.634,
+       44.998,
+       -29.249
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       42.579,
+       36.898,
+       18.038
+      ],
+      "world_min_mm": [
+       -5.366,
+       28.798,
+       -27.047
+      ],
+      "world_max_mm": [
+       90.524,
+       44.998,
+       63.123
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.634,
+       -19.998,
+       17.123
+      ],
+      "world_min_mm": [
+       -5.366,
+       -44.998,
+       -32.877
+      ],
+      "world_max_mm": [
+       94.634,
+       5.002,
+       67.123
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       43.953
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -2.547
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       90.453
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       110.41
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       65.325
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       155.495
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       20.303
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -2.547
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       43.153
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       41.144,
+       33.998,
+       108.925
+      ],
+      "world_min_mm": [
+       -5.356,
+       22.998,
+       65.325
+      ],
+      "world_max_mm": [
+       87.644,
+       44.998,
+       152.525
+      ]
+     }
+    },
+    "note": "Improvement 17 of 32, after 655 evaluations. The search score drops by 0.0000011 to 0.32952 (lower is better)."
+   },
+   {
+    "index": 18,
+    "evals": 833.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295159718160934
+    },
+    "placed": [
+     "simera-sense-multiscape50",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-starbuck-nano",
+     "bct-xact-15",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "skyfox-labs-pinav-ng-fm",
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       -55.508,
+       0.087,
+       -64.831
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -125.081
+      ],
+      "world_max_mm": [
+       -7.568,
+       45.172,
+       -4.581
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       42.579,
+       -21.398,
+       -79.996
+      ],
+      "world_min_mm": [
+       -5.366,
+       -44.998,
+       -125.081
+      ],
+      "world_max_mm": [
+       90.524,
+       2.202,
+       -34.911
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       42.579,
+       36.898,
+       -79.996
+      ],
+      "world_min_mm": [
+       -5.366,
+       28.798,
+       -125.081
+      ],
+      "world_max_mm": [
+       90.524,
+       44.998,
+       -34.911
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.634,
+       -19.998,
+       17.291
+      ],
+      "world_min_mm": [
+       -5.366,
+       -44.998,
+       -32.709
+      ],
+      "world_max_mm": [
+       94.634,
+       5.002,
+       67.291
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       44.121
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -2.379
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       90.621
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.579,
+       42.243,
+       12.376
+      ],
+      "world_min_mm": [
+       -5.366,
+       39.488,
+       -32.709
+      ],
+      "world_max_mm": [
+       90.524,
+       44.998,
+       57.461
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       20.471
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -2.379
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       43.321
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       -58.448,
+       36.823,
+       93.523
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.648,
+       45.523
+      ],
+      "world_max_mm": [
+       -13.448,
+       44.998,
+       141.523
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       35.254,
+       33.998,
+       103.263
+      ],
+      "world_min_mm": [
+       -11.246,
+       22.998,
+       59.663
+      ],
+      "world_max_mm": [
+       81.754,
+       44.998,
+       146.863
+      ]
+     }
+    },
+    "note": "Improvement 18 of 32, after 833 evaluations. The search score drops by 0.0000043 to 0.329516 (lower is better)."
+   },
+   {
+    "index": 19,
+    "evals": 892.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295154608476928
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-starbuck-nano",
+     "bct-xact-15",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -154.471
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -177.321
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       -131.621
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       17.794,
+       0.087,
+       -117.071
+      ],
+      "world_min_mm": [
+       -30.146,
+       -44.998,
+       -177.321
+      ],
+      "world_max_mm": [
+       65.734,
+       45.172,
+       -56.821
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       -9.534
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -54.619
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       35.551
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -9.534
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -54.619
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       35.551
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.644,
+       -19.998,
+       -4.619
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -54.619
+      ],
+      "world_max_mm": [
+       94.644,
+       5.002,
+       45.381
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       84.253
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       37.753
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       130.753
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       -9.534
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       -54.619
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       35.551
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       -58.448,
+       36.823,
+       85.753
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.648,
+       37.753
+      ],
+      "world_max_mm": [
+       -13.448,
+       44.998,
+       133.753
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       35.254,
+       33.998,
+       81.353
+      ],
+      "world_min_mm": [
+       -11.246,
+       22.998,
+       37.753
+      ],
+      "world_max_mm": [
+       81.754,
+       44.998,
+       124.953
+      ]
+     }
+    },
+    "note": "Improvement 19 of 32, after 892 evaluations. The search score drops by 0.00000051 to 0.329515 (lower is better)."
+   },
+   {
+    "index": 20,
+    "evals": 893.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32951184604877154
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-starbuck-nano",
+     "bct-xact-15",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -141.857
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -177.407
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -106.307
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       -7.606,
+       0.087,
+       -117.157
+      ],
+      "world_min_mm": [
+       -55.546,
+       -44.998,
+       -177.407
+      ],
+      "world_max_mm": [
+       40.334,
+       45.172,
+       -56.907
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       -9.62
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -54.705
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       35.465
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -9.62
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -54.705
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       35.465
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.644,
+       -19.998,
+       -4.705
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -54.705
+      ],
+      "world_max_mm": [
+       94.644,
+       5.002,
+       45.295
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       84.167
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       37.667
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       130.667
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       -9.62
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       -54.705
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       35.465
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       -58.448,
+       36.823,
+       85.667
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.648,
+       37.667
+      ],
+      "world_max_mm": [
+       -13.448,
+       44.998,
+       133.667
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       35.254,
+       33.998,
+       81.267
+      ],
+      "world_min_mm": [
+       -11.246,
+       22.998,
+       37.667
+      ],
+      "world_max_mm": [
+       81.754,
+       44.998,
+       124.867
+      ]
+     }
+    },
+    "note": "Improvement 20 of 32, after 893 evaluations. The search score drops by 0.0000036 to 0.329512 (lower is better)."
+   },
+   {
+    "index": 21,
+    "evals": 1017.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32951164411997386
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-starbuck-nano",
+     "bct-xact-15",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -142.406
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -177.956
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -106.856
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       -7.606,
+       0.087,
+       -117.706
+      ],
+      "world_min_mm": [
+       -55.546,
+       -44.998,
+       -177.956
+      ],
+      "world_max_mm": [
+       40.334,
+       45.172,
+       -57.456
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       -10.169
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -55.254
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       34.916
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -10.169
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -55.254
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       34.916
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.644,
+       -19.998,
+       -5.254
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -55.254
+      ],
+      "world_max_mm": [
+       94.644,
+       5.002,
+       44.746
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       83.618
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       37.118
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       130.118
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       -10.169
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       -55.254
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       34.916
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       -58.448,
+       36.823,
+       85.118
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.648,
+       37.118
+      ],
+      "world_max_mm": [
+       -13.448,
+       44.998,
+       133.118
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       35.254,
+       33.998,
+       80.718
+      ],
+      "world_min_mm": [
+       -11.246,
+       22.998,
+       37.118
+      ],
+      "world_max_mm": [
+       81.754,
+       44.998,
+       124.318
+      ]
+     }
+    },
+    "note": "Improvement 21 of 32, after 1,017 evaluations. The search score drops by 0.0000002 to 0.329512 (lower is better)."
+   },
+   {
+    "index": 22,
+    "evals": 1139.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295114981912909
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-kryten-m3",
+     "aac-clyde-space-starbuck-nano",
+     "bct-xact-15",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -141.857
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -177.407
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -106.307
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       -7.606,
+       0.087,
+       -117.157
+      ],
+      "world_min_mm": [
+       -55.546,
+       -44.998,
+       -177.407
+      ],
+      "world_max_mm": [
+       40.334,
+       45.172,
+       -56.907
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       -9.62
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -54.705
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       35.465
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       -9.62
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       -54.705
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       35.465
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       36.898,
+       -9.62
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.798,
+       -54.705
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       35.465
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.644,
+       -19.998,
+       -4.705
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -54.705
+      ],
+      "world_max_mm": [
+       94.644,
+       5.002,
+       45.295
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       84.167
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       37.667
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       130.667
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       -58.448,
+       36.823,
+       85.667
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.648,
+       37.667
+      ],
+      "world_max_mm": [
+       -13.448,
+       44.998,
+       133.667
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       35.254,
+       33.998,
+       81.267
+      ],
+      "world_min_mm": [
+       -11.246,
+       22.998,
+       37.667
+      ],
+      "world_max_mm": [
+       81.754,
+       44.998,
+       124.867
+      ]
+     }
+    },
+    "note": "Improvement 22 of 32, after 1,139 evaluations. The search score drops by 0.00000015 to 0.329511 (lower is better)."
+   },
+   {
+    "index": 23,
+    "evals": 1177.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295099171277142
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-starbuck-nano",
+     "kp-labs-leopard-dpu",
+     "bct-xact-15",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "satlab-srx-8",
+     "aac-clyde-space-pulsar-utrx"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -121.3
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -156.85
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -85.75
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 23,
+      "position_mm": [
+       4.704,
+       0.087,
+       -108.91
+      ],
+      "world_min_mm": [
+       -55.546,
+       -44.998,
+       -156.85
+      ],
+      "world_max_mm": [
+       64.954,
+       45.172,
+       -60.97
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -13.683
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -58.768
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       31.402
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       -13.683
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -58.768
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       31.402
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.644,
+       -19.998,
+       -8.768
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -58.768
+      ],
+      "world_max_mm": [
+       94.644,
+       5.002,
+       41.232
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       24.498,
+       76.604
+      ],
+      "world_min_mm": [
+       -103.448,
+       3.998,
+       33.604
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       119.604
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       -13.683
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       -58.768
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       31.402
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       38.254,
+       33.998,
+       77.204
+      ],
+      "world_min_mm": [
+       -8.246,
+       22.998,
+       33.604
+      ],
+      "world_max_mm": [
+       84.754,
+       44.998,
+       120.804
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 3,
+      "position_mm": [
+       -55.448,
+       -36.823,
+       88.434
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       43.434
+      ],
+      "world_max_mm": [
+       -7.448,
+       -28.648,
+       133.434
+      ]
+     }
+    },
+    "note": "Improvement 23 of 32, after 1,177 evaluations. The search score drops by 0.0000016 to 0.32951 (lower is better)."
+   },
+   {
+    "index": 24,
+    "evals": 1194.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295078373845478
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "aac-clyde-space-starbuck-nano",
+     "simera-sense-multiscape50",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-kryten-m3",
+     "bct-xact-15",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -115.965
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -151.515
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -80.415
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -106.43
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -151.515
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       -61.345
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 19,
+      "position_mm": [
+       42.584,
+       0.087,
+       -91.265
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -151.515
+      ],
+      "world_max_mm": [
+       90.524,
+       45.172,
+       -31.015
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       -55.503,
+       -21.398,
+       -33.128
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -78.213
+      ],
+      "world_max_mm": [
+       -7.558,
+       2.202,
+       11.957
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       -14.058
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       -59.143
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       31.027
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       44.644,
+       -19.998,
+       21.187
+      ],
+      "world_min_mm": [
+       -5.356,
+       -44.998,
+       -28.813
+      ],
+      "world_max_mm": [
+       94.644,
+       5.002,
+       71.187
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 19,
+      "position_mm": [
+       -60.448,
+       -24.498,
+       60.659
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       14.159
+      ],
+      "world_max_mm": [
+       -17.448,
+       -3.998,
+       107.159
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 18,
+      "position_mm": [
+       39.644,
+       36.823,
+       19.187
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.648,
+       -28.813
+      ],
+      "world_max_mm": [
+       84.644,
+       44.998,
+       67.187
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       76.829
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       33.229
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       120.429
+      ]
+     }
+    },
+    "note": "Improvement 24 of 32, after 1,194 evaluations. The search score drops by 0.0000021 to 0.329508 (lower is better)."
+   },
+   {
+    "index": 25,
+    "evals": 1258.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3294981850618019
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "bct-xact-15",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-starbuck-nano",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "satlab-srx-8",
+     "aac-clyde-space-pulsar-utrx"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -121.024
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -156.574
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -85.474
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 23,
+      "position_mm": [
+       4.704,
+       0.087,
+       -108.634
+      ],
+      "world_min_mm": [
+       -55.546,
+       -44.998,
+       -156.574
+      ],
+      "world_max_mm": [
+       64.954,
+       45.172,
+       -60.694
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -8.492
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -58.492
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       41.508
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       46.699,
+       -21.398,
+       -13.407
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       -58.492
+      ],
+      "world_max_mm": [
+       94.644,
+       2.202,
+       31.678
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -13.407
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -58.492
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       31.678
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       45.254,
+       24.498,
+       76.88
+      ],
+      "world_min_mm": [
+       -1.246,
+       3.998,
+       33.88
+      ],
+      "world_max_mm": [
+       91.754,
+       44.998,
+       119.88
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       -13.407
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       -58.492
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       31.678
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       77.48
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       33.88
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       121.08
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 3,
+      "position_mm": [
+       46.754,
+       -36.823,
+       78.88
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       33.88
+      ],
+      "world_max_mm": [
+       94.754,
+       -28.648,
+       123.88
+      ]
+     }
+    },
+    "note": "Improvement 25 of 32, after 1,258 evaluations. The search score drops by 0.0000097 to 0.329498 (lower is better)."
+   },
+   {
+    "index": 26,
+    "evals": 1392.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.329497853587766
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-kryten-m3",
+     "bct-xact-15",
+     "kp-labs-leopard-dpu",
+     "aac-clyde-space-starbuck-nano",
+     "gomspace-nanopower-bpx-100wh",
+     "satlab-srx-8",
+     "aac-clyde-space-pulsar-utrx"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -121.024
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -156.574
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -85.474
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 23,
+      "position_mm": [
+       4.704,
+       0.087,
+       -108.634
+      ],
+      "world_min_mm": [
+       -55.546,
+       -44.998,
+       -156.574
+      ],
+      "world_max_mm": [
+       64.954,
+       45.172,
+       -60.694
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       -13.407
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       -58.492
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       31.678
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -8.492
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -58.492
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       41.508
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       46.699,
+       -21.398,
+       -13.407
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       -58.492
+      ],
+      "world_max_mm": [
+       94.644,
+       2.202,
+       31.678
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       36.898,
+       -13.407
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.798,
+       -58.492
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       31.678
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       45.254,
+       24.498,
+       76.88
+      ],
+      "world_min_mm": [
+       -1.246,
+       3.998,
+       33.88
+      ],
+      "world_max_mm": [
+       91.754,
+       44.998,
+       119.88
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       77.48
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       33.88
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       121.08
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 3,
+      "position_mm": [
+       46.754,
+       -36.823,
+       78.88
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       33.88
+      ],
+      "world_max_mm": [
+       94.754,
+       -28.648,
+       123.88
+      ]
+     }
+    },
+    "note": "Improvement 26 of 32, after 1,392 evaluations. The search score drops by 0.00000033 to 0.329498 (lower is better)."
+   },
+   {
+    "index": 27,
+    "evals": 1587.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3294975665103584
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "bct-xact-15",
+     "aac-clyde-space-starbuck-nano",
+     "kp-labs-leopard-dpu",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "satlab-srx-8",
+     "aac-clyde-space-pulsar-utrx"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -121.024
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -156.574
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -85.474
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 2,
+      "position_mm": [
+       4.704,
+       -0.087,
+       -108.634
+      ],
+      "world_min_mm": [
+       -55.546,
+       -45.172,
+       -156.574
+      ],
+      "world_max_mm": [
+       64.954,
+       44.998,
+       -60.694
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -8.492
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -58.492
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       41.508
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -13.407
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -58.492
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       31.678
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       46.699,
+       -21.398,
+       -13.407
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       -58.492
+      ],
+      "world_max_mm": [
+       94.644,
+       2.202,
+       31.678
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       45.254,
+       24.498,
+       76.88
+      ],
+      "world_min_mm": [
+       -1.246,
+       3.998,
+       33.88
+      ],
+      "world_max_mm": [
+       91.754,
+       44.998,
+       119.88
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       -13.407
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       -58.492
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       31.678
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       77.48
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       33.88
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       121.08
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 3,
+      "position_mm": [
+       46.754,
+       -36.823,
+       78.88
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       33.88
+      ],
+      "world_max_mm": [
+       94.754,
+       -28.648,
+       123.88
+      ]
+     }
+    },
+    "note": "Improvement 27 of 32, after 1,587 evaluations. The search score drops by 0.00000029 to 0.329498 (lower is better)."
+   },
+   {
+    "index": 28,
+    "evals": 1674.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3294948733223575
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "bct-xact-15",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "satlab-srx-8",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -125.962
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -161.512
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -90.412
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 2,
+      "position_mm": [
+       4.704,
+       -0.087,
+       -113.572
+      ],
+      "world_min_mm": [
+       -55.546,
+       -45.172,
+       -161.512
+      ],
+      "world_max_mm": [
+       64.954,
+       44.998,
+       -65.632
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -13.43
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -63.43
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       36.57
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -18.345
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -63.43
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       26.74
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 3,
+      "position_mm": [
+       46.754,
+       -36.823,
+       -18.43
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       -63.43
+      ],
+      "world_max_mm": [
+       94.754,
+       -28.648,
+       26.57
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       45.254,
+       24.498,
+       -20.43
+      ],
+      "world_min_mm": [
+       -1.246,
+       3.998,
+       -63.43
+      ],
+      "world_max_mm": [
+       91.754,
+       44.998,
+       22.57
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       69.857
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       24.772
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       114.942
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       72.542
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       28.942
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       116.142
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       46.699,
+       -21.398,
+       73.857
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       28.772
+      ],
+      "world_max_mm": [
+       94.644,
+       2.202,
+       118.942
+      ]
+     }
+    },
+    "note": "Improvement 28 of 32, after 1,674 evaluations. The search score drops by 0.0000027 to 0.329495 (lower is better)."
+   },
+   {
+    "index": 29,
+    "evals": 1817.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32949468542769556
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "aac-clyde-space-kryten-m3",
+     "bct-xact-15",
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-starbuck-nano",
+     "satlab-srx-8",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 19,
+      "position_mm": [
+       -80.598,
+       -39.498,
+       -126.507
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -162.057
+      ],
+      "world_max_mm": [
+       -57.748,
+       -33.998,
+       -90.957
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 2,
+      "position_mm": [
+       4.704,
+       -0.087,
+       -114.117
+      ],
+      "world_min_mm": [
+       -55.546,
+       -45.172,
+       -162.057
+      ],
+      "world_max_mm": [
+       64.954,
+       44.998,
+       -66.177
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       42.243,
+       -18.89
+      ],
+      "world_min_mm": [
+       -103.448,
+       39.488,
+       -63.975
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       26.195
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -13.975
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -63.975
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       36.025
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 3,
+      "position_mm": [
+       46.754,
+       -36.823,
+       -18.975
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       -63.975
+      ],
+      "world_max_mm": [
+       94.754,
+       -28.648,
+       26.025
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       45.254,
+       24.498,
+       -20.975
+      ],
+      "world_min_mm": [
+       -1.246,
+       3.998,
+       -63.975
+      ],
+      "world_max_mm": [
+       91.754,
+       44.998,
+       22.025
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       36.898,
+       69.312
+      ],
+      "world_min_mm": [
+       -5.356,
+       28.798,
+       24.227
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       114.397
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       71.997
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       28.397
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       115.597
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       46.699,
+       -21.398,
+       73.312
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       28.227
+      ],
+      "world_max_mm": [
+       94.644,
+       2.202,
+       118.397
+      ]
+     }
+    },
+    "note": "Improvement 29 of 32, after 1,817 evaluations. The search score drops by 0.00000019 to 0.329495 (lower is better)."
+   },
+   {
+    "index": 30,
+    "evals": 1849.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3294885482549489
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "bct-xact-15",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "satlab-srx-8",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -138.577
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -161.427
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       -115.727
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 2,
+      "position_mm": [
+       30.104,
+       -0.087,
+       -113.487
+      ],
+      "world_min_mm": [
+       -30.146,
+       -45.172,
+       -161.427
+      ],
+      "world_max_mm": [
+       90.354,
+       44.998,
+       -65.547
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -13.345
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -63.345
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       36.655
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -18.26
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -63.345
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       26.825
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 3,
+      "position_mm": [
+       46.754,
+       -36.823,
+       -18.345
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       -63.345
+      ],
+      "world_max_mm": [
+       94.754,
+       -28.648,
+       26.655
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       45.254,
+       24.498,
+       -20.345
+      ],
+      "world_min_mm": [
+       -1.246,
+       3.998,
+       -63.345
+      ],
+      "world_max_mm": [
+       91.754,
+       44.998,
+       22.655
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       69.942
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       24.857
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       115.027
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       72.627
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       29.027
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       116.227
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       46.699,
+       -21.398,
+       73.942
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       28.857
+      ],
+      "world_max_mm": [
+       94.644,
+       2.202,
+       119.027
+      ]
+     }
+    },
+    "note": "Improvement 30 of 32, after 1,849 evaluations. The search score drops by 0.0000061 to 0.329489 (lower is better)."
+   },
+   {
+    "index": 31,
+    "evals": 1946.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32948838802538044
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "bct-xact-15",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-kryten-m3",
+     "satlab-srx-8",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -137.802
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -160.652
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       -114.952
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 2,
+      "position_mm": [
+       30.104,
+       -0.087,
+       -112.712
+      ],
+      "world_min_mm": [
+       -30.146,
+       -45.172,
+       -160.652
+      ],
+      "world_max_mm": [
+       90.354,
+       44.998,
+       -64.772
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -12.57
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -62.57
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       37.43
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -17.485
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -62.57
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       27.6
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 3,
+      "position_mm": [
+       46.754,
+       -36.823,
+       -17.57
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       -62.57
+      ],
+      "world_max_mm": [
+       94.754,
+       -28.648,
+       27.43
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       45.254,
+       24.498,
+       -19.57
+      ],
+      "world_min_mm": [
+       -1.246,
+       3.998,
+       -62.57
+      ],
+      "world_max_mm": [
+       91.754,
+       44.998,
+       23.43
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       70.717
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       25.632
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       115.802
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       73.402
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       29.802
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       117.002
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       46.699,
+       -21.398,
+       74.717
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       29.632
+      ],
+      "world_max_mm": [
+       94.644,
+       2.202,
+       119.802
+      ]
+     }
+    },
+    "note": "Improvement 31 of 32, after 1,946 evaluations. The search score drops by 0.00000016 to 0.329488 (lower is better)."
+   },
+   {
+    "index": 32,
+    "evals": 1949.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.329488325686188
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "simera-sense-multiscape50",
+     "bct-xact-15",
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanopower-bpx-100wh",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-kryten-m3",
+     "kp-labs-leopard-dpu",
+     "satlab-srx-8"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -138.577
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -161.427
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       -115.727
+      ]
+     },
+     "simera-sense-multiscape50": {
+      "part_id": "simera-sense-multiscape50",
+      "orient": 23,
+      "position_mm": [
+       30.104,
+       0.087,
+       -113.487
+      ],
+      "world_min_mm": [
+       -30.146,
+       -44.998,
+       -161.427
+      ],
+      "world_max_mm": [
+       90.354,
+       45.172,
+       -65.547
+      ]
+     },
+     "bct-xact-15": {
+      "part_id": "bct-xact-15",
+      "orient": 23,
+      "position_mm": [
+       -53.448,
+       -19.998,
+       -13.345
+      ],
+      "world_min_mm": [
+       -103.448,
+       -44.998,
+       -63.345
+      ],
+      "world_max_mm": [
+       -3.448,
+       5.002,
+       36.655
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 3,
+      "position_mm": [
+       46.754,
+       -36.823,
+       -18.345
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       -63.345
+      ],
+      "world_max_mm": [
+       94.754,
+       -28.648,
+       26.655
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       45.254,
+       24.498,
+       -20.345
+      ],
+      "world_min_mm": [
+       -1.246,
+       3.998,
+       -63.345
+      ],
+      "world_max_mm": [
+       91.754,
+       44.998,
+       22.655
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 2,
+      "position_mm": [
+       -55.503,
+       36.898,
+       -18.26
+      ],
+      "world_min_mm": [
+       -103.448,
+       28.798,
+       -63.345
+      ],
+      "world_max_mm": [
+       -7.558,
+       44.998,
+       26.825
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 2,
+      "position_mm": [
+       42.589,
+       42.243,
+       69.942
+      ],
+      "world_min_mm": [
+       -5.356,
+       39.488,
+       24.857
+      ],
+      "world_max_mm": [
+       90.534,
+       44.998,
+       115.027
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 23,
+      "position_mm": [
+       46.699,
+       -21.398,
+       73.942
+      ],
+      "world_min_mm": [
+       -1.246,
+       -44.998,
+       28.857
+      ],
+      "world_max_mm": [
+       94.644,
+       2.202,
+       119.027
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       33.998,
+       72.627
+      ],
+      "world_min_mm": [
+       -103.448,
+       22.998,
+       29.027
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       116.227
+      ]
+     }
+    },
+    "note": "Improvement 32 of 32, after 1,949 evaluations. The search score drops by 0.000000062 to 0.329488 (lower is better)."
+   }
+  ],
+  "recorded": 32,
+  "kept": 32,
+  "dropped": 0,
+  "how": "The Search packer (internally V4, a BRKGA) breeds better part orders and orientations and polishes the best few with small moves (local search). An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out, parts no bracket can hold, length past the end plate, centre of mass outside the CDS box, as the search estimates them), then by a lower weighted score. Each frame's note measures the centre of mass the certifier's way. The search spent 2,000 evaluations (box-decode equivalents) and found 32 improvements. All 32 are kept."
+ },
+ "record_s": 0.0014
+}

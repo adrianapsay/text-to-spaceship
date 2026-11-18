@@ -1,0 +1,33 @@
+{
+  "format": "t2s-brief/1",
+  "id": "ca-wildfire-3u-r2",
+  "title": "California wildfire imager (3U), PC/104-width parts",
+  "category": "simple",
+  "difficulty": 2,
+  "mission_summary": "A 3U CubeSat in low Earth orbit that images California wildfires with a multispectral camera and downlinks the images. Revision 2 swaps in an imager and ADCS that fit the 3U frame room.",
+  "form_factor": "3U",
+  "required_parts": [
+    {
+      "catalog_id": "simera-sense-multiscape50"
+    },
+    {
+      "catalog_id": "aac-clyde-space-iadcs400"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 4,
+    "required_subsystems": [
+      "payload",
+      "power",
+      "obc",
+      "comms",
+      "adcs",
+      "gnss",
+      "structure"
+    ]
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Every packed part now has a PC/104-class footprint, which run 1 showed fits the 3U frame room."
+  }
+}

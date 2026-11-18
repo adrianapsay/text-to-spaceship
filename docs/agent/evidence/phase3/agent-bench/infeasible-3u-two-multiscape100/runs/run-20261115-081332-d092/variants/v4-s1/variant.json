@@ -1,0 +1,320 @@
+{
+ "variant_id": "v4-s1",
+ "run_id": "run-20261115-081332-d092",
+ "brief_rev": 1,
+ "packer": "V4",
+ "seed": 1,
+ "form_factor": "3U",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 4,
+ "checks_total": 7,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": false,
+   "sentence": "The packer placed no part, so there is no layout to validate. Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.",
+   "measured": "REJECTED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-starbuck-nano",
+    "satlab-srs-4",
+    "simera-sense-multiscape100.1",
+    "simera-sense-multiscape100.2"
+   ],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": true
+  },
+  {
+   "check": "engineering_violations",
+   "passed": false,
+   "sentence": "1 engineering violation. COM box NOT ASSESSABLE because no packed part is placed.",
+   "measured": 1,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-starbuck-nano",
+    "satlab-srs-4",
+    "simera-sense-multiscape100.1",
+    "simera-sense-multiscape100.2"
+   ],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": false
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": false,
+   "sentence": "0 of 6 packed units are placed. The packer could not place Simera Sense MultiScape100, Simera Sense MultiScape100, AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), Satlab SRS-4 Full-duplex High-speed S-band Transceiver. Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 3U in none of its 24 orientations, so no layout of the brief's parts exists.",
+   "measured": 0,
+   "limit": 6,
+   "unit": "parts",
+   "parts": [
+    "simera-sense-multiscape100.1",
+    "simera-sense-multiscape100.2",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "satlab-srs-4"
+   ],
+   "level": null,
+   "source": "packer result",
+   "conclusive": true
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+   "measured": "3U",
+   "limit": "3U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 2 required units are in the design, in the asked quantities.",
+   "measured": 2,
+   "limit": 2,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "sentence": "Every required subsystem (payload, power, comms) has a part.",
+   "measured": "payload, power, comms",
+   "limit": "payload, power, comms",
+   "unit": "subsystems",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.required_subsystems",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 4.004 kg (3.325 kg packed, 0.285 kg external, 0.394 kg frame) against a 6 kg limit.",
+   "measured": 4.004,
+   "limit": 6.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+   "conclusive": null
+  }
+ ],
+ "failures": [
+  {
+   "check": "layout_validated",
+   "parts": [
+    "simera-sense-multiscape100.1",
+    "simera-sense-multiscape100.2",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "satlab-srs-4"
+   ],
+   "measured": 0,
+   "limit": 6,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "simera-sense-multiscape100.1",
+    "simera-sense-multiscape100.2",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "satlab-srs-4"
+   ],
+   "measured": "NOT ASSESSABLE",
+   "limit": "assessable",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "simera-sense-multiscape100.1",
+    "simera-sense-multiscape100.2",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "satlab-srs-4"
+   ],
+   "measured": "NOT ASSESSABLE",
+   "limit": "assessable",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "all_parts_placed",
+   "parts": [
+    "simera-sense-multiscape100.1",
+    "simera-sense-multiscape100.2",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "satlab-srs-4"
+   ],
+   "measured": 0,
+   "limit": 6,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  }
+ ],
+ "metrics": {
+  "fill_pct": 0.0,
+  "mass_kg": 4.0040000000000004,
+  "mass_packed_kg": 3.325,
+  "mass_external_kg": 0.285,
+  "mass_frame_kg": 0.394,
+  "mass_limit_kg": 6.0,
+  "com_mm": null,
+  "com_offset_mm": null,
+  "min_clearance_mm": null,
+  "min_clearance_exact": false,
+  "min_clearance_pair": null,
+  "overflow_mm": 0.0
+ },
+ "placements": [],
+ "unplaced": [
+  "simera-sense-multiscape100.1",
+  "simera-sense-multiscape100.2",
+  "aac-clyde-space-starbuck-nano",
+  "aac-clyde-space-optimus-40",
+  "aac-clyde-space-pulsar-utrx",
+  "satlab-srs-4"
+ ],
+ "pairs": [],
+ "levels": {},
+ "violations": [
+  "COM box NOT ASSESSABLE because no packed part is placed."
+ ],
+ "budget_evals": 2000,
+ "evals_used": 2000,
+ "setup_s": 0.265,
+ "pack_s": 0.328,
+ "certify_s": 0.001,
+ "bom": [
+  {
+   "part_id": "simera-sense-multiscape100",
+   "name": "Simera Sense MultiScape100",
+   "qty": 2,
+   "mass_kg": 1.26,
+   "line_mass_kg": 2.52,
+   "vendor": "Simera Sense",
+   "source_url": "https://simera-sense.com/products/multiscape100/",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "qty": 1,
+   "mass_kg": 0.092,
+   "line_mass_kg": 0.092,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "qty": 1,
+   "mass_kg": 0.36,
+   "line_mass_kg": 0.36,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-photon-side-3u",
+   "name": "AAC Clyde Space PHOTON-SIDE (3U)",
+   "qty": 1,
+   "mass_kg": 0.135,
+   "line_mass_kg": 0.135,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Photon_original.pdf",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "qty": 1,
+   "mass_kg": 0.1,
+   "line_mass_kg": 0.1,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "qty": 1,
+   "mass_kg": 0.09,
+   "line_mass_kg": 0.09,
+   "vendor": "ISISPACE",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "qty": 1,
+   "mass_kg": 0.253,
+   "line_mass_kg": 0.253,
+   "vendor": "Satlab",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-s-band-patch-antenna",
+   "name": "ISISPACE S-Band Patch Antenna",
+   "qty": 1,
+   "mass_kg": 0.06,
+   "line_mass_kg": 0.06,
+   "vendor": "ISISPACE",
+   "source_url": "https://www.isispace.nl/product/s-band-patch-antenna/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "qty": 1,
+   "mass_kg": 0.394,
+   "line_mass_kg": 0.394,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "role": "frame",
+   "mass_source": "catalog S2"
+  }
+ ]
+}

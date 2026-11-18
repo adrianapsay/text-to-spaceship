@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 23827,
+ "stop_reason": "end_turn",
+ "session_id": "8f4cc9ad-0b9a-4ac3-b2c6-c38dc585bc9e",
+ "total_cost_usd": 0.24331590000000003,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 47982,
+  "cache_read_input_tokens": 244079,
+  "output_tokens": 2694,
+  "output_tokens_details": {
+   "thinking_tokens": 581
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 47982,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 505,
+    "cache_read_input_tokens": 53135,
+    "cache_creation_input_tokens": 1466,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1466
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 2694,
+   "cacheReadInputTokens": 244079,
+   "cacheCreationInputTokens": 47982,
+   "webSearchRequests": 0,
+   "costUSD": 0.24331590000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 581,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 47982,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 11,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The brief now has a certified layout, variant **p1**. The engine's verdict is certified, with 8 of 8 checks passing.\n\n- **Automatic run:** the six variants from the run (V1 and V4, seeds 1 to 3) were all rejected. The V1 variants could not place 3 of the 7 parts. Each of the three V4 variants placed all 7 parts and passed 7 of 8 checks. The one failure was `com_offset_max_mm`, with measured values of 61.75, 63.82 and 64.37 mm against the 50 mm limit. The engine marked each of those failures as not conclusive (`conclusive: false`).\n- **The fix:** in v4-s2 the packed parts sat in the low-z half of the envelope, so the centre of mass was at z = -61.7 mm. I shifted every part by +16 mm in z and changed nothing else, so the gaps between parts were unaffected. I submitted that as p1 with `propose_layout`.\n- **Result for p1:** the centre-of-mass offset is 45.76 mm against the 50 mm limit. Total mass is 2.934 kg against 9 kg.\n\nSix of the seven parts are IDEALIZED boxes of catalog size (\"simplified shape\"), so their gaps are proved for the box and not the real shape. The hex sensor housing is the user's own mesh. This is a concept-level layout, not flight-qualified.\n\nRUN_ID: run-20261115-082817-2cd7\nVARIANT_ID: p1\nVERDICT: certified",
+ "ttft_ms": 1546,
+ "type": "result",
+ "duration_ms": 28513,
+ "ttft_stream_ms": 852,
+ "time_to_request_ms": 42,
+ "first_content_frame_ms": 853,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

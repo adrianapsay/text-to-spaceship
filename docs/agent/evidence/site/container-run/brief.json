@@ -1,0 +1,71 @@
+{
+  "format": "t2s-brief/1",
+  "id": "custom-container-uav-avionics-bay",
+  "title": "Avionics bay of a small survey UAV",
+  "category": "custom_container",
+  "difficulty": 2,
+  "mission_summary": "Arrange the avionics bay of a small fixed-wing survey UAV: a GNSS receiver, a telemetry radio, a flight computer, an image-processing computer, a battery and a downward camera, balanced fore and aft so the plane stays trimmed.",
+  "form_factor": "choose",
+  "container": {
+    "name": "UAV avionics bay",
+    "inner_mm": [
+      300,
+      200,
+      120
+    ],
+    "wall_mm": 2,
+    "com_box_mm": [
+      15,
+      15,
+      60
+    ]
+  },
+  "required_parts": [
+    {
+      "catalog_id": "skyfox-labs-pinav-ng-fm",
+      "qty": 1,
+      "subsystem": "gnss"
+    },
+    {
+      "catalog_id": "gomspace-nanocom-ax100",
+      "qty": 1,
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "xiphos-q7",
+      "qty": 1,
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "kp-labs-leopard-dpu",
+      "qty": 1,
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "gomspace-nanopower-bpx-100wh",
+      "qty": 1,
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "xcam-c3d",
+      "qty": 1,
+      "subsystem": "payload"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 2.0,
+    "min_clearance_mm": 3.0,
+    "required_subsystems": [
+      "gnss",
+      "comms",
+      "obc",
+      "power",
+      "payload"
+    ]
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Six catalog parts of about 1.4 kg and 1.1 litres go in a 300 x 200 x 120 mm bay (7.2 litres) with room to keep 3 mm between parts and the centre of mass within 15 mm of the bay centre fore-aft and side to side."
+  },
+  "notes": "Custom container example for other teams (the plane team asked to arrange the inside of their plane with T2S, 2026-11-12 check-in). x runs fore-aft, y side to side, z up; the parts pack from the bay floor (-z). The com_box_mm keeps the centre of mass within 15 mm of the bay centre in x and y and anywhere in height. The parts are real Builder catalog parts (space-grade, used here as stand-ins); a team would normally bring its own parts as user STL parts with their masses. Concept-level: no vibration, thermal, wiring or camera field of view is checked."
+}

@@ -1,0 +1,1216 @@
+{
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V4",
+ "seed": 3,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "gomspace-nanocom-ax100",
+   "gomspace-nanomind-a3200",
+   "cubespace-cubewheel-cw0162",
+   "spacemanic-celeste",
+   "dragonfly-aerospace-gecko"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest where a bracket can reach it, against the parts already placed. Afterwards every part moved 41.1 mm along +Z to bring the centre of mass toward the middle, so each frame shows the part where it finally sits.",
+  "frames": [
+   {
+    "part_id": "gomspace-nanocom-ax100",
+    "pose": {
+     "part_id": "gomspace-nanocom-ax100",
+     "orient": 2,
+     "position_mm": [
+      -7.798,
+      41.748,
+      -105.918
+     ],
+     "world_min_mm": [
+      -40.298,
+      38.498,
+      -125.918
+     ],
+     "world_max_mm": [
+      24.702,
+      44.998,
+      -85.918
+     ]
+    },
+    "note": "First of 5. GomSpace NanoCom AX100 goes in from z -125.9 to -85.9 mm, fixed to the +y wall."
+   },
+   {
+    "part_id": "gomspace-nanomind-a3200",
+    "pose": {
+     "part_id": "gomspace-nanomind-a3200",
+     "orient": 3,
+     "position_mm": [
+      -7.798,
+      -41.448,
+      -105.918
+     ],
+     "world_min_mm": [
+      -40.298,
+      -44.998,
+      -125.918
+     ],
+     "world_max_mm": [
+      24.702,
+      -37.898,
+      -85.918
+     ]
+    },
+    "note": "Second of 5. GomSpace NanoMind A3200 goes in from z -125.9 to -85.9 mm, fixed to the -y wall."
+   },
+   {
+    "part_id": "cubespace-cubewheel-cw0162",
+    "pose": {
+     "part_id": "cubespace-cubewheel-cw0162",
+     "orient": 3,
+     "position_mm": [
+      -17.298,
+      -32.998,
+      -60.716
+     ],
+     "world_min_mm": [
+      -40.298,
+      -44.998,
+      -83.716
+     ],
+     "world_max_mm": [
+      5.702,
+      -20.998,
+      -37.716
+     ]
+    },
+    "note": "Third of 5. CubeSpace CubeWheel CW0162 goes in from z -83.7 to -37.7 mm, fixed to the -y wall."
+   },
+   {
+    "part_id": "spacemanic-celeste",
+    "pose": {
+     "part_id": "spacemanic-celeste",
+     "orient": 2,
+     "position_mm": [
+      -6.798,
+      41.248,
+      -62.716
+     ],
+     "world_min_mm": [
+      -40.298,
+      37.498,
+      -83.716
+     ],
+     "world_max_mm": [
+      26.702,
+      44.998,
+      -41.716
+     ]
+    },
+    "note": "Fourth of 5. Spacemanic Celeste goes in from z -83.7 to -41.7 mm, fixed to the +y wall."
+   },
+   {
+    "part_id": "dragonfly-aerospace-gecko",
+    "pose": {
+     "part_id": "dragonfly-aerospace-gecko",
+     "orient": 21,
+     "position_mm": [
+      -5.998,
+      -1.798,
+      16.986
+     ],
+     "world_min_mm": [
+      -38.498,
+      -46.798,
+      -35.514
+     ],
+     "world_max_mm": [
+      26.502,
+      43.202,
+      69.486
+     ]
+    },
+    "note": "Fifth of 5. Dragonfly Aerospace Gecko goes in from z -35.5 to 69.5 mm, fixed to the -x wall."
+   }
+  ]
+ },
+ "search": {
+  "evals_total": 2000.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 1.0,
+    "score": {
+     "cv": 6.616126184259523,
+     "g": 0.13700850942282178
+    },
+    "placed": [
+     "cubespace-cubewheel-cw0162",
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "gomspace-nanocom-ax100"
+    ],
+    "poses": {
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -144.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -167.048
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -121.048
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -97.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -118.846
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -76.846
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -54.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -74.644
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -34.644
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -12.442
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -32.442
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       7.558
+      ]
+     }
+    },
+    "note": "Improvement 1 of 10, the first layout the search tried. It still has 1 part left out and the centre of mass 44.0 mm outside the CDS box along z."
+   },
+   {
+    "index": 2,
+    "evals": 3.0,
+    "score": {
+     "cv": 2.7547422671143984,
+     "g": 0.08420290080526617
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "cubespace-cubewheel-cw0162",
+     "gomspace-nanocom-ax100"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 18,
+      "position_mm": [
+       -19.298,
+       41.248,
+       -133.548
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       1.702,
+       44.998,
+       -100.048
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -77.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -97.846
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -57.846
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -32.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -55.644
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -9.644
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       12.558
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -7.442
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       32.558
+      ]
+     }
+    },
+    "note": "Improvement 2 of 10, after 3 evaluations. It still has 1 part left out and the centre of mass 15.9 mm outside the CDS box along y."
+   },
+   {
+    "index": 3,
+    "evals": 5.0,
+    "score": {
+     "cv": 1.5975989523494474,
+     "g": 0.08900056589206884
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "gomspace-nanocom-ax100",
+     "gomspace-nanomind-a3200",
+     "cubespace-cubewheel-cw0162"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 23,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -125.048
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 6,
+      "position_mm": [
+       -20.298,
+       41.748,
+       -134.548
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -102.048
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -79.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -99.846
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -59.846
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -34.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -57.644
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -11.644
+      ]
+     }
+    },
+    "note": "Improvement 3 of 10, after 5 evaluations. It still has 1 part left out and the centre of mass 6.4 mm outside the CDS box along y."
+   },
+   {
+    "index": 4,
+    "evals": 6.0,
+    "score": {
+     "cv": 1.0,
+     "g": 0.11604474288855034
+    },
+    "placed": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste",
+     "gomspace-nanocom-ax100",
+     "dragonfly-aerospace-gecko",
+     "cubespace-cubewheel-cw0162"
+    ],
+    "poses": {
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -135.792
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -155.792
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -115.792
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -92.59
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -113.59
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -71.59
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -49.388
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -69.388
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -29.388
+      ]
+     },
+     "dragonfly-aerospace-gecko": {
+      "part_id": "dragonfly-aerospace-gecko",
+      "orient": 4,
+      "position_mm": [
+       -7.798,
+       -1.798,
+       25.314
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       -27.186
+      ],
+      "world_max_mm": [
+       24.702,
+       43.202,
+       77.814
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 14,
+      "position_mm": [
+       -32.998,
+       -17.298,
+       -132.792
+      ],
+      "world_min_mm": [
+       -44.998,
+       -40.298,
+       -155.792
+      ],
+      "world_max_mm": [
+       -20.998,
+       5.702,
+       -109.792
+      ]
+     }
+    },
+    "note": "Improvement 4 of 10, after 6 evaluations. It still has 1 part no bracket can hold."
+   },
+   {
+    "index": 5,
+    "evals": 14.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32956147938312075
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "gomspace-nanomind-a3200",
+     "dragonfly-aerospace-gecko",
+     "cubespace-cubewheel-cw0162",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -93.31
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -113.31
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -73.31
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 3,
+      "position_mm": [
+       -7.798,
+       -41.448,
+       -93.31
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -113.31
+      ],
+      "world_max_mm": [
+       24.702,
+       -37.898,
+       -73.31
+      ]
+     },
+     "dragonfly-aerospace-gecko": {
+      "part_id": "dragonfly-aerospace-gecko",
+      "orient": 21,
+      "position_mm": [
+       -5.998,
+       -1.798,
+       -18.608
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -71.108
+      ],
+      "world_max_mm": [
+       26.502,
+       43.202,
+       33.892
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 3,
+      "position_mm": [
+       -17.298,
+       -32.998,
+       59.094
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       36.094
+      ],
+      "world_max_mm": [
+       5.702,
+       -20.998,
+       82.094
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       57.094
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       36.094
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       78.094
+      ]
+     }
+    },
+    "note": "Improvement 5 of 10, after 14 evaluations. Every part is placed and held and the centre of mass is inside the CDS box, the first such layout shown. Its search score is 0.329561 (lower is better)."
+   },
+   {
+    "index": 6,
+    "evals": 145.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32954693357324977
+    },
+    "placed": [
+     "gomspace-nanomind-a3200",
+     "gomspace-nanocom-ax100",
+     "cubespace-cubewheel-cw0162",
+     "dragonfly-aerospace-gecko",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 3,
+      "position_mm": [
+       -7.798,
+       -41.448,
+       -100.885
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -120.885
+      ],
+      "world_max_mm": [
+       24.702,
+       -37.898,
+       -80.885
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -100.885
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -120.885
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -80.885
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 3,
+      "position_mm": [
+       -17.298,
+       -32.998,
+       -55.683
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -78.683
+      ],
+      "world_max_mm": [
+       5.702,
+       -20.998,
+       -32.683
+      ]
+     },
+     "dragonfly-aerospace-gecko": {
+      "part_id": "dragonfly-aerospace-gecko",
+      "orient": 21,
+      "position_mm": [
+       -5.998,
+       -1.798,
+       22.019
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -30.481
+      ],
+      "world_max_mm": [
+       26.502,
+       43.202,
+       74.519
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -57.683
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -78.683
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -36.683
+      ]
+     }
+    },
+    "note": "Improvement 6 of 10, after 145 evaluations. The search score drops by 0.000015 to 0.329547 (lower is better)."
+   },
+   {
+    "index": 7,
+    "evals": 275.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32954646492696676
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "gomspace-nanocom-ax100",
+     "cubespace-cubewheel-cw0162",
+     "dragonfly-aerospace-gecko"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -105.914
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -126.914
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -84.914
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 3,
+      "position_mm": [
+       -7.798,
+       -41.448,
+       -106.914
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -126.914
+      ],
+      "world_max_mm": [
+       24.702,
+       -37.898,
+       -86.914
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -62.712
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -82.712
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -42.712
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 3,
+      "position_mm": [
+       -17.298,
+       -32.998,
+       -61.712
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -84.712
+      ],
+      "world_max_mm": [
+       5.702,
+       -20.998,
+       -38.712
+      ]
+     },
+     "dragonfly-aerospace-gecko": {
+      "part_id": "dragonfly-aerospace-gecko",
+      "orient": 21,
+      "position_mm": [
+       -5.998,
+       -1.798,
+       15.99
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -36.51
+      ],
+      "world_max_mm": [
+       26.502,
+       43.202,
+       68.49
+      ]
+     }
+    },
+    "note": "Improvement 7 of 10, after 275 evaluations. The search score drops by 0.00000047 to 0.329546 (lower is better)."
+   },
+   {
+    "index": 8,
+    "evals": 323.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295463081163559
+    },
+    "placed": [
+     "gomspace-nanomind-a3200",
+     "gomspace-nanocom-ax100",
+     "cubespace-cubewheel-cw0162",
+     "spacemanic-celeste",
+     "dragonfly-aerospace-gecko"
+    ],
+    "poses": {
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 3,
+      "position_mm": [
+       -7.798,
+       -41.448,
+       -106.883
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -126.883
+      ],
+      "world_max_mm": [
+       24.702,
+       -37.898,
+       -86.883
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -106.883
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -126.883
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -86.883
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 3,
+      "position_mm": [
+       -17.298,
+       -32.998,
+       -61.681
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -84.681
+      ],
+      "world_max_mm": [
+       5.702,
+       -20.998,
+       -38.681
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -63.681
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -84.681
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -42.681
+      ]
+     },
+     "dragonfly-aerospace-gecko": {
+      "part_id": "dragonfly-aerospace-gecko",
+      "orient": 21,
+      "position_mm": [
+       -5.998,
+       -1.798,
+       16.021
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -36.479
+      ],
+      "world_max_mm": [
+       26.502,
+       43.202,
+       68.521
+      ]
+     }
+    },
+    "note": "Improvement 8 of 10, after 323 evaluations. The search score drops by 0.00000016 to 0.329546 (lower is better)."
+   },
+   {
+    "index": 9,
+    "evals": 477.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32954629576469574
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste",
+     "cubespace-cubewheel-cw0162",
+     "dragonfly-aerospace-gecko"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -105.027
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -125.027
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -85.027
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 3,
+      "position_mm": [
+       -7.798,
+       -41.448,
+       -105.027
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -125.027
+      ],
+      "world_max_mm": [
+       24.702,
+       -37.898,
+       -85.027
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -61.825
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -82.825
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -40.825
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 3,
+      "position_mm": [
+       -17.298,
+       -32.998,
+       -59.825
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -82.825
+      ],
+      "world_max_mm": [
+       5.702,
+       -20.998,
+       -36.825
+      ]
+     },
+     "dragonfly-aerospace-gecko": {
+      "part_id": "dragonfly-aerospace-gecko",
+      "orient": 21,
+      "position_mm": [
+       -5.998,
+       -1.798,
+       17.877
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -34.623
+      ],
+      "world_max_mm": [
+       26.502,
+       43.202,
+       70.377
+      ]
+     }
+    },
+    "note": "Improvement 9 of 10, after 477 evaluations. The search score drops by 0.000000012 to 0.329546 (lower is better)."
+   },
+   {
+    "index": 10,
+    "evals": 1026.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295462823853579
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "gomspace-nanomind-a3200",
+     "cubespace-cubewheel-cw0162",
+     "spacemanic-celeste",
+     "dragonfly-aerospace-gecko"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.748,
+       -105.918
+      ],
+      "world_min_mm": [
+       -40.298,
+       38.498,
+       -125.918
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -85.918
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 3,
+      "position_mm": [
+       -7.798,
+       -41.448,
+       -105.918
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -125.918
+      ],
+      "world_max_mm": [
+       24.702,
+       -37.898,
+       -85.918
+      ]
+     },
+     "cubespace-cubewheel-cw0162": {
+      "part_id": "cubespace-cubewheel-cw0162",
+      "orient": 3,
+      "position_mm": [
+       -17.298,
+       -32.998,
+       -60.716
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -83.716
+      ],
+      "world_max_mm": [
+       5.702,
+       -20.998,
+       -37.716
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -62.716
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -83.716
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -41.716
+      ]
+     },
+     "dragonfly-aerospace-gecko": {
+      "part_id": "dragonfly-aerospace-gecko",
+      "orient": 21,
+      "position_mm": [
+       -5.998,
+       -1.798,
+       16.986
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -35.514
+      ],
+      "world_max_mm": [
+       26.502,
+       43.202,
+       69.486
+      ]
+     }
+    },
+    "note": "Improvement 10 of 10, after 1,026 evaluations. The search score drops by 0.000000013 to 0.329546 (lower is better)."
+   }
+  ],
+  "recorded": 10,
+  "kept": 10,
+  "dropped": 0,
+  "how": "The V4 packer evolves a population of part orders and orientations (BRKGA) and polishes the best few with small moves (local search). An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out, parts no bracket can hold, length past the end plate, centre of mass outside the CDS box, as the search estimates them), then by a lower weighted score. Each frame's note measures the centre of mass the certifier's way. The search spent 2,000 evaluations (box-decode equivalents) and found 10 improvements. All 10 are kept."
+ },
+ "record_s": 0.0003
+}

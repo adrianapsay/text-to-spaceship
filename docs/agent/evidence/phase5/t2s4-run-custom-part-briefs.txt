@@ -1,0 +1,36 @@
+$ v4/t2s4 run benchmarks/briefs/custom-part-3u-printed-l-brackets.json --json
+{
+ "validate": {
+  "ok": true,
+  "errors": [],
+  "brief_sha256": "fa1395fb94ad1bdd78ed2027b64c6f9f38ef80caa375075d740a21e19f5ea8d2",
+  "unsupported_reason": "User STL parts (Printed L-bracket 40 x 30 x 30 mm) are not supported in V4 yet."
+ }
+}
+exit status 3
+
+$ v4/t2s4 run benchmarks/briefs/custom-part-3u-pc104-standoffs.json --json
+{
+ "validate": {
+  "ok": true,
+  "errors": [],
+  "brief_sha256": "34b242135d81ff166e97a0917206a0160f679c7a8a567df758835d1a8812f4b3",
+  "unsupported_reason": "User STL parts (PC/104 hex standoff, 15.24 mm) are not supported in V4 yet."
+ }
+}
+exit status 3
+
+$ v4/t2s4 run benchmarks/briefs/custom-part-3u-payload-adapter-plate.json --json
+{
+ "validate": {
+  "ok": true,
+  "errors": [],
+  "brief_sha256": "9cd43320a0bf3401999743a6a64da37d772b28d727262b5786f7f5b5a97c1820",
+  "unsupported_reason": "User STL parts (PC/104 payload adapter plate) are not supported in V4 yet."
+ }
+}
+exit status 3
+
+
+Superseded on t2s/v4-fix2: V4 now runs user STL parts, and these briefs pack and get checked. See user-parts/README.md
+(custom-part-3u-printed-l-brackets and custom-part-3u-pc104-standoffs certify; the adapter plate does not).

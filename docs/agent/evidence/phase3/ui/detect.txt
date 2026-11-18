@@ -1,0 +1,46 @@
+DO_NOT_TRACK=1 npx impeccable detect --viewport <WxH> http://127.0.0.1:5179/?variant=<id> (impeccable 4.9.1, Vite dev server, sample fixture), 2026-11-15.
+First pass on ?variant=v4-s3 at the default 1280x800 found side-tab (div.callout, 3px inset stripe), nested-cards (the callout and the hint box inside the open check row) and an advisory unbalanced-heading. All three were fixed (flat callout with a short rule line, hint as an icon line, text-wrap balance on headings). Final pass below.
+Remaining radial-spotlight-glow is the one DESIGN.md softbox behind the stage, kept on purpose (V3 audit: V4 may keep one soft light but must not grow it).
+
+== viewport 1440x900, http://127.0.0.1:5179/?variant=v4-s1
+
+http://127.0.0.1:5179/?variant=v4-s1
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 872x668 surface
+    → An accent-colored radial gradient fading to transparent, dropped behind a hero or section as a "spotlight" and bright enough against that surface to read as a cloud floating over the copy. It is a reflex AI decoration — the translucent cousin of the saturated radial halo. Let the surface stand on its own, or light the composition with a deliberate material accent rather than a floating colored haze.
+
+1 anti-pattern found.
+== viewport 1440x900, http://127.0.0.1:5179/?variant=v4-s3
+
+http://127.0.0.1:5179/?variant=v4-s3
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 872x648 surface
+    → An accent-colored radial gradient fading to transparent, dropped behind a hero or section as a "spotlight" and bright enough against that surface to read as a cloud floating over the copy. It is a reflex AI decoration — the translucent cousin of the saturated radial halo. Let the surface stand on its own, or light the composition with a deliberate material accent rather than a floating colored haze.
+
+1 anti-pattern found.
+== viewport 1440x900, http://127.0.0.1:5179/?variant=v1-s2
+
+http://127.0.0.1:5179/?variant=v1-s2
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 872x648 surface
+    → An accent-colored radial gradient fading to transparent, dropped behind a hero or section as a "spotlight" and bright enough against that surface to read as a cloud floating over the copy. It is a reflex AI decoration — the translucent cousin of the saturated radial halo. Let the surface stand on its own, or light the composition with a deliberate material accent rather than a floating colored haze.
+
+1 anti-pattern found.
+== viewport 390x844, http://127.0.0.1:5179/?variant=v4-s1
+
+http://127.0.0.1:5179/?variant=v4-s1
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 390x456 surface
+    → An accent-colored radial gradient fading to transparent, dropped behind a hero or section as a "spotlight" and bright enough against that surface to read as a cloud floating over the copy. It is a reflex AI decoration — the translucent cousin of the saturated radial halo. Let the surface stand on its own, or light the composition with a deliberate material accent rather than a floating colored haze.
+
+1 anti-pattern found.
+== viewport 390x844, http://127.0.0.1:5179/?variant=v4-s3
+
+http://127.0.0.1:5179/?variant=v4-s3
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 390x456 surface
+    → An accent-colored radial gradient fading to transparent, dropped behind a hero or section as a "spotlight" and bright enough against that surface to read as a cloud floating over the copy. It is a reflex AI decoration — the translucent cousin of the saturated radial halo. Let the surface stand on its own, or light the composition with a deliberate material accent rather than a floating colored haze.
+
+1 anti-pattern found.
+== viewport 390x844, http://127.0.0.1:5179/?variant=v1-s2
+
+http://127.0.0.1:5179/?variant=v1-s2
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 390x456 surface
+    → An accent-colored radial gradient fading to transparent, dropped behind a hero or section as a "spotlight" and bright enough against that surface to read as a cloud floating over the copy. It is a reflex AI decoration — the translucent cousin of the saturated radial halo. Let the surface stand on its own, or light the composition with a deliberate material accent rather than a floating colored haze.
+
+1 anti-pattern found.

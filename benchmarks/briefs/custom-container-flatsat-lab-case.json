@@ -1,0 +1,74 @@
+{
+  "format": "t2s-brief/1",
+  "id": "custom-container-flatsat-lab-case",
+  "title": "Lab case for a 6U flatsat",
+  "category": "custom_container",
+  "difficulty": 2,
+  "mission_summary": "Pack the units of a 6U flatsat into one foam-lined lab case for carrying between the clean room and the test bench: attitude control unit, star tracker, three reaction wheels, battery, power board, radio, flight computer and the imaging payload, with 10 mm of foam between units and the weight centred over the handle so the case carries level.",
+  "form_factor": "choose",
+  "container": {
+    "name": "Flatsat lab case",
+    "inner_mm": [
+      600,
+      400,
+      300
+    ],
+    "wall_mm": 10,
+    "com_box_mm": [
+      40,
+      40,
+      150
+    ]
+  },
+  "required_parts": [
+    {
+      "catalog_id": "bct-xact-15",
+      "qty": 1,
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "arcsec-sagitta",
+      "qty": 1,
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "cubespace-cubewheel-cw0162",
+      "qty": 3,
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "gomspace-nanopower-bpx-100wh",
+      "qty": 1,
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "isispace-iceps2-type-a",
+      "qty": 1,
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "satlab-srs-4",
+      "qty": 1,
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "xiphos-q7",
+      "qty": 1,
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "simera-sense-multiscape50",
+      "qty": 1,
+      "subsystem": "payload"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 6.0,
+    "min_clearance_mm": 10.0
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Ten catalog units of about 3.1 kg and 2.6 litres go in a 600 x 400 x 300 mm case (72 litres) with 10 mm between units, and the case is wide enough to keep their centre of mass within 40 mm of its middle in length and width."
+  },
+  "notes": "Custom container example: lab equipment, not a spacecraft. The 10 mm min_clearance_mm stands for the foam between units; V4 packs and proves that gap. The centre-of-mass box (container.com_box_mm, 40 x 40 x 150 mm half-widths) keeps the weight under the handle in length and width and lets it sit anywhere in height, since the units rest on the case floor (-z). A com_offset_max_mm would not suit this case: it measures from the case centre in all three axes, so units resting on the floor always sit far below it. The case's own mass, its foam and how units are held are not modelled. Concept-level."
+}

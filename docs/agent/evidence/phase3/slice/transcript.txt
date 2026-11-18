@@ -1,0 +1,103 @@
+$ v4/t2s4 compare run-20261115-044356-d2ac
+  v1-s1    Not certified  4 of 8 checks pass, fill 100%, 0.968 kg, CoM 152.98 mm off centre
+  v1-s2    Not certified  4 of 8 checks pass, fill 100%, 0.968 kg, CoM 152.98 mm off centre
+  v1-s3    Not certified  4 of 8 checks pass, fill 100%, 0.968 kg, CoM 152.98 mm off centre
+  v4-s1    Not certified  6 of 8 checks pass, fill 28.6%, 0.968 kg, CoM 26.12 mm off centre, smallest gap at least 2.202 mm
+  v4-s2    Not certified  6 of 8 checks pass, fill 28.6%, 0.968 kg, CoM 25.46 mm off centre, smallest gap at least 2.202 mm
+  v4-s3    Not certified  6 of 8 checks pass, fill 28.6%, 0.968 kg, CoM 25.65 mm off centre, smallest gap at least 2.202 mm
+(exit 0)
+
+$ v4/t2s4 certify run-20261115-044356-d2ac v4-s1
+Not certified. 6 of 8 checks pass. Conceptual design only, not flight-qualified.
+  FAIL layout_validated. The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.
+  pass form_factor. The layout is packed in the 3U envelope the brief asks for.
+  pass required_parts. All 4 required units are in the design, in the asked quantities.
+  pass required_subsystems. Every required subsystem (comms, power, obc, structure) has a part.
+  pass max_mass_kg. Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.
+  pass com_offset_max_mm. The centre of mass of the packed parts (frame and external hardware excluded) is 26.1 mm from the envelope centre, and the brief allows 40 mm.
+  FAIL engineering_violations. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.
+  pass all_parts_placed. All 3 packed units are placed.
+(exit 0)
+
+$ v4/t2s4 explain run-20261115-044356-d2ac v4-s1 engineering_violations
+engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.
+Nothing may reach past the end plate, every part must be mounted, and the centre of mass of the packed parts must sit inside the CDS Rev 14.1 box.
+The limit comes from Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts.
+To fix it, move aac-clyde-space-pulsar-utrx 5.12 mm along +x.
+(exit 0)
+
+$ v4/t2s4 certify run-20261115-044356-d2ac v1-s1
+Not certified. 4 of 8 checks pass. Conceptual design only, not flight-qualified.
+  FAIL layout_validated. The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.
+  pass form_factor. The layout is packed in the 3U envelope the brief asks for.
+  pass required_parts. All 4 required units are in the design, in the asked quantities.
+  pass required_subsystems. Every required subsystem (comms, power, obc, structure) has a part.
+  pass max_mass_kg. Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.
+  FAIL com_offset_max_mm. The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.
+  FAIL engineering_violations. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.
+  FAIL all_parts_placed. 1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.
+(exit 0)
+
+$ v4/t2s4 compare run-20261115-044403-806c
+  v1-s1    Not certified  2 of 7 checks pass, fill 0%, 9.694 kg
+  v1-s2    Not certified  2 of 7 checks pass, fill 0%, 9.694 kg
+  v1-s3    Not certified  2 of 7 checks pass, fill 0%, 9.694 kg
+  v4-s1    Failed         0 of 0 checks pass
+  v4-s2    Failed         0 of 0 checks pass
+  v4-s3    Failed         0 of 0 checks pass
+(exit 0)
+
+$ v4/t2s4 certify run-20261115-044403-806c v1-s1
+Not certified. 2 of 7 checks pass. Conceptual design only, not flight-qualified.
+  FAIL layout_validated. The packer placed no part, so there is no layout to validate.
+  pass form_factor. The layout is packed in the 3U envelope the brief asks for.
+  pass required_parts. The required unit is in the design.
+  FAIL required_subsystems. The design has no part for power, comms, which the brief requires.
+  FAIL max_mass_kg. Total mass is 9.694 kg (9.300 kg packed, 0.000 kg external, 0.394 kg frame) against a 6 kg limit.
+  FAIL engineering_violations. 1 engineering violation. COM box NOT ASSESSABLE because no packed part is placed.
+  FAIL all_parts_placed. 0 of 1 packed units are placed. The packer could not place Simera Sense MultiScape200 Dual-Use.
+(exit 0)
+
+$ v4/t2s4 explain run-20261115-044403-806c v1-s1 max_mass_kg
+max_mass_kg fails. Total mass is 9.694 kg (9.300 kg packed, 0.000 kg external, 0.394 kg frame) against a 6 kg limit.
+Packed parts, external hardware and the frame, at catalog masses, must not exceed the brief's mass limit.
+The limit comes from brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses.
+(exit 0)
+
+$ v4/t2s4 certify run-20261115-044403-806c v4-s1
+t2s4: v4-s1 failed before it had a layout, so there is nothing to certify (No certified layout).
+(exit 1)
+
+$ v4/t2s4 compare run-20261115-044406-6671
+  v4-s3    Certified      9 of 9 checks pass, fill 60%, 1.202 kg, CoM 14.34 mm off centre, smallest gap at least 2.202 mm
+  v4-s2    Certified      9 of 9 checks pass, fill 57.3%, 1.202 kg, CoM 14.06 mm off centre, smallest gap at least 2.202 mm
+  v4-s1    Certified      9 of 9 checks pass, fill 56.1%, 1.202 kg, CoM 15.12 mm off centre, smallest gap at least 2.202 mm
+  v1-s1    Not certified  5 of 9 checks pass, fill 38.2%, 1.202 kg, CoM 59.36 mm off centre, smallest gap at least 2.202 mm
+  v1-s2    Not certified  5 of 9 checks pass, fill 38.2%, 1.202 kg, CoM 59.36 mm off centre, smallest gap at least 2.202 mm
+  v1-s3    Not certified  5 of 9 checks pass, fill 38.2%, 1.202 kg, CoM 59.36 mm off centre, smallest gap at least 2.202 mm
+(exit 0)
+
+$ v4/t2s4 certify run-20261115-044406-6671 v4-s1
+Certified. 9 of 9 checks pass. Conceptual design only, not flight-qualified.
+  pass layout_validated. The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED).
+  pass form_factor. The layout is packed in the 3U envelope the brief asks for.
+  pass required_parts. All 6 required units are in the design, in the asked quantities.
+  pass required_subsystems. Every required subsystem (payload, adcs, comms, obc, gnss, structure) has a part.
+  pass max_mass_kg. Total mass is 1.202 kg (0.718 kg packed, 0.090 kg external, 0.394 kg frame) against a 3 kg limit.
+  pass com_offset_max_mm. The centre of mass of the packed parts (frame and external hardware excluded) is 15.1 mm from the envelope centre, and the brief allows 40 mm.
+  pass min_clearance_mm. The smallest gap between packed parts is at least 2.202 mm, between GomSpace NanoMind A3200 and Dragonfly Aerospace Gecko, and the brief asks for 2 mm.
+  pass engineering_violations. No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.
+  pass all_parts_placed. All 5 packed units are placed.
+(exit 0)
+
+$ v4/t2s4 bom run-20261115-044406-6671 v4-s1
+  1 x Dragonfly Aerospace Gecko (packed), 0.500 kg, Dragonfly Aerospace
+  1 x CubeSpace CubeWheel CW0162 (packed), 0.144 kg, CubeSpace
+  1 x GomSpace NanoMind A3200 (packed), 0.024 kg, GomSpace
+  1 x Spacemanic Celeste (packed), 0.025 kg, Spacemanic
+  1 x GomSpace NanoCom AX100 (packed), 0.025 kg, GomSpace
+  1 x ISISPACE VHF/UHF Antenna for 1U-3U (external), 0.090 kg, ISISPACE
+  1 x AAC Clyde Space ZAPHOD 3U Structure (frame), 0.394 kg, AAC Clyde Space
+  Total 1.202 kg at catalog masses.
+(exit 0)
+

@@ -1,0 +1,1442 @@
+{
+ "variant_id": "v1-s2",
+ "run_id": "run-20261115-081533-c99c",
+ "brief_rev": 1,
+ "packer": "V1",
+ "seed": 2,
+ "form_factor": "12U",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 7,
+ "checks_total": 8,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": true,
+   "sentence": "The certifier proved every part at least 2.2 mm from every other part and at least 1.2 mm from the walls, rails and harness channel, with no engineering violation (VALIDATED, ENGINEERING-CONSTRAINED). Every packed part is an IDEALIZED box of its catalog size (simplified shape), so the gaps are proved for the boxes, not the real shapes.",
+   "measured": "VALIDATED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": null
+  },
+  {
+   "check": "engineering_violations",
+   "passed": true,
+   "sentence": "No engineering violation. Nothing reaches past the end plate, every placed part is mounted, and the centre of mass of the packed parts (frame and external hardware excluded) is inside the CDS box.",
+   "measured": 0,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": null
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": true,
+   "sentence": "All 8 packed units are placed.",
+   "measured": 8,
+   "limit": 8,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "packer result",
+   "conclusive": null
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 12U envelope the brief asks for.",
+   "measured": "12U",
+   "limit": "12U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 12 required units are in the design, in the asked quantities.",
+   "measured": 12,
+   "limit": 12,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "sentence": "Every required subsystem (payload, adcs, power, comms, obc, propulsion, structure) has a part.",
+   "measured": "payload, adcs, power, comms, obc, propulsion, structure",
+   "limit": "payload, adcs, power, comms, obc, propulsion, structure",
+   "unit": "subsystems",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.required_subsystems",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": false,
+   "sentence": "The total mass cannot be computed because the catalog publishes no mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array).",
+   "measured": null,
+   "limit": 14.0,
+   "unit": "kg",
+   "parts": [
+    "endurosat-6u-deployable-solar-panel.1",
+    "endurosat-6u-deployable-solar-panel.2"
+   ],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; catalog masses",
+   "conclusive": false
+  },
+  {
+   "check": "com_offset_max_mm",
+   "passed": true,
+   "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 48.6 mm from the envelope centre, and the brief allows 160 mm.",
+   "measured": 48.57,
+   "limit": 160.0,
+   "unit": "mm",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+   "conclusive": null
+  }
+ ],
+ "failures": [
+  {
+   "check": "max_mass_kg",
+   "parts": [
+    "endurosat-6u-deployable-solar-panel.1",
+    "endurosat-6u-deployable-solar-panel.2"
+   ],
+   "measured": "not published",
+   "limit": 14.0,
+   "unit": "kg",
+   "level": null,
+   "hint": null
+  }
+ ],
+ "metrics": {
+  "fill_pct": 23.0,
+  "mass_kg": 6.001100000000001,
+  "mass_packed_kg": 4.272,
+  "mass_external_kg": 0.2331,
+  "mass_frame_kg": 1.496,
+  "mass_limit_kg": 14.0,
+  "com_mm": [
+   -10.669,
+   4.031,
+   -47.212
+  ],
+  "com_offset_mm": 48.57,
+  "min_clearance_mm": 2.202,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "thrustme-npt30-i2-1u",
+   "simera-sense-multiscape100"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "aac-clyde-space-kryten-m3",
+   "orient": 2,
+   "position_mm": [
+    -55.503,
+    105.393,
+    -134.713
+   ],
+   "world_min_mm": [
+    -103.448,
+    102.638,
+    -179.798
+   ],
+   "world_max_mm": [
+    -7.558,
+    108.148,
+    -89.628
+   ]
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "orient": 2,
+   "position_mm": [
+    42.589,
+    94.473,
+    -134.713
+   ],
+   "world_min_mm": [
+    -5.356,
+    80.798,
+    -179.798
+   ],
+   "world_max_mm": [
+    90.534,
+    108.148,
+    -89.628
+   ]
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "orient": 2,
+   "position_mm": [
+    -55.448,
+    99.973,
+    -42.426
+   ],
+   "world_min_mm": [
+    -103.448,
+    91.798,
+    -87.426
+   ],
+   "world_max_mm": [
+    -7.448,
+    108.148,
+    2.574
+   ]
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "orient": 2,
+   "position_mm": [
+    42.699,
+    100.048,
+    -42.341
+   ],
+   "world_min_mm": [
+    -5.246,
+    91.948,
+    -87.426
+   ],
+   "world_max_mm": [
+    90.644,
+    108.148,
+    2.744
+   ]
+  },
+  {
+   "part_id": "thrustme-npt30-i2-1u",
+   "orient": 12,
+   "position_mm": [
+    -46.948,
+    -60.148,
+    -131.798
+   ],
+   "world_min_mm": [
+    -103.448,
+    -108.148,
+    -179.798
+   ],
+   "world_max_mm": [
+    9.552,
+    -12.148,
+    -83.798
+   ]
+  },
+  {
+   "part_id": "simera-sense-multiscape100",
+   "orient": 0,
+   "position_mm": [
+    -15.198,
+    -58.998,
+    -32.446
+   ],
+   "world_min_mm": [
+    -103.448,
+    -108.148,
+    -81.596
+   ],
+   "world_max_mm": [
+    73.052,
+    -9.848,
+    16.704
+   ]
+  },
+  {
+   "part_id": "satlab-srx-8",
+   "orient": 2,
+   "position_mm": [
+    -56.948,
+    97.148,
+    48.376
+   ],
+   "world_min_mm": [
+    -103.448,
+    86.148,
+    4.776
+   ],
+   "world_max_mm": [
+    -10.448,
+    108.148,
+    91.976
+   ]
+  },
+  {
+   "part_id": "bct-xact-15",
+   "orient": 2,
+   "position_mm": [
+    41.754,
+    83.148,
+    54.946
+   ],
+   "world_min_mm": [
+    -8.246,
+    58.148,
+    4.946
+   ],
+   "world_max_mm": [
+    91.754,
+    108.148,
+    104.946
+   ]
+  }
+ ],
+ "unplaced": [],
+ "pairs": [
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G2",
+   "gap_lb_mm": 3.1928,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 114.786,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 112.486,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 94.404,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 94.574,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "aac-clyde-space-pulsar-utrx",
+   "level": "G2",
+   "gap_lb_mm": 3.0373,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 92.946,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 90.646,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 94.404,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 94.574,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 103.946,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 101.646,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.372,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 104.096,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 101.796,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "satlab-srx-8",
+   "level": "G2",
+   "gap_lb_mm": 5.5848,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 98.296,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 88.744,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 95.996,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 67.996,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 112.208,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 207.288,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 207.288,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 108.708,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.312,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 210.786,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 210.786,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 94.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-kryten-m3",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 94.574,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 14.116,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 185.448,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 99.294,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 185.448,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 10.616,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 188.946,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 188.946,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 94.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 94.574,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 112.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 196.448,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 196.448,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 108.598,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 199.946,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 199.946,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.372,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 14.006,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 196.598,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 99.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 196.598,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 10.506,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 2.312,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 200.096,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 200.096,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 5.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 116.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 95.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 116.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 91.598,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 120.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 120.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 120.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 120.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "bracket:simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 120.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "thrustme-npt30-i2-1u",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 120.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 114.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 31.598,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 114.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 28.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 117.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 117.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 117.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 117.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "bracket:thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 117.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "simera-sense-multiscape100",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 117.996,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 115.098,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 190.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 190.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 111.598,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 94.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 94.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 5.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 194.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 194.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srx-8",
+   "b": "bracket:bct-xact-15",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 12.896,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 162.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 96.404,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 162.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 9.396,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:aac-clyde-space-kryten-m3",
+   "level": "G0",
+   "gap_lb_mm": 94.574,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:aac-clyde-space-optimus-40",
+   "level": "G0",
+   "gap_lb_mm": 94.574,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 2.372,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:thrustme-npt30-i2-1u",
+   "level": "G0",
+   "gap_lb_mm": 166.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:simera-sense-multiscape100",
+   "level": "G0",
+   "gap_lb_mm": 166.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "bct-xact-15",
+   "b": "bracket:satlab-srx-8",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  }
+ ],
+ "levels": {
+  "G0": 25,
+  "G2": 3
+ },
+ "violations": [],
+ "budget_evals": 2000,
+ "evals_used": 2016,
+ "setup_s": 1.192,
+ "pack_s": 0.894,
+ "certify_s": 0.018,
+ "bom": [
+  {
+   "part_id": "simera-sense-multiscape100",
+   "name": "Simera Sense MultiScape100",
+   "qty": 1,
+   "mass_kg": 1.26,
+   "line_mass_kg": 1.26,
+   "vendor": "Simera Sense",
+   "source_url": "https://simera-sense.com/products/multiscape100/",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanostructure-12u",
+   "name": "GomSpace NanoStructure 12U (NanoStruct 12U)",
+   "qty": 1,
+   "mass_kg": 1.496,
+   "line_mass_kg": 1.496,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-NanoStructure_12U_Platform_DataSheet_DS_-_1043916_-_1_-_10_-_1.pdf",
+   "role": "frame",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "qty": 1,
+   "mass_kg": 0.1,
+   "line_mass_kg": 0.1,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "endurosat-uhf-antenna-2u",
+   "name": "EnduroSat UHF Antenna 2U",
+   "qty": 1,
+   "mass_kg": 0.21,
+   "line_mass_kg": 0.21,
+   "vendor": "EnduroSat",
+   "source_url": "https://www.endurosat.com/products/uhf-antenna-2u/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "satlab-srx-8",
+   "name": "Satlab SRX-8 X-band Transmitter",
+   "qty": 1,
+   "mass_kg": 0.3,
+   "line_mass_kg": 0.3,
+   "vendor": "Satlab",
+   "source_url": "https://www.satlab.com/resources/SL-PRO-DS-SRX-8-1.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "endurosat-x-band-patch-array-2x2",
+   "name": "EnduroSat X-Band Patch Antenna – 2x2 Patch Array variant",
+   "qty": 1,
+   "mass_kg": 0.02315,
+   "line_mass_kg": 0.02315,
+   "vendor": "EnduroSat",
+   "source_url": "https://www.endurosat.com/products/x-band-patch-antenna/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-kryten-m3",
+   "name": "AAC Clyde Space KRYTEN-M3",
+   "qty": 1,
+   "mass_kg": 0.07,
+   "line_mass_kg": 0.07,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Kryten.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "qty": 1,
+   "mass_kg": 0.092,
+   "line_mass_kg": 0.092,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "qty": 1,
+   "mass_kg": 0.36,
+   "line_mass_kg": 0.36,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "endurosat-6u-deployable-solar-panel",
+   "name": "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+   "qty": 2,
+   "mass_kg": null,
+   "line_mass_kg": null,
+   "vendor": "EnduroSat",
+   "source_url": "https://www.endurosat.com/products/6u-deployable-solar-array/",
+   "role": "external",
+   "mass_source": "not published"
+  },
+  {
+   "part_id": "thrustme-npt30-i2-1u",
+   "name": "ThrustMe NPT30-I2-1U",
+   "qty": 1,
+   "mass_kg": 1.2,
+   "line_mass_kg": 1.2,
+   "vendor": "ThrustMe",
+   "source_url": "https://thrustme.fr/base/stock/ProductBannerFiles/2_thrustme-npt30-i2.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "bct-xact-15",
+   "name": "Blue Canyon Technologies XACT-15",
+   "qty": 1,
+   "mass_kg": 0.89,
+   "line_mass_kg": 0.89,
+   "vendor": "Blue Canyon Technologies",
+   "source_url": "https://www.bluecanyontech.com/wp-content/uploads/ADCS-2026.pdf",
+   "role": "packed",
+   "mass_source": "catalog S2"
+  }
+ ]
+}

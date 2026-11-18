@@ -1,0 +1,75 @@
+{
+  "format": "t2s-brief/1",
+  "id": "deployables-6u-iot-two-wings-uhf",
+  "title": "6U IoT relay with two solar wings and a deployable UHF antenna",
+  "category": "deployables",
+  "difficulty": 3,
+  "mission_summary": "A 6U CubeSat that collects readings from remote sensors such as weather stations and water tanks and relays the messages to the ground over UHF. It needs a deployable UHF antenna, two fold-out solar wings for a lot of power, and a small thruster so it can hold its orbit.",
+  "form_factor": "6U",
+  "required_parts": [
+    {
+      "catalog_id": "cubespace-magnetorquer-cr0004-g2",
+      "qty": 3,
+      "slot": "magnetorquer",
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "gomspace-nanocom-ax100",
+      "qty": 1,
+      "slot": "radio_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "qty": 1,
+      "slot": "antenna_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "endurosat-6u-deployable-solar-panel",
+      "qty": 2,
+      "slot": "solar",
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "dawn-aerospace-cubedrive-0-8u",
+      "qty": 1,
+      "slot": "propulsion",
+      "subsystem": "propulsion"
+    },
+    {
+      "catalog_id": "aac-clyde-space-kryten-m3",
+      "qty": 1,
+      "slot": "obc",
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "aac-clyde-space-optimus-40",
+      "qty": 1,
+      "slot": "battery",
+      "subsystem": "power"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 8.0,
+    "com_offset_max_mm": 90.0,
+    "required_subsystems": [
+      "comms",
+      "power",
+      "propulsion",
+      "obc",
+      "structure"
+    ]
+  },
+  "preferences": {
+    "power_efficiency": 0.6,
+    "reliability_cost": 0.5,
+    "lifetime_years": 3,
+    "note": "It has to keep working for three years without anyone touching it."
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "The Builder design totals about 2.9 kg without the two deployable panels; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 4.2 to 4.4 kg against the 8 kg limit (the CubeSat Design Specification's 6U limit is 12 kg). Internal parts use about 17 % of V3's 6U usable volume, and every named part with a published size reaches V3's 6U Stage 2 frame model."
+  },
+  "notes": "Medium deployables case: two 6U panels, a deployable UHF antenna and a thruster on a 6U. Masses (catalog): 2 x deployable panel 1.31 to 1.54 kg per the maker (external; the catalog has no mass, so V3 cannot verify max_mass_kg), Dawn CubeDrive 0.8U 1.275 kg and 80 x 96 x 96 mm (Stage 2 in a 6U; it replaces the ENPULSION NANO R3, 98 x 99 x 95.3 mm, which fits only the Stage 1 rail envelope of a 6U), NanoCom AX100 0.0245 kg, UHF antenna 0.09 kg and 98 x 98 x 7 mm stowed with elements up to 55 cm deployed (external), KRYTEN-M3 0.07 kg, Optimus-40 0.36 kg, STARBUCK-NANO 0.092 kg, structure 0.665 kg. The Builder also adds a PULSAR-UTRX radio in the payload slot and a sun sensor set. Data link: the CubeDrive speaks CAN, which the KRYTEN-M3 and the Builder's default NanoMind A3200 both have, so the earlier RS-422 trap (NANO R3 against an I2C/CAN/UART/SPI OBC) no longer applies; the KRYTEN-M3 is kept. The Builder's default magnetorquer needs 5.5 V and is replaced by CubeSpace CR0004 rods, which have no full published size (V3 packs them as 20 mm placeholder cubes). The CubeDrive's 14 V actuator supply is not checked against the EPS by the Builder. The CoM limit of 90 mm is measured from the app's target point (origin) and is loose on purpose. Deployment and thruster plume impingement on the panels are not checked. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes) and max_mass_kg (\"cannot verify\": the EnduroSat 6U deployable panel has no published mass); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.json; V3 starts a sent project at the idealized Stage 1 and the adapter selects Stage 2) found a Stage 2 VALIDATED (ENGINEERING-CONSTRAINED) layout with all 9 packed parts placed and no engineering violation in its 60 s search; that record gives the layout id, stage and metrics. Earlier \"VALIDATED\" claims were Stage 1 layouts."
+}

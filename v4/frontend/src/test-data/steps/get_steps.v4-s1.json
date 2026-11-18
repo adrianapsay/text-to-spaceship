@@ -1,0 +1,1518 @@
+{
+ "run_id": "run-20261115-144619-c022",
+ "variant_id": "v4-s1",
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V4",
+ "seed": 1,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "user-printed-l-bracket-40-x-30-x-30-mm.2",
+   "spacemanic-celeste",
+   "gomspace-nanomind-a3200",
+   "user-printed-l-bracket-40-x-30-x-30-mm.1"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest where a bracket can reach it, against the parts already placed. Afterwards every part moved 138.9 mm along +Z to bring the centre of mass toward the middle, so each frame shows the part where it finally sits.",
+  "frames": [
+   {
+    "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+    "pose": {
+     "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "orient": 19,
+     "position_mm": [
+      -25.298,
+      -29.998,
+      -8.156
+     ],
+     "world_min_mm": [
+      -40.298,
+      -44.998,
+      -28.156
+     ],
+     "world_max_mm": [
+      -10.298,
+      -14.998,
+      11.844
+     ]
+    },
+    "note": "First of 4. Printed L-bracket 40 x 30 x 30 mm goes in from z -28.2 to 11.8 mm, fixed to the -y wall."
+   },
+   {
+    "part_id": "spacemanic-celeste",
+    "pose": {
+     "part_id": "spacemanic-celeste",
+     "orient": 13,
+     "position_mm": [
+      -41.248,
+      -3.046,
+      -1.954
+     ],
+     "world_min_mm": [
+      -44.998,
+      -36.546,
+      -22.954
+     ],
+     "world_max_mm": [
+      -37.498,
+      30.454,
+      19.046
+     ]
+    },
+    "note": "Second of 4. Spacemanic Celeste goes in from z -23.0 to 19.0 mm, fixed to the -x wall."
+   },
+   {
+    "part_id": "gomspace-nanomind-a3200",
+    "pose": {
+     "part_id": "gomspace-nanomind-a3200",
+     "orient": 2,
+     "position_mm": [
+      -7.798,
+      41.448,
+      -8.156
+     ],
+     "world_min_mm": [
+      -40.298,
+      37.898,
+      -28.156
+     ],
+     "world_max_mm": [
+      24.702,
+      44.998,
+      11.844
+     ]
+    },
+    "note": "Third of 4. GomSpace NanoMind A3200 goes in from z -28.2 to 11.8 mm, fixed to the +y wall."
+   },
+   {
+    "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+    "pose": {
+     "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "orient": 19,
+     "position_mm": [
+      6.904,
+      -29.998,
+      -8.156
+     ],
+     "world_min_mm": [
+      -8.096,
+      -44.998,
+      -28.156
+     ],
+     "world_max_mm": [
+      21.904,
+      -14.998,
+      11.844
+     ]
+    },
+    "note": "Fourth of 4. Printed L-bracket 40 x 30 x 30 mm goes in from z -28.2 to 11.8 mm, fixed to the -y wall."
+   }
+  ]
+ },
+ "search": {
+  "evals_total": 2000.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 1.0,
+    "score": {
+     "cv": 2.4170377826748597,
+     "g": 0.32961996792150017
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -131.293
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -146.293
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -116.293
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -99.091
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -114.091
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -84.091
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -60.889
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -81.889
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -39.889
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -17.687
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -37.687
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       2.313
+      ]
+     }
+    },
+    "note": "Improvement 1 of 15, the first layout the search tried. It still has the centre of mass 24.2 mm outside the CDS box."
+   },
+   {
+    "index": 2,
+    "evals": 2.0,
+    "score": {
+     "cv": 2.2211128407558953,
+     "g": 0.32961784752956996
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -120.386
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -141.386
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -99.386
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -77.184
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -97.184
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -57.184
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -39.982
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -54.982
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -24.982
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -7.78
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -22.78
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       7.22
+      ]
+     }
+    },
+    "note": "Improvement 2 of 15, after 2 evaluations. It still has the centre of mass 22.2 mm outside the CDS box."
+   },
+   {
+    "index": 3,
+    "evals": 4.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32961627366414986
+    },
+    "placed": [
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1"
+    ],
+    "poses": {
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -56.141
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -76.141
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -36.141
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 7,
+      "position_mm": [
+       -25.298,
+       -29.998,
+       -56.141
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -76.141
+      ],
+      "world_max_mm": [
+       -10.298,
+       -14.998,
+       -36.141
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 18,
+      "position_mm": [
+       -19.298,
+       41.248,
+       -0.439
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -33.939
+      ],
+      "world_max_mm": [
+       1.702,
+       44.998,
+       33.061
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 7,
+      "position_mm": [
+       6.904,
+       -29.998,
+       -56.141
+      ],
+      "world_min_mm": [
+       -8.096,
+       -44.998,
+       -76.141
+      ],
+      "world_max_mm": [
+       21.904,
+       -14.998,
+       -36.141
+      ]
+     }
+    },
+    "note": "Improvement 3 of 15, after 4 evaluations. Every part is placed and held and the centre of mass is inside the CDS box, the first such layout shown. Its search score is 0.329616 (lower is better)."
+   },
+   {
+    "index": 4,
+    "evals": 7.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295363787956455
+    },
+    "placed": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1"
+    ],
+    "poses": {
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -27.146
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -47.146
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -7.146
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 7,
+      "position_mm": [
+       -19.298,
+       -41.248,
+       -13.646
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -47.146
+      ],
+      "world_max_mm": [
+       1.702,
+       -37.498,
+       19.854
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       10.056
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -4.944
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       25.056
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 15,
+      "position_mm": [
+       -29.998,
+       -20.296,
+       -27.146
+      ],
+      "world_min_mm": [
+       -44.998,
+       -35.296,
+       -47.146
+      ],
+      "world_max_mm": [
+       -14.998,
+       -5.296,
+       -7.146
+      ]
+     }
+    },
+    "note": "Improvement 4 of 15, after 7 evaluations. The search score falls 0.024 % to 0.329536 (lower is better)."
+   },
+   {
+    "index": 5,
+    "evals": 32.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32953527661142473
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "spacemanic-celeste",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "gomspace-nanomind-a3200"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 16,
+      "position_mm": [
+       -29.998,
+       -20.298,
+       -35.342
+      ],
+      "world_min_mm": [
+       -44.998,
+       -40.298,
+       -50.342
+      ],
+      "world_max_mm": [
+       -14.998,
+       -0.298,
+       -20.342
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 7,
+      "position_mm": [
+       8.204,
+       -41.248,
+       -16.842
+      ],
+      "world_min_mm": [
+       -12.796,
+       -44.998,
+       -50.342
+      ],
+      "world_max_mm": [
+       29.204,
+       -37.498,
+       16.658
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 15,
+      "position_mm": [
+       -29.998,
+       16.904,
+       -30.342
+      ],
+      "world_min_mm": [
+       -44.998,
+       1.904,
+       -50.342
+      ],
+      "world_max_mm": [
+       -14.998,
+       31.904,
+       -10.342
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -30.342
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -50.342
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -10.342
+      ]
+     }
+    },
+    "note": "Improvement 5 of 15, after 32 evaluations. The search score falls 0.00033 % to 0.329535 (lower is better)."
+   },
+   {
+    "index": 6,
+    "evals": 99.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32952277702903654
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 15,
+      "position_mm": [
+       -29.998,
+       -25.298,
+       -18.189
+      ],
+      "world_min_mm": [
+       -44.998,
+       -40.298,
+       -38.189
+      ],
+      "world_max_mm": [
+       -14.998,
+       -10.298,
+       1.811
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -23.189
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -38.189
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -8.189
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       14.013
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -5.987
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       34.013
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 19,
+      "position_mm": [
+       8.204,
+       -41.248,
+       -4.689
+      ],
+      "world_min_mm": [
+       -12.796,
+       -44.998,
+       -38.189
+      ],
+      "world_max_mm": [
+       29.204,
+       -37.498,
+       28.811
+      ]
+     }
+    },
+    "note": "Improvement 6 of 15, after 99 evaluations. The search score falls 0.0038 % to 0.329523 (lower is better)."
+   },
+   {
+    "index": 7,
+    "evals": 121.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295191373870147
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 15,
+      "position_mm": [
+       -29.998,
+       -25.298,
+       -27.146
+      ],
+      "world_min_mm": [
+       -44.998,
+       -40.298,
+       -47.146
+      ],
+      "world_max_mm": [
+       -14.998,
+       -10.298,
+       -7.146
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -27.146
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -47.146
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -7.146
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       10.056
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -4.944
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       25.056
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 7,
+      "position_mm": [
+       8.204,
+       -41.248,
+       -13.646
+      ],
+      "world_min_mm": [
+       -12.796,
+       -44.998,
+       -47.146
+      ],
+      "world_max_mm": [
+       29.204,
+       -37.498,
+       19.854
+      ]
+     }
+    },
+    "note": "Improvement 7 of 15, after 121 evaluations. The search score falls 0.0011 % to 0.329519 (lower is better)."
+   },
+   {
+    "index": 8,
+    "evals": 1076.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32951857544812213
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 15,
+      "position_mm": [
+       -29.998,
+       -25.298,
+       -20.896
+      ],
+      "world_min_mm": [
+       -44.998,
+       -40.298,
+       -40.896
+      ],
+      "world_max_mm": [
+       -14.998,
+       -10.298,
+       -0.896
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -20.896
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -40.896
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -0.896
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       16.306
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       1.306
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       31.306
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 7,
+      "position_mm": [
+       8.204,
+       -41.248,
+       -7.396
+      ],
+      "world_min_mm": [
+       -12.796,
+       -44.998,
+       -40.896
+      ],
+      "world_max_mm": [
+       29.204,
+       -37.498,
+       26.104
+      ]
+     }
+    },
+    "note": "Improvement 8 of 15, after 1,076 evaluations. The search score falls 0.00017 % to 0.329519 (lower is better)."
+   },
+   {
+    "index": 9,
+    "evals": 1188.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.329509665406484
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 3,
+      "position_mm": [
+       -20.298,
+       -29.998,
+       -30.858
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -45.858
+      ],
+      "world_max_mm": [
+       -0.298,
+       -14.998,
+       -15.858
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -25.858
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -45.858
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -5.858
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       11.344
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -3.656
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       26.344
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 3,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       7.344
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -13.656
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       28.344
+      ]
+     }
+    },
+    "note": "Improvement 9 of 15, after 1,188 evaluations. The search score falls 0.0027 % to 0.32951 (lower is better)."
+   },
+   {
+    "index": 10,
+    "evals": 1246.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32950773837756314
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 23,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -22.599
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -43.599
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -1.599
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -28.599
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -43.599
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -13.599
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       8.603
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -11.397
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       28.603
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 3,
+      "position_mm": [
+       -20.298,
+       -29.998,
+       15.603
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       0.603
+      ],
+      "world_max_mm": [
+       -0.298,
+       -14.998,
+       30.603
+      ]
+     }
+    },
+    "note": "Improvement 10 of 15, after 1,246 evaluations. The search score falls 0.00058 % to 0.329508 (lower is better)."
+   },
+   {
+    "index": 11,
+    "evals": 1334.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295076333790252
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 23,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -23.488
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -44.488
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -2.488
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -29.488
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -44.488
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -14.488
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       7.714
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -12.286
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       27.714
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 3,
+      "position_mm": [
+       -20.298,
+       -29.998,
+       14.714
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -0.286
+      ],
+      "world_max_mm": [
+       -0.298,
+       -14.998,
+       29.714
+      ]
+     }
+    },
+    "note": "Improvement 11 of 15, after 1,334 evaluations. The search score falls 3.2e-05 % to 0.329508 (lower is better)."
+   },
+   {
+    "index": 12,
+    "evals": 1508.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295076267206347
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1",
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "gomspace-nanomind-a3200"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 23,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -24.855
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -45.855
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -3.855
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 3,
+      "position_mm": [
+       -20.298,
+       -29.998,
+       13.347
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -1.653
+      ],
+      "world_max_mm": [
+       -0.298,
+       -14.998,
+       28.347
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 2,
+      "position_mm": [
+       -20.298,
+       29.998,
+       -30.855
+      ],
+      "world_min_mm": [
+       -40.298,
+       14.998,
+       -45.855
+      ],
+      "world_max_mm": [
+       -0.298,
+       44.998,
+       -15.855
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       6.347
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -13.653
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       26.347
+      ]
+     }
+    },
+    "note": "Improvement 12 of 15, after 1,508 evaluations. The search score falls 2e-06 % to 0.329508 (lower is better)."
+   },
+   {
+    "index": 13,
+    "evals": 1683.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3295032776394146
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 19,
+      "position_mm": [
+       -25.298,
+       -29.998,
+       -7.308
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -27.308
+      ],
+      "world_max_mm": [
+       -10.298,
+       -14.998,
+       12.692
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 13,
+      "position_mm": [
+       -41.248,
+       -3.046,
+       -1.106
+      ],
+      "world_min_mm": [
+       -44.998,
+       -36.546,
+       -22.106
+      ],
+      "world_max_mm": [
+       -37.498,
+       30.454,
+       19.894
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -7.308
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -27.308
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       12.692
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 3,
+      "position_mm": [
+       11.904,
+       -29.998,
+       -12.308
+      ],
+      "world_min_mm": [
+       -8.096,
+       -44.998,
+       -27.308
+      ],
+      "world_max_mm": [
+       31.904,
+       -14.998,
+       2.692
+      ]
+     }
+    },
+    "note": "Improvement 13 of 15, after 1,683 evaluations. The search score falls 0.0013 % to 0.329503 (lower is better)."
+   },
+   {
+    "index": 14,
+    "evals": 1793.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32950253930481327
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 19,
+      "position_mm": [
+       -25.298,
+       -29.998,
+       -9.247
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -29.247
+      ],
+      "world_max_mm": [
+       -10.298,
+       -14.998,
+       10.753
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 13,
+      "position_mm": [
+       -41.248,
+       -3.046,
+       -3.045
+      ],
+      "world_min_mm": [
+       -44.998,
+       -36.546,
+       -24.045
+      ],
+      "world_max_mm": [
+       -37.498,
+       30.454,
+       17.955
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -9.247
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -29.247
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       10.753
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 3,
+      "position_mm": [
+       11.904,
+       -29.998,
+       -14.247
+      ],
+      "world_min_mm": [
+       -8.096,
+       -44.998,
+       -29.247
+      ],
+      "world_max_mm": [
+       31.904,
+       -14.998,
+       0.753
+      ]
+     }
+    },
+    "note": "Improvement 14 of 15, after 1,793 evaluations. The search score falls 0.00022 % to 0.329503 (lower is better)."
+   },
+   {
+    "index": 15,
+    "evals": 1977.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.32949996178186414
+    },
+    "placed": [
+     "user-printed-l-bracket-40-x-30-x-30-mm.2",
+     "spacemanic-celeste",
+     "gomspace-nanomind-a3200",
+     "user-printed-l-bracket-40-x-30-x-30-mm.1"
+    ],
+    "poses": {
+     "user-printed-l-bracket-40-x-30-x-30-mm.2": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.2",
+      "orient": 19,
+      "position_mm": [
+       -25.298,
+       -29.998,
+       -8.156
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -28.156
+      ],
+      "world_max_mm": [
+       -10.298,
+       -14.998,
+       11.844
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 13,
+      "position_mm": [
+       -41.248,
+       -3.046,
+       -1.954
+      ],
+      "world_min_mm": [
+       -44.998,
+       -36.546,
+       -22.954
+      ],
+      "world_max_mm": [
+       -37.498,
+       30.454,
+       19.046
+      ]
+     },
+     "gomspace-nanomind-a3200": {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -8.156
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -28.156
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       11.844
+      ]
+     },
+     "user-printed-l-bracket-40-x-30-x-30-mm.1": {
+      "part_id": "user-printed-l-bracket-40-x-30-x-30-mm.1",
+      "orient": 19,
+      "position_mm": [
+       6.904,
+       -29.998,
+       -8.156
+      ],
+      "world_min_mm": [
+       -8.096,
+       -44.998,
+       -28.156
+      ],
+      "world_max_mm": [
+       21.904,
+       -14.998,
+       11.844
+      ]
+     }
+    },
+    "note": "Improvement 15 of 15, after 1,977 evaluations. The search score falls 0.00078 % to 0.3295 (lower is better)."
+   }
+  ],
+  "recorded": 15,
+  "kept": 15,
+  "dropped": 0,
+  "how": "The V4 packer evolves a population of part orders and orientations (BRKGA) and polishes the best few with small moves (local search). An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out, parts no bracket can hold, length past the end plate, centre of mass outside the CDS box), then by a lower weighted score. The search spent 2,000 evaluations (box-decode equivalents) and found 15 improvements. All 15 are kept."
+ }
+}

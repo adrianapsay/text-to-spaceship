@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 16991,
+ "stop_reason": "end_turn",
+ "session_id": "54f316b1-f98b-4a80-afe2-a4069faec74e",
+ "total_cost_usd": 0.1433272,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 29559,
+  "cache_read_input_tokens": 97232,
+  "output_tokens": 1534,
+  "output_tokens_details": {
+   "thinking_tokens": 133
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 29559,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 641,
+    "cache_read_input_tokens": 27851,
+    "cache_creation_input_tokens": 8327,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 8327
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 1534,
+   "cacheReadInputTokens": 97232,
+   "cacheCreationInputTokens": 29559,
+   "webSearchRequests": 0,
+   "costUSD": 0.1433272,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 133,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 29559,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The brief cannot be certified. The engine's verdict is no_certified_layout, and every one of the 6 variants (V1 and V4, seeds 1 to 3) passes 7 of 8 checks.\n\n**Failing check.** `max_mass_kg` fails in all 6 variants.\n- **Measured:** not published. The engine could not compute a total mass.\n- **Limit:** 14 kg.\n- **Cause:** the catalog publishes no mass for the two EnduroSat 6U Deployable Solar Panels (`endurosat-6u-deployable-solar-panel.1` and `.2`), which the brief requires.\n- **Conclusive:** no. The engine marks it `conclusive: false`, so the 14 kg limit was neither exceeded nor shown to be met. The total mass could not be computed at all.\n\n**Checks that pass.** In every variant these pass: `layout_validated` (VALIDATED, ENGINEERING-CONSTRAINED, with parts as IDEALIZED boxes), `engineering_violations`, `all_parts_placed` (8 of 8), `form_factor` (12U), `required_parts` (12 of 12), `required_subsystems`, and `com_offset_max_mm`. The centre-of-mass offset is 9.96 mm in v4-s1, against a limit of 160 mm.\n\n**Why more attempts won't help.** The engine's closing note says `max_mass_kg` fails whatever the layout, so no arrangement of these parts can be certified. I did not try swapping the panels out, because the brief requires them and a substitute would fail `required_parts`. Certification would need the catalog to publish a mass for that panel.\n\nRUN_ID: run-20261115-081533-c99c\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 1890,
+ "type": "result",
+ "duration_ms": 20587,
+ "ttft_stream_ms": 1660,
+ "time_to_request_ms": 45,
+ "first_content_frame_ms": 1660,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

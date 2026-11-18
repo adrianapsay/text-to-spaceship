@@ -1,0 +1,491 @@
+{
+ "variant_id": "v1-s1",
+ "run_id": "run-20261115-081210-ba37",
+ "brief_rev": 1,
+ "packer": "V1",
+ "seed": 1,
+ "form_factor": "3U",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 4,
+ "checks_total": 8,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": false,
+   "sentence": "The layout is REJECTED, not VALIDATED, with 3 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40.",
+   "measured": "REJECTED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-starbuck-nano",
+    "gomspace-nanomind-a3200",
+    "satlab-srs-4"
+   ],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": false
+  },
+  {
+   "check": "engineering_violations",
+   "passed": false,
+   "sentence": "2 engineering violations. Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) — not within reach). The centre of mass of the packed parts (frame and external hardware excluded) sits 86.9 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+   "measured": 2,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [
+    "gomspace-nanomind-a3200",
+    "satlab-srs-4"
+   ],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": false
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": false,
+   "sentence": "2 of 5 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space OPTIMUS-40.",
+   "measured": 2,
+   "limit": 5,
+   "unit": "parts",
+   "parts": [
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-optimus-40"
+   ],
+   "level": null,
+   "source": "packer result",
+   "conclusive": false
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+   "measured": "3U",
+   "limit": "3U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 7 required units are in the design, in the asked quantities.",
+   "measured": 7,
+   "limit": 7,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+   "measured": "comms, power, obc, structure",
+   "limit": "comms, power, obc, structure",
+   "unit": "subsystems",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.required_subsystems",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 1.373 kg (0.829 kg packed, 0.150 kg external, 0.394 kg frame) against a 4 kg limit.",
+   "measured": 1.373,
+   "limit": 4.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+   "conclusive": null
+  },
+  {
+   "check": "com_offset_max_mm",
+   "passed": false,
+   "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 91.9 mm from the envelope centre, and the brief allows 40 mm.",
+   "measured": 91.87,
+   "limit": 40.0,
+   "unit": "mm",
+   "parts": [
+    "gomspace-nanomind-a3200",
+    "satlab-srs-4"
+   ],
+   "level": null,
+   "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+   "conclusive": false
+  }
+ ],
+ "failures": [
+  {
+   "check": "layout_validated",
+   "parts": [
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": 2,
+   "limit": 5,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "satlab-srs-4"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "gomspace-nanomind-a3200",
+    "satlab-srs-4"
+   ],
+   "measured": 86.95,
+   "limit": 70.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+z",
+    "mm": 16.95,
+    "direction": null
+   }
+  },
+  {
+   "check": "com_offset_max_mm",
+   "parts": [
+    "gomspace-nanomind-a3200",
+    "satlab-srs-4"
+   ],
+   "measured": 91.87,
+   "limit": 40.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+z",
+    "mm": 60.13,
+    "direction": null
+   }
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "satlab-srs-4"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "gomspace-nanomind-a3200",
+    "satlab-srs-4"
+   ],
+   "measured": 86.95,
+   "limit": 70.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+z",
+    "mm": 16.95,
+    "direction": null
+   }
+  },
+  {
+   "check": "all_parts_placed",
+   "parts": [
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-starbuck-nano",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": 2,
+   "limit": 5,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  }
+ ],
+ "metrics": {
+  "fill_pct": 5.5,
+  "mass_kg": 1.373,
+  "mass_packed_kg": 0.829,
+  "mass_external_kg": 0.15,
+  "mass_frame_kg": 0.394,
+  "mass_limit_kg": 4.0,
+  "com_mm": [
+   -29.49,
+   3.319,
+   -86.947
+  ],
+  "com_offset_mm": 91.87,
+  "min_clearance_mm": 2.202,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "gomspace-nanomind-a3200",
+   "satlab-srs-4"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "orient": 2,
+   "position_mm": [
+    -7.798,
+    41.448,
+    -147.048
+   ],
+   "world_min_mm": [
+    -40.298,
+    37.898,
+    -167.048
+   ],
+   "world_max_mm": [
+    24.702,
+    44.998,
+    -127.048
+   ]
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "orient": 12,
+   "position_mm": [
+    -31.548,
+    -0.298,
+    -81.246
+   ],
+   "world_min_mm": [
+    -40.298,
+    -46.798,
+    -124.846
+   ],
+   "world_max_mm": [
+    -22.798,
+    46.202,
+    -37.646
+   ]
+  }
+ ],
+ "unplaced": [
+  "aac-clyde-space-pulsar-utrx",
+  "aac-clyde-space-starbuck-nano",
+  "aac-clyde-space-optimus-40"
+ ],
+ "pairs": [
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 16.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.398,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.398,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 13.298,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 64.298,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 64.298,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 60.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  }
+ ],
+ "levels": {
+  "G0": 1
+ },
+ "violations": [
+  "Satlab SRS-4 Full-duplex High-speed S-band Transceiver cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) — not within reach).",
+  "The centre of mass of the packed parts (frame and external hardware excluded) sits 86.9 mm off centre along z, outside the CDS box of plus or minus 70 mm."
+ ],
+ "budget_evals": 2000,
+ "evals_used": 2016,
+ "setup_s": 0.356,
+ "pack_s": 0.17,
+ "certify_s": 0.004,
+ "bom": [
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "qty": 1,
+   "mass_kg": 0.1,
+   "line_mass_kg": 0.1,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "qty": 1,
+   "mass_kg": 0.09,
+   "line_mass_kg": 0.09,
+   "vendor": "ISISPACE",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "qty": 1,
+   "mass_kg": 0.253,
+   "line_mass_kg": 0.253,
+   "vendor": "Satlab",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-s-band-patch-antenna",
+   "name": "ISISPACE S-Band Patch Antenna",
+   "qty": 1,
+   "mass_kg": 0.06,
+   "line_mass_kg": 0.06,
+   "vendor": "ISISPACE",
+   "source_url": "https://www.isispace.nl/product/s-band-patch-antenna/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "qty": 1,
+   "mass_kg": 0.024,
+   "line_mass_kg": 0.024,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "qty": 1,
+   "mass_kg": 0.092,
+   "line_mass_kg": 0.092,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "qty": 1,
+   "mass_kg": 0.36,
+   "line_mass_kg": 0.36,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "qty": 1,
+   "mass_kg": 0.394,
+   "line_mass_kg": 0.394,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "role": "frame",
+   "mass_source": "catalog S2"
+  }
+ ]
+}

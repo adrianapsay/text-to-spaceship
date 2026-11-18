@@ -1,0 +1,611 @@
+{
+ "variant_id": "v4-s5",
+ "run_id": "run-20261115-081029-4bab",
+ "brief_rev": 1,
+ "packer": "V4",
+ "seed": 5,
+ "form_factor": "3U",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 6,
+ "checks_total": 8,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": false,
+   "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. XCAM (XCAM Scientific) C3D CubeSat Camera cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-x) — not within reach).",
+   "measured": "INFEASIBLE",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [
+    "xcam-c3d"
+   ],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": false
+  },
+  {
+   "check": "engineering_violations",
+   "passed": false,
+   "sentence": "1 engineering violation. XCAM (XCAM Scientific) C3D CubeSat Camera cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-x) — not within reach).",
+   "measured": 1,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [
+    "xcam-c3d"
+   ],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": false
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": true,
+   "sentence": "All 4 packed units are placed.",
+   "measured": 4,
+   "limit": 4,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "packer result",
+   "conclusive": null
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+   "measured": "3U",
+   "limit": "3U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 5 required units are in the design, in the asked quantities.",
+   "measured": 5,
+   "limit": 5,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "sentence": "Every required subsystem (payload, adcs, power, comms, obc, structure) has a part.",
+   "measured": "payload, adcs, power, comms, obc, structure",
+   "limit": "payload, adcs, power, comms, obc, structure",
+   "unit": "subsystems",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.required_subsystems",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 0.923 kg (0.454 kg packed, 0.075 kg external, 0.394 kg frame) against a 5 kg limit.",
+   "measured": 0.923,
+   "limit": 5.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+   "conclusive": null
+  },
+  {
+   "check": "com_offset_max_mm",
+   "passed": true,
+   "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 27.8 mm from the envelope centre, and the brief allows 40 mm.",
+   "measured": 27.76,
+   "limit": 40.0,
+   "unit": "mm",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+   "conclusive": null
+  }
+ ],
+ "failures": [
+  {
+   "check": "layout_validated",
+   "parts": [
+    "xcam-c3d"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-x) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "xcam-c3d"
+   ],
+   "measured": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-x) — not within reach",
+   "limit": "mounted",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  }
+ ],
+ "metrics": {
+  "fill_pct": 18.2,
+  "mass_kg": 0.923,
+  "mass_packed_kg": 0.454,
+  "mass_external_kg": 0.075,
+  "mass_frame_kg": 0.394,
+  "mass_limit_kg": 5.0,
+  "com_mm": [
+   -15.189,
+   -2.947,
+   -23.043
+  ],
+  "com_offset_mm": 27.76,
+  "min_clearance_mm": 2.202,
+  "min_clearance_exact": false,
+  "min_clearance_pair": [
+   "gomspace-nanomind-a3200",
+   "xcam-c3d"
+  ],
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "satlab-srs-4",
+   "orient": 13,
+   "position_mm": [
+    -29.748,
+    -0.298,
+    -50.267
+   ],
+   "world_min_mm": [
+    -38.498,
+    -46.798,
+    -93.867
+   ],
+   "world_max_mm": [
+    -20.998,
+    46.202,
+    -6.667
+   ]
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "orient": 7,
+   "position_mm": [
+    1.204,
+    -41.448,
+    -61.367
+   ],
+   "world_min_mm": [
+    -18.796,
+    -44.998,
+    -93.867
+   ],
+   "world_max_mm": [
+    21.204,
+    -37.898,
+    -28.867
+   ]
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "orient": 14,
+   "position_mm": [
+    -8.896,
+    -1.713,
+    21.28
+   ],
+   "world_min_mm": [
+    -16.996,
+    -46.798,
+    -26.665
+   ],
+   "world_max_mm": [
+    -0.796,
+    43.372,
+    69.225
+   ]
+  },
+  {
+   "part_id": "xcam-c3d",
+   "orient": 14,
+   "position_mm": [
+    16.706,
+    -1.298,
+    20.835
+   ],
+   "world_min_mm": [
+    3.206,
+    -46.798,
+    -26.665
+   ],
+   "world_max_mm": [
+    30.206,
+    44.202,
+    68.335
+   ]
+  }
+ ],
+ "unplaced": [],
+ "pairs": [
+  {
+   "a": "satlab-srs-4",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 4.002,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "xcam-c3d",
+   "level": "G0",
+   "gap_lb_mm": 24.204,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "xcam-c3d",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "xcam-c3d",
+   "level": "G0",
+   "gap_lb_mm": 4.002,
+   "required_mm": 2.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 62.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 62.498,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 3.002,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 3.002,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 58.998,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 3.9745,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 79.398,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 20.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 79.398,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 22.704,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 16.796,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 19.702,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 26.1745,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 42.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 42.296,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 24.504,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 24.504,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 38.796,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 21.502,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 11.294,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 11.294,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 44.706,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 44.706,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 7.794,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "bracket:satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 41.704,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 20.202,
+   "required_mm": 1.2,
+   "ok": true
+  }
+ ],
+ "levels": {
+  "G0": 6
+ },
+ "violations": [
+  "XCAM (XCAM Scientific) C3D CubeSat Camera cannot be mounted (no wall, end plate or corner rail within 40 mm in front of its mounting side (-x) — not within reach)."
+ ],
+ "budget_evals": 20000,
+ "evals_used": 20000,
+ "setup_s": 0.0,
+ "pack_s": 32.912,
+ "certify_s": 0.007,
+ "bom": [
+  {
+   "part_id": "xcam-c3d",
+   "name": "XCAM (XCAM Scientific) C3D CubeSat Camera",
+   "qty": 1,
+   "mass_kg": 0.085,
+   "line_mass_kg": 0.085,
+   "vendor": "XCAM (XCAM Scientific)",
+   "source_url": "https://xcamscientific.com/c3d-cubesat-camera",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "qty": 1,
+   "mass_kg": 0.024,
+   "line_mass_kg": 0.024,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "qty": 1,
+   "mass_kg": 0.092,
+   "line_mass_kg": 0.092,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "qty": 1,
+   "mass_kg": 0.253,
+   "line_mass_kg": 0.253,
+   "vendor": "Satlab",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-s-band-patch-antenna",
+   "name": "ISISPACE S-Band Patch Antenna",
+   "qty": 1,
+   "mass_kg": 0.06,
+   "line_mass_kg": 0.06,
+   "vendor": "ISISPACE",
+   "source_url": "https://www.isispace.nl/product/s-band-patch-antenna/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-ss200",
+   "name": "AAC Clyde Space SS200 digital sun sensor",
+   "qty": 5,
+   "mass_kg": 0.003,
+   "line_mass_kg": 0.015,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/SS200.pdf",
+   "role": "external",
+   "mass_source": "catalog S2"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "qty": 1,
+   "mass_kg": 0.394,
+   "line_mass_kg": 0.394,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "role": "frame",
+   "mass_source": "catalog S2"
+  }
+ ]
+}

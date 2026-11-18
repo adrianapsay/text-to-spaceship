@@ -1,0 +1,59 @@
+# DO_NOT_TRACK=1 npx impeccable@4.9.1 detect, on the running page, 2026-11-16
+
+The V4 API on 127.0.0.1:8851 serving dist/, on a scratch copy of the certified 3U run 57e7 with one Trade-off layout
+added (the run test-data/packers was recorded from). The live view long-polls the activity feed, so each page was
+held open in Chromium (WebGL on the GPU through Metal) with a DevTools port by v4/frontend/e2e/hold-cdp.mjs and
+scanned with `detect --cdp 9362`, one page at a time.
+
+## Final pass
+
+## explorer, 1280 x 800 (?run=run-20261115-180419-57e7&packers&packer=v9-s1&frame=4&mock_hold)
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+1 anti-pattern found.
+## explorer, 390 x 844 (?run=run-20261115-180419-57e7&packers&packer=v9-s1&frame=4&mock_hold)
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+1 anti-pattern found.
+## live, How we got here open, 1280 x 800 (?)
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+  [low-contrast] browser contrast 3.6:1 median 3.6:1 (need 4.5:1) via solid-background+alpha "Parts are simplified shapes at their catalog size, not their real CAD."
+  [low-contrast] pixel contrast 3.3:1 median 3.3:1 (need 4.5:1) on gradient background, unread layer "50 mm"
+3 anti-patterns found.
+## live, How we got here open, 390 x 844 (?)
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+1 anti-pattern found.
+## story, How we got here open, 1280 x 800 (?run=run-20261115-180419-57e7&trail)
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+  [low-contrast] pixel contrast 3.3:1 median 3.3:1 (need 4.5:1) on gradient background, canvas underlay, unread layer "kg"
+  [low-contrast] pixel contrast 3.3:1 median 3.3:1 (need 4.5:1) on gradient background, unread layer "50 mm"
+3 anti-patterns found.
+  [shape-assembled-illustration] inline <svg> scene: 15 primitive shapes, ~447x368px, 12 fill colors
+## story, How we got here open, 390 x 844 (?run=run-20261115-180419-57e7&trail)
+  [cream-palette] cream/beige page background rgb(247, 239, 224)
+1 anti-pattern found.
+  [shape-assembled-illustration] inline <svg> scene: 15 primitive shapes, ~447x368px, 12 fill colors
+
+## Fixed
+
+- First pass, explorer: `all-caps-body`, 83 characters of uppercase in the header's honesty line ("... Only the
+  certifier certifies a layout"). The header keeps the usual line; the certifier sentence is on the panel, under the
+  verdict ("The certifier passed every check on this layout. The packer only proposed it.").
+- First pass, explorer: `tiny-text` and `undersized-ui-text`, 10 and 10.5 px chart key, source line, table button,
+  tags and tick labels. Labels are now 11 px and the content text (packer names on the chart, the axis caption, the
+  source line, the algorithm line) 12 px.
+- Found by looking at the shots, not by the detector: a selected tab or segment lost its text while hovered (the
+  hover colour won over the selected colour, here and on the live view's segments); the Nesting tab repeated one
+  relative twice and printed raw ids (genetic_algorithm); tiles and tabs were cut off; the frame link printed a code
+  path (t2s.core.formfactor) on its one line.
+
+## Judged false
+
+- `cream-palette`: the paper ground #f7efe0 is the design system's choice (DESIGN.md, "Paper system"), taken from
+  the reference sites; the same note is in ../live/detect.txt and ../packing-steps/detect.txt.
+- `low-contrast` on "Parts are simplified shapes...", "50 mm" and "kg" (desktop, How we got here open): these sit
+  behind the sheet's scrim, which dims the page on purpose while the dialog is open (aria-modal, focus kept in the
+  sheet). Without the sheet the same live view scans clean of contrast notes (../packing-steps/detect.txt), and at
+  phone width the sheet covers them and the note goes away.
+- `shape-assembled-illustration` (story): the step strip's IsoSvg thumbnails, drawings of the recorded part boxes,
+  as judged in ../packing-steps/detect.txt.
+- `s-hint` at 11 px (the dark controls pill, "Drag to turn · scroll to zoom ...") was flagged once as tiny body text
+  and kept: it is the live view's shared control hint, the Arduino site's pill, and not reading text.

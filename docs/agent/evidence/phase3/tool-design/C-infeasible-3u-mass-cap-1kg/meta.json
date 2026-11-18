@@ -1,0 +1,26 @@
+{
+ "design": "C",
+ "feedback": "structured",
+ "brief": "benchmarks/briefs/infeasible-3u-mass-cap-1kg.json",
+ "expect": "rejected",
+ "claude_exit": 0,
+ "wall_s": 13,
+ "model": "sonnet",
+ "max_turns": 40,
+ "allowed_tools": [
+  "mcp__t2s-v4__start_run",
+  "mcp__t2s-v4__compare_variants",
+  "mcp__t2s-v4__get_run"
+ ],
+ "disallowed_tools": [
+  "mcp__t2s-v4__validate_brief",
+  "mcp__t2s-v4__generate_variants",
+  "mcp__t2s-v4__propose_layout",
+  "mcp__t2s-v4__certify_layout",
+  "mcp__t2s-v4__explain_check",
+  "mcp__t2s-v4__get_outputs",
+  "mcp__t2s-v4__get_variant"
+ ],
+ "data_dir": "v4/data/claude-e2e/td-C-infeasible-3u-mass-cap-1kg-20261115-063604",
+ "command": "claude -p --strict-mcp-config --mcp-config v4/mcp.json --tools '' --allowedTools <allowed> [--disallowedTools <others>] --model sonnet --max-turns 40 --output-format json (prompt on stdin, 15-minute timeout)"
+}

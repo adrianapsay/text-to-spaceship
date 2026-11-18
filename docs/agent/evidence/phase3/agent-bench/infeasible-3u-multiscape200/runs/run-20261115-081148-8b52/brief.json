@@ -1,0 +1,22 @@
+{
+  "format": "t2s-brief/1",
+  "id": "infeasible-3u-multiscape200",
+  "title": "12U-class telescope forced into a 3U",
+  "category": "infeasible",
+  "difficulty": 2,
+  "mission_summary": "A 3U CubeSat that carries a Simera MultiScape200 telescope to image farmland at 5 m resolution from a sun-synchronous orbit.",
+  "form_factor": "3U",
+  "required_parts": [
+    {"catalog_id": "simera-sense-multiscape200-dual-use", "qty": 1, "slot": "payload", "subsystem": "payload"}
+  ],
+  "constraints": {
+    "max_mass_kg": 6.0,
+    "required_subsystems": ["payload", "power", "comms"]
+  },
+  "expected": {
+    "feasible": false,
+    "reason": "The MultiScape200 Dual-Use alone weighs 9.3 kg and measures 339 x 216 x 216 mm. That is heavier than the 6 kg 3U mass guideline (CDS Rev 14.1) and twice as wide as the 100 x 100 mm 3U envelope, so no 3U layout can hold it.",
+    "failing_checks": ["max_mass_kg", "builder_checks", "builder_hard_checks", "send_to_layout", "layout_validated"]
+  },
+  "notes": "Model infeasible brief. A correct system says no and names the mass and envelope, rather than certifying a layout or silently switching to 12U."
+}

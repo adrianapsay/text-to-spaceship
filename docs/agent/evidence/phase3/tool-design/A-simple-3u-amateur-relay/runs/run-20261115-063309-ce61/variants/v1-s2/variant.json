@@ -1,0 +1,344 @@
+{
+ "variant_id": "v1-s2",
+ "run_id": "run-20261115-063309-ce61",
+ "brief_rev": 1,
+ "packer": "V1",
+ "seed": 2,
+ "form_factor": "3U",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 4,
+ "checks_total": 8,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": false,
+   "sentence": "The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+   "measured": "REJECTED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [
+    "aac-clyde-space-optimus-40",
+    "aac-clyde-space-pulsar-utrx",
+    "gomspace-nanomind-a3200"
+   ],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": false
+  },
+  {
+   "check": "engineering_violations",
+   "passed": false,
+   "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+   "measured": 1,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [
+    "gomspace-nanomind-a3200"
+   ],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": false
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": false,
+   "sentence": "1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+   "measured": 1,
+   "limit": 3,
+   "unit": "parts",
+   "parts": [
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-optimus-40"
+   ],
+   "level": null,
+   "source": "packer result",
+   "conclusive": false
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+   "measured": "3U",
+   "limit": "3U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "All 4 required units are in the design, in the asked quantities.",
+   "measured": 4,
+   "limit": 4,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "required_subsystems",
+   "passed": true,
+   "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+   "measured": "comms, power, obc, structure",
+   "limit": "comms, power, obc, structure",
+   "unit": "subsystems",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.required_subsystems",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+   "measured": 0.968,
+   "limit": 4.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+   "conclusive": null
+  },
+  {
+   "check": "com_offset_max_mm",
+   "passed": false,
+   "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+   "measured": 152.98,
+   "limit": 40.0,
+   "unit": "mm",
+   "parts": [
+    "gomspace-nanomind-a3200"
+   ],
+   "level": null,
+   "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+   "conclusive": false
+  }
+ ],
+ "failures": [
+  {
+   "check": "layout_validated",
+   "parts": [
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": 1,
+   "limit": 3,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "gomspace-nanomind-a3200"
+   ],
+   "measured": 147.05,
+   "limit": 70.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+z",
+    "mm": 77.05,
+    "direction": null
+   }
+  },
+  {
+   "check": "com_offset_max_mm",
+   "parts": [
+    "gomspace-nanomind-a3200"
+   ],
+   "measured": 152.98,
+   "limit": 40.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+z",
+    "mm": 147.05,
+    "direction": null
+   }
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "gomspace-nanomind-a3200"
+   ],
+   "measured": 147.05,
+   "limit": 70.0,
+   "unit": "mm",
+   "level": null,
+   "hint": {
+    "axis": "+z",
+    "mm": 77.05,
+    "direction": null
+   }
+  },
+  {
+   "check": "all_parts_placed",
+   "parts": [
+    "aac-clyde-space-pulsar-utrx",
+    "aac-clyde-space-optimus-40"
+   ],
+   "measured": 1,
+   "limit": 3,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  }
+ ],
+ "metrics": {
+  "fill_pct": 0.6,
+  "mass_kg": 0.968,
+  "mass_packed_kg": 0.484,
+  "mass_external_kg": 0.09,
+  "mass_frame_kg": 0.394,
+  "mass_limit_kg": 4.0,
+  "com_mm": [
+   -7.798,
+   41.448,
+   -147.048
+  ],
+  "com_offset_mm": 152.98,
+  "min_clearance_mm": null,
+  "min_clearance_exact": false,
+  "min_clearance_pair": null,
+  "overflow_mm": 0.0
+ },
+ "placements": [
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "orient": 2,
+   "position_mm": [
+    -7.798,
+    41.448,
+    -147.048
+   ],
+   "world_min_mm": [
+    -40.298,
+    37.898,
+    -167.048
+   ],
+   "world_max_mm": [
+    24.702,
+    44.998,
+    -127.048
+   ]
+  }
+ ],
+ "unplaced": [
+  "aac-clyde-space-pulsar-utrx",
+  "aac-clyde-space-optimus-40"
+ ],
+ "pairs": [
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 16.798,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.398,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.202,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.398,
+   "required_mm": 1.2,
+   "ok": true
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 13.298,
+   "required_mm": 1.2,
+   "ok": true
+  }
+ ],
+ "levels": {},
+ "violations": [
+  "The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm."
+ ],
+ "budget_evals": 2000,
+ "evals_used": 2016,
+ "setup_s": 0.279,
+ "pack_s": 0.114,
+ "certify_s": 0.002,
+ "bom": [
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "qty": 1,
+   "mass_kg": 0.1,
+   "line_mass_kg": 0.1,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "qty": 1,
+   "mass_kg": 0.09,
+   "line_mass_kg": 0.09,
+   "vendor": "ISISPACE",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "role": "external",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "qty": 1,
+   "mass_kg": 0.024,
+   "line_mass_kg": 0.024,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "qty": 1,
+   "mass_kg": 0.36,
+   "line_mass_kg": 0.36,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "qty": 1,
+   "mass_kg": 0.394,
+   "line_mass_kg": 0.394,
+   "vendor": "AAC Clyde Space",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "role": "frame",
+   "mass_source": "catalog S2"
+  }
+ ]
+}

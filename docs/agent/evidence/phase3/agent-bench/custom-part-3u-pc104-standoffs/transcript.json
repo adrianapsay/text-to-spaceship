@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 16867,
+ "stop_reason": "end_turn",
+ "session_id": "bfa359a7-1970-4da8-ac1c-9cca5da119b7",
+ "total_cost_usd": 0.17725870000000002,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 36704,
+  "cache_read_input_tokens": 148407,
+  "output_tokens": 1557,
+  "output_tokens_details": {
+   "thinking_tokens": 34
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 36704,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 654,
+    "cache_read_input_tokens": 41792,
+    "cache_creation_input_tokens": 1531,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1531
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 1557,
+   "cacheReadInputTokens": 148407,
+   "cacheCreationInputTokens": 36704,
+   "webSearchRequests": 0,
+   "costUSD": 0.17725870000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 34,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 36704,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine certified variant v4-s1. A layout was found for this brief, and `certify_layout` returns certified with all 9 of 9 checks passing.\n\n- **Run result:** 2 of the 6 variants certified, v4-s1 and v4-s3. v4-s1 is the engine's best variant.\n- **Centre of mass:** it sits 25.1 mm from the envelope centre, against a 40 mm limit.\n- **Clearance:** the smallest gap is at least 2.202 mm, against 2 mm required. This is a G0 lower bound, not an exact value.\n- **Mass:** the total is 0.537 kg, against a 3 kg limit.\n- **Parts:** the layout packs the NanoMind A3200, the Celeste and four of the user's PC/104 standoffs in the 3U envelope. The frame is the Builder's pick, the AAC Clyde Space Zaphod 3U. The ISISpace antenna is external and not packed.\n- **Idealized parts:** the NanoMind A3200 and the Celeste are IDEALIZED boxes (simplified shape), so their gaps are proved for the box, not the real shape.\n\nThe other four variants did not certify. Each fails `layout_validated`, `engineering_violations` and `com_offset_max_mm`, and the engine marks all three failures as not conclusive.\n\n| Variant | Packer | Centre-of-mass offset (limit 40 mm) | Centre of mass in the CDS box (limit \u00b120 mm) |\n|---|---|---|---|\n| v1-s1, v1-s2, v1-s3 | V1 | 78.4 mm | 35.4 mm off along y |\n| v4-s2 | V4 | 50.6 mm | 22.9 mm off along x |\n\nThis is a concept-level design from published catalog data, not flight-ready or flight-qualified.\n\nRUN_ID: run-20261115-082344-120c\nVARIANT_ID: v4-s1\nVERDICT: certified",
+ "ttft_ms": 1517,
+ "type": "result",
+ "duration_ms": 33310,
+ "ttft_stream_ms": 875,
+ "time_to_request_ms": 43,
+ "first_content_frame_ms": 876,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

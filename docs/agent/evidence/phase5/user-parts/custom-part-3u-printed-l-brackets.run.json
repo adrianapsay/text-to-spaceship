@@ -1,0 +1,169 @@
+{
+ "validate": {
+  "ok": true,
+  "errors": [],
+  "brief_sha256": "fa1395fb94ad1bdd78ed2027b64c6f9f38ef80caa375075d740a21e19f5ea8d2",
+  "unsupported_reason": null
+ },
+ "start_run": {
+  "run_id": "run-20261115-072238-6542",
+  "brief_rev": 1,
+  "job_id": "job-run-20261115-072238-6542-1"
+ },
+ "get_run": {
+  "run_id": "run-20261115-072238-6542",
+  "status": "done",
+  "verdict": "certified",
+  "brief_rev": 1,
+  "best_variant_id": "v4-s1",
+  "last_seq": 71
+ },
+ "verdict_reason": null,
+ "compare_variants": {
+  "run_id": "run-20261115-072238-6542",
+  "brief_rev": 1,
+  "rows": [
+   {
+    "variant_id": "v4-s1",
+    "certified": true,
+    "checks_passed": 9,
+    "checks_total": 9,
+    "fill_pct": 1.8,
+    "mass_kg": 0.5649,
+    "com_offset_mm": 21.13,
+    "min_clearance_mm": 2.201,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 1,
+    "status": "done",
+    "verdict": "certified",
+    "idealized_parts": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste"
+    ]
+   },
+   {
+    "variant_id": "v4-s2",
+    "certified": true,
+    "checks_passed": 9,
+    "checks_total": 9,
+    "fill_pct": 1.8,
+    "mass_kg": 0.5649,
+    "com_offset_mm": 12.32,
+    "min_clearance_mm": 2.202,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 2,
+    "status": "done",
+    "verdict": "certified",
+    "idealized_parts": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste"
+    ]
+   },
+   {
+    "variant_id": "v4-s3",
+    "certified": true,
+    "checks_passed": 9,
+    "checks_total": 9,
+    "fill_pct": 1.8,
+    "mass_kg": 0.5649,
+    "com_offset_mm": 18.24,
+    "min_clearance_mm": 2.202,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 3,
+    "status": "done",
+    "verdict": "certified",
+    "idealized_parts": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste"
+    ]
+   },
+   {
+    "variant_id": "v1-s1",
+    "certified": false,
+    "checks_passed": 6,
+    "checks_total": 9,
+    "fill_pct": 1.8,
+    "mass_kg": 0.5649,
+    "com_offset_mm": 80.67,
+    "min_clearance_mm": 2.202,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 1,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste"
+    ]
+   },
+   {
+    "variant_id": "v1-s2",
+    "certified": false,
+    "checks_passed": 6,
+    "checks_total": 9,
+    "fill_pct": 1.8,
+    "mass_kg": 0.5649,
+    "com_offset_mm": 80.67,
+    "min_clearance_mm": 2.202,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 2,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste"
+    ]
+   },
+   {
+    "variant_id": "v1-s3",
+    "certified": false,
+    "checks_passed": 6,
+    "checks_total": 9,
+    "fill_pct": 1.8,
+    "mass_kg": 0.5649,
+    "com_offset_mm": 80.67,
+    "min_clearance_mm": 2.202,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 3,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "gomspace-nanomind-a3200",
+     "spacemanic-celeste"
+    ]
+   }
+  ]
+ },
+ "certified_count": 3,
+ "variants": 6,
+ "wall_s": 71.82,
+ "run_dir": "<T2S_V4_DATA>/runs/run-20261115-072238-6542",
+ "events_path": "<T2S_V4_DATA>/runs/run-20261115-072238-6542/events.jsonl",
+ "events_written": 71,
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+  "External hardware is not packed: ISISPACE VHF/UHF Antenna for 1U-3U (0.090 kg) \u2014 not in the optimiser's mass or centre of mass.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: GomSpace NanoMind A3200, Spacemanic Celeste.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked.",
+  "User parts (Printed L-bracket 40 x 30 x 30 mm) are checked with the user's STL mesh and the mass the user gives; V4 does not check that mass, the material or where the part looks or connects."
+ ]
+}

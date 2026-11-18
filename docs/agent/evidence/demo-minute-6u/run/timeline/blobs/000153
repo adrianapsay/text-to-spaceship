@@ -1,0 +1,363 @@
+{
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V1",
+ "seed": 3,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "skyfox-labs-pinav-ng-fm",
+   "satlab-srx-8",
+   "gomspace-nanopower-bpx-100wh"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest where a bracket can reach it, against the parts already placed. No centre-of-mass shift followed, so each frame shows the part where the decoder put it. 6 parts could not be placed and are not in the order.",
+  "frames": [
+   {
+    "part_id": "skyfox-labs-pinav-ng-fm",
+    "pose": {
+     "part_id": "skyfox-labs-pinav-ng-fm",
+     "orient": 2,
+     "position_mm": [
+      -67.898,
+      39.498,
+      -156.948
+     ],
+     "world_min_mm": [
+      -103.448,
+      33.998,
+      -179.798
+     ],
+     "world_max_mm": [
+      -32.348,
+      44.998,
+      -134.098
+     ]
+    },
+    "note": "First of 3. SkyFox Labs piNAV-NG/FM (Flight Model) goes in from z -179.8 to -134.1 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the bottom end plate, against a corner rail. It sets the used length at 46.9 of 362.0 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "end_plate",
+       "id": null,
+       "name": "the bottom end plate",
+       "side": "-z"
+      },
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the far right wall (3.0 mm)",
+      "target": "+y wall"
+     },
+     "length_mm": 46.902,
+     "length_before_mm": null,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -103.448,
+      33.998,
+      -179.798
+     ],
+     "decoded_max_mm": [
+      -32.348,
+      44.998,
+      -134.098
+     ]
+    }
+   },
+   {
+    "part_id": "satlab-srx-8",
+    "pose": {
+     "part_id": "satlab-srx-8",
+     "orient": 2,
+     "position_mm": [
+      16.354,
+      33.998,
+      -136.198
+     ],
+     "world_min_mm": [
+      -30.146,
+      22.998,
+      -179.798
+     ],
+     "world_max_mm": [
+      62.854,
+      44.998,
+      -92.598
+     ]
+    },
+    "note": "Second of 3. Satlab SRX-8 X-band Transmitter goes in from z -179.8 to -92.6 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the bottom end plate, beside the SkyFox Labs piNAV-NG/FM. It raises the used length from 46.9 to 88.4 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "end_plate",
+       "id": null,
+       "name": "the bottom end plate",
+       "side": "-z"
+      },
+      {
+       "what": "part",
+       "id": "skyfox-labs-pinav-ng-fm",
+       "name": "the SkyFox Labs piNAV-NG/FM",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the far right wall (3.0 mm)",
+      "target": "+y wall"
+     },
+     "length_mm": 88.402,
+     "length_before_mm": 46.902,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -30.146,
+      22.998,
+      -179.798
+     ],
+     "decoded_max_mm": [
+      62.854,
+      44.998,
+      -92.598
+     ]
+    }
+   },
+   {
+    "part_id": "gomspace-nanopower-bpx-100wh",
+    "pose": {
+     "part_id": "gomspace-nanopower-bpx-100wh",
+     "orient": 2,
+     "position_mm": [
+      -56.948,
+      24.498,
+      -47.396
+     ],
+     "world_min_mm": [
+      -103.448,
+      3.998,
+      -90.396
+     ],
+     "world_max_mm": [
+      -10.448,
+      44.998,
+      -4.396
+     ]
+    },
+    "note": "Third of 3. GomSpace NanoPower BPX 100 Wh goes in from z -90.4 to -4.4 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the Satlab SRX-8 X-band Transmitter, against a corner rail. It raises the used length from 88.4 to 176.6 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "satlab-srx-8",
+       "name": "the Satlab SRX-8 X-band Transmitter",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the far right wall (3.0 mm)",
+      "target": "+y wall"
+     },
+     "length_mm": 176.604,
+     "length_before_mm": 88.402,
+     "limit_mm": 362.0,
+     "decoded_min_mm": [
+      -103.448,
+      3.998,
+      -90.396
+     ],
+     "decoded_max_mm": [
+      -10.448,
+      44.998,
+      -4.396
+     ]
+    }
+   }
+  ],
+  "rule": "The packer puts each part, in this order, at the free corner that keeps the used length shortest (how far the parts reach up from the bottom end plate), and among those the lowest. A spot no bracket can reach counts as worse than any spot one can. Touching means at the clearance it keeps, 2.2 mm between parts and 1.2 mm from a wall or rail.",
+  "shift": null
+ },
+ "search": {
+  "evals_total": 2016.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 24.0,
+    "score": {
+     "cv": 13.293097207605324,
+     "g": 0.1662826042223921
+    },
+    "placed": [
+     "gomspace-nanopower-bpx-100wh",
+     "satlab-srx-8",
+     "skyfox-labs-pinav-ng-fm"
+    ],
+    "poses": {
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       24.498,
+       -136.798
+      ],
+      "world_min_mm": [
+       -103.448,
+       3.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       -93.798
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       38.254,
+       33.998,
+       -136.198
+      ],
+      "world_min_mm": [
+       -8.246,
+       22.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       84.754,
+       44.998,
+       -92.598
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -68.746
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -91.596
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       -45.896
+      ]
+     }
+    },
+    "note": "Improvement 1 of 2, the first layout the search tried. It still has 6 parts left out and the centre of mass 64.6 mm outside the CDS box along z."
+   },
+   {
+    "index": 2,
+    "evals": 48.0,
+    "score": {
+     "cv": 8.295136138921983,
+     "g": 0.11257518189776841
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "satlab-srx-8",
+     "gomspace-nanopower-bpx-100wh"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -67.898,
+       39.498,
+       -156.948
+      ],
+      "world_min_mm": [
+       -103.448,
+       33.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       -32.348,
+       44.998,
+       -134.098
+      ]
+     },
+     "satlab-srx-8": {
+      "part_id": "satlab-srx-8",
+      "orient": 2,
+      "position_mm": [
+       16.354,
+       33.998,
+       -136.198
+      ],
+      "world_min_mm": [
+       -30.146,
+       22.998,
+       -179.798
+      ],
+      "world_max_mm": [
+       62.854,
+       44.998,
+       -92.598
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       -56.948,
+       24.498,
+       -47.396
+      ],
+      "world_min_mm": [
+       -103.448,
+       3.998,
+       -90.396
+      ],
+      "world_max_mm": [
+       -10.448,
+       44.998,
+       -4.396
+      ]
+     }
+    },
+    "note": "Improvement 2 of 2, after 48 evaluations. It still has 6 parts left out and the centre of mass 12.9 mm outside the CDS box along z."
+   }
+  ],
+  "recorded": 2,
+  "kept": 2,
+  "dropped": 0,
+  "how": "The Builder packer (internally V1) builds one layout per part order (largest smallest side first, then random orders), trying every allowed orientation of each part, and keeps the best. An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out, parts no bracket can hold, length past the end plate, centre of mass outside the CDS box, as the search estimates them), then by a lower weighted score. Each frame's note measures the centre of mass the certifier's way. The search spent 2,016 evaluations (box-decode equivalents) and found 2 improvements. All 2 are kept."
+ },
+ "record_s": 0.0001
+}

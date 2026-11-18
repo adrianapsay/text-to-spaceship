@@ -1,0 +1,458 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261115-081332-d092",
+ "created_at": "2026-11-15T08:13:32.195580-08:00",
+ "finished_at": "2026-11-15T08:13:34.185295-08:00",
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "infeasible-3u-two-multiscape100",
+  "title": "Two long cameras in one 3U",
+  "category": "infeasible",
+  "difficulty": 3,
+  "mission_summary": "A 3U CubeSat with two Simera MultiScape100 cameras side by side in the payload bay to double the imaging coverage of coastlines.",
+  "form_factor": "3U",
+  "required_parts": [
+   {
+    "catalog_id": "simera-sense-multiscape100",
+    "qty": 2,
+    "slot": "payload",
+    "subsystem": "payload"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 6.0,
+   "required_subsystems": [
+    "payload",
+    "power",
+    "comms"
+   ]
+  },
+  "expected": {
+   "feasible": false,
+   "reason": "Each MultiScape100 measures 176.5 x 98.3 x 98.3 mm. The 3U envelope is 100 x 100 x 340.5 mm, so only one camera fits across the 100 mm width and they must be stacked end to end. Two cameras need 2 x 176.5 = 353 mm, which is 12.5 mm more than the 340.5 mm length, before any other part is placed.",
+   "failing_checks": [
+    "builder_checks",
+    "send_to_layout",
+    "layout_validated",
+    "all_parts_placed"
+   ]
+  },
+  "notes": "Arithmetic: every orientation of 176.5 x 98.3 x 98.3 puts at least two dimensions in the 100 x 100 mm cross-section; the 176.5 mm side cannot sit there (176.5 > 100), so the cross-section is 98.3 x 98.3 and the 176.5 mm side runs along the 340.5 mm axis. Side by side would need 2 x 98.3 = 196.6 mm > 100 mm. Stacked: 353 mm > 340.5 mm. Volume cross-check: 2 x 176.5 x 98.3 x 98.3 = 3,411,000 mm3 vs envelope 100 x 100 x 340.5 = 3,405,000 mm3, already over with zero room for structure walls, battery, EPS, OBC or radio. Mass (2.52 kg) is within the 6 kg cap, so the failure is purely geometric. One MultiScape100 alone already fits only the idealized Stage 1 rail envelope of a 3U in V3's model (98.3 mm is more than the 93.6 mm room of its Stage 2 frame), and the pair fails even Stage 1. The V3 adapter does not record this brief as unsupported: qty 2 in one slot is a single slot assignment. V3 also rejects it partly because its Builder adds an XACT-15 integrated ADCS that cannot be packed in a 3U (send_to_layout refuses it), so V3's send refusal names the XACT-15 rather than the cameras. The solution is a 6U or a single camera, not a silent change."
+ },
+ "brief_sha256": "bca19a5d35885706518ad4d5f36965a07762e09b83737f21eb062226aea05ada",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "3U",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "no_certified_layout",
+ "verdict_reason": "None of the 6 variants passed every check. The checks that failed most often were layout_validated (6 of 6), engineering_violations (6 of 6), all_parts_placed (6 of 6). Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the bare 3U rail envelope but not the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances), so the packer cannot place it.",
+ "best_variant_id": null,
+ "envelope": {
+  "form_factor": "3U",
+  "envelope_mm": [
+   100.0,
+   100.0,
+   340.5
+  ],
+  "lo_mm": [
+   -50.0,
+   -50.0,
+   -170.25
+  ],
+  "hi_mm": [
+   50.0,
+   50.0,
+   170.25
+  ],
+  "com_box_mm": [
+   20.0,
+   20.0,
+   70.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 2.2,
+  "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+ },
+ "parts": [
+  {
+   "part_id": "simera-sense-multiscape100.1",
+   "catalog_id": "simera-sense-multiscape100",
+   "name": "Simera Sense MultiScape100",
+   "vendor": "Simera Sense",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 1.26,
+   "mass_source": "catalog S1",
+   "source_url": "https://simera-sense.com/products/multiscape100/",
+   "dimensions_mm": [
+    176.5,
+    98.300004,
+    98.300004
+   ],
+   "bbox_min_mm": [
+    -88.25,
+    -49.150002,
+    -49.150002
+   ],
+   "bbox_max_mm": [
+    88.25,
+    49.150002,
+    49.150002
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "simera-sense-multiscape100.2",
+   "catalog_id": "simera-sense-multiscape100",
+   "name": "Simera Sense MultiScape100",
+   "vendor": "Simera Sense",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 1.26,
+   "mass_source": "catalog S1",
+   "source_url": "https://simera-sense.com/products/multiscape100/",
+   "dimensions_mm": [
+    176.5,
+    98.300004,
+    98.300004
+   ],
+   "bbox_min_mm": [
+    -88.25,
+    -49.150002,
+    -49.150002
+   ],
+   "bbox_max_mm": [
+    88.25,
+    49.150002,
+    49.150002
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "catalog_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "vendor": "AAC Clyde Space",
+   "category": "eps",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.092,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    16.2
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -8.1
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    8.1
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "catalog_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "vendor": "AAC Clyde Space",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.36,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    27.35
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -13.675
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    13.675
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-photon-side-3u",
+   "catalog_id": "aac-clyde-space-photon-side-3u",
+   "name": "AAC Clyde Space PHOTON-SIDE (3U)",
+   "vendor": "AAC Clyde Space",
+   "category": "solar_panel",
+   "subsystem": "power",
+   "role": "external",
+   "mass_kg": 0.135,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Photon_original.pdf",
+   "dimensions_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bbox_min_mm": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "bbox_max_mm": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "size not published",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "vendor": "AAC Clyde Space",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.1,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "dimensions_mm": [
+    96.0,
+    90.0,
+    16.35
+   ],
+   "bbox_min_mm": [
+    -48.0,
+    -45.0,
+    -8.175
+   ],
+   "bbox_max_mm": [
+    48.0,
+    45.0,
+    8.175
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "vendor": "ISISPACE",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.09,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "dimensions_mm": [
+    98.0,
+    98.0,
+    7.0
+   ],
+   "bbox_min_mm": [
+    -49.0,
+    -49.0,
+    -3.5
+   ],
+   "bbox_max_mm": [
+    49.0,
+    49.0,
+    3.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "catalog_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "vendor": "Satlab",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.253,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "dimensions_mm": [
+    93.0,
+    87.199996,
+    17.5
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.599998,
+    -8.75
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.599998,
+    8.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "isispace-s-band-patch-antenna",
+   "catalog_id": "isispace-s-band-patch-antenna",
+   "name": "ISISPACE S-Band Patch Antenna",
+   "vendor": "ISISPACE",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.06,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.isispace.nl/product/s-band-patch-antenna/",
+   "dimensions_mm": [
+    80.0,
+    80.0,
+    5.0
+   ],
+   "bbox_min_mm": [
+    -40.0,
+    -40.0,
+    -2.5
+   ],
+   "bbox_max_mm": [
+    40.0,
+    40.0,
+    2.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "catalog_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "vendor": "AAC Clyde Space",
+   "category": "structure",
+   "subsystem": "structure",
+   "role": "frame",
+   "mass_kg": 0.394,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "dimensions_mm": [
+    100.0,
+    100.0,
+    340.5
+   ],
+   "bbox_min_mm": [
+    -50.0,
+    -50.0,
+    -170.25
+   ],
+   "bbox_max_mm": [
+    50.0,
+    50.0,
+    170.25
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  }
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+  "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), ISISPACE S-Band Patch Antenna, ISISPACE VHF/UHF Antenna for 1U-3U (0.285 kg) — not in the optimiser's mass or centre of mass.",
+  "Fields of view are not enforced: Simera Sense MultiScape100 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Simera Sense MultiScape100.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 1.99
+}

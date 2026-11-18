@@ -1,0 +1,885 @@
+{
+ "valid": true,
+ "violations": [],
+ "containment": [
+  {
+   "part": "xcam-c3d",
+   "ok": true,
+   "margin_lo_mm": [
+    8.301999999999992,
+    0.001999999999995339,
+    65.608
+   ],
+   "margin_hi_mm": [
+    58.298,
+    2.597999999999999,
+    173.49200000000002
+   ]
+  },
+  {
+   "part": "satlab-srs-4",
+   "ok": true,
+   "margin_lo_mm": [
+    37.504,
+    0.001999999999995339,
+    65.60800152587892
+   ],
+   "margin_hi_mm": [
+    38.596,
+    0.597999999999999,
+    181.2920015258789
+   ]
+  },
+  {
+   "part": "gomspace-nanomind-a3200",
+   "ok": true,
+   "margin_lo_mm": [
+    37.504,
+    84.6980000476837,
+    155.01000000000002
+   ],
+   "margin_hi_mm": [
+    16.095999999999997,
+    1.8020000476837126,
+    114.09
+   ]
+  },
+  {
+   "part": "aac-clyde-space-starbuck-nano",
+   "ok": true,
+   "margin_lo_mm": [
+    8.301999618530274,
+    0.0020009155273399415,
+    162.81000030517578
+   ],
+   "margin_hi_mm": [
+    69.09799961853027,
+    3.428000915527342,
+    75.4000003051758
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "a": "xcam-c3d",
+   "b": "satlab-srs-4",
+   "level": "G0",
+   "gap_lb_mm": 2.2020000000000017,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.2020000000000017,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 2.2020003051757797,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.202001525878906,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 13.001999618530274,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 13.001999618530274,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "statics": [
+  {
+   "a": "xcam-c3d",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 52.998000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 52.998000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 3.0019999999999953,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 3.0019999999999953,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 49.498000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.2020000000000017,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "xcam-c3d",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 21.38000018310547,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 33.296,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 33.296,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 32.204,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 32.204,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 29.796,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:xcam-c3d",
+   "level": "G0",
+   "gap_lb_mm": 29.202000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 2.202001525878906,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "satlab-srs-4",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 29.202000381469723,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 10.796,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.39800004768372,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 32.204,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 79.39800004768372,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 7.295999999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:xcam-c3d",
+   "level": "G0",
+   "gap_lb_mm": 29.202000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "G0",
+   "gap_lb_mm": 29.202000381469723,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 63.79799961853027,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 63.79799961853027,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 3.0019996185302773,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 3.0019996185302773,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 60.29799961853027,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:xcam-c3d",
+   "level": "G0",
+   "gap_lb_mm": 21.202000305175787,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-starbuck-nano",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 13.001999618530274,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "static_pairs": [
+  {
+   "a": "bracket:xcam-c3d",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 79.998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:xcam-c3d",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 79.998,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:xcam-c3d",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 15.498000000000001,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:xcam-c3d",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 12.901999999999997,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:xcam-c3d",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 76.498,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:xcam-c3d",
+   "b": "bracket:gomspace-nanomind-a3200",
+   "level": "AABB",
+   "gap_lb_mm": 29.202000000000005,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:xcam-c3d",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "AABB",
+   "gap_lb_mm": 40.38000018310548,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 10.796,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49799995231629,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 32.204,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 86.49799995231629,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 7.295999999999999,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:gomspace-nanomind-a3200",
+   "b": "bracket:aac-clyde-space-starbuck-nano",
+   "level": "AABB",
+   "gap_lb_mm": 29.202000381469723,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "rail+x+y",
+   "level": "AABB",
+   "gap_lb_mm": 79.99800038146972,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "rail+x-y",
+   "level": "AABB",
+   "gap_lb_mm": 79.99800038146972,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "rail-x+y",
+   "level": "AABB",
+   "gap_lb_mm": 16.162000549316407,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "rail-x-y",
+   "level": "AABB",
+   "gap_lb_mm": 12.736000549316405,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "bracket:aac-clyde-space-starbuck-nano",
+   "b": "harness0",
+   "level": "AABB",
+   "gap_lb_mm": 76.49800038146972,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "levels": {
+  "G0": 6,
+  "G1": 0,
+  "G2": 0,
+  "G3": 0,
+  "G4": 0,
+  "OVERLAP": 0,
+  "INDETERMINATE": 0
+ },
+ "static_boxes": {
+  "rail+x+y": {
+   "kind": "rail",
+   "lo": [
+    41.5,
+    41.5,
+    -168.25
+   ],
+   "hi": [
+    50.0,
+    50.0,
+    168.25
+   ]
+  },
+  "rail+x-y": {
+   "kind": "rail",
+   "lo": [
+    41.5,
+    -50.0,
+    -168.25
+   ],
+   "hi": [
+    50.0,
+    -41.5,
+    168.25
+   ]
+  },
+  "rail-x+y": {
+   "kind": "rail",
+   "lo": [
+    -50.0,
+    41.5,
+    -168.25
+   ],
+   "hi": [
+    -41.5,
+    50.0,
+    168.25
+   ]
+  },
+  "rail-x-y": {
+   "kind": "rail",
+   "lo": [
+    -50.0,
+    -50.0,
+    -168.25
+   ],
+   "hi": [
+    -41.5,
+    -41.5,
+    168.25
+   ]
+  },
+  "harness0": {
+   "kind": "harness",
+   "lo": [
+    38.0,
+    -41.5,
+    -168.25
+   ],
+   "hi": [
+    48.0,
+    41.5,
+    168.25
+   ]
+  },
+  "bracket:xcam-c3d": {
+   "kind": "bracket",
+   "lo": [
+    -48.0,
+    -28.598000000000003,
+    -82.44200000000001
+   ],
+   "hi": [
+    -38.498000000000005,
+    26.002,
+    -25.442000000000007
+   ]
+  },
+  "bracket:gomspace-nanomind-a3200": {
+   "kind": "bracket",
+   "lo": [
+    -9.296,
+    44.997999952316285,
+    -12.04
+   ],
+   "hi": [
+    30.704,
+    48.0,
+    52.96
+   ]
+  },
+  "bracket:aac-clyde-space-starbuck-nano": {
+   "kind": "bracket",
+   "lo": [
+    -48.0,
+    -28.763999450683595,
+    14.93800018310547
+   ],
+   "hi": [
+    -38.49800038146972,
+    25.337999450683593,
+    72.47199981689452
+   ]
+  }
+ },
+ "envelope_bounds": {
+  "lo": [
+   -46.8,
+   -46.8,
+   -167.05
+  ],
+  "hi": [
+   46.8,
+   46.8,
+   167.05
+  ]
+ },
+ "inner_mm": {
+  "lo": [
+   -48.0,
+   -48.0,
+   -168.25
+  ],
+  "hi": [
+   48.0,
+   48.0,
+   168.25
+  ]
+ },
+ "feasible": false,
+ "meta": {
+  "mode": "default",
+  "overflow_mm": 0.0,
+  "unmounted": [
+   "satlab-srs-4"
+  ],
+  "mounts": {
+   "xcam-c3d": {
+    "ok": true,
+    "how": "machined spacer block to the -x wall (9.5 mm)"
+   },
+   "satlab-srs-4": {
+    "ok": false,
+    "how": "every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)"
+   },
+   "gomspace-nanomind-a3200": {
+    "ok": true,
+    "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+   },
+   "aac-clyde-space-starbuck-nano": {
+    "ok": true,
+    "how": "machined spacer block to the -x wall (9.5 mm)"
+   }
+  },
+  "brackets": [
+   {
+    "name": "bracket:xcam-c3d",
+    "pid": "xcam-c3d",
+    "mass_kg": 0.08464473587999997,
+    "reserve": [
+     -48.0,
+     -28.598000000000003,
+     -82.44200000000001,
+     -38.498000000000005,
+     26.002,
+     -25.442000000000007
+    ]
+   },
+   {
+    "name": "bracket:gomspace-nanomind-a3200",
+    "pid": "gomspace-nanomind-a3200",
+    "mass_kg": 0.009418877273366164,
+    "reserve": [
+     -9.296,
+     44.997999952316285,
+     -12.04,
+     30.704,
+     48.0,
+     52.96
+    ]
+   },
+   {
+    "name": "bracket:aac-clyde-space-starbuck-nano",
+    "pid": "aac-clyde-space-starbuck-nano",
+    "mass_kg": 0.08465767287239112,
+    "reserve": [
+     -48.0,
+     -28.763999450683595,
+     14.93800018310547,
+     -38.49800038146972,
+     25.337999450683593,
+     72.47199981689452
+    ]
+   }
+  ],
+  "com_shift_mm": 65.606,
+  "dropped": []
+ },
+ "poses": [
+  [
+   "xcam-c3d",
+   15,
+   [
+    -24.998,
+    -1.298,
+    -53.942
+   ]
+  ],
+  [
+   "satlab-srs-4",
+   9,
+   [
+    -0.546,
+    -0.298,
+    -57.842
+   ]
+  ],
+  [
+   "gomspace-nanomind-a3200",
+   18,
+   [
+    10.704,
+    41.448,
+    20.46
+   ]
+  ],
+  [
+   "aac-clyde-space-starbuck-nano",
+   15,
+   [
+    -30.398,
+    -1.713,
+    43.705
+   ]
+  ]
+ ],
+ "unplaced": [],
+ "world": {
+  "xcam-c3d": [
+   [
+    -38.498000000000005,
+    -46.798,
+    -101.44200000000001
+   ],
+   [
+    -11.498000000000001,
+    44.202,
+    -6.442
+   ]
+  ],
+  "satlab-srs-4": [
+   [
+    -9.296,
+    -46.798,
+    -101.44199847412109
+   ],
+   [
+    8.204,
+    46.202,
+    -14.242001525878905
+   ]
+  ],
+  "gomspace-nanomind-a3200": [
+   [
+    -9.296,
+    37.898000047683716,
+    -12.04
+   ],
+   [
+    30.704,
+    44.997999952316285,
+    52.96
+   ]
+  ],
+  "aac-clyde-space-starbuck-nano": [
+   [
+    -38.49800038146972,
+    -46.79799908447266,
+    -4.2399996948242205
+   ],
+   [
+    -22.297999618530273,
+    43.371999084472655,
+    91.64999969482422
+   ]
+  ]
+ },
+ "mass": {
+  "xcam-c3d": {
+   "mass_kg": 0.085,
+   "com_mm": [
+    -24.998,
+    -1.298,
+    -53.942
+   ]
+  },
+  "satlab-srs-4": {
+   "mass_kg": 0.253,
+   "com_mm": [
+    -0.546,
+    -0.298,
+    -57.842
+   ]
+  },
+  "gomspace-nanomind-a3200": {
+   "mass_kg": 0.024,
+   "com_mm": [
+    10.704,
+    41.448,
+    20.46
+   ]
+  },
+  "aac-clyde-space-starbuck-nano": {
+   "mass_kg": 0.092,
+   "com_mm": [
+    -30.398,
+    -1.713,
+    43.705
+   ]
+  }
+ },
+ "volume_mm3": {
+  "xcam-c3d": 233415.0,
+  "gomspace-nanomind-a3200": 18459.999752044678,
+  "aac-clyde-space-starbuck-nano": 140071.70392071368,
+  "satlab-srs-4": 141917.99503326416
+ },
+ "overlap_dirs": {},
+ "certificate": null,
+ "validate_s": 0.007147499360144138
+}

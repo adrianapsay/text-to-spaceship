@@ -1,0 +1,40 @@
+DO_NOT_TRACK=1 npx impeccable detect --viewport <WxH> <url> (impeccable 4.9.1) on the built Run screen served by the V4 API on 8769, live runs, 2026-11-15.
+First pass flagged line-length on the no-certified run (bar sentence ~98 chars a line, BOM intro ~101): fixed with max-width 36em on both. Final pass below.
+radial-spotlight-glow is the one DESIGN.md softbox behind the stage, kept on purpose (judged false, as in ../detect.txt).
+
+=== http://127.0.0.1:8769/?run=run-20261115-055555-f7a9  viewport 1440x900
+
+http://127.0.0.1:8769/?run=run-20261115-055555-f7a9
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 872x668 surface
+
+1 anti-pattern found.
+=== http://127.0.0.1:8769/?run=run-20261115-055555-f7a9  viewport 390x844
+
+http://127.0.0.1:8769/?run=run-20261115-055555-f7a9
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 390x456 surface
+
+1 anti-pattern found.
+=== http://127.0.0.1:8769/?run=run-20261115-055606-fa7a  viewport 1440x900
+
+http://127.0.0.1:8769/?run=run-20261115-055606-fa7a
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 872x567 surface
+
+1 anti-pattern found.
+=== http://127.0.0.1:8769/?run=run-20261115-055606-fa7a  viewport 390x844
+
+http://127.0.0.1:8769/?run=run-20261115-055606-fa7a
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 390x456 surface
+
+1 anti-pattern found.
+=== http://127.0.0.1:8769/?run=run-20261115-055606-fa7a&variant=v1-s1  viewport 1440x900
+
+http://127.0.0.1:8769/?run=run-20261115-055606-fa7a&variant=v1-s1
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 872x567 surface
+
+1 anti-pattern found.
+=== http://127.0.0.1:8769/?run=run-20261115-055606-fa7a&variant=v1-s1  viewport 390x844
+
+http://127.0.0.1:8769/?run=run-20261115-055606-fa7a&variant=v1-s1
+  [radial-spotlight-glow] radial-gradient spotlight glow "stage" (#a9b8ff a0.20 → transparent) on 390x456 surface
+
+1 anti-pattern found.

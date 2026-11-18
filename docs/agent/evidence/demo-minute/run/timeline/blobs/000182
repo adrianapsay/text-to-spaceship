@@ -1,0 +1,1785 @@
+{
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V4",
+ "seed": 1,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "aac-clyde-space-pulsar-utrx",
+   "aac-clyde-space-starbuck-nano",
+   "spacemanic-celeste",
+   "satlab-srs-4",
+   "aac-clyde-space-optimus-40"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest where a bracket can reach it, against the parts already placed. No centre-of-mass shift followed, so each frame shows the part where the decoder put it. 3 parts could not be placed and are not in the order.",
+  "frames": [
+   {
+    "part_id": "aac-clyde-space-pulsar-utrx",
+    "pose": {
+     "part_id": "aac-clyde-space-pulsar-utrx",
+     "orient": 15,
+     "position_mm": [
+      -30.323,
+      -1.798,
+      -119.048
+     ],
+     "world_min_mm": [
+      -38.498,
+      -46.798,
+      -167.048
+     ],
+     "world_max_mm": [
+      -22.148,
+      43.202,
+      -71.048
+     ]
+    },
+    "note": "First of 5. AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur) goes in from z -167.0 to -71.0 mm, fixed to the far left wall.",
+    "why": {
+     "sentence": "Rests on the bottom end plate, against the near left wall. It sets the used length at 97.2 of 336.5 mm, and its bracket reaches the far left wall.",
+     "touches": [
+      {
+       "what": "wall",
+       "id": null,
+       "name": "the near left wall",
+       "side": "-y"
+      },
+      {
+       "what": "end_plate",
+       "id": null,
+       "name": "the bottom end plate",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far left wall",
+      "type": "machined spacer block",
+      "gap_mm": 9.5,
+      "how": "machined spacer block to the -x wall (9.5 mm)"
+     },
+     "length_mm": 97.202,
+     "length_before_mm": null,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -38.498,
+      -46.798,
+      -167.048
+     ],
+     "decoded_max_mm": [
+      -22.148,
+      43.202,
+      -71.048
+     ]
+    }
+   },
+   {
+    "part_id": "aac-clyde-space-starbuck-nano",
+    "pose": {
+     "part_id": "aac-clyde-space-starbuck-nano",
+     "orient": 11,
+     "position_mm": [
+      -11.846,
+      -1.713,
+      -119.103
+     ],
+     "world_min_mm": [
+      -19.946,
+      -46.798,
+      -167.048
+     ],
+     "world_max_mm": [
+      -3.746,
+      43.372,
+      -71.158
+     ]
+    },
+    "note": "Second of 5. AAC Clyde Space STARBUCK-NANO goes in from z -167.0 to -71.2 mm, but no bracket can hold it there.",
+    "why": {
+     "sentence": "Rests on the bottom end plate, against the near left wall, beside the AAC Clyde Space PULSAR-UTRX. It fits within the used length, which stays 97.2 mm, though no bracket can reach it there.",
+     "touches": [
+      {
+       "what": "wall",
+       "id": null,
+       "name": "the near left wall",
+       "side": "-y"
+      },
+      {
+       "what": "end_plate",
+       "id": null,
+       "name": "the bottom end plate",
+       "side": "-z"
+      },
+      {
+       "what": "part",
+       "id": "aac-clyde-space-pulsar-utrx",
+       "name": "the AAC Clyde Space PULSAR-UTRX",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": false,
+      "to": null,
+      "type": null,
+      "gap_mm": null,
+      "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach"
+     },
+     "length_mm": 97.202,
+     "length_before_mm": 97.202,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -19.946,
+      -46.798,
+      -167.048
+     ],
+     "decoded_max_mm": [
+      -3.746,
+      43.372,
+      -71.158
+     ]
+    }
+   },
+   {
+    "part_id": "spacemanic-celeste",
+    "pose": {
+     "part_id": "spacemanic-celeste",
+     "orient": 3,
+     "position_mm": [
+      -6.798,
+      -41.248,
+      -47.846
+     ],
+     "world_min_mm": [
+      -40.298,
+      -44.998,
+      -68.846
+     ],
+     "world_max_mm": [
+      26.702,
+      -37.498,
+      -26.846
+     ]
+    },
+    "note": "Third of 5. Spacemanic Celeste goes in from z -68.8 to -26.8 mm, fixed to the near left wall.",
+    "why": {
+     "sentence": "Rests on the AAC Clyde Space PULSAR-UTRX, against a corner rail. It raises the used length from 97.2 to 141.4 mm, and its bracket reaches the near left wall.",
+     "touches": [
+      {
+       "what": "rail",
+       "id": "rail-x-y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "aac-clyde-space-pulsar-utrx",
+       "name": "the AAC Clyde Space PULSAR-UTRX",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the near left wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the -y wall (3.0 mm)"
+     },
+     "length_mm": 141.404,
+     "length_before_mm": 97.202,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -40.298,
+      -44.998,
+      -68.846
+     ],
+     "decoded_max_mm": [
+      26.702,
+      -37.498,
+      -26.846
+     ]
+    }
+   },
+   {
+    "part_id": "satlab-srs-4",
+    "pose": {
+     "part_id": "satlab-srs-4",
+     "orient": 12,
+     "position_mm": [
+      9.006,
+      -0.298,
+      -123.448
+     ],
+     "world_min_mm": [
+      0.256,
+      -46.798,
+      -167.048
+     ],
+     "world_max_mm": [
+      17.756,
+      46.202,
+      -79.848
+     ]
+    },
+    "note": "Fourth of 5. Satlab SRS-4 Full-duplex High-speed S-band Transceiver goes in from z -167.0 to -79.8 mm, but no bracket can hold it there.",
+    "why": {
+     "sentence": "Rests on the bottom end plate, against the near left wall. It fits within the used length, which stays 141.4 mm, though no bracket can reach it there.",
+     "touches": [
+      {
+       "what": "wall",
+       "id": null,
+       "name": "the near left wall",
+       "side": "-y"
+      },
+      {
+       "what": "end_plate",
+       "id": null,
+       "name": "the bottom end plate",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": false,
+      "to": null,
+      "type": null,
+      "gap_mm": null,
+      "how": "every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)"
+     },
+     "length_mm": 141.404,
+     "length_before_mm": 141.404,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      0.256,
+      -46.798,
+      -167.048
+     ],
+     "decoded_max_mm": [
+      17.756,
+      46.202,
+      -79.848
+     ]
+    }
+   },
+   {
+    "part_id": "aac-clyde-space-optimus-40",
+    "pose": {
+     "part_id": "aac-clyde-space-optimus-40",
+     "orient": 15,
+     "position_mm": [
+      -24.823,
+      -1.713,
+      23.301
+     ],
+     "world_min_mm": [
+      -38.498,
+      -46.798,
+      -24.644
+     ],
+     "world_max_mm": [
+      -11.148,
+      43.372,
+      71.246
+     ]
+    },
+    "note": "Fifth of 5. AAC Clyde Space OPTIMUS-40 goes in from z -24.6 to 71.2 mm, fixed to the far left wall.",
+    "why": {
+     "sentence": "Rests on the Spacemanic Celeste, against the near left wall. It raises the used length from 141.4 to 239.5 mm, and its bracket reaches the far left wall.",
+     "touches": [
+      {
+       "what": "wall",
+       "id": null,
+       "name": "the near left wall",
+       "side": "-y"
+      },
+      {
+       "what": "part",
+       "id": "spacemanic-celeste",
+       "name": "the Spacemanic Celeste",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far left wall",
+      "type": "machined spacer block",
+      "gap_mm": 9.5,
+      "how": "machined spacer block to the -x wall (9.5 mm)"
+     },
+     "length_mm": 239.496,
+     "length_before_mm": 141.404,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -38.498,
+      -46.798,
+      -24.644
+     ],
+     "decoded_max_mm": [
+      -11.148,
+      43.372,
+      71.246
+     ]
+    }
+   }
+  ],
+  "rule": "The packer puts each part, in this order, at the free corner that keeps the used length shortest (how far the parts reach up from the bottom end plate), and among those the lowest. A spot no bracket can reach counts as worse than any spot one can. Touching means at the clearance it keeps, 2.2 mm between parts and 1.2 mm from a wall or rail.",
+  "shift": null
+ },
+ "search": {
+  "evals_total": 2000.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 1.0,
+    "score": {
+     "cv": 12.403249935553223,
+     "g": 0.13128069780755508
+    },
+    "placed": [
+     "satlab-srs-4",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       -31.548,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -22.798,
+       46.202,
+       -79.848
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -56.646
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -77.646
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -35.646
+      ]
+     }
+    },
+    "note": "Improvement 1 of 17, the first layout the search tried. It still has 6 parts left out, 1 part no bracket can hold and the centre of mass 47.4 mm outside the CDS box along z."
+   },
+   {
+    "index": 2,
+    "evals": 3.0,
+    "score": {
+     "cv": 9.348486694117339,
+     "g": 0.10486106595153272
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "satlab-srs-4",
+     "aac-clyde-space-kryten-m3"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -125.048
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 9,
+      "position_mm": [
+       -31.548,
+       -0.298,
+       -79.246
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       -22.798,
+       46.202,
+       -35.646
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 11,
+      "position_mm": [
+       31.659,
+       -1.713,
+       -119.103
+      ],
+      "world_min_mm": [
+       28.904,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       34.414,
+       43.372,
+       -71.158
+      ]
+     }
+    },
+    "note": "Improvement 2 of 17, after 3 evaluations. It still has 5 parts left out, 2 parts no bracket can hold and the centre of mass 22.1 mm outside the CDS box along z."
+   },
+   {
+    "index": 3,
+    "evals": 4.0,
+    "score": {
+     "cv": 8.775847523016344,
+     "g": 0.329392354025401
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "aac-clyde-space-pulsar-utrx"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -125.048
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 14,
+      "position_mm": [
+       -30.323,
+       -1.798,
+       -74.846
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       -22.148,
+       43.202,
+       -26.846
+      ]
+     }
+    },
+    "note": "Improvement 3 of 17, after 4 evaluations. It still has 6 parts left out and the centre of mass 19.1 mm outside the CDS box along z."
+   },
+   {
+    "index": 4,
+    "evals": 5.0,
+    "score": {
+     "cv": 8.753045763180996,
+     "g": 0.1819152700607815
+    },
+    "placed": [
+     "aac-clyde-space-starbuck-nano",
+     "satlab-srs-4",
+     "spacemanic-celeste",
+     "aac-clyde-space-kryten-m3",
+     "aac-clyde-space-pulsar-utrx"
+    ],
+    "poses": {
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 11,
+      "position_mm": [
+       -32.198,
+       -1.713,
+       -119.103
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -24.098,
+       43.372,
+       -71.158
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 13,
+      "position_mm": [
+       -9.546,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       -18.296,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -0.796,
+       46.202,
+       -79.848
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 6,
+      "position_mm": [
+       0.904,
+       41.248,
+       -44.146
+      ],
+      "world_min_mm": [
+       -20.096,
+       37.498,
+       -77.646
+      ],
+      "world_max_mm": [
+       21.904,
+       44.998,
+       -10.646
+      ]
+     },
+     "aac-clyde-space-kryten-m3": {
+      "part_id": "aac-clyde-space-kryten-m3",
+      "orient": 15,
+      "position_mm": [
+       28.661,
+       -1.713,
+       -119.103
+      ],
+      "world_min_mm": [
+       25.906,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       31.416,
+       43.372,
+       -71.158
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 11,
+      "position_mm": [
+       -32.123,
+       -1.798,
+       39.556
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       -8.444
+      ],
+      "world_max_mm": [
+       -23.948,
+       43.202,
+       87.556
+      ]
+     }
+    },
+    "note": "Improvement 4 of 17, after 5 evaluations. It still has 3 parts left out, 4 parts no bracket can hold and the centre of mass 18.3 mm outside the CDS box along z."
+   },
+   {
+    "index": 5,
+    "evals": 25.0,
+    "score": {
+     "cv": 7.684417046166971,
+     "g": 0.3295669598071423
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -125.048
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       -74.901
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       -26.956
+      ]
+     }
+    },
+    "note": "Improvement 5 of 17, after 25 evaluations. It still has 6 parts left out and the centre of mass 9.5 mm outside the CDS box along z."
+   },
+   {
+    "index": 6,
+    "evals": 30.0,
+    "score": {
+     "cv": 7.684417046166971,
+     "g": 0.3295661888007058
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 3,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -125.048
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 14,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       -74.901
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       -26.956
+      ]
+     }
+    },
+    "note": "Improvement 6 of 17, after 30 evaluations. It still has 6 parts left out and the centre of mass 9.5 mm outside the CDS box along z."
+   },
+   {
+    "index": 7,
+    "evals": 127.0,
+    "score": {
+     "cv": 7.14515897447812,
+     "g": 0.32956798559633826
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "aac-clyde-space-optimus-40",
+     "aac-clyde-space-pulsar-utrx"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -125.048
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       -74.901
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       -26.956
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 11,
+      "position_mm": [
+       -0.771,
+       -1.798,
+       -74.846
+      ],
+      "world_min_mm": [
+       -8.946,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       7.404,
+       43.202,
+       -26.846
+      ]
+     }
+    },
+    "note": "Improvement 7 of 17, after 127 evaluations. It still has 5 parts left out, 1 part no bracket can hold and the centre of mass 8.6 mm outside the CDS box along z."
+   },
+   {
+    "index": 8,
+    "evals": 133.0,
+    "score": {
+     "cv": 6.918904134198469,
+     "g": 0.32956506145113595
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 23,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -125.048
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 14,
+      "position_mm": [
+       -30.398,
+       -1.713,
+       -74.901
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       -22.298,
+       43.372,
+       -26.956
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 11,
+      "position_mm": [
+       -6.421,
+       -1.713,
+       -74.901
+      ],
+      "world_min_mm": [
+       -20.096,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       7.254,
+       43.372,
+       -26.956
+      ]
+     }
+    },
+    "note": "Improvement 8 of 17, after 133 evaluations. It still has 5 parts left out, 1 part no bracket can hold and the centre of mass 8.6 mm outside the CDS box along z."
+   },
+   {
+    "index": 9,
+    "evals": 141.0,
+    "score": {
+     "cv": 6.085520477088364,
+     "g": 0.32959795197304115
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 6,
+      "position_mm": [
+       -19.298,
+       41.248,
+       -133.548
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       1.702,
+       44.998,
+       -100.048
+      ]
+     },
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 11,
+      "position_mm": [
+       12.079,
+       -1.798,
+       -119.048
+      ],
+      "world_min_mm": [
+       3.904,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       20.254,
+       43.202,
+       -71.048
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       -49.901
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -97.846
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       -1.956
+      ]
+     }
+    },
+    "note": "Improvement 9 of 17, after 141 evaluations. It still has 5 parts left out and 1 part no bracket can hold."
+   },
+   {
+    "index": 10,
+    "evals": 175.0,
+    "score": {
+     "cv": 5.9380517949058875,
+     "g": 0.6379555024412689
+    },
+    "placed": [
+     "satlab-srs-4",
+     "spacemanic-celeste",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 16,
+      "position_mm": [
+       -29.748,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -20.998,
+       46.202,
+       -79.848
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 3,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -56.646
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -77.646
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -35.646
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 14,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       14.501
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -33.444
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       62.446
+      ]
+     }
+    },
+    "note": "Improvement 10 of 17, after 175 evaluations. It still has 5 parts left out and the centre of mass 6.1 mm outside the CDS box along x."
+   },
+   {
+    "index": 11,
+    "evals": 396.0,
+    "score": {
+     "cv": 5.64758439987321,
+     "g": 0.6379715953507112
+    },
+    "placed": [
+     "satlab-srs-4",
+     "spacemanic-celeste",
+     "aac-clyde-space-optimus-40",
+     "aac-clyde-space-starbuck-nano"
+    ],
+    "poses": {
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 13,
+      "position_mm": [
+       -29.748,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -20.998,
+       46.202,
+       -79.848
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -56.646
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -77.646
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -35.646
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       14.501
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -33.444
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       62.446
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 11,
+      "position_mm": [
+       -0.846,
+       -1.713,
+       14.501
+      ],
+      "world_min_mm": [
+       -8.946,
+       -46.798,
+       -33.444
+      ],
+      "world_max_mm": [
+       7.254,
+       43.372,
+       62.446
+      ]
+     }
+    },
+    "note": "Improvement 11 of 17, after 396 evaluations. It still has 4 parts left out, 1 part no bracket can hold and the centre of mass 2.9 mm outside the CDS box along x."
+   },
+   {
+    "index": 12,
+    "evals": 546.0,
+    "score": {
+     "cv": 5.64758439987321,
+     "g": 0.6379707910382435
+    },
+    "placed": [
+     "satlab-srs-4",
+     "spacemanic-celeste",
+     "aac-clyde-space-optimus-40",
+     "aac-clyde-space-starbuck-nano"
+    ],
+    "poses": {
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 16,
+      "position_mm": [
+       -29.748,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -20.998,
+       46.202,
+       -79.848
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 3,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -56.646
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -77.646
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -35.646
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 14,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       14.501
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -33.444
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       62.446
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 11,
+      "position_mm": [
+       -0.846,
+       -1.713,
+       14.501
+      ],
+      "world_min_mm": [
+       -8.946,
+       -46.798,
+       -33.444
+      ],
+      "world_max_mm": [
+       7.254,
+       43.372,
+       62.446
+      ]
+     }
+    },
+    "note": "Improvement 12 of 17, after 546 evaluations. It still has 4 parts left out, 1 part no bracket can hold and the centre of mass 2.9 mm outside the CDS box along x."
+   },
+   {
+    "index": 13,
+    "evals": 576.0,
+    "score": {
+     "cv": 5.087606570418188,
+     "g": 0.6525487580720202
+    },
+    "placed": [
+     "aac-clyde-space-pulsar-utrx",
+     "satlab-srs-4",
+     "spacemanic-celeste",
+     "aac-clyde-space-starbuck-nano",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 15,
+      "position_mm": [
+       -30.323,
+       -1.798,
+       -119.048
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -22.148,
+       43.202,
+       -71.048
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 13,
+      "position_mm": [
+       -9.396,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       -18.146,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -0.646,
+       46.202,
+       -79.848
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -47.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -68.846
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -26.846
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 11,
+      "position_mm": [
+       9.656,
+       -1.713,
+       -119.103
+      ],
+      "world_min_mm": [
+       1.556,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       17.756,
+       43.372,
+       -71.158
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       23.301
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -24.644
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       71.246
+      ]
+     }
+    },
+    "note": "Improvement 13 of 17, after 576 evaluations. It still has 3 parts left out and 2 parts no bracket can hold."
+   },
+   {
+    "index": 14,
+    "evals": 720.0,
+    "score": {
+     "cv": 5.0,
+     "g": 0.652572123709487
+    },
+    "placed": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "satlab-srs-4",
+     "spacemanic-celeste",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 15,
+      "position_mm": [
+       -30.323,
+       -1.798,
+       -119.048
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -22.148,
+       43.202,
+       -71.048
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 11,
+      "position_mm": [
+       -11.846,
+       -1.713,
+       -119.103
+      ],
+      "world_min_mm": [
+       -19.946,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -3.746,
+       43.372,
+       -71.158
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 13,
+      "position_mm": [
+       10.806,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       2.056,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       19.556,
+       46.202,
+       -79.848
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -47.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -68.846
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -26.846
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       23.301
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -24.644
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       71.246
+      ]
+     }
+    },
+    "note": "Improvement 14 of 17, after 720 evaluations. It still has 3 parts left out and 2 parts no bracket can hold."
+   },
+   {
+    "index": 15,
+    "evals": 843.0,
+    "score": {
+     "cv": 5.0,
+     "g": 0.6525720716337037
+    },
+    "placed": [
+     "aac-clyde-space-pulsar-utrx",
+     "spacemanic-celeste",
+     "aac-clyde-space-starbuck-nano",
+     "satlab-srs-4",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 15,
+      "position_mm": [
+       -30.323,
+       -1.798,
+       -119.048
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -22.148,
+       43.202,
+       -71.048
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 3,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -47.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -68.846
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -26.846
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 11,
+      "position_mm": [
+       -11.846,
+       -1.713,
+       -119.103
+      ],
+      "world_min_mm": [
+       -19.946,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -3.746,
+       43.372,
+       -71.158
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 13,
+      "position_mm": [
+       10.806,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       2.056,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       19.556,
+       46.202,
+       -79.848
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       23.301
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -24.644
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       71.246
+      ]
+     }
+    },
+    "note": "Improvement 15 of 17, after 843 evaluations. It still has 3 parts left out and 2 parts no bracket can hold."
+   },
+   {
+    "index": 16,
+    "evals": 890.0,
+    "score": {
+     "cv": 5.0,
+     "g": 0.652568727871079
+    },
+    "placed": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "satlab-srs-4",
+     "spacemanic-celeste",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 15,
+      "position_mm": [
+       -30.323,
+       -1.798,
+       -119.048
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -22.148,
+       43.202,
+       -71.048
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 11,
+      "position_mm": [
+       -11.846,
+       -1.713,
+       -119.103
+      ],
+      "world_min_mm": [
+       -19.946,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -3.746,
+       43.372,
+       -71.158
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       9.006,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       0.256,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       17.756,
+       46.202,
+       -79.848
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -47.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -68.846
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -26.846
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       23.301
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -24.644
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       71.246
+      ]
+     }
+    },
+    "note": "Improvement 16 of 17, after 890 evaluations. It still has 3 parts left out and 2 parts no bracket can hold."
+   },
+   {
+    "index": 17,
+    "evals": 1059.0,
+    "score": {
+     "cv": 5.0,
+     "g": 0.6525686766036662
+    },
+    "placed": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-starbuck-nano",
+     "spacemanic-celeste",
+     "satlab-srs-4",
+     "aac-clyde-space-optimus-40"
+    ],
+    "poses": {
+     "aac-clyde-space-pulsar-utrx": {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 15,
+      "position_mm": [
+       -30.323,
+       -1.798,
+       -119.048
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -22.148,
+       43.202,
+       -71.048
+      ]
+     },
+     "aac-clyde-space-starbuck-nano": {
+      "part_id": "aac-clyde-space-starbuck-nano",
+      "orient": 11,
+      "position_mm": [
+       -11.846,
+       -1.713,
+       -119.103
+      ],
+      "world_min_mm": [
+       -19.946,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       -3.746,
+       43.372,
+       -71.158
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 3,
+      "position_mm": [
+       -6.798,
+       -41.248,
+       -47.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       -68.846
+      ],
+      "world_max_mm": [
+       26.702,
+       -37.498,
+       -26.846
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       9.006,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       0.256,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       17.756,
+       46.202,
+       -79.848
+      ]
+     },
+     "aac-clyde-space-optimus-40": {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       23.301
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -24.644
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       71.246
+      ]
+     }
+    },
+    "note": "Improvement 17 of 17, after 1,059 evaluations. It still has 3 parts left out and 2 parts no bracket can hold."
+   }
+  ],
+  "recorded": 17,
+  "kept": 17,
+  "dropped": 0,
+  "how": "The Search packer (internally V4, a BRKGA) breeds better part orders and orientations and polishes the best few with small moves (local search). An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out, parts no bracket can hold, length past the end plate, centre of mass outside the CDS box, as the search estimates them), then by a lower weighted score. Each frame's note measures the centre of mass the certifier's way. The search spent 2,000 evaluations (box-decode equivalents) and found 17 improvements. All 17 are kept."
+ },
+ "record_s": 0.0004
+}

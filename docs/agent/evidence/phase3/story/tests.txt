@@ -1,0 +1,28 @@
+Test suites on t2s/v4-story after the critic's fixes, 2026-11-15, run after the last code commit.
+Commands from the repo root, after `. tools/env.sh`; T2S_V4_DATA pointed at a throwaway folder outside the repo.
+
+V4 fast suite
+  cd backend && PYTHONPATH=../v4/server:..:src uv run --frozen python -m pytest ../v4/tests -c ../v4/pytest.ini -o addopts="" -m "not slow" -q
+  248 passed, 1 skipped, 5 deselected in 506.56s
+  The skip is test_claude_e2e.py (a real Claude Code session; runs only with T2S_V4_CLAUDE_E2E=1).
+  New or changed here: test_steps.py (improvement notes give an absolute score change), test_buildlog.py (status and
+  totals before the tabs, one pane per tab, a data favicon, no code names in prose, upright drawings and flip).
+
+V4 slow suite
+  ... python -m pytest ../v4/tests -c ../v4/pytest.ini -o addopts="" -m slow -q
+  5 passed, 249 deselected in 46.23s
+
+Benchmarks
+  cd backend && uv run --frozen pytest tests/test_benchmarks.py -o addopts="" -q
+  79 passed in 2.37s
+
+Frontend (v4/frontend)
+  npm ci && npm run typecheck && npx vitest run && npm run build
+  npm ci: found 0 vulnerabilities
+  typecheck clean (exit 0)
+  vitest: 7 files, 130 tests passed (10 new in story.test.tsx, "fixes from the critic": the failing CDS box on step 7
+  and 8, the two centre-of-mass rules, plain step 4 and 5 copy, the mover trace, step 6 facts, pin numbers, the pick
+  callout and STL urls, sources without colon constructions)
+  build OK
+
+Not changed: nothing under backend/, frontend/ or data/ (V3) is modified on this branch.

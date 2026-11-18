@@ -1,0 +1,3761 @@
+{
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V4",
+ "seed": 3,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "xcam-c3d",
+   "gomspace-nanopower-bpx-100wh",
+   "skyfox-labs-pinav-ng-fm",
+   "xiphos-q7",
+   "gomspace-nanocom-ax100",
+   "kp-labs-leopard-dpu"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest, against the parts already placed. No centre-of-mass shift followed, so each frame shows the part where the decoder put it.",
+  "frames": [
+   {
+    "part_id": "xcam-c3d",
+    "pose": {
+     "part_id": "xcam-c3d",
+     "orient": 0,
+     "position_mm": [
+      -101.298,
+      -53.298,
+      -45.298
+     ],
+     "world_min_mm": [
+      -148.798,
+      -98.798,
+      -58.798
+     ],
+     "world_max_mm": [
+      -53.798,
+      -7.798,
+      -31.798
+     ]
+    },
+    "note": "First of 6. XCAM (XCAM Scientific) C3D CubeSat Camera goes in from z -58.8 to -31.8 mm."
+   },
+   {
+    "part_id": "gomspace-nanopower-bpx-100wh",
+    "pose": {
+     "part_id": "gomspace-nanopower-bpx-100wh",
+     "orient": 0,
+     "position_mm": [
+      -4.296,
+      -55.798,
+      -38.298
+     ],
+     "world_min_mm": [
+      -50.796,
+      -98.798,
+      -58.798
+     ],
+     "world_max_mm": [
+      42.204,
+      -12.798,
+      -17.798
+     ]
+    },
+    "note": "Second of 6. GomSpace NanoPower BPX 100 Wh goes in from z -58.8 to -17.8 mm."
+   },
+   {
+    "part_id": "skyfox-labs-pinav-ng-fm",
+    "pose": {
+     "part_id": "skyfox-labs-pinav-ng-fm",
+     "orient": 9,
+     "position_mm": [
+      -45.296,
+      25.754,
+      -35.948
+     ],
+     "world_min_mm": [
+      -50.796,
+      -9.796,
+      -58.798
+     ],
+     "world_max_mm": [
+      -39.796,
+      61.304,
+      -13.098
+     ]
+    },
+    "note": "Third of 6. SkyFox Labs piNAV-NG/FM (Flight Model) goes in from z -58.8 to -13.1 mm."
+   },
+   {
+    "part_id": "xiphos-q7",
+    "pose": {
+     "part_id": "xiphos-q7",
+     "orient": 9,
+     "position_mm": [
+      -32.294,
+      29.204,
+      -37.298
+     ],
+     "world_min_mm": [
+      -36.794,
+      -9.796,
+      -58.798
+     ],
+     "world_max_mm": [
+      -27.794,
+      68.204,
+      -15.798
+     ]
+    },
+    "note": "Fourth of 6. Xiphos (Epiq Solutions) Q7 processor card (flight model Q7S) goes in from z -58.8 to -15.8 mm."
+   },
+   {
+    "part_id": "gomspace-nanocom-ax100",
+    "pose": {
+     "part_id": "gomspace-nanocom-ax100",
+     "orient": 2,
+     "position_mm": [
+      -116.298,
+      -1.546,
+      -38.798
+     ],
+     "world_min_mm": [
+      -148.798,
+      -4.796,
+      -58.798
+     ],
+     "world_max_mm": [
+      -83.798,
+      1.704,
+      -18.798
+     ]
+    },
+    "note": "Fifth of 6. GomSpace NanoCom AX100 goes in from z -58.8 to -18.8 mm."
+   },
+   {
+    "part_id": "kp-labs-leopard-dpu",
+    "pose": {
+     "part_id": "kp-labs-leopard-dpu",
+     "orient": 5,
+     "position_mm": [
+      20.293,
+      38.149,
+      -35.198
+     ],
+     "world_min_mm": [
+      -24.792,
+      -9.796,
+      -58.798
+     ],
+     "world_max_mm": [
+      65.378,
+      86.094,
+      -11.598
+     ]
+    },
+    "note": "Sixth of 6. KP Labs Leopard DPU (Data Processing Unit) goes in from z -58.8 to -11.6 mm."
+   }
+  ]
+ },
+ "search": {
+  "evals_total": 2000.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 1.0,
+    "score": {
+     "cv": 7.830254972875224,
+     "g": 0.2754483349970208
+    },
+    "placed": [
+     "kp-labs-leopard-dpu",
+     "gomspace-nanopower-bpx-100wh",
+     "xcam-c3d",
+     "skyfox-labs-pinav-ng-fm",
+     "xiphos-q7",
+     "gomspace-nanocom-ax100"
+    ],
+    "poses": {
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 0,
+      "position_mm": [
+       -100.853,
+       -53.713,
+       -35.198
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -52.908,
+       -8.628,
+       -11.598
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 0,
+      "position_mm": [
+       -102.298,
+       37.374,
+       -38.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -5.626,
+       -58.798
+      ],
+      "world_max_mm": [
+       -55.798,
+       80.374,
+       -17.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -2.406,
+       -53.298,
+       -45.298
+      ],
+      "world_min_mm": [
+       -49.906,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       45.094,
+       -7.798,
+       -31.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -113.248,
+       88.876,
+       -35.948
+      ],
+      "world_min_mm": [
+       -148.798,
+       83.376,
+       -58.798
+      ],
+      "world_max_mm": [
+       -77.698,
+       94.376,
+       -13.098
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 0,
+      "position_mm": [
+       -13.796,
+       16.704,
+       -54.298
+      ],
+      "world_min_mm": [
+       -52.796,
+       -4.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       25.204,
+       38.204,
+       -49.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 0,
+      "position_mm": [
+       80.596,
+       -78.798,
+       -55.548
+      ],
+      "world_min_mm": [
+       48.096,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       113.096,
+       -58.798,
+       -52.298
+      ]
+     }
+    },
+    "note": "Improvement 1 of 27, the first layout the search tried. It still has the centre of mass 75.8 mm outside the brief's centre-of-mass box along x."
+   },
+   {
+    "index": 2,
+    "evals": 3.0,
+    "score": {
+     "cv": 7.260338372513564,
+     "g": 0.3279152917739068
+    },
+    "placed": [
+     "xcam-c3d",
+     "kp-labs-leopard-dpu",
+     "xiphos-q7",
+     "gomspace-nanocom-ax100",
+     "skyfox-labs-pinav-ng-fm",
+     "gomspace-nanopower-bpx-100wh"
+    ],
+    "poses": {
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 6,
+      "position_mm": [
+       -103.298,
+       -85.298,
+       -11.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -57.798,
+       -71.798,
+       36.202
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 0,
+      "position_mm": [
+       -100.853,
+       -23.711,
+       -35.198
+      ],
+      "world_min_mm": [
+       -148.798,
+       -68.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -52.908,
+       21.374,
+       -11.598
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -45.406,
+       -59.798,
+       -37.298
+      ],
+      "world_min_mm": [
+       -49.906,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -40.906,
+       -20.798,
+       -15.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 10,
+      "position_mm": [
+       -46.656,
+       2.204,
+       -26.298
+      ],
+      "world_min_mm": [
+       -49.906,
+       -17.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -43.406,
+       22.204,
+       6.202
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 9,
+      "position_mm": [
+       -32.404,
+       -63.248,
+       -35.948
+      ],
+      "world_min_mm": [
+       -37.904,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -26.904,
+       -27.698,
+       -13.098
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 10,
+      "position_mm": [
+       -3.402,
+       -55.798,
+       -12.298
+      ],
+      "world_min_mm": [
+       -23.902,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       17.098,
+       -12.798,
+       34.202
+      ]
+     }
+    },
+    "note": "Improvement 2 of 27, after 3 evaluations. It still has the centre of mass 47.6 mm outside the brief's centre-of-mass box along x."
+   },
+   {
+    "index": 3,
+    "evals": 9.0,
+    "score": {
+     "cv": 7.16254719710669,
+     "g": 0.3007622683205368
+    },
+    "placed": [
+     "xiphos-q7",
+     "gomspace-nanocom-ax100",
+     "skyfox-labs-pinav-ng-fm",
+     "gomspace-nanopower-bpx-100wh",
+     "kp-labs-leopard-dpu",
+     "xcam-c3d"
+    ],
+    "poses": {
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -144.298,
+       -59.798,
+       -37.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -139.798,
+       -20.798,
+       -15.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -104.296,
+       -95.548,
+       -38.798
+      ],
+      "world_min_mm": [
+       -136.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -71.796,
+       -92.298,
+       -18.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 0,
+      "position_mm": [
+       -101.246,
+       -66.446,
+       -53.298
+      ],
+      "world_min_mm": [
+       -136.796,
+       -89.296,
+       -58.798
+      ],
+      "world_max_mm": [
+       -65.696,
+       -43.596,
+       -47.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       -16.194,
+       -78.298,
+       -15.798
+      ],
+      "world_min_mm": [
+       -62.694,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       30.306,
+       -57.798,
+       27.202
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 2,
+      "position_mm": [
+       -88.851,
+       -16.994,
+       -13.713
+      ],
+      "world_min_mm": [
+       -136.796,
+       -40.594,
+       -58.798
+      ],
+      "world_max_mm": [
+       -40.906,
+       6.606,
+       31.372
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 9,
+      "position_mm": [
+       -24.404,
+       -7.296,
+       -13.298
+      ],
+      "world_min_mm": [
+       -37.904,
+       -54.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -10.904,
+       40.204,
+       32.202
+      ]
+     }
+    },
+    "note": "Improvement 3 of 27, after 9 evaluations. It still has the centre of mass 45.1 mm outside the brief's centre-of-mass box along x."
+   },
+   {
+    "index": 4,
+    "evals": 12.0,
+    "score": {
+     "cv": 6.303607594936709,
+     "g": 0.30082628291406033
+    },
+    "placed": [
+     "xiphos-q7",
+     "gomspace-nanopower-bpx-100wh",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu",
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d"
+    ],
+    "poses": {
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 5,
+      "position_mm": [
+       -127.298,
+       -59.798,
+       -54.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -105.798,
+       -20.798,
+       -49.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 2,
+      "position_mm": [
+       -56.296,
+       -78.298,
+       -15.798
+      ],
+      "world_min_mm": [
+       -102.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -9.796,
+       -57.798,
+       27.202
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 0,
+      "position_mm": [
+       -70.296,
+       -34.796,
+       -55.548
+      ],
+      "world_min_mm": [
+       -102.796,
+       -54.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -37.796,
+       -14.796,
+       -52.298
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 0,
+      "position_mm": [
+       -100.853,
+       33.291,
+       -35.198
+      ],
+      "world_min_mm": [
+       -148.798,
+       -11.794,
+       -58.798
+      ],
+      "world_max_mm": [
+       -52.908,
+       78.376,
+       -11.598
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 9,
+      "position_mm": [
+       -1.294,
+       -63.248,
+       -35.948
+      ],
+      "world_min_mm": [
+       -6.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       4.206,
+       -27.698,
+       -13.098
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 9,
+      "position_mm": [
+       -21.294,
+       22.804,
+       -13.298
+      ],
+      "world_min_mm": [
+       -34.794,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -7.794,
+       70.304,
+       32.202
+      ]
+     }
+    },
+    "note": "Improvement 4 of 27, after 12 evaluations. It still has the centre of mass 63.0 mm outside the brief's centre-of-mass box along x."
+   },
+   {
+    "index": 5,
+    "evals": 13.0,
+    "score": {
+     "cv": 5.949400433996383,
+     "g": 0.33393089973106804
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu",
+     "xcam-c3d",
+     "xiphos-q7",
+     "gomspace-nanopower-bpx-100wh",
+     "skyfox-labs-pinav-ng-fm"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 5,
+      "position_mm": [
+       -128.798,
+       -66.298,
+       -55.548
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -108.798,
+       -33.798,
+       -52.298
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 6,
+      "position_mm": [
+       -60.711,
+       -75.198,
+       -10.853
+      ],
+      "world_min_mm": [
+       -105.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -15.626,
+       -51.598,
+       37.092
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 5,
+      "position_mm": [
+       -60.296,
+       -1.096,
+       -45.298
+      ],
+      "world_min_mm": [
+       -105.796,
+       -48.596,
+       -58.798
+      ],
+      "world_max_mm": [
+       -14.796,
+       46.404,
+       -31.798
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -144.298,
+       8.204,
+       -37.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -30.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -139.798,
+       47.204,
+       -15.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       31.206,
+       -52.298,
+       -38.298
+      ],
+      "world_min_mm": [
+       -11.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       74.206,
+       -5.798,
+       -17.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 2,
+      "position_mm": [
+       -113.248,
+       55.706,
+       -35.948
+      ],
+      "world_min_mm": [
+       -148.798,
+       50.206,
+       -58.798
+      ],
+      "world_max_mm": [
+       -77.698,
+       61.206,
+       -13.098
+      ]
+     }
+    },
+    "note": "Improvement 5 of 27, after 13 evaluations. It still has the centre of mass 43.5 mm outside the brief's centre-of-mass box along y."
+   },
+   {
+    "index": 6,
+    "evals": 14.0,
+    "score": {
+     "cv": 4.6321491500904175,
+     "g": 0.3278782029866154
+    },
+    "placed": [
+     "gomspace-nanopower-bpx-100wh",
+     "xiphos-q7",
+     "skyfox-labs-pinav-ng-fm",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu",
+     "xcam-c3d"
+    ],
+    "poses": {
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       -105.798,
+       -52.298,
+       -38.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -62.798,
+       -5.798,
+       -17.798
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 2,
+      "position_mm": [
+       -20.796,
+       -94.298,
+       -37.298
+      ],
+      "world_min_mm": [
+       -59.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       18.204,
+       -89.798,
+       -15.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 0,
+      "position_mm": [
+       -24.246,
+       -63.946,
+       -53.298
+      ],
+      "world_min_mm": [
+       -59.796,
+       -86.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       11.304,
+       -41.096,
+       -47.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 0,
+      "position_mm": [
+       -116.298,
+       17.204,
+       -55.548
+      ],
+      "world_min_mm": [
+       -148.798,
+       -2.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -83.798,
+       37.204,
+       -52.298
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 2,
+      "position_mm": [
+       -11.851,
+       -14.494,
+       -13.713
+      ],
+      "world_min_mm": [
+       -59.796,
+       -38.094,
+       -58.798
+      ],
+      "world_max_mm": [
+       36.094,
+       9.106,
+       31.372
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 10,
+      "position_mm": [
+       52.596,
+       -53.298,
+       -11.298
+      ],
+      "world_min_mm": [
+       39.096,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       66.096,
+       -7.798,
+       36.202
+      ]
+     }
+    },
+    "note": "Improvement 6 of 27, after 14 evaluations. It still has the centre of mass 29.1 mm outside the brief's centre-of-mass box along x."
+   },
+   {
+    "index": 7,
+    "evals": 17.0,
+    "score": {
+     "cv": 4.34384650994575,
+     "g": 0.3142422732116132
+    },
+    "placed": [
+     "xcam-c3d",
+     "skyfox-labs-pinav-ng-fm",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu",
+     "xiphos-q7",
+     "gomspace-nanopower-bpx-100wh"
+    ],
+    "poses": {
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 9,
+      "position_mm": [
+       -135.298,
+       -51.298,
+       -13.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -121.798,
+       -3.798,
+       32.202
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 9,
+      "position_mm": [
+       -113.296,
+       -63.248,
+       -35.948
+      ],
+      "world_min_mm": [
+       -118.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -107.796,
+       -27.698,
+       -13.098
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -86.296,
+       -21.446,
+       -38.798
+      ],
+      "world_min_mm": [
+       -118.796,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.796,
+       -18.196,
+       -18.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 9,
+      "position_mm": [
+       -27.194,
+       -50.853,
+       -13.713
+      ],
+      "world_min_mm": [
+       -50.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -3.594,
+       -2.908,
+       31.372
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 10,
+      "position_mm": [
+       -100.294,
+       -77.298,
+       -19.798
+      ],
+      "world_min_mm": [
+       -104.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -95.794,
+       -55.798,
+       19.202
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 10,
+      "position_mm": [
+       19.908,
+       -55.798,
+       -12.298
+      ],
+      "world_min_mm": [
+       -0.592,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       40.408,
+       -12.798,
+       34.202
+      ]
+     }
+    },
+    "note": "Improvement 7 of 27, after 17 evaluations. It still has the centre of mass 37.8 mm outside the brief's centre-of-mass box along y."
+   },
+   {
+    "index": 8,
+    "evals": 19.0,
+    "score": {
+     "cv": 2.2833569620253167,
+     "g": 0.32782105777662524
+    },
+    "placed": [
+     "xiphos-q7",
+     "gomspace-nanocom-ax100",
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d",
+     "kp-labs-leopard-dpu",
+     "gomspace-nanopower-bpx-100wh"
+    ],
+    "poses": {
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 6,
+      "position_mm": [
+       -127.298,
+       -94.298,
+       -19.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -105.798,
+       -89.798,
+       19.202
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 9,
+      "position_mm": [
+       -145.548,
+       -54.296,
+       -38.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -86.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -142.298,
+       -21.796,
+       -18.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 5,
+      "position_mm": [
+       -116.446,
+       -51.246,
+       -53.298
+      ],
+      "world_min_mm": [
+       -139.296,
+       -86.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -93.596,
+       -15.696,
+       -47.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 10,
+      "position_mm": [
+       -77.094,
+       -53.298,
+       -11.298
+      ],
+      "world_min_mm": [
+       -90.594,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -63.594,
+       -7.798,
+       36.202
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 0,
+      "position_mm": [
+       -12.647,
+       -53.713,
+       -35.198
+      ],
+      "world_min_mm": [
+       -60.592,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       35.298,
+       -8.628,
+       -11.598
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 9,
+      "position_mm": [
+       -40.092,
+       40.874,
+       -15.798
+      ],
+      "world_min_mm": [
+       -60.592,
+       -5.626,
+       -58.798
+      ],
+      "world_max_mm": [
+       -19.592,
+       87.374,
+       27.202
+      ]
+     }
+    },
+    "note": "Improvement 8 of 27, after 19 evaluations. It still has the centre of mass 17.7 mm outside the brief's centre-of-mass box along x."
+   },
+   {
+    "index": 9,
+    "evals": 54.0,
+    "score": {
+     "cv": 0.7249514647377939,
+     "g": 0.3338417723845978
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "xiphos-q7",
+     "xcam-c3d",
+     "gomspace-nanocom-ax100",
+     "gomspace-nanopower-bpx-100wh",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 5,
+      "position_mm": [
+       -125.948,
+       -63.248,
+       -53.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -103.098,
+       -27.698,
+       -47.798
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 5,
+      "position_mm": [
+       -78.596,
+       -59.798,
+       -54.298
+      ],
+      "world_min_mm": [
+       -100.096,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -57.096,
+       -20.798,
+       -49.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 5,
+      "position_mm": [
+       -103.298,
+       29.704,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -17.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -57.798,
+       77.204,
+       -31.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 6,
+      "position_mm": [
+       -34.094,
+       -95.548,
+       -26.298
+      ],
+      "world_min_mm": [
+       -54.094,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -14.094,
+       -92.298,
+       6.202
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 10,
+      "position_mm": [
+       -34.296,
+       25.204,
+       -12.298
+      ],
+      "world_min_mm": [
+       -54.796,
+       -17.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -13.796,
+       68.204,
+       34.202
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 10,
+      "position_mm": [
+       12.806,
+       -53.713,
+       -10.853
+      ],
+      "world_min_mm": [
+       -10.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       36.406,
+       -8.628,
+       37.092
+      ]
+     }
+    },
+    "note": "Improvement 9 of 27, after 54 evaluations. It still has the centre of mass 6.1 mm outside the brief's centre-of-mass box along y."
+   },
+   {
+    "index": 10,
+    "evals": 87.0,
+    "score": {
+     "cv": 0.42289352622061466,
+     "g": 0.3338206735572121
+    },
+    "placed": [
+     "xiphos-q7",
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d",
+     "gomspace-nanocom-ax100",
+     "gomspace-nanopower-bpx-100wh",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 5,
+      "position_mm": [
+       -127.298,
+       -59.798,
+       -54.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -105.798,
+       -20.798,
+       -49.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 10,
+      "position_mm": [
+       -97.296,
+       -75.948,
+       -23.248
+      ],
+      "world_min_mm": [
+       -102.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -91.796,
+       -53.098,
+       12.302
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -41.294,
+       -53.298,
+       -45.298
+      ],
+      "world_min_mm": [
+       -88.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       6.206,
+       -7.798,
+       -31.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 6,
+      "position_mm": [
+       -128.798,
+       -14.546,
+       -26.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -17.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -108.798,
+       -11.296,
+       6.202
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 10,
+      "position_mm": [
+       29.708,
+       -55.798,
+       -12.298
+      ],
+      "world_min_mm": [
+       9.208,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       50.208,
+       -12.798,
+       34.202
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 10,
+      "position_mm": [
+       32.808,
+       35.289,
+       -10.853
+      ],
+      "world_min_mm": [
+       9.208,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       56.408,
+       80.374,
+       37.092
+      ]
+     }
+    },
+    "note": "Improvement 10 of 27, after 87 evaluations. It still has the centre of mass 4.2 mm outside the brief's centre-of-mass box along x."
+   },
+   {
+    "index": 11,
+    "evals": 96.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3337870794533893
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d",
+     "gomspace-nanopower-bpx-100wh",
+     "gomspace-nanocom-ax100",
+     "xiphos-q7",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 5,
+      "position_mm": [
+       -125.948,
+       -63.248,
+       -53.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -103.098,
+       -27.698,
+       -47.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 5,
+      "position_mm": [
+       -54.596,
+       -51.298,
+       -45.298
+      ],
+      "world_min_mm": [
+       -100.096,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -9.096,
+       -3.798,
+       -31.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 10,
+      "position_mm": [
+       14.406,
+       -55.798,
+       -12.298
+      ],
+      "world_min_mm": [
+       -6.094,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       34.906,
+       -12.798,
+       34.202
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 6,
+      "position_mm": [
+       -128.798,
+       -21.446,
+       -26.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -108.798,
+       -18.196,
+       6.202
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 5,
+      "position_mm": [
+       -127.298,
+       23.806,
+       -54.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -15.194,
+       -58.798
+      ],
+      "world_max_mm": [
+       -105.798,
+       62.806,
+       -49.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 10,
+      "position_mm": [
+       17.506,
+       35.289,
+       -10.853
+      ],
+      "world_min_mm": [
+       -6.094,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       41.106,
+       80.374,
+       37.092
+      ]
+     }
+    },
+    "note": "Improvement 11 of 27, after 96 evaluations. Every part is placed and the centre of mass is inside the brief's centre-of-mass box, the first such layout shown. Its search score is 0.333787 (lower is better)."
+   },
+   {
+    "index": 12,
+    "evals": 135.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3007603589666182
+    },
+    "placed": [
+     "xiphos-q7",
+     "skyfox-labs-pinav-ng-fm",
+     "gomspace-nanopower-bpx-100wh",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu",
+     "xcam-c3d"
+    ],
+    "poses": {
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 6,
+      "position_mm": [
+       -127.298,
+       -94.298,
+       -19.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -105.798,
+       -89.798,
+       19.202
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 0,
+      "position_mm": [
+       -113.248,
+       -63.946,
+       -53.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -86.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -77.698,
+       -41.096,
+       -47.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 0,
+      "position_mm": [
+       -28.196,
+       -55.798,
+       -38.298
+      ],
+      "world_min_mm": [
+       -74.696,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       18.304,
+       -12.798,
+       -17.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 9,
+      "position_mm": [
+       24.556,
+       -66.298,
+       -38.798
+      ],
+      "world_min_mm": [
+       21.306,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       27.806,
+       -33.798,
+       -18.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       66.391,
+       17.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       21.306,
+       -30.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       111.476,
+       65.094,
+       -11.598
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 2,
+      "position_mm": [
+       -101.298,
+       3.704,
+       -13.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       17.204,
+       32.202
+      ]
+     }
+    },
+    "note": "Improvement 12 of 27, after 135 evaluations. The search score drops by 0.033 to 0.30076 (lower is better)."
+   },
+   {
+    "index": 13,
+    "evals": 291.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3006577479493315
+    },
+    "placed": [
+     "xiphos-q7",
+     "skyfox-labs-pinav-ng-fm",
+     "gomspace-nanopower-bpx-100wh",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu",
+     "xcam-c3d"
+    ],
+    "poses": {
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 5,
+      "position_mm": [
+       -127.298,
+       -59.798,
+       -54.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -105.798,
+       -20.798,
+       -49.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 0,
+      "position_mm": [
+       -67.246,
+       -75.948,
+       -53.298
+      ],
+      "world_min_mm": [
+       -102.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -31.696,
+       -53.098,
+       -47.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 0,
+      "position_mm": [
+       -56.296,
+       -7.096,
+       -38.298
+      ],
+      "world_min_mm": [
+       -102.796,
+       -50.096,
+       -58.798
+      ],
+      "world_max_mm": [
+       -9.796,
+       35.904,
+       -17.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 9,
+      "position_mm": [
+       -3.544,
+       -66.298,
+       -38.798
+      ],
+      "world_min_mm": [
+       -6.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -0.294,
+       -33.798,
+       -18.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       38.291,
+       17.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       -6.794,
+       -30.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       83.376,
+       65.094,
+       -11.598
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 2,
+      "position_mm": [
+       50.208,
+       -85.298,
+       -13.298
+      ],
+      "world_min_mm": [
+       2.708,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       97.708,
+       -71.798,
+       32.202
+      ]
+     }
+    },
+    "note": "Improvement 13 of 27, after 291 evaluations. The search score drops by 0.0001 to 0.300658 (lower is better)."
+   },
+   {
+    "index": 14,
+    "evals": 354.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.3006505742715452
+    },
+    "placed": [
+     "xiphos-q7",
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu",
+     "gomspace-nanopower-bpx-100wh"
+    ],
+    "poses": {
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 5,
+      "position_mm": [
+       -127.298,
+       -59.798,
+       -54.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -105.798,
+       -20.798,
+       -49.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 0,
+      "position_mm": [
+       -67.246,
+       -75.948,
+       -53.298
+      ],
+      "world_min_mm": [
+       -102.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -31.696,
+       -53.098,
+       -47.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 2,
+      "position_mm": [
+       -55.296,
+       -36.596,
+       -13.298
+      ],
+      "world_min_mm": [
+       -102.796,
+       -50.096,
+       -58.798
+      ],
+      "world_max_mm": [
+       -7.796,
+       -23.096,
+       32.202
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 9,
+      "position_mm": [
+       -1.544,
+       -66.298,
+       -38.798
+      ],
+      "world_min_mm": [
+       -4.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       1.706,
+       -33.798,
+       -18.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       40.291,
+       17.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       -4.794,
+       -30.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       85.376,
+       65.094,
+       -11.598
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 0,
+      "position_mm": [
+       -56.296,
+       22.906,
+       -38.298
+      ],
+      "world_min_mm": [
+       -102.796,
+       -20.094,
+       -58.798
+      ],
+      "world_max_mm": [
+       -9.796,
+       65.906,
+       -17.798
+      ]
+     }
+    },
+    "note": "Improvement 14 of 27, after 354 evaluations. The search score drops by 0.0000072 to 0.300651 (lower is better)."
+   },
+   {
+    "index": 15,
+    "evals": 371.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.21247101291838813
+    },
+    "placed": [
+     "skyfox-labs-pinav-ng-fm",
+     "xiphos-q7",
+     "xcam-c3d",
+     "gomspace-nanopower-bpx-100wh",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 10,
+      "position_mm": [
+       -143.298,
+       -75.948,
+       -23.248
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -137.798,
+       -53.098,
+       12.302
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 10,
+      "position_mm": [
+       -130.296,
+       -77.298,
+       -19.798
+      ],
+      "world_min_mm": [
+       -134.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -125.796,
+       -55.798,
+       19.202
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 5,
+      "position_mm": [
+       -77.294,
+       -51.298,
+       -45.298
+      ],
+      "world_min_mm": [
+       -122.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -31.794,
+       -3.798,
+       -31.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 0,
+      "position_mm": [
+       17.708,
+       -55.798,
+       -38.298
+      ],
+      "world_min_mm": [
+       -28.792,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       64.208,
+       -12.798,
+       -17.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 6,
+      "position_mm": [
+       -128.798,
+       2.454,
+       -26.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -0.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -108.798,
+       5.704,
+       6.202
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 0,
+      "position_mm": [
+       19.153,
+       35.289,
+       -35.198
+      ],
+      "world_min_mm": [
+       -28.792,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       67.098,
+       80.374,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 15 of 27, after 371 evaluations. The search score drops by 0.0882 to 0.212471 (lower is better)."
+   },
+   {
+    "index": 16,
+    "evals": 377.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.13751630527045602
+    },
+    "placed": [
+     "xiphos-q7",
+     "xcam-c3d",
+     "skyfox-labs-pinav-ng-fm",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu",
+     "gomspace-nanopower-bpx-100wh"
+    ],
+    "poses": {
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 5,
+      "position_mm": [
+       -127.298,
+       -59.798,
+       -54.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -105.798,
+       -20.798,
+       -49.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 5,
+      "position_mm": [
+       -57.296,
+       -51.298,
+       -45.298
+      ],
+      "world_min_mm": [
+       -102.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -11.796,
+       -3.798,
+       -31.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 0,
+      "position_mm": [
+       -113.248,
+       22.054,
+       -53.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -0.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -77.698,
+       44.904,
+       -47.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 9,
+      "position_mm": [
+       -5.544,
+       -66.298,
+       -38.798
+      ],
+      "world_min_mm": [
+       -8.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -2.294,
+       -33.798,
+       -18.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       45.793,
+       -50.853,
+       -35.198
+      ],
+      "world_min_mm": [
+       0.708,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       90.878,
+       -2.908,
+       -11.598
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       -31.696,
+       46.594,
+       -38.298
+      ],
+      "world_min_mm": [
+       -74.696,
+       0.094,
+       -58.798
+      ],
+      "world_max_mm": [
+       11.304,
+       93.094,
+       -17.798
+      ]
+     }
+    },
+    "note": "Improvement 16 of 27, after 377 evaluations. The search score drops by 0.075 to 0.137516 (lower is better)."
+   },
+   {
+    "index": 17,
+    "evals": 530.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.11214379565741019
+    },
+    "placed": [
+     "xiphos-q7",
+     "xcam-c3d",
+     "skyfox-labs-pinav-ng-fm",
+     "kp-labs-leopard-dpu",
+     "gomspace-nanocom-ax100",
+     "gomspace-nanopower-bpx-100wh"
+    ],
+    "poses": {
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 5,
+      "position_mm": [
+       -127.298,
+       -59.798,
+       -54.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -105.798,
+       -20.798,
+       -49.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 5,
+      "position_mm": [
+       -57.296,
+       -51.298,
+       -45.298
+      ],
+      "world_min_mm": [
+       -102.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -11.796,
+       -3.798,
+       -31.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 0,
+      "position_mm": [
+       -113.248,
+       22.054,
+       -53.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -0.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -77.698,
+       44.904,
+       -47.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       36.291,
+       -50.853,
+       -35.198
+      ],
+      "world_min_mm": [
+       -8.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       81.376,
+       -2.908,
+       -11.598
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 9,
+      "position_mm": [
+       -71.446,
+       31.704,
+       -38.798
+      ],
+      "world_min_mm": [
+       -74.696,
+       -0.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -68.196,
+       64.204,
+       -18.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       -22.194,
+       46.594,
+       -38.298
+      ],
+      "world_min_mm": [
+       -65.194,
+       0.094,
+       -58.798
+      ],
+      "world_max_mm": [
+       20.806,
+       93.094,
+       -17.798
+      ]
+     }
+    },
+    "note": "Improvement 17 of 27, after 530 evaluations. The search score drops by 0.0254 to 0.112144 (lower is better)."
+   },
+   {
+    "index": 18,
+    "evals": 711.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.11131744126587119
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "xcam-c3d",
+     "skyfox-labs-pinav-ng-fm",
+     "kp-labs-leopard-dpu",
+     "xiphos-q7",
+     "gomspace-nanopower-bpx-100wh"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 9,
+      "position_mm": [
+       -145.548,
+       -66.298,
+       -38.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -142.298,
+       -33.798,
+       -18.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 5,
+      "position_mm": [
+       -93.796,
+       -51.298,
+       -45.298
+      ],
+      "world_min_mm": [
+       -139.296,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -48.296,
+       -3.798,
+       -31.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 0,
+      "position_mm": [
+       -113.248,
+       22.054,
+       -53.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -0.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -77.698,
+       44.904,
+       -47.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       -0.209,
+       -50.853,
+       -35.198
+      ],
+      "world_min_mm": [
+       -45.294,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       44.876,
+       -2.908,
+       -11.598
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 5,
+      "position_mm": [
+       -53.196,
+       39.094,
+       -54.298
+      ],
+      "world_min_mm": [
+       -74.696,
+       0.094,
+       -58.798
+      ],
+      "world_max_mm": [
+       -31.696,
+       78.094,
+       -49.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       14.306,
+       46.594,
+       -38.298
+      ],
+      "world_min_mm": [
+       -28.694,
+       0.094,
+       -58.798
+      ],
+      "world_max_mm": [
+       57.306,
+       93.094,
+       -17.798
+      ]
+     }
+    },
+    "note": "Improvement 18 of 27, after 711 evaluations. The search score drops by 0.00083 to 0.111317 (lower is better)."
+   },
+   {
+    "index": 19,
+    "evals": 776.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.11067209480172668
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "skyfox-labs-pinav-ng-fm",
+     "gomspace-nanopower-bpx-100wh",
+     "xcam-c3d",
+     "xiphos-q7",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 5,
+      "position_mm": [
+       -128.798,
+       -66.298,
+       -55.548
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -108.798,
+       -33.798,
+       -52.298
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 5,
+      "position_mm": [
+       -82.946,
+       -63.248,
+       -53.298
+      ],
+      "world_min_mm": [
+       -105.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -60.096,
+       -27.698,
+       -47.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       -14.094,
+       -52.298,
+       -38.298
+      ],
+      "world_min_mm": [
+       -57.094,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       28.906,
+       -5.798,
+       -17.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -101.298,
+       42.704,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -2.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       88.204,
+       -31.798
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -46.296,
+       36.204,
+       -37.298
+      ],
+      "world_min_mm": [
+       -50.796,
+       -2.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -41.796,
+       75.204,
+       -15.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       6.291,
+       45.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       -38.794,
+       -2.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       51.376,
+       93.094,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 19 of 27, after 776 evaluations. The search score drops by 0.00065 to 0.110672 (lower is better)."
+   },
+   {
+    "index": 20,
+    "evals": 811.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.10949437627119556
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d",
+     "xiphos-q7",
+     "gomspace-nanopower-bpx-100wh",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 5,
+      "position_mm": [
+       -128.798,
+       -66.298,
+       -55.548
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -108.798,
+       -33.798,
+       -52.298
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 5,
+      "position_mm": [
+       -82.946,
+       -63.248,
+       -53.298
+      ],
+      "world_min_mm": [
+       -105.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -60.096,
+       -27.698,
+       -47.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -101.298,
+       20.804,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       66.304,
+       -31.798
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -46.296,
+       -59.798,
+       -37.298
+      ],
+      "world_min_mm": [
+       -50.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -41.796,
+       -20.798,
+       -15.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       4.206,
+       -52.298,
+       -38.298
+      ],
+      "world_min_mm": [
+       -38.794,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       47.206,
+       -5.798,
+       -17.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       -5.711,
+       45.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       -50.796,
+       -2.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       39.374,
+       93.094,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 20 of 27, after 811 evaluations. The search score drops by 0.0012 to 0.109494 (lower is better)."
+   },
+   {
+    "index": 21,
+    "evals": 890.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.1040141290909196
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d",
+     "xiphos-q7",
+     "gomspace-nanopower-bpx-100wh",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -116.298,
+       -95.548,
+       -38.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -83.798,
+       -92.298,
+       -18.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 5,
+      "position_mm": [
+       -57.946,
+       -63.248,
+       -53.298
+      ],
+      "world_min_mm": [
+       -80.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -35.096,
+       -27.698,
+       -47.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -101.298,
+       20.804,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       66.304,
+       -31.798
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -27.594,
+       -59.798,
+       -37.298
+      ],
+      "world_min_mm": [
+       -32.094,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -23.094,
+       -20.798,
+       -15.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       22.908,
+       -52.298,
+       -38.298
+      ],
+      "world_min_mm": [
+       -20.092,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       65.908,
+       -5.798,
+       -17.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       -5.711,
+       45.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       -50.796,
+       -2.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       39.374,
+       93.094,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 21 of 27, after 890 evaluations. The search score drops by 0.0055 to 0.104014 (lower is better)."
+   },
+   {
+    "index": 22,
+    "evals": 975.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.10382826094420314
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d",
+     "gomspace-nanopower-bpx-100wh",
+     "xiphos-q7",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -116.298,
+       -95.548,
+       -38.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -83.798,
+       -92.298,
+       -18.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 5,
+      "position_mm": [
+       -57.946,
+       -63.248,
+       -53.298
+      ],
+      "world_min_mm": [
+       -80.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -35.096,
+       -27.698,
+       -47.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -101.298,
+       20.804,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       66.304,
+       -31.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       10.906,
+       -52.298,
+       -38.298
+      ],
+      "world_min_mm": [
+       -32.094,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       53.906,
+       -5.798,
+       -17.798
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -46.296,
+       14.304,
+       -37.298
+      ],
+      "world_min_mm": [
+       -50.796,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -41.796,
+       53.304,
+       -15.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       6.291,
+       45.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       -38.794,
+       -2.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       51.376,
+       93.094,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 22 of 27, after 975 evaluations. The search score drops by 0.00019 to 0.103828 (lower is better)."
+   },
+   {
+    "index": 23,
+    "evals": 1023.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.10343672307251463
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d",
+     "xiphos-q7",
+     "gomspace-nanopower-bpx-100wh",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -116.298,
+       -95.548,
+       -38.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -83.798,
+       -92.298,
+       -18.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 5,
+      "position_mm": [
+       -57.946,
+       -63.248,
+       -53.298
+      ],
+      "world_min_mm": [
+       -80.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -35.096,
+       -27.698,
+       -47.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -101.298,
+       20.804,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       66.304,
+       -31.798
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -27.594,
+       -59.798,
+       -37.298
+      ],
+      "world_min_mm": [
+       -32.094,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -23.094,
+       -20.798,
+       -15.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 5,
+      "position_mm": [
+       22.908,
+       -52.298,
+       -38.298
+      ],
+      "world_min_mm": [
+       -20.092,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       65.908,
+       -5.798,
+       -17.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 0,
+      "position_mm": [
+       -2.851,
+       42.289,
+       -35.198
+      ],
+      "world_min_mm": [
+       -50.796,
+       -2.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       45.094,
+       87.374,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 23 of 27, after 1,023 evaluations. The search score drops by 0.00039 to 0.103437 (lower is better)."
+   },
+   {
+    "index": 24,
+    "evals": 1055.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.10324450703911509
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "skyfox-labs-pinav-ng-fm",
+     "xcam-c3d",
+     "gomspace-nanopower-bpx-100wh",
+     "xiphos-q7",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -116.298,
+       -95.548,
+       -38.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -83.798,
+       -92.298,
+       -18.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 5,
+      "position_mm": [
+       -57.946,
+       -63.248,
+       -53.298
+      ],
+      "world_min_mm": [
+       -80.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -35.096,
+       -27.698,
+       -47.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -101.298,
+       20.804,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       66.304,
+       -31.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 0,
+      "position_mm": [
+       14.406,
+       -55.798,
+       -38.298
+      ],
+      "world_min_mm": [
+       -32.094,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       60.906,
+       -12.798,
+       -17.798
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -46.296,
+       14.304,
+       -37.298
+      ],
+      "world_min_mm": [
+       -50.796,
+       -24.696,
+       -58.798
+      ],
+      "world_max_mm": [
+       -41.796,
+       53.304,
+       -15.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       6.291,
+       38.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       -38.794,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       51.376,
+       86.094,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 24 of 27, after 1,055 evaluations. The search score drops by 0.00019 to 0.103245 (lower is better)."
+   },
+   {
+    "index": 25,
+    "evals": 1351.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.10278093328739714
+    },
+    "placed": [
+     "gomspace-nanocom-ax100",
+     "xcam-c3d",
+     "gomspace-nanopower-bpx-100wh",
+     "skyfox-labs-pinav-ng-fm",
+     "xiphos-q7",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -116.298,
+       -95.548,
+       -38.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -83.798,
+       -92.298,
+       -18.798
+      ]
+     },
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -101.298,
+       -43.796,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -89.296,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       1.704,
+       -31.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 0,
+      "position_mm": [
+       -4.296,
+       -55.798,
+       -38.298
+      ],
+      "world_min_mm": [
+       -50.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       42.204,
+       -12.798,
+       -17.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 9,
+      "position_mm": [
+       -45.296,
+       25.754,
+       -35.948
+      ],
+      "world_min_mm": [
+       -50.796,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -39.796,
+       61.304,
+       -13.098
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -32.294,
+       29.204,
+       -37.298
+      ],
+      "world_min_mm": [
+       -36.794,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -27.794,
+       68.204,
+       -15.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       20.293,
+       38.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       -24.792,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       65.378,
+       86.094,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 25 of 27, after 1,351 evaluations. The search score drops by 0.00046 to 0.102781 (lower is better)."
+   },
+   {
+    "index": 26,
+    "evals": 1744.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.10259662102470006
+    },
+    "placed": [
+     "xcam-c3d",
+     "gomspace-nanopower-bpx-100wh",
+     "skyfox-labs-pinav-ng-fm",
+     "xiphos-q7",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -101.298,
+       -53.298,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       -7.798,
+       -31.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 0,
+      "position_mm": [
+       -4.296,
+       -55.798,
+       -38.298
+      ],
+      "world_min_mm": [
+       -50.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       42.204,
+       -12.798,
+       -17.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 9,
+      "position_mm": [
+       -45.296,
+       25.754,
+       -35.948
+      ],
+      "world_min_mm": [
+       -50.796,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -39.796,
+       61.304,
+       -13.098
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -32.294,
+       29.204,
+       -37.298
+      ],
+      "world_min_mm": [
+       -36.794,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -27.794,
+       68.204,
+       -15.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       7.708,
+       -6.546,
+       -38.798
+      ],
+      "world_min_mm": [
+       -24.792,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       40.208,
+       -3.296,
+       -18.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       20.293,
+       47.651,
+       -35.198
+      ],
+      "world_min_mm": [
+       -24.792,
+       -0.294,
+       -58.798
+      ],
+      "world_max_mm": [
+       65.378,
+       95.596,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 26 of 27, after 1,744 evaluations. The search score drops by 0.00018 to 0.102597 (lower is better)."
+   },
+   {
+    "index": 27,
+    "evals": 1880.0,
+    "score": {
+     "cv": 0.0,
+     "g": 0.10252663136634962
+    },
+    "placed": [
+     "xcam-c3d",
+     "gomspace-nanopower-bpx-100wh",
+     "skyfox-labs-pinav-ng-fm",
+     "xiphos-q7",
+     "gomspace-nanocom-ax100",
+     "kp-labs-leopard-dpu"
+    ],
+    "poses": {
+     "xcam-c3d": {
+      "part_id": "xcam-c3d",
+      "orient": 0,
+      "position_mm": [
+       -101.298,
+       -53.298,
+       -45.298
+      ],
+      "world_min_mm": [
+       -148.798,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       -53.798,
+       -7.798,
+       -31.798
+      ]
+     },
+     "gomspace-nanopower-bpx-100wh": {
+      "part_id": "gomspace-nanopower-bpx-100wh",
+      "orient": 0,
+      "position_mm": [
+       -4.296,
+       -55.798,
+       -38.298
+      ],
+      "world_min_mm": [
+       -50.796,
+       -98.798,
+       -58.798
+      ],
+      "world_max_mm": [
+       42.204,
+       -12.798,
+       -17.798
+      ]
+     },
+     "skyfox-labs-pinav-ng-fm": {
+      "part_id": "skyfox-labs-pinav-ng-fm",
+      "orient": 9,
+      "position_mm": [
+       -45.296,
+       25.754,
+       -35.948
+      ],
+      "world_min_mm": [
+       -50.796,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -39.796,
+       61.304,
+       -13.098
+      ]
+     },
+     "xiphos-q7": {
+      "part_id": "xiphos-q7",
+      "orient": 9,
+      "position_mm": [
+       -32.294,
+       29.204,
+       -37.298
+      ],
+      "world_min_mm": [
+       -36.794,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -27.794,
+       68.204,
+       -15.798
+      ]
+     },
+     "gomspace-nanocom-ax100": {
+      "part_id": "gomspace-nanocom-ax100",
+      "orient": 2,
+      "position_mm": [
+       -116.298,
+       -1.546,
+       -38.798
+      ],
+      "world_min_mm": [
+       -148.798,
+       -4.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       -83.798,
+       1.704,
+       -18.798
+      ]
+     },
+     "kp-labs-leopard-dpu": {
+      "part_id": "kp-labs-leopard-dpu",
+      "orient": 5,
+      "position_mm": [
+       20.293,
+       38.149,
+       -35.198
+      ],
+      "world_min_mm": [
+       -24.792,
+       -9.796,
+       -58.798
+      ],
+      "world_max_mm": [
+       65.378,
+       86.094,
+       -11.598
+      ]
+     }
+    },
+    "note": "Improvement 27 of 27, after 1,880 evaluations. The search score drops by 0.00007 to 0.102527 (lower is better)."
+   }
+  ],
+  "recorded": 27,
+  "kept": 27,
+  "dropped": 0,
+  "how": "The V4 packer evolves a population of part orders and orientations (BRKGA) and polishes the best few with small moves (local search). An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out and the centre of mass outside the brief's box, as the search estimates them), then by a lower weighted score. Each frame's note measures the centre of mass the certifier's way. The search spent 2,000 evaluations (box-decode equivalents) and found 27 improvements. All 27 are kept."
+ },
+ "record_s": 0.001
+}

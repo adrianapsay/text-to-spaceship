@@ -1,0 +1,235 @@
+{
+ "valid": true,
+ "violations": [],
+ "containment": [
+  {
+   "part": "user-team-built-obc-board",
+   "ok": true,
+   "margin_lo_mm": [
+    6.501999988079071,
+    0.001999999999995339,
+    0.0020000000000095497
+   ],
+   "margin_hi_mm": [
+    85.49799998807907,
+    3.597999999999999,
+    244.098
+   ]
+  }
+ ],
+ "pairs": [],
+ "statics": [
+  {
+   "a": "user-team-built-obc-board",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 80.19799998807906,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "user-team-built-obc-board",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 80.19799998807906,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "user-team-built-obc-board",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999880790735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "user-team-built-obc-board",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 1.2019999880790735,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "user-team-built-obc-board",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 76.69799998807906,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "static_pairs": [],
+ "levels": {
+  "G0": 0,
+  "G1": 0,
+  "G2": 0,
+  "G3": 0,
+  "G4": 0,
+  "OVERLAP": 0,
+  "INDETERMINATE": 0
+ },
+ "static_boxes": {
+  "rail+x+y": {
+   "kind": "rail",
+   "lo": [
+    41.5,
+    41.5,
+    -168.25
+   ],
+   "hi": [
+    50.0,
+    50.0,
+    168.25
+   ]
+  },
+  "rail+x-y": {
+   "kind": "rail",
+   "lo": [
+    41.5,
+    -50.0,
+    -168.25
+   ],
+   "hi": [
+    50.0,
+    -41.5,
+    168.25
+   ]
+  },
+  "rail-x+y": {
+   "kind": "rail",
+   "lo": [
+    -50.0,
+    41.5,
+    -168.25
+   ],
+   "hi": [
+    -41.5,
+    50.0,
+    168.25
+   ]
+  },
+  "rail-x-y": {
+   "kind": "rail",
+   "lo": [
+    -50.0,
+    -50.0,
+    -168.25
+   ],
+   "hi": [
+    -41.5,
+    -41.5,
+    168.25
+   ]
+  },
+  "harness0": {
+   "kind": "harness",
+   "lo": [
+    38.0,
+    -41.5,
+    -168.25
+   ],
+   "hi": [
+    48.0,
+    41.5,
+    168.25
+   ]
+  }
+ },
+ "envelope_bounds": {
+  "lo": [
+   -46.8,
+   -46.8,
+   -167.05
+  ],
+  "hi": [
+   46.8,
+   46.8,
+   167.05
+  ]
+ },
+ "inner_mm": {
+  "lo": [
+   -48.0,
+   -48.0,
+   -168.25
+  ],
+  "hi": [
+   48.0,
+   48.0,
+   168.25
+  ]
+ },
+ "feasible": false,
+ "meta": {
+  "mode": "default",
+  "overflow_mm": 0.0,
+  "unmounted": [
+   "user-team-built-obc-board"
+  ],
+  "mounts": {
+   "user-team-built-obc-board": {
+    "ok": false,
+    "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach"
+   }
+  },
+  "brackets": [],
+  "com_shift_mm": 0.0,
+  "dropped": []
+ },
+ "poses": [
+  [
+   "user-team-built-obc-board",
+   12,
+   [
+    -39.498,
+    -1.798,
+    -122.048
+   ]
+  ]
+ ],
+ "unplaced": [
+  "aac-clyde-space-optimus-40",
+  "aac-clyde-space-pulsar-utrx",
+  "aac-clyde-space-starbuck-nano"
+ ],
+ "world": {
+  "user-team-built-obc-board": [
+   [
+    -40.29800001192093,
+    -46.798,
+    -167.048
+   ],
+   [
+    -38.69799998807907,
+    43.202,
+    -77.048
+   ]
+  ]
+ },
+ "mass": {
+  "user-team-built-obc-board": {
+   "mass_kg": 0.045,
+   "com_mm": [
+    -39.498,
+    -1.798,
+    -122.048
+   ]
+  }
+ },
+ "volume_mm3": {
+  "aac-clyde-space-pulsar-utrx": 141264.00329589844,
+  "aac-clyde-space-starbuck-nano": 140071.70392071368,
+  "aac-clyde-space-optimus-40": 236479.07254601363,
+  "user-team-built-obc-board": 12646.400188446045
+ },
+ "overlap_dirs": {},
+ "certificate": null,
+ "validate_s": 0.003124583512544632
+}

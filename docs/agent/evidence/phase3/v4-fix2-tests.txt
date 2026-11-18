@@ -1,0 +1,15 @@
+Tests on t2s/v4-fix2 (review 2 fixes, t2s/p5-cad merged, user STL parts), 2026-11-15, from the worktree root.
+Commands (backend/, after sourcing the main checkout's tools/env.sh; T2S_V4_DATA a scratch folder):
+
+V4 fast: PYTHONPATH=../v4/server:..:src uv run --frozen python -m pytest ../v4/tests -c ../v4/pytest.ini -o addopts="" -m "not slow" -q
+181 passed, 1 skipped, 4 deselected in 360.51s (0:06:00)
+(the skip is the claude-marked real Claude Code session, not run; v4/cad/.venv built with uv sync --frozen for test_partgen.py)
+
+V4 slow: same with -m slow
+4 passed, 182 deselected in 28.50s
+
+Benchmarks: uv run --frozen pytest tests/test_benchmarks.py
+79 passed
+
+Frontend (v4/frontend): npm ci && npm run typecheck && npm test && npm run build
+npm ci and typecheck pass; vitest 4 files, 42 of 42 tests pass; vite build passes.

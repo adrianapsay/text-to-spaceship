@@ -1,0 +1,28 @@
+{
+  "format": "t2s-brief/1",
+  "id": "v4-demo-3u-small-modules",
+  "title": "3U imager built from small catalog modules (V4 slice demonstration)",
+  "category": "simple",
+  "difficulty": 1,
+  "mission_summary": "A 3U CubeSat that takes colour images of farmland with a small camera, keeps its attitude with one reaction wheel, knows its position from GNSS and sends data over UHF.",
+  "form_factor": "3U",
+  "required_parts": [
+    {"catalog_id": "dragonfly-aerospace-gecko", "qty": 1, "slot": "payload", "subsystem": "payload"},
+    {"catalog_id": "cubespace-cubewheel-cw0162", "qty": 1, "subsystem": "adcs"},
+    {"catalog_id": "gomspace-nanomind-a3200", "qty": 1, "subsystem": "obc"},
+    {"catalog_id": "spacemanic-celeste", "qty": 1, "subsystem": "gnss"},
+    {"catalog_id": "gomspace-nanocom-ax100", "qty": 1, "slot": "radio_ttc", "subsystem": "comms"},
+    {"catalog_id": "isispace-vhf-uhf-antenna-1u-3u", "qty": 1, "subsystem": "comms"}
+  ],
+  "constraints": {
+    "max_mass_kg": 3.0,
+    "com_offset_max_mm": 40.0,
+    "min_clearance_mm": 2.0,
+    "required_subsystems": ["payload", "adcs", "comms", "obc", "gnss", "structure"]
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "Five small catalog modules (about 0.7 kg packed) plus an external antenna and the 3U frame, about 1.2 kg in all, well inside the 3 kg limit and the 3U volume."
+  },
+  "notes": "Added by the V4 core builder to exercise the certify path end to end; it is not one of the Phase 1 benchmark briefs and not a complete mission. It leaves out power on purpose: every EPS and battery in the Builder catalog is a 96 x 90 mm PC/104 board, and as IDEALIZED boxes those boards cannot lie flat between the 8.5 mm corner rails of V3's Stage 2 frame, so they stand on edge 25 mm or more off centre and push the centre of mass of the packed parts outside the CDS box (this is why simple-3u-amateur-relay ends with no certified layout). Concept-level only."
+}

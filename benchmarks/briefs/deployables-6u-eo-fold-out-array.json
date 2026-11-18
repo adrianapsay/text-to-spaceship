@@ -1,0 +1,68 @@
+{
+  "format": "t2s-brief/1",
+  "id": "deployables-6u-eo-fold-out-array",
+  "title": "6U multispectral camera demo with one fold-out solar array",
+  "category": "deployables",
+  "difficulty": 2,
+  "mission_summary": "A 6U CubeSat technology demonstration that flies a multispectral camera in low Earth orbit and sends test pictures down over an S-band radio. The camera draws a lot of power, so I want a fold-out solar array on the side.",
+  "form_factor": "6U",
+  "required_parts": [
+    {
+      "catalog_id": "cubespace-magnetorquer-cr0004-g2",
+      "qty": 3,
+      "slot": "magnetorquer",
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "simera-sense-multiscape50",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "payload"
+    },
+    {
+      "catalog_id": "endurosat-6u-deployable-solar-panel",
+      "qty": 1,
+      "slot": "solar",
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "satlab-srs-4",
+      "qty": 1,
+      "slot": "radio_data",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "isispace-s-band-patch-antenna",
+      "qty": 1,
+      "slot": "antenna_data",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "aac-clyde-space-kryten-m3",
+      "qty": 1,
+      "slot": "obc",
+      "subsystem": "obc"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 9.0,
+    "com_offset_max_mm": 70.0,
+    "required_subsystems": [
+      "payload",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+    ]
+  },
+  "preferences": {
+    "imaging": 0.7,
+    "packaging": 0.4,
+    "note": "Image quality matters more than cost."
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "The Builder design totals about 2.8 kg without the deployable panel; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 3.4 to 3.5 kg against the 9 kg limit (the CubeSat Design Specification's 6U limit is 12 kg). Internal parts use about 26 % of V3's 6U usable volume (about 7.66 L), and every named part with a published size reaches V3's 6U Stage 2 frame model."
+  },
+  "notes": "Easy deployables case: one deployable panel on a 6U. Masses (catalog): MultiScape50 camera 0.51 kg, 120.5 x 95.88 x 90.17 mm (Stage 2 in a 6U; the earlier MultiScape100, 176.5 x 98.3 x 98.3 mm, fits only the Stage 1 rail envelope of a 6U); 3 CubeSpace CR0004 magnetorquer rods 0.069 kg; SRS-4 radio 0.253 kg (93 x 87.2 x 17.5 mm); KRYTEN-M3 OBC 0.07 kg; the Builder adds three RW-0.01 wheels, a PULSAR-UTRX radio, a STARBUCK-NANO EPS, an Optimus-40 battery and a 6U structure (0.665 kg); deployable panel 0.655 to 0.77 kg per the maker (the catalog has no mass, so V3 cannot verify max_mass_kg). V3's 6U frame is 226.3 x 100 x 366 mm outer, 222.3 x 96 x 362 mm inner, about 7.66 L usable. The panel (209 x 342 x 8.7 mm, 38.4 W peak in LEO per the maker) and both antennas are external and not packed. The Builder asks for an end-face or recess mount for parts thicker than 6.5 mm, which is only an assumption note. Traps and choices: imaging wording such as farmland or coastlines makes the Builder ask for a 10 m pixel that the MultiScape50 does not reach, so the mission is a technology demo; the Builder's default GST-600 magnetorquer needs 5.5 V that the STARBUCK-NANO EPS does not give, so CubeSpace CR0004 rods are named, and they have no full published size (V3 packs them as 20 mm placeholder cubes, so part_geometry_known cannot pass in V3). The CoM limit of 70 mm is measured from the app's target point (origin) and is loose on purpose; it is not the CDS limit. Deployment (hinge, release, shadowing, pointing) is not checked by anything here. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes) and max_mass_kg (\"cannot verify\": the EnduroSat 6U deployable panel has no published mass); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.json; V3 starts a sent project at the idealized Stage 1 and the adapter selects Stage 2) found a Stage 2 VALIDATED (ENGINEERING-CONSTRAINED) layout with all 12 packed parts placed and no engineering violation in its 60 s search; that record gives the layout id, stage and metrics. Earlier \"VALIDATED\" claims were Stage 1 layouts."
+}

@@ -1,0 +1,204 @@
+{
+ "variant_id": "v1-s1",
+ "run_id": "run-20261116-053726-57fe",
+ "brief_rev": 1,
+ "packer": "V1",
+ "seed": 1,
+ "form_factor": "6U",
+ "status": "done",
+ "verdict": "not_certified",
+ "certified": false,
+ "checks_passed": 3,
+ "checks_total": 6,
+ "checks": [
+  {
+   "check": "layout_validated",
+   "passed": false,
+   "sentence": "The packer placed no part, so there is no layout to validate. Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 6U in none of its 24 orientations, so no layout of the brief's parts exists.",
+   "measured": "REJECTED",
+   "limit": "VALIDATED",
+   "unit": "status",
+   "parts": [
+    "simera-sense-multiscape100"
+   ],
+   "level": null,
+   "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+   "conclusive": true
+  },
+  {
+   "check": "engineering_violations",
+   "passed": false,
+   "sentence": "1 engineering violation. COM box NOT ASSESSABLE because no packed part is placed.",
+   "measured": 1,
+   "limit": 0,
+   "unit": "violations",
+   "parts": [
+    "simera-sense-multiscape100"
+   ],
+   "level": null,
+   "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+   "conclusive": false
+  },
+  {
+   "check": "all_parts_placed",
+   "passed": false,
+   "sentence": "0 of 1 packed units are placed. The packer could not place Simera Sense MultiScape100. Simera Sense MultiScape100 (176.5 x 98.3 x 98.3 mm) fits the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances) of a 6U in none of its 24 orientations, so no layout of the brief's parts exists.",
+   "measured": 0,
+   "limit": 1,
+   "unit": "parts",
+   "parts": [
+    "simera-sense-multiscape100"
+   ],
+   "level": null,
+   "source": "packer result",
+   "conclusive": true
+  },
+  {
+   "check": "form_factor",
+   "passed": true,
+   "sentence": "The layout is packed in the 6U envelope the brief asks for.",
+   "measured": "6U",
+   "limit": "6U",
+   "unit": "size",
+   "parts": [],
+   "level": null,
+   "source": "brief form_factor",
+   "conclusive": null
+  },
+  {
+   "check": "required_parts",
+   "passed": true,
+   "sentence": "The required unit is in the design.",
+   "measured": 1,
+   "limit": 1,
+   "unit": "parts",
+   "parts": [],
+   "level": null,
+   "source": "brief required_parts",
+   "conclusive": null
+  },
+  {
+   "check": "max_mass_kg",
+   "passed": true,
+   "sentence": "Total mass is 1.925 kg (1.260 kg packed, 0.000 kg external, 0.665 kg frame) against a 12 kg limit.",
+   "measured": 1.925,
+   "limit": 12.0,
+   "unit": "kg",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+   "conclusive": null
+  },
+  {
+   "check": "min_clearance_mm",
+   "passed": true,
+   "sentence": "No packed part is placed, so there is no gap between parts to check.",
+   "measured": null,
+   "limit": 2.2,
+   "unit": "mm",
+   "parts": [],
+   "level": null,
+   "source": "brief constraints.min_clearance_mm; certified lower bound unless settled at G4",
+   "conclusive": null,
+   "applies": false
+  }
+ ],
+ "failures": [
+  {
+   "check": "layout_validated",
+   "parts": [
+    "simera-sense-multiscape100"
+   ],
+   "measured": 0,
+   "limit": 1,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "layout_validated",
+   "parts": [
+    "simera-sense-multiscape100"
+   ],
+   "measured": "NOT ASSESSABLE",
+   "limit": "assessable",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "engineering_violations",
+   "parts": [
+    "simera-sense-multiscape100"
+   ],
+   "measured": "NOT ASSESSABLE",
+   "limit": "assessable",
+   "unit": "status",
+   "level": null,
+   "hint": null
+  },
+  {
+   "check": "all_parts_placed",
+   "parts": [
+    "simera-sense-multiscape100"
+   ],
+   "measured": 0,
+   "limit": 1,
+   "unit": "parts",
+   "level": null,
+   "hint": null
+  }
+ ],
+ "metrics": {
+  "fill_pct": 0.0,
+  "mass_kg": 1.925,
+  "mass_packed_kg": 1.26,
+  "mass_external_kg": 0.0,
+  "mass_frame_kg": 0.665,
+  "mass_limit_kg": 12.0,
+  "com_mm": null,
+  "com_offset_mm": null,
+  "min_clearance_mm": null,
+  "min_clearance_exact": false,
+  "min_clearance_pair": null,
+  "overflow_mm": 0.0
+ },
+ "placements": [],
+ "unplaced": [
+  "simera-sense-multiscape100"
+ ],
+ "pairs": [],
+ "levels": {},
+ "violations": [
+  "COM box NOT ASSESSABLE because no packed part is placed."
+ ],
+ "budget_evals": 2000,
+ "evals_used": 2016,
+ "setup_s": 0.122,
+ "pack_s": 0.021,
+ "certify_s": 0.001,
+ "bom": [
+  {
+   "part_id": "simera-sense-multiscape100",
+   "name": "Simera Sense MultiScape100",
+   "qty": 1,
+   "mass_kg": 1.26,
+   "line_mass_kg": 1.26,
+   "vendor": "Simera Sense",
+   "source_url": "https://simera-sense.com/products/multiscape100/",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanostructure-6u",
+   "name": "GomSpace NanoStructure 6U (NanoStruct 6U, Mk2)",
+   "qty": 1,
+   "mass_kg": 0.665,
+   "line_mass_kg": 0.665,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanostructure-6u-Mk2-1060779-12-EXT.pdf",
+   "role": "frame",
+   "mass_source": "catalog S1"
+  }
+ ]
+}

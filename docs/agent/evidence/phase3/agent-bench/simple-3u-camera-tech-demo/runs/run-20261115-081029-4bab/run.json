@@ -1,0 +1,513 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261115-081029-4bab",
+ "created_at": "2026-11-15T08:10:29.774249-08:00",
+ "finished_at": "2026-11-15T08:11:15.773319-08:00",
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "simple-3u-camera-tech-demo",
+  "title": "3U wide-angle camera technology demo",
+  "category": "simple",
+  "difficulty": 2,
+  "mission_summary": "A 3U CubeSat technology demonstration that flies a small wide-angle camera in low Earth orbit to test it, takes a few test pictures and sends them down to a ground station over S-band.",
+  "form_factor": "3U",
+  "required_parts": [
+   {
+    "catalog_id": "xcam-c3d",
+    "qty": 1,
+    "slot": "payload",
+    "subsystem": "payload"
+   },
+   {
+    "catalog_id": "gomspace-nanomind-a3200",
+    "qty": 1,
+    "subsystem": "obc"
+   },
+   {
+    "catalog_id": "aac-clyde-space-starbuck-nano",
+    "qty": 1,
+    "subsystem": "power"
+   },
+   {
+    "catalog_id": "satlab-srs-4",
+    "qty": 1,
+    "slot": "radio_ttc",
+    "subsystem": "comms"
+   },
+   {
+    "catalog_id": "isispace-s-band-patch-antenna",
+    "qty": 1,
+    "slot": "antenna_ttc",
+    "subsystem": "comms"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 5.0,
+   "com_offset_max_mm": 40.0,
+   "required_subsystems": [
+    "payload",
+    "adcs",
+    "power",
+    "comms",
+    "obc",
+    "structure"
+   ]
+  },
+  "preferences": {
+   "imaging": 0.5,
+   "packaging": 0.4
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "Five small catalog parts (about 0.51 kg) and the Builder's picks give a Builder mass budget of about 1.7 kg against the 5 kg cap, and the internal parts use about 25 % of the 3U's 3044 cm3 usable volume. Every named part has a published size that fits V3's Stage 2 frame model."
+  },
+  "notes": "Replaces the earlier simple-3u-eo-gecko brief, which was wrong against the catalog and V3: the BCT XACT-15 (100 x 100 x 50 mm) cannot be packed in a 3U, the ICEPS2 Type A gives only 3.3 V and 5 V (XACT-15 needs 12 V, SRS-4 needs 5.1 to 28.8 V), the farmland wording made the Builder ask for a 10 m pixel the Gecko does not reach, and the Dragonfly Gecko and Mantis fail the Builder's thermal check (10 to 30 C operating range). Parts (catalog): xCAM C3D 95 x 91 x 27 mm, 0.085 kg; NanoMind A3200 65 x 40 x 7.1 mm, 0.024 kg; STARBUCK-NANO 95.89 x 90.17 x 16.2 mm, 0.092 kg (gives 3.3, 5, 8.2 and 12 V, so the SRS-4's 5.1 to 28.8 V input is met); SRS-4 S-band transceiver 93 x 87.2 x 17.5 mm, 0.253 kg; ISISPACE S-band patch antenna 80 x 80 x 5 mm, 0.06 kg (external) = 0.514 kg. The mission is worded as a technology demo with no pointing need so the Builder asks for no ground pixel size and picks no integrated ADCS (none packs in a 3U at Stage 2). The Builder adds wheels or magnetorquers, sun sensors, body solar panels and a 3U structure. Concept-level only. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: none yet. V3 starts a sent project at the idealized Stage 1, and the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.md) found no Stage 2 VALIDATED layout in its 60 s search (that file gives each brief's outcome). Earlier \"VALIDATED\" claims were Stage 1 layouts."
+ },
+ "brief_sha256": "15c3c7bc76bba48a7f962f6869310cb0f46926c1ebdd3c7f262bd39f42e6b0ea",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "3U",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "no_certified_layout",
+ "verdict_reason": "None of the 11 variants passed every check. The checks that failed most often were layout_validated (11 of 11), engineering_violations (11 of 11), all_parts_placed (3 of 11). The search found no certified layout, which is not a proof that none exists.",
+ "best_variant_id": null,
+ "envelope": {
+  "form_factor": "3U",
+  "envelope_mm": [
+   100.0,
+   100.0,
+   340.5
+  ],
+  "lo_mm": [
+   -50.0,
+   -50.0,
+   -170.25
+  ],
+  "hi_mm": [
+   50.0,
+   50.0,
+   170.25
+  ],
+  "com_box_mm": [
+   20.0,
+   20.0,
+   70.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 2.2,
+  "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+ },
+ "parts": [
+  {
+   "part_id": "xcam-c3d",
+   "catalog_id": "xcam-c3d",
+   "name": "XCAM (XCAM Scientific) C3D CubeSat Camera",
+   "vendor": "XCAM (XCAM Scientific)",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 0.085,
+   "mass_source": "catalog S1",
+   "source_url": "https://xcamscientific.com/c3d-cubesat-camera",
+   "dimensions_mm": [
+    95.0,
+    91.0,
+    27.0
+   ],
+   "bbox_min_mm": [
+    -47.5,
+    -45.5,
+    -13.5
+   ],
+   "bbox_max_mm": [
+    47.5,
+    45.5,
+    13.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "catalog_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "vendor": "GomSpace",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.024,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "dimensions_mm": [
+    65.0,
+    40.0,
+    7.1
+   ],
+   "bbox_min_mm": [
+    -32.5,
+    -20.0,
+    -3.55
+   ],
+   "bbox_max_mm": [
+    32.5,
+    20.0,
+    3.55
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "catalog_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "vendor": "AAC Clyde Space",
+   "category": "eps",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.092,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    16.2
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -8.1
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    8.1
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "catalog_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "vendor": "Satlab",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.253,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "dimensions_mm": [
+    93.0,
+    87.199996,
+    17.5
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.599998,
+    -8.75
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.599998,
+    8.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "isispace-s-band-patch-antenna",
+   "catalog_id": "isispace-s-band-patch-antenna",
+   "name": "ISISPACE S-Band Patch Antenna",
+   "vendor": "ISISPACE",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.06,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.isispace.nl/product/s-band-patch-antenna/",
+   "dimensions_mm": [
+    80.0,
+    80.0,
+    5.0
+   ],
+   "bbox_min_mm": [
+    -40.0,
+    -40.0,
+    -2.5
+   ],
+   "bbox_max_mm": [
+    40.0,
+    40.0,
+    2.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-ss200.1",
+   "catalog_id": "aac-clyde-space-ss200",
+   "name": "AAC Clyde Space SS200 digital sun sensor",
+   "vendor": "AAC Clyde Space",
+   "category": "sun_sensor",
+   "subsystem": "adcs",
+   "role": "external",
+   "mass_kg": 0.003,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/SS200.pdf",
+   "dimensions_mm": [
+    24.66,
+    15.0,
+    3.5
+   ],
+   "bbox_min_mm": [
+    -12.33,
+    -7.5,
+    -1.75
+   ],
+   "bbox_max_mm": [
+    12.33,
+    7.5,
+    1.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-ss200.2",
+   "catalog_id": "aac-clyde-space-ss200",
+   "name": "AAC Clyde Space SS200 digital sun sensor",
+   "vendor": "AAC Clyde Space",
+   "category": "sun_sensor",
+   "subsystem": "adcs",
+   "role": "external",
+   "mass_kg": 0.003,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/SS200.pdf",
+   "dimensions_mm": [
+    24.66,
+    15.0,
+    3.5
+   ],
+   "bbox_min_mm": [
+    -12.33,
+    -7.5,
+    -1.75
+   ],
+   "bbox_max_mm": [
+    12.33,
+    7.5,
+    1.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-ss200.3",
+   "catalog_id": "aac-clyde-space-ss200",
+   "name": "AAC Clyde Space SS200 digital sun sensor",
+   "vendor": "AAC Clyde Space",
+   "category": "sun_sensor",
+   "subsystem": "adcs",
+   "role": "external",
+   "mass_kg": 0.003,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/SS200.pdf",
+   "dimensions_mm": [
+    24.66,
+    15.0,
+    3.5
+   ],
+   "bbox_min_mm": [
+    -12.33,
+    -7.5,
+    -1.75
+   ],
+   "bbox_max_mm": [
+    12.33,
+    7.5,
+    1.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-ss200.4",
+   "catalog_id": "aac-clyde-space-ss200",
+   "name": "AAC Clyde Space SS200 digital sun sensor",
+   "vendor": "AAC Clyde Space",
+   "category": "sun_sensor",
+   "subsystem": "adcs",
+   "role": "external",
+   "mass_kg": 0.003,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/SS200.pdf",
+   "dimensions_mm": [
+    24.66,
+    15.0,
+    3.5
+   ],
+   "bbox_min_mm": [
+    -12.33,
+    -7.5,
+    -1.75
+   ],
+   "bbox_max_mm": [
+    12.33,
+    7.5,
+    1.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-ss200.5",
+   "catalog_id": "aac-clyde-space-ss200",
+   "name": "AAC Clyde Space SS200 digital sun sensor",
+   "vendor": "AAC Clyde Space",
+   "category": "sun_sensor",
+   "subsystem": "adcs",
+   "role": "external",
+   "mass_kg": 0.003,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/SS200.pdf",
+   "dimensions_mm": [
+    24.66,
+    15.0,
+    3.5
+   ],
+   "bbox_min_mm": [
+    -12.33,
+    -7.5,
+    -1.75
+   ],
+   "bbox_max_mm": [
+    12.33,
+    7.5,
+    1.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "catalog_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "vendor": "AAC Clyde Space",
+   "category": "structure",
+   "subsystem": "structure",
+   "role": "frame",
+   "mass_kg": 0.394,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "dimensions_mm": [
+    100.0,
+    100.0,
+    340.5
+   ],
+   "bbox_min_mm": [
+    -50.0,
+    -50.0,
+    -170.25
+   ],
+   "bbox_max_mm": [
+    50.0,
+    50.0,
+    170.25
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  }
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+  "External hardware is not packed: AAC Clyde Space SS200 digital sun sensor, ISISPACE S-Band Patch Antenna (0.075 kg) — not in the optimiser's mass or centre of mass.",
+  "Fields of view are not enforced: XCAM (XCAM Scientific) C3D CubeSat Camera must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space STARBUCK-NANO, GomSpace NanoMind A3200, Satlab SRS-4 Full-duplex High-speed S-band Transceiver, XCAM (XCAM Scientific) C3D CubeSat Camera.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked.",
+  "V3's Builder also recommends CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) for the magnetorquers slot; V4 leaves it out because the catalog publishes no full size for it, so V4 cannot pack its shape. Its mass and volume are not in this design, so the mass and centre-of-mass checks do not count it."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 46.0
+}

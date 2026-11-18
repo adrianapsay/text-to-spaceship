@@ -1,0 +1,52 @@
+{
+ "variant_id": "v4-s3",
+ "run_id": "run-20261116-053726-57fe",
+ "brief_rev": 1,
+ "packer": "V4",
+ "seed": 3,
+ "form_factor": "6U",
+ "status": "failed",
+ "verdict": "no_certified_layout",
+ "certified": false,
+ "checks_passed": 0,
+ "checks_total": 0,
+ "checks": [],
+ "failures": [],
+ "metrics": null,
+ "placements": [],
+ "unplaced": [],
+ "pairs": [],
+ "levels": {},
+ "violations": [
+  "ValueError: high <= 0"
+ ],
+ "budget_evals": 2000,
+ "evals_used": null,
+ "setup_s": 0.0,
+ "pack_s": null,
+ "certify_s": null,
+ "bom": [
+  {
+   "part_id": "simera-sense-multiscape100",
+   "name": "Simera Sense MultiScape100",
+   "qty": 1,
+   "mass_kg": 1.26,
+   "line_mass_kg": 1.26,
+   "vendor": "Simera Sense",
+   "source_url": "https://simera-sense.com/products/multiscape100/",
+   "role": "packed",
+   "mass_source": "catalog S1"
+  },
+  {
+   "part_id": "gomspace-nanostructure-6u",
+   "name": "GomSpace NanoStructure 6U (NanoStruct 6U, Mk2)",
+   "qty": 1,
+   "mass_kg": 0.665,
+   "line_mass_kg": 0.665,
+   "vendor": "GomSpace",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanostructure-6u-Mk2-1060779-12-EXT.pdf",
+   "role": "frame",
+   "mass_source": "catalog S1"
+  }
+ ]
+}

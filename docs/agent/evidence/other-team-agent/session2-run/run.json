@@ -1,0 +1,303 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261115-145703-9d25",
+ "created_at": "2026-11-15T14:57:03.633661-08:00",
+ "finished_at": "2026-11-15T14:57:04.270982-08:00",
+ "brief": {
+  "id": "uav-avionics-bay-5part",
+  "title": "UAV avionics bay, five stand-in parts",
+  "category": "custom_container",
+  "difficulty": 1,
+  "mission_summary": "GNSS receiver, telemetry radio, flight computer, 100 Wh battery and small camera in a 300 x 200 x 120 mm avionics bay.",
+  "form_factor": "choose",
+  "container": {
+   "inner_mm": [
+    300,
+    200,
+    120
+   ],
+   "name": "UAV avionics bay",
+   "com_box_mm": [
+    15,
+    15,
+    60
+   ]
+  },
+  "constraints": {
+   "min_clearance_mm": 3
+  },
+  "required_parts": [
+   {
+    "catalog_id": "spacemanic-celeste"
+   },
+   {
+    "catalog_id": "gomspace-nanocom-ax100"
+   },
+   {
+    "catalog_id": "gomspace-nanomind-a3200"
+   },
+   {
+    "catalog_id": "gomspace-nanopower-bpx-100wh"
+   },
+   {
+    "catalog_id": "xcam-c3d"
+   }
+  ],
+  "expected": {
+   "feasible": true
+  }
+ },
+ "brief_sha256": "d9a2cfa51d7bf1a146ce4fef14d6dddb44f1160506a951638f548c690b468bd5",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "custom",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "certified",
+ "verdict_reason": null,
+ "best_variant_id": "v4-s1",
+ "envelope": {
+  "form_factor": "custom",
+  "envelope_mm": [
+   300.0,
+   200.0,
+   120.0
+  ],
+  "lo_mm": [
+   -150.0,
+   -100.0,
+   -60.0
+  ],
+  "hi_mm": [
+   150.0,
+   100.0,
+   60.0
+  ],
+  "com_box_mm": [
+   15.0,
+   15.0,
+   60.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 3.0,
+  "source": "the brief's container (a plain rectangular box, not a CubeSat frame)",
+  "container": {
+   "name": "UAV avionics bay",
+   "inner_mm": [
+    300.0,
+    200.0,
+    120.0
+   ],
+   "wall_mm": null,
+   "outer_mm": [
+    300.0,
+    200.0,
+    120.0
+   ],
+   "cubesat": false
+  }
+ },
+ "parts": [
+  {
+   "part_id": "spacemanic-celeste",
+   "catalog_id": "spacemanic-celeste",
+   "name": "Spacemanic Celeste",
+   "vendor": "Spacemanic",
+   "category": "gnss",
+   "subsystem": "gnss",
+   "role": "packed",
+   "mass_kg": 0.025,
+   "mass_source": "catalog S1",
+   "source_url": "https://spacemanic.com/wp-content/uploads/2026/03/SM-CEL-DS-0002_20.2_Data-Sheet.pdf",
+   "dimensions_mm": [
+    67.0,
+    42.0,
+    7.5
+   ],
+   "bbox_min_mm": [
+    -33.5,
+    -21.0,
+    -3.75
+   ],
+   "bbox_max_mm": [
+    33.5,
+    21.0,
+    3.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanocom-ax100",
+   "catalog_id": "gomspace-nanocom-ax100",
+   "name": "GomSpace NanoCom AX100",
+   "vendor": "GomSpace",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.0245,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanocom-ax100.pdf",
+   "dimensions_mm": [
+    65.0,
+    40.0,
+    6.5
+   ],
+   "bbox_min_mm": [
+    -32.5,
+    -20.0,
+    -3.25
+   ],
+   "bbox_max_mm": [
+    32.5,
+    20.0,
+    3.25
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanomind-a3200",
+   "catalog_id": "gomspace-nanomind-a3200",
+   "name": "GomSpace NanoMind A3200",
+   "vendor": "GomSpace",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.024,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+   "dimensions_mm": [
+    65.0,
+    40.0,
+    7.1
+   ],
+   "bbox_min_mm": [
+    -32.5,
+    -20.0,
+    -3.55
+   ],
+   "bbox_max_mm": [
+    32.5,
+    20.0,
+    3.55
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "gomspace-nanopower-bpx-100wh",
+   "catalog_id": "gomspace-nanopower-bpx-100wh",
+   "name": "GomSpace NanoPower BPX 100 Wh",
+   "vendor": "GomSpace",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.5,
+   "mass_source": "catalog S1",
+   "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf",
+   "dimensions_mm": [
+    93.0,
+    86.0,
+    41.0
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.0,
+    -20.5
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.0,
+    20.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "xcam-c3d",
+   "catalog_id": "xcam-c3d",
+   "name": "XCAM (XCAM Scientific) C3D CubeSat Camera",
+   "vendor": "XCAM (XCAM Scientific)",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 0.085,
+   "mass_source": "catalog S1",
+   "source_url": "https://xcamscientific.com/c3d-cubesat-camera",
+   "dimensions_mm": [
+    95.0,
+    91.0,
+    27.0
+   ],
+   "bbox_min_mm": [
+    -47.5,
+    -45.5,
+    -13.5
+   ],
+   "bbox_max_mm": [
+    47.5,
+    45.5,
+    13.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  }
+ ],
+ "not_checked_yet": [
+  "Loads and vibration",
+  "Thermal",
+  "Power",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "This is a custom container, UAV avionics bay, a plain box 300 x 200 x 120 mm inside, not a CubeSat frame. The CubeSat checks do not apply and were not run. They are V3's Stage 2 frame model (corner rails, 2 mm walls, end plates, harness channel, PC/104 stack), bracket mounting and the CDS centre-of-mass box.",
+  "The container's walls and their mass are not modelled; parts are checked against its inside faces only, and the mass limit does not count the container.",
+  "How each part is fixed to the container (brackets, rails, fasteners) is not checked.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density), because the makers do not publish centres of mass.",
+  "Simplified shapes stand in for GomSpace NanoCom AX100, GomSpace NanoMind A3200, GomSpace NanoPower BPX 100 Wh, Spacemanic Celeste, XCAM (XCAM Scientific) C3D CubeSat Camera, which have no imported CAD."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 0.64
+}

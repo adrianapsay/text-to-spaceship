@@ -1,0 +1,73 @@
+$ v4/t2s4 part generate --kind bracket --script v4/cad/examples/l_bracket.py --material alsi10mg --envelope-mm 50 40 40   (run from the repo root)
+Valid part. bracket-c722af153469: 10 of 10 checks pass (sandbox sandbox-exec). Conceptual design only, not flight-qualified.
+  40 x 30 x 30 mm, 5978.99 mm3, 15.964 g of alsi10mg, thinnest wall about 3.0 mm.
+  script v4/data/parts/bracket-c722af153469/script.py
+  json   v4/data/parts/bracket-c722af153469/part.json
+  stl    v4/data/parts/bracket-c722af153469/part.stl
+  step   v4/data/parts/bracket-c722af153469/part.step
+  As a brief user part: {"stl_path": "v4/data/parts/bracket-c722af153469/part.stl", "mass_g": 15.964, "name": "Generated bracket c722af153469"}
+exit status 0
+
+$ v4/t2s4 part generate --kind panel_standoff --script thin_wall.py   (thin_wall.py: result = Box(40, 40, 0.6))
+Not valid. panel_standoff-6a46340b9984: 8 of 9 checks pass (sandbox sandbox-exec). Conceptual design only, not flight-qualified.
+  40 x 40 x 0.6 mm, 960 mm3, 1.19 g of pla, thinnest wall about 0.6 mm.
+  FAIL min_wall_mm: measured 0.6, limit 1.0 mm. Thicken the wall near (-19.2, -10.4, -0.3) mm to at least 1 mm, or move the hole or pocket that thins it.
+  script v4/data/parts/panel_standoff-6a46340b9984/script.py
+  json   v4/data/parts/panel_standoff-6a46340b9984/part.json
+  stl    v4/data/parts/panel_standoff-6a46340b9984/part.stl
+  step   v4/data/parts/panel_standoff-6a46340b9984/part.step
+exit status 0
+
+$ v4/t2s4 part generate --kind bracket --script bad_import.py --json   (import os; os.system(...); getattr(result, '__class__'))
+{
+ "part_id": "bracket-75210b596d44",
+ "valid": false,
+ "checks_passed": 0,
+ "checks_total": 1,
+ "failures": [
+  {
+   "check": "script_allowed",
+   "parts": [
+    "bracket-75210b596d44"
+   ],
+   "measured": "import os",
+   "limit": "build123d, math, typing only",
+   "unit": "construct",
+   "hint": "Line 1: remove import os (scripts may import only build123d, math and typing).",
+   "at_mm": null
+  },
+  {
+   "check": "script_allowed",
+   "parts": [
+    "bracket-75210b596d44"
+   ],
+   "measured": ".system",
+   "limit": "build123d, math, typing only",
+   "unit": "construct",
+   "hint": "Line 4: remove .system (not allowed in a part script (no I/O, no dynamic code, no introspection)).",
+   "at_mm": null
+  },
+  {
+   "check": "script_allowed",
+   "parts": [
+    "bracket-75210b596d44"
+   ],
+   "measured": "os",
+   "limit": "build123d, math, typing only",
+   "unit": "construct",
+   "hint": "Line 4: remove os (not allowed in a part script (no I/O, no dynamic code, no introspection)).",
+   "at_mm": null
+  },
+  {
+   "check": "script_allowed",
+   "parts": [
+    "bracket-75210b596d44"
+   ],
+   "measured": "getattr",
+   "limit": "build123d, math, typing only",
+   "unit": "construct",
+   "hint": "Line 5: remove getattr (not allowed in a part script (no I/O, no dynamic code, no introspection)).",
+   "at_mm": null
+  }
+ ]
+}

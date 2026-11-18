@@ -1,0 +1,630 @@
+{
+ "format": "t2s-run/1",
+ "contract": "t2s-v4-contract/1",
+ "run_id": "run-20261116-041440-8ffa",
+ "created_at": "2026-11-16T04:14:40.281730-08:00",
+ "finished_at": "2026-11-16T04:14:43.708250-08:00",
+ "brief": {
+  "format": "t2s-brief/1",
+  "id": "ca-wildfire-3u-r2",
+  "title": "California wildfire imager (3U), PC/104-width parts",
+  "category": "simple",
+  "difficulty": 2,
+  "mission_summary": "A 3U CubeSat in low Earth orbit that images California wildfires with a multispectral camera and downlinks the images. Revision 2 swaps in an imager and ADCS that fit the 3U frame room.",
+  "form_factor": "3U",
+  "required_parts": [
+   {
+    "catalog_id": "simera-sense-multiscape50"
+   },
+   {
+    "catalog_id": "aac-clyde-space-iadcs400"
+   }
+  ],
+  "constraints": {
+   "max_mass_kg": 4,
+   "required_subsystems": [
+    "payload",
+    "power",
+    "obc",
+    "comms",
+    "adcs",
+    "gnss",
+    "structure"
+   ]
+  },
+  "expected": {
+   "feasible": true,
+   "reason": "Every packed part now has a PC/104-class footprint, which run 1 showed fits the 3U frame room."
+  }
+ },
+ "brief_sha256": "9ef1474c517fc7fed29c62d279712da7f69115ac5331632099dc3b04cbe328a9",
+ "brief_rev": 1,
+ "engine_commit": "cf0a640062868b352107fa83e600c865cbdda7b7",
+ "catalog_version": "7102dbd29fde33702c7a757165224d266b22d607beafcca6f2d64338c8c13c83",
+ "proposer": {
+  "kind": "rules",
+  "name": "rules (brief catalog parts, V3 Builder fill; deterministic)"
+ },
+ "model": null,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "packers": [
+  "V1",
+  "V4"
+ ],
+ "form_factor": "3U",
+ "budget_evals": 2000,
+ "wall_limit_s": 120.0,
+ "feedback": "structured",
+ "status": "done",
+ "verdict": "no_certified_layout",
+ "verdict_reason": "None of the 6 variants passed every check. The checks that failed most often were layout check (6 of 6), engineering rules (6 of 6) and all parts placed (6 of 6). Simera Sense MultiScape50 (120.5 x 95.88 x 90.17 mm) fits the bare 3U rail envelope but not the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances), so the packer cannot place it. AAC Clyde Space iADCS400 (95.4 x 95.9 x 67.3 mm) fits the bare 3U rail envelope but not the Stage 2 frame room (2 mm walls, 8.5 mm corner rails, 1.2 mm clearances), so the packer cannot place it. The total mass check fails in every variant whatever the layout, so no layout of these parts can be certified.",
+ "best_variant_id": null,
+ "envelope": {
+  "form_factor": "3U",
+  "envelope_mm": [
+   100.0,
+   100.0,
+   340.5
+  ],
+  "lo_mm": [
+   -50.0,
+   -50.0,
+   -170.25
+  ],
+  "hi_mm": [
+   50.0,
+   50.0,
+   170.25
+  ],
+  "com_box_mm": [
+   20.0,
+   20.0,
+   70.0
+  ],
+  "wall_clearance_mm": 1.2,
+  "part_clearance_mm": 2.2,
+  "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor",
+  "container": null
+ },
+ "parts": [
+  {
+   "part_id": "simera-sense-multiscape50",
+   "catalog_id": "simera-sense-multiscape50",
+   "name": "Simera Sense MultiScape50",
+   "vendor": "Simera Sense",
+   "category": "camera",
+   "subsystem": "payload",
+   "role": "packed",
+   "mass_kg": 0.51,
+   "mass_source": "catalog S1",
+   "source_url": "https://simera-sense.com/products/multiscape50/",
+   "dimensions_mm": [
+    120.5,
+    95.879998,
+    90.169998
+   ],
+   "bbox_min_mm": [
+    -60.25,
+    -47.939999,
+    -45.084999
+   ],
+   "bbox_max_mm": [
+    60.25,
+    47.939999,
+    45.084999
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-iadcs400",
+   "catalog_id": "aac-clyde-space-iadcs400",
+   "name": "AAC Clyde Space iADCS400",
+   "vendor": "AAC Clyde Space",
+   "category": "adcs_unit",
+   "subsystem": "adcs",
+   "role": "packed",
+   "mass_kg": 1.7,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/iADCS400-1.pdf",
+   "dimensions_mm": [
+    95.400002,
+    95.900002,
+    67.300004
+   ],
+   "bbox_min_mm": [
+    -47.700001,
+    -47.950001,
+    -33.650002
+   ],
+   "bbox_max_mm": [
+    47.700001,
+    47.950001,
+    33.650002
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape"
+   ],
+   "source": "brief"
+  },
+  {
+   "part_id": "aac-clyde-space-starbuck-nano",
+   "catalog_id": "aac-clyde-space-starbuck-nano",
+   "name": "AAC Clyde Space STARBUCK-NANO",
+   "vendor": "AAC Clyde Space",
+   "category": "eps",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.092,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Starbuck-Nano.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    16.2
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -8.1
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    8.1
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-optimus-40",
+   "catalog_id": "aac-clyde-space-optimus-40",
+   "name": "AAC Clyde Space OPTIMUS-40",
+   "vendor": "AAC Clyde Space",
+   "category": "battery",
+   "subsystem": "power",
+   "role": "packed",
+   "mass_kg": 0.36,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    27.35
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -13.675
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    13.675
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-photon-side-3u.1",
+   "catalog_id": "aac-clyde-space-photon-side-3u",
+   "name": "AAC Clyde Space PHOTON-SIDE (3U)",
+   "vendor": "AAC Clyde Space",
+   "category": "solar_panel",
+   "subsystem": "power",
+   "role": "external",
+   "mass_kg": 0.135,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Photon_original.pdf",
+   "dimensions_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bbox_min_mm": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "bbox_max_mm": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "size not published",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-photon-side-3u.2",
+   "catalog_id": "aac-clyde-space-photon-side-3u",
+   "name": "AAC Clyde Space PHOTON-SIDE (3U)",
+   "vendor": "AAC Clyde Space",
+   "category": "solar_panel",
+   "subsystem": "power",
+   "role": "external",
+   "mass_kg": 0.135,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Photon_original.pdf",
+   "dimensions_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bbox_min_mm": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "bbox_max_mm": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "size not published",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-photon-side-3u.3",
+   "catalog_id": "aac-clyde-space-photon-side-3u",
+   "name": "AAC Clyde Space PHOTON-SIDE (3U)",
+   "vendor": "AAC Clyde Space",
+   "category": "solar_panel",
+   "subsystem": "power",
+   "role": "external",
+   "mass_kg": 0.135,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Photon_original.pdf",
+   "dimensions_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bbox_min_mm": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "bbox_max_mm": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "size not published",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-photon-side-3u.4",
+   "catalog_id": "aac-clyde-space-photon-side-3u",
+   "name": "AAC Clyde Space PHOTON-SIDE (3U)",
+   "vendor": "AAC Clyde Space",
+   "category": "solar_panel",
+   "subsystem": "power",
+   "role": "external",
+   "mass_kg": 0.135,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Photon_original.pdf",
+   "dimensions_mm": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bbox_min_mm": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "bbox_max_mm": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "size not published",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-kryten-m3",
+   "catalog_id": "aac-clyde-space-kryten-m3",
+   "name": "AAC Clyde Space KRYTEN-M3",
+   "vendor": "AAC Clyde Space",
+   "category": "obc",
+   "subsystem": "obc",
+   "role": "packed",
+   "mass_kg": 0.07,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Kryten.pdf",
+   "dimensions_mm": [
+    95.89,
+    90.169998,
+    5.51
+   ],
+   "bbox_min_mm": [
+    -47.945,
+    -45.084999,
+    -2.755
+   ],
+   "bbox_max_mm": [
+    47.945,
+    45.084999,
+    2.755
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-pulsar-utrx",
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "vendor": "AAC Clyde Space",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.1,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+   "dimensions_mm": [
+    96.0,
+    90.0,
+    16.35
+   ],
+   "bbox_min_mm": [
+    -48.0,
+    -45.0,
+    -8.175
+   ],
+   "bbox_max_mm": [
+    48.0,
+    45.0,
+    8.175
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+   "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+   "vendor": "ISISPACE",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.09,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+   "dimensions_mm": [
+    98.0,
+    98.0,
+    7.0
+   ],
+   "bbox_min_mm": [
+    -49.0,
+    -49.0,
+    -3.5
+   ],
+   "bbox_max_mm": [
+    49.0,
+    49.0,
+    3.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "satlab-srs-4",
+   "catalog_id": "satlab-srs-4",
+   "name": "Satlab SRS-4 Full-duplex High-speed S-band Transceiver",
+   "vendor": "Satlab",
+   "category": "radio",
+   "subsystem": "comms",
+   "role": "packed",
+   "mass_kg": 0.253,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.satlab.com/resources/SLDS-SRS4-1.2.pdf",
+   "dimensions_mm": [
+    93.0,
+    87.199996,
+    17.5
+   ],
+   "bbox_min_mm": [
+    -46.5,
+    -43.599998,
+    -8.75
+   ],
+   "bbox_max_mm": [
+    46.5,
+    43.599998,
+    8.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "isispace-s-band-patch-antenna",
+   "catalog_id": "isispace-s-band-patch-antenna",
+   "name": "ISISPACE S-Band Patch Antenna",
+   "vendor": "ISISPACE",
+   "category": "antenna",
+   "subsystem": "comms",
+   "role": "external",
+   "mass_kg": 0.06,
+   "mass_source": "catalog S1",
+   "source_url": "https://www.isispace.nl/product/s-band-patch-antenna/",
+   "dimensions_mm": [
+    80.0,
+    80.0,
+    5.0
+   ],
+   "bbox_min_mm": [
+    -40.0,
+    -40.0,
+    -2.5
+   ],
+   "bbox_max_mm": [
+    40.0,
+    40.0,
+    2.5
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "spacemanic-celeste",
+   "catalog_id": "spacemanic-celeste",
+   "name": "Spacemanic Celeste",
+   "vendor": "Spacemanic",
+   "category": "gnss",
+   "subsystem": "gnss",
+   "role": "packed",
+   "mass_kg": 0.025,
+   "mass_source": "catalog S1",
+   "source_url": "https://spacemanic.com/wp-content/uploads/2026/03/SM-CEL-DS-0002_20.2_Data-Sheet.pdf",
+   "dimensions_mm": [
+    67.0,
+    42.0,
+    7.5
+   ],
+   "bbox_min_mm": [
+    -33.5,
+    -21.0,
+    -3.75
+   ],
+   "bbox_max_mm": [
+    33.5,
+    21.0,
+    3.75
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  },
+  {
+   "part_id": "aac-clyde-space-zaphod-3u",
+   "catalog_id": "aac-clyde-space-zaphod-3u",
+   "name": "AAC Clyde Space ZAPHOD 3U Structure",
+   "vendor": "AAC Clyde Space",
+   "category": "structure",
+   "subsystem": "structure",
+   "role": "frame",
+   "mass_kg": 0.394,
+   "mass_source": "catalog S2",
+   "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+   "dimensions_mm": [
+    100.0,
+    100.0,
+    340.5
+   ],
+   "bbox_min_mm": [
+    -50.0,
+    -50.0,
+    -170.25
+   ],
+   "bbox_max_mm": [
+    50.0,
+    50.0,
+    170.25
+   ],
+   "shape": "idealized_box",
+   "labels": [
+    "IDEALIZED",
+    "simplified shape",
+    "filled by V3's Builder"
+   ],
+   "source": "builder"
+  }
+ ],
+ "not_checked_yet": [
+  "Launch loads and vibration",
+  "Thermal",
+  "Power over an orbit",
+  "Pointing",
+  "Harness routing",
+  "Fields of view",
+  "Insertion order",
+  "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+  "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), ISISPACE S-Band Patch Antenna, ISISPACE VHF/UHF Antenna for 1U-3U (0.690 kg) — not in the optimiser's mass or centre of mass.",
+  "Fields of view are not enforced: Simera Sense MultiScape50 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+  "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+  "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space iADCS400, Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Simera Sense MultiScape50, Spacemanic Celeste.",
+  "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+  "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only.",
+  "Brackets are reserved boxes from V3's Stage 2 model; they are not designed or strength-checked.",
+  "V3's Builder also recommends GomSpace NanoPower DSP (Deployable Solar Panels) for the solar panels slot; V4 leaves it out because the catalog publishes no mass for it. Its mass and volume are not in this design, so the mass and centre-of-mass checks do not count it."
+ ],
+ "labels": [
+  "Conceptual design only",
+  "not flight-qualified"
+ ],
+ "wall_s": 3.43
+}

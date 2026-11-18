@@ -1,0 +1,14 @@
+# uv run --frozen python -m pytest tests/test_fea_runlog.py -rA -p no:cacheprovider
+PASSED tests/test_fea_runlog.py::test_ccx_solve_writes_one_valid_record
+PASSED tests/test_fea_runlog.py::test_ngs_solve_writes_one_valid_record
+PASSED tests/test_fea_runlog.py::test_opt_out_writes_nothing[ccx]
+PASSED tests/test_fea_runlog.py::test_opt_out_writes_nothing[ngs]
+PASSED tests/test_fea_runlog.py::test_unwritable_log_dir_does_not_break_the_solve[ccx]
+PASSED tests/test_fea_runlog.py::test_unwritable_log_dir_does_not_break_the_solve[ngs]
+PASSED tests/test_fea_runlog.py::test_results_identical_with_and_without_logging[ccx]
+PASSED tests/test_fea_runlog.py::test_results_identical_with_and_without_logging[ngs]
+PASSED tests/test_fea_runlog.py::test_failed_solve_is_logged_and_the_error_passes_through
+PASSED tests/test_fea_runlog.py::test_context_is_recorded
+PASSED tests/test_fea_runlog.py::test_export_script_writes_one_row_per_run
+PASSED tests/test_fea_runlog.py::test_record_and_mesh_file_rebuild_the_problem
+12 passed in 3.55s

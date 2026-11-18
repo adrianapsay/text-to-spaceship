@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 13104,
+ "stop_reason": "end_turn",
+ "session_id": "73883777-8ad2-47f7-8417-3988c345fd80",
+ "total_cost_usd": 0.059954900000000005,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 9962,
+  "cache_read_input_tokens": 72689,
+  "output_tokens": 1281,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9962,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 589,
+    "cache_read_input_tokens": 14144,
+    "cache_creation_input_tokens": 2406,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2406
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 1281,
+   "cacheReadInputTokens": 72689,
+   "cacheCreationInputTokens": 9962,
+   "webSearchRequests": 0,
+   "costUSD": 0.059954900000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 9962,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I could not get a certified layout. The run finished with the verdict no_certified_layout, and none of the 6 variants (V1 and V4, seeds 1 to 3) is certified. Every variant passes 3 of 7 checks.\n\nThe engine says no design for this brief can pass, for two reasons:\n\n- **Mass:** The brief's own parts plus the lightest frame already weigh at least 1.654 kg, against a 1 kg limit. The best variant, v1-s1, totals 2.744 kg (2.065 kg packed, 0.285 kg external, 0.394 kg frame), so every design is over the limit.\n- **Fit:** The Simera Sense MultiScape100 payload (176.5 x 98.3 x 98.3 mm) fits the 3U frame room in none of its 24 orientations. That room allows for 2 mm walls, 8.5 mm corner rails and 1.2 mm clearances. The packer therefore could not place it, and no layout of the brief's parts exists.\n\nFor v1-s1, 4 of the 5 packed units were not placed: the MultiScape100, STARBUCK-NANO, OPTIMUS-40 and PULSAR-UTRX. It also has two engineering violations. The Satlab SRS-4 cannot be mounted, because no wall, end plate or corner rail is within 40 mm in front of its +x mounting side. The centre of mass sits 123.4 mm off centre along z, outside the \u00b170 mm limit.\n\nThe checks that pass are form_factor, required_parts and required_subsystems. The four that fail are layout_validated, engineering_violations, all_parts_placed and max_mass_kg.\n\nRUN_ID: run-20261115-063510-8235\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 1619,
+ "type": "result",
+ "duration_ms": 14362,
+ "ttft_stream_ms": 882,
+ "time_to_request_ms": 47,
+ "first_content_frame_ms": 883,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 13861,
+ "stop_reason": "end_turn",
+ "session_id": "a5e6927d-321f-4994-9408-0d840f19689d",
+ "total_cost_usd": 0.07183490000000001,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 12402,
+  "cache_read_input_tokens": 73789,
+  "output_tokens": 1482,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 12402,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 793,
+    "cache_read_input_tokens": 14335,
+    "cache_creation_input_tokens": 4686,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4686
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 1482,
+   "cacheReadInputTokens": 73789,
+   "cacheCreationInputTokens": 12402,
+   "webSearchRequests": 0,
+   "costUSD": 0.07183490000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 12402,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "This brief cannot be certified. No layout exists, and the engine's own checks show why.\n\nAll six variants (v1-s1 to v1-s3, v4-s1 to v4-s3) came back not certified at 3 of 7 checks passing. I ran `certify_layout` on v4-s1 and v1-s1. The other four show the same 3 of 7 and the same mass and parts in `compare_variants`, but I did not certify them individually.\n\n**Failing checks, with the engine's conclusive flag (v4-s1)**\n- **`layout_validated`** measured REJECTED against a limit of VALIDATED. This is **conclusive**. The Simera Sense MultiScape200 Dual-Use is 339 \u00d7 216 \u00d7 216 mm and fits a 3U envelope in none of its 24 orientations.\n- **`all_parts_placed`** measured 0 of 5 packed units placed against a limit of 5. This is **conclusive**, for the same reason.\n- **`max_mass_kg`** measured 10.919 kg against a limit of 6 kg. This is **conclusive**. The brief's own parts plus the lightest frame already weigh at least 9.694 kg, so every design for this brief is over the limit.\n- **`engineering_violations`** measured 1 against a limit of 0. This is **not conclusive**. The centre-of-mass box cannot be assessed because no packed part is placed.\n\n**Variants that differ**\n- In v1-s1, the V1 packer placed 1 of 5 units, so `all_parts_placed` measured 1 against 5. This is conclusive. `layout_validated` is still REJECTED and conclusive.\n- Its `engineering_violations` check measured 2 against 0, and is **not conclusive**. The first violation is that the Satlab SRS-4 has no wall, end plate or corner rail within 40 mm of its mounting side. The second is a centre of mass 123.45 mm off centre along z, against a limit of \u00b170 mm.\n- Those two violations only come from the placed SRS-4. They don't change the outcome.\n\nThree checks pass: `form_factor`, `required_parts` and `required_subsystems`.\n\nThe size and mass failures come from the brief's own required payload. They are not packing problems, so more seeds or packers would not fix them.\n\nRUN_ID: run-20261115-081148-8b52\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 1646,
+ "type": "result",
+ "duration_ms": 15064,
+ "ttft_stream_ms": 974,
+ "time_to_request_ms": 36,
+ "first_content_frame_ms": 975,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

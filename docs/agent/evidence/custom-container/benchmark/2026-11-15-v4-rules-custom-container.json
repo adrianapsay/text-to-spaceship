@@ -1,0 +1,421 @@
+{
+ "format": "t2s-bench-results/1",
+ "config": "v4-rules-custom-container",
+ "date": "2026-11-15",
+ "started_at": "2026-11-15T14:29:15-08:00",
+ "records": [
+  {
+   "id": "custom-container-flatsat-lab-case",
+   "title": "Lab case for a 6U flatsat",
+   "category": "custom_container",
+   "difficulty": 2,
+   "form_factor": "choose",
+   "expected_feasible": true,
+   "container_inner_mm": [
+    600.0,
+    400.0,
+    300.0
+   ],
+   "expected_reason": "Ten catalog units of about 3.1 kg and 2.6 litres go in a 600 x 400 x 300 mm case (72 litres) with 10 mm between units, and the case is wide enough to keep their centre of mass within 40 mm of its middle in length and width.",
+   "outcome": "certified",
+   "certified": true,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "The certifier proved every part at least 10 mm from every other part and at least 1.2 mm from the inside faces of the custom container (Flatsat lab case, a plain box 600 x 400 x 300 mm inside), VALIDATED for a plain box with no CubeSat frame rules. Every packed part is an IDEALIZED box of its catalog size (simplified shape), so the gaps are proved for the boxes, not the real shapes.",
+     "measured": "VALIDATED",
+     "limit": "VALIDATED"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "No engineering violation. The centre of mass of the packed parts (external hardware excluded) is inside the brief's centre-of-mass box of plus or minus 40 x 40 x 150 mm. The CubeSat rules (end plate, mounting, CDS box) do not apply to a custom container.",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 10 packed units are placed.",
+     "measured": 10,
+     "limit": 10
+    },
+    {
+     "check": "container",
+     "passed": true,
+     "detail": "The layout is packed in the brief's custom container, Flatsat lab case, a plain box 600 x 400 x 300 mm inside. It is a generic container, not a CubeSat frame, so no CubeSat check applies to it.",
+     "measured": "custom 600 x 400 x 300 mm",
+     "limit": "custom 600 x 400 x 300 mm"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 10 required units are in the design, in the asked quantities.",
+     "measured": 10,
+     "limit": 10
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 3.063 kg (3.063 kg packed, 0.000 kg external) against a 6 kg limit. The container's own mass is not counted.",
+     "measured": 3.063,
+     "limit": 6.0
+    },
+    {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "detail": "The smallest gap between packed parts is at least 10.002 mm, between Xiphos (Epiq Solutions) Q7 processor card (flight model Q7S) and CubeSpace CubeWheel CW0162, and the brief asks for 10 mm.",
+     "measured": 10.002,
+     "limit": 10.0
+    }
+   ],
+   "constraints_met_share": 1.0,
+   "iterations": 6,
+   "wall_time_s": 2.19,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-142916-fe2d",
+    "brief_sha256": "6b388213487cd887a0e8a37dd10ece1d22f35be4ce65735157db78cd0b17c4f8",
+    "run_wall_s": 2.11,
+    "variants": [
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "fill_pct": 3.7,
+      "mass_kg": 3.063,
+      "com_offset_mm": 124.09
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "fill_pct": 3.7,
+      "mass_kg": 3.063,
+      "com_offset_mm": 126.43
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 7,
+      "checks_total": 7,
+      "fill_pct": 3.7,
+      "mass_kg": 3.063,
+      "com_offset_mm": 122.78
+     },
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 7,
+      "fill_pct": 3.7,
+      "mass_kg": 3.063,
+      "com_offset_mm": 186.75
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 7,
+      "fill_pct": 3.7,
+      "mass_kg": 3.063,
+      "com_offset_mm": 189.14
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": false,
+      "checks_passed": 5,
+      "checks_total": 7,
+      "fill_pct": 3.7,
+      "mass_kg": 3.063,
+      "com_offset_mm": 186.88
+     }
+    ],
+    "verdict": "certified",
+    "best_variant_id": "v4-s1",
+    "events": 60,
+    "reported_variant_id": "v4-s1",
+    "reported_variant_packer": "V4",
+    "service_certified": true
+   },
+   "brief_sha256": "4927b50d6d6ed94e958b6f8ce66dc36d6804574f6775ba12332c0851628d61cc"
+  },
+  {
+   "id": "custom-container-uav-avionics-bay",
+   "title": "Avionics bay of a small survey UAV",
+   "category": "custom_container",
+   "difficulty": 2,
+   "form_factor": "choose",
+   "expected_feasible": true,
+   "container_inner_mm": [
+    300.0,
+    200.0,
+    120.0
+   ],
+   "expected_reason": "Six catalog parts of about 1.4 kg and 1.1 litres go in a 300 x 200 x 120 mm bay (7.2 litres) with room to keep 3 mm between parts and the centre of mass within 15 mm of the bay centre fore-aft and side to side.",
+   "outcome": "certified",
+   "certified": true,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "The certifier proved every part at least 3 mm from every other part and at least 1.2 mm from the inside faces of the custom container (UAV avionics bay, a plain box 300 x 200 x 120 mm inside), VALIDATED for a plain box with no CubeSat frame rules. Every packed part is an IDEALIZED box of its catalog size (simplified shape), so the gaps are proved for the boxes, not the real shapes.",
+     "measured": "VALIDATED",
+     "limit": "VALIDATED"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "No engineering violation. The centre of mass of the packed parts (external hardware excluded) is inside the brief's centre-of-mass box of plus or minus 15 x 15 x 60 mm. The CubeSat rules (end plate, mounting, CDS box) do not apply to a custom container.",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "All 6 packed units are placed.",
+     "measured": 6,
+     "limit": 6
+    },
+    {
+     "check": "container",
+     "passed": true,
+     "detail": "The layout is packed in the brief's custom container, UAV avionics bay, a plain box 300 x 200 x 120 mm inside. It is a generic container, not a CubeSat frame, so no CubeSat check applies to it.",
+     "measured": "custom 300 x 200 x 120 mm",
+     "limit": "custom 300 x 200 x 120 mm"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "All 6 required units are in the design, in the asked quantities.",
+     "measured": 6,
+     "limit": 6
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "Every required subsystem (gnss, comms, obc, power, payload) has a part.",
+     "measured": "gnss, comms, obc, power, payload",
+     "limit": "gnss, comms, obc, power, payload"
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Total mass is 1.383 kg (1.383 kg packed, 0.000 kg external) against a 2 kg limit. The container's own mass is not counted.",
+     "measured": 1.3825,
+     "limit": 2.0
+    },
+    {
+     "check": "min_clearance_mm",
+     "passed": true,
+     "detail": "The smallest gap between packed parts is at least 3.002 mm, between GomSpace NanoCom AX100 and SkyFox Labs piNAV-NG/FM (Flight Model), and the brief asks for 3 mm.",
+     "measured": 3.002,
+     "limit": 3.0
+    }
+   ],
+   "constraints_met_share": 1.0,
+   "iterations": 6,
+   "wall_time_s": 0.51,
+   "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v4",
+    "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "run_id": "run-20261115-142918-2a53",
+    "brief_sha256": "03effd78dd014d4adda8ff986be2b848d0156ec4123c37bdd2740652cd702b00",
+    "run_wall_s": 0.5,
+    "variants": [
+     {
+      "variant_id": "v1-s1",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 8,
+      "checks_total": 8,
+      "fill_pct": 15.2,
+      "mass_kg": 1.3825,
+      "com_offset_mm": 38.71
+     },
+     {
+      "variant_id": "v1-s2",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 8,
+      "checks_total": 8,
+      "fill_pct": 15.2,
+      "mass_kg": 1.3825,
+      "com_offset_mm": 38.71
+     },
+     {
+      "variant_id": "v1-s3",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 8,
+      "checks_total": 8,
+      "fill_pct": 15.2,
+      "mass_kg": 1.3825,
+      "com_offset_mm": 38.71
+     },
+     {
+      "variant_id": "v4-s1",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 8,
+      "checks_total": 8,
+      "fill_pct": 15.2,
+      "mass_kg": 1.3825,
+      "com_offset_mm": 36.42
+     },
+     {
+      "variant_id": "v4-s2",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 8,
+      "checks_total": 8,
+      "fill_pct": 15.2,
+      "mass_kg": 1.3825,
+      "com_offset_mm": 37.78
+     },
+     {
+      "variant_id": "v4-s3",
+      "status": "done",
+      "certified": true,
+      "checks_passed": 8,
+      "checks_total": 8,
+      "fill_pct": 15.2,
+      "mass_kg": 1.3825,
+      "com_offset_mm": 37.14
+     }
+    ],
+    "verdict": "certified",
+    "best_variant_id": "v1-s1",
+    "events": 66,
+    "reported_variant_id": "v1-s1",
+    "reported_variant_packer": "V1",
+    "service_certified": true
+   },
+   "brief_sha256": "d303211858cd7ba296d6e5ec6c18be79563ded61be91b4c24078c04ba2ec773e"
+  }
+ ],
+ "backend": {
+  "name": "v4",
+  "version": "t2s_v4 (rules proposer with V3 Builder fill, in-process service)",
+  "model": "none (V4 rules proposer with V3 Builder fill, deterministic packers)",
+  "llm": false,
+  "budget_evals": 2000,
+  "wall_limit_s": 120.0,
+  "feedback": "structured",
+  "proposer": "rules (brief catalog parts, V3 Builder fill; deterministic)",
+  "packers": [
+   "V1",
+   "V4"
+  ],
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "stage2_model": "V3 coordinator defaults (service.context.build_context)",
+  "transport": "t2s_v4.service in process",
+  "data_dir": "<repo>/v4/data/evidence-bench",
+  "preflight": {
+   "data_dir": "<repo>/v4/data/evidence-bench"
+  }
+ },
+ "runner": {
+  "timeout_s": 1200.0,
+  "grace_s": 120.0,
+  "only": [
+   "custom-container-uav-avionics-bay",
+   "custom-container-flatsat-lab-case"
+  ],
+  "briefs_dir": "benchmarks/briefs",
+  "python": "3.14.8",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "argv": [
+   "--backend",
+   "v4",
+   "--only",
+   "custom-container-uav-avionics-bay",
+   "--only",
+   "custom-container-flatsat-lab-case",
+   "--config",
+   "v4-rules-custom-container",
+   "--out",
+   "<scratch>/bench",
+   "--fresh"
+  ]
+ },
+ "disclaimer": "Results are concept-level: a certified layout passed the checks listed here (geometry, Builder compatibility and the brief's constraints) and nothing more. Launch loads, vibration, thermal, power over an orbit and pointing are not checked. Nothing here is flight-ready.",
+ "not_run": [
+  "custom-part-3u-payload-adapter-plate",
+  "custom-part-3u-pc104-standoffs",
+  "custom-part-3u-printed-l-brackets",
+  "deployables-12u-eo-xband-wings",
+  "deployables-6u-eo-fold-out-array",
+  "deployables-6u-iot-two-wings-uhf",
+  "infeasible-3u-mass-cap-1kg",
+  "infeasible-3u-multiscape200",
+  "infeasible-3u-two-multiscape100",
+  "simple-1u-camera-demo",
+  "simple-2u-gnss-demo",
+  "simple-3u-amateur-relay",
+  "simple-3u-camera-tech-demo",
+  "simple-3u-iot-relay",
+  "simple-6u-multispectral-demo",
+  "tight-fit-3u-battery-bank-relay",
+  "tight-fit-3u-wide-swath-imager",
+  "tight-fit-6u-thruster-relay",
+  "user-parts-3u-adcs-library-rods-science-module",
+  "user-parts-3u-custom-obc-board",
+  "user-parts-6u-hex-sensor-imager"
+ ],
+ "headline": {
+  "feasible_briefs": 2,
+  "feasible_certified": 2,
+  "feasible_certified_pct": 100.0,
+  "infeasible_briefs": 0,
+  "infeasible_correctly_rejected": 0,
+  "infeasible_correctly_rejected_pct": null,
+  "infeasible_wrongly_certified": 0,
+  "infeasible_with_expected_reason": 0,
+  "infeasible_rejected_for_expected_reason": 0,
+  "unsupported": 0,
+  "errors": 0,
+  "timeouts": 0,
+  "feasible_certified_pct_of_supported": 100.0,
+  "constraints_met_share_mean": 1.0,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "wall_time_s": 2.7
+ },
+ "updated_at": "2026-11-15T14:29:18-08:00",
+ "finished_at": "2026-11-15T14:29:18-08:00"
+}

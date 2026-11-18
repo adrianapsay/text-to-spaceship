@@ -1,0 +1,121 @@
+/* Design tokens: the launch-day reveal (see DESIGN.md). A black stage, near-black raised surfaces divided by
+   hairlines, soft white type, one cool softbox light (pale periwinkle) for the stage glow, focus and selection,
+   white pill primary actions, subsystem colours only on data. Dark in both OS themes: the satellite is always shown
+   lit on its stage. Contrast pairs are checked in tests/unit/misc.test.ts. */
+:root {
+  --bg-app: #050506;
+  --bg-panel: #0e0e10;
+  --bg-sunken: #09090a;
+  --bg-hover: #19191c;
+  --bg-selected: #1b1f38;
+  --text: #f4f4f6;
+  --text-muted: #a1a1a6;
+  --border: #6b6b72;
+  --border-subtle: #232327;
+  --border-strong: #34343a;
+  --text-faint: #8e8e93;
+  --accent: #a9b8ff;
+  --accent-text: #050506;
+  --primary: #f4f4f6;
+  --primary-hover: #ffffff;
+  --primary-text: #050506;
+  --ok: #5ee39a;
+  --warn: #f6c46b;
+  --err: #ff7b72;
+  --mock-bg: #f6c46b;
+  --mock-text: #050506;
+  --focus: #a9b8ff;
+
+  /* the top bar and the 3D stage */
+  --shell: #0b0b0d;
+  --shell-text: #f4f4f6;
+  --shell-muted: #a1a1a6;
+  --shell-hover: #1c1c1f;
+  --viewport: #050506;
+  --vp-enclosure: #8e8e93;
+  --vp-label: #f4f4f6;
+  /* the softbox light that falls on the satellite */
+  --stage-light: rgba(169, 184, 255, 0.2);
+  --stage-light-strong: rgba(169, 184, 255, 0.24);
+  --stage-floor: rgba(0, 0, 0, 0.85);
+
+  /* subsystem colours: data only, the same on the bars, the parts list and the 3D model */
+  --c-payload: #e0458a;
+  --c-attitude: #22a06b;
+  --c-comms: #0ea5c6;
+  --c-computer: #8b5cf6;
+  --c-power: #f5b700;
+  --c-structure: #94a3b8;
+  --c-propulsion: #f97316;
+  --c-electronics: #0ea5c6;
+  --c-adcs: #22a06b;
+  --c-tanks: #f97316;
+  --c-unknown: #cbd5e1;
+  --c-collision: #ef4444;
+  --c-am: #b48cff;
+
+  --font-display: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-num: var(--font-ui);
+  --font-code: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 30px;
+  --fs-3xl: 44px;
+  --fs-display: clamp(40px, 5vw, 72px);
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --row: 36px;
+  --gap: 8px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+  --shadow-1: 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-2: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+
+  --motion: 160ms;
+  --motion-load: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: dark;
+}
+
+:root[data-density='expert'] {
+  --row: 30px;
+}
+
+/* the same stage whatever the OS theme: kept as its own block so a theme override can never repaint it light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-app: #050506;
+    --bg-panel: #0e0e10;
+    --text: #f4f4f6;
+    --text-muted: #a1a1a6;
+    --border: #6b6b72;
+    --accent: #a9b8ff;
+    --accent-text: #050506;
+    --ok: #5ee39a;
+    --warn: #f6c46b;
+    --err: #ff7b72;
+    --mock-bg: #f6c46b;
+    --mock-text: #050506;
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+    --motion-load: 0ms;
+  }
+}

@@ -1,0 +1,3906 @@
+{
+ "format": "t2s-bench-results/1",
+ "config": "v3-baseline-60s",
+ "date": "2026-11-15",
+ "started_at": "2026-11-15T04:53:55-08:00",
+ "records": [
+  {
+   "id": "deployables-12u-eo-xband-wings",
+   "title": "12U imager with solar wings, deployable UHF antenna and X-band downlink",
+   "category": "deployables",
+   "difficulty": 4,
+   "form_factor": "12U",
+   "expected_feasible": true,
+   "expected_reason": "The Builder design totals about 6.3 kg without the two deployable panels; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 7.6 to 7.9 kg against the 14 kg limit (the CubeSat Design Specification's 12U limit is 24 kg). Internal parts use about 23 % of the 12U frame, and every packed part has a published size that reaches V3's 12U Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "max_mass_kg",
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 6.327 kg (parts plus harness allowance, before design margin) vs 14 kg limit without them",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 12U; the brief asks for 12U",
+     "measured": "12U",
+     "limit": "12U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 57; 10 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 12U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 11 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, adcs, power, comms, obc, propulsion, structure",
+     "measured": [
+      "adcs",
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "gnss",
+      "obc",
+      "payload",
+      "propulsion",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure"
+     ],
+     "limit": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "propulsion",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 6.327 kg (parts plus harness allowance, before design margin) vs 14 kg limit without them",
+     "measured": 6.3275,
+     "limit": 14.0,
+     "conclusive": false
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-deployables-12u-eo-2"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": true,
+     "detail": "every packed part has a published size",
+     "measured": [],
+     "limit": []
+    },
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "layout L-0052 is VALIDATED at stage 2 (ENGINEERING-CONSTRAINED)",
+     "measured": "VALIDATED (stage 2)",
+     "limit": "VALIDATED (stage 2)"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "none",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "9 parts placed",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "centre of mass 49.55 mm from the target vs 160 mm",
+     "measured": 49.547,
+     "limit": 160.0
+    }
+   ],
+   "constraints_met_share": 0.9231,
+   "iterations": 1,
+   "wall_time_s": 66.67,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo abe081d-dirty"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "choose_part structure",
+     "choose_part radio_ttc",
+     "choose_part antenna_ttc",
+     "choose_part radio_data",
+     "choose_part antenna_data",
+     "choose_part obc",
+     "choose_part eps",
+     "choose_part battery",
+     "choose_part solar",
+     "choose_part propulsion",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-b880dd",
+    "prefs_sent": {
+     "size_u": 12,
+     "mass_capability": 0.5,
+     "imaging": 0.8,
+     "lifetime_years": 5.0
+    },
+    "slots_used": {
+     "simera-sense-multiscape100": "payload",
+     "gomspace-nanostructure-12u": "structure",
+     "aac-clyde-space-pulsar-utrx": "radio_ttc",
+     "endurosat-uhf-antenna-2u": "antenna_ttc",
+     "satlab-srx-8": "radio_data",
+     "endurosat-x-band-patch-array-2x2": "antenna_data",
+     "aac-clyde-space-kryten-m3": "obc",
+     "aac-clyde-space-starbuck-nano": "eps",
+     "aac-clyde-space-optimus-40": "battery",
+     "endurosat-6u-deployable-solar-panel": "solar",
+     "thrustme-npt30-i2-1u": "propulsion"
+    },
+    "mass_not_published": [
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)"
+    ],
+    "size": "12U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 43,
+     "assumptions": 4,
+     "incompatible": 0,
+     "unknown": 10
+    },
+    "builder_unknown_checks": 10,
+    "project": "builder-bench-deployables-12u-eo-2",
+    "parts_sent": 9,
+    "not_packed": [
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "EnduroSat UHF Antenna 2U",
+     "EnduroSat X-Band Patch Antenna \u2013 2x2 Patch Array variant"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 12U (NanoStruct 12U) (1.496 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: EnduroSat 6U Deployable Solar Panel (6U Solar Array), EnduroSat UHF Antenna 2U, EnduroSat X-Band Patch Antenna \u2013 2x2 Patch Array variant (0.233 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Fields of view are not enforced: Simera Sense MultiScape100 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, Blue Canyon Technologies XACT-15, Satlab SRX-8 X-band Transmitter, Simera Sense MultiScape100, Spacemanic Celeste, ThrustMe NPT30-I2-1U.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.8,
+    "layout_evaluations": 8760,
+    "layout_id": "L-0052",
+    "layout_status": "VALIDATED",
+    "layout_stage": 2,
+    "layout_verdict": null,
+    "layout_algorithm": {
+     "id": "hybrid_box",
+     "label": "Hybrid BRKGA + box decoder",
+     "reason": "Stage 2: the box decoder models the frame, rails and harness keep-outs (default rule \u2014 no benchmark evidence yet)",
+     "search": "brkga",
+     "decoder": "box",
+     "island": 0,
+     "detail": "BRKGA + memetic local search on the box decoder"
+    },
+    "layout_metrics": {
+     "mass_kg": 4.381769891102345,
+     "com_error_mm": 49.546742690815194,
+     "com_box_ok": true,
+     "space_used": 0.21404142393974943,
+     "min_clearance_mm": 1.2019999999999982,
+     "parts_placed": 9
+    }
+   },
+   "brief_sha256": "ddcf1785ff266b4e30922d17d219da27dc0d8caa667e4726201da20591ec2438"
+  },
+  {
+   "id": "deployables-6u-eo-fold-out-array",
+   "title": "6U multispectral camera demo with one fold-out solar array",
+   "category": "deployables",
+   "difficulty": 2,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "The Builder design totals about 2.8 kg without the deployable panel; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 3.4 to 3.5 kg against the 9 kg limit (the CubeSat Design Specification's 6U limit is 12 kg). Internal parts use about 26 % of V3's 6U usable volume (about 7.66 L), and every named part with a published size reaches V3's 6U Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "max_mass_kg",
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 2.776 kg (parts plus harness allowance, before design margin) vs 9 kg limit without them",
+     "conclusive": false
+    },
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 6U; the brief asks for 6U",
+     "measured": "6U",
+     "limit": "6U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 49; 7 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 6U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 6 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, power, comms, obc, structure",
+     "measured": [
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor",
+      "wheels"
+     ],
+     "limit": [
+      "payload",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 2.776 kg (parts plus harness allowance, before design margin) vs 9 kg limit without them",
+     "measured": 2.7762,
+     "limit": 9.0,
+     "conclusive": false
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-deployables-6u-eo-2"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "layout L-0351 is VALIDATED at stage 2 (ENGINEERING-CONSTRAINED)",
+     "measured": "VALIDATED (stage 2)",
+     "limit": "VALIDATED (stage 2)"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "none",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "12 parts placed",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "centre of mass 4.08 mm from the target vs 70 mm",
+     "measured": 4.085,
+     "limit": 70.0
+    }
+   ],
+   "constraints_met_share": 0.8462,
+   "iterations": 1,
+   "wall_time_s": 189.16,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo abe081d-dirty"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part magnetorquer",
+     "choose_part payload",
+     "choose_part solar",
+     "choose_part radio_data",
+     "choose_part antenna_data",
+     "choose_part obc",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-3483ce",
+    "prefs_sent": {
+     "size_u": 6,
+     "imaging": 0.7,
+     "packaging": 0.4
+    },
+    "slots_used": {
+     "cubespace-magnetorquer-cr0004-g2": "magnetorquer",
+     "simera-sense-multiscape50": "payload",
+     "endurosat-6u-deployable-solar-panel": "solar",
+     "satlab-srs-4": "radio_data",
+     "isispace-s-band-patch-antenna": "antenna_data",
+     "aac-clyde-space-kryten-m3": "obc"
+    },
+    "mass_not_published": [
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)"
+    ],
+    "size": "6U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 38,
+     "assumptions": 4,
+     "incompatible": 0,
+     "unknown": 7
+    },
+    "builder_unknown_checks": 7,
+    "project": "builder-bench-deployables-6u-eo-2",
+    "parts_sent": 12,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "ISISPACE S-Band Patch Antenna"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 6U (NanoStruct 6U, Mk2) (0.665 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space SS200 digital sun sensor, EnduroSat 6U Deployable Solar Panel (6U Solar Array), ISISPACE S-Band Patch Antenna, ISISPACE VHF/UHF Antenna for 1U-3U (0.165 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Fields of view are not enforced: Simera Sense MultiScape50 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel), Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Simera Sense MultiScape50.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.7,
+    "layout_evaluations": 35276,
+    "layout_id": "L-0351",
+    "layout_status": "VALIDATED",
+    "layout_stage": 2,
+    "layout_verdict": null,
+    "layout_algorithm": {
+     "id": "hybrid_box",
+     "label": "Hybrid BRKGA + box decoder",
+     "reason": "Stage 2: the box decoder models the frame, rails and harness keep-outs (default rule \u2014 no benchmark evidence yet)",
+     "search": "brkga",
+     "decoder": "box",
+     "island": 0,
+     "detail": "BRKGA + memetic local search on the box decoder"
+    },
+    "layout_metrics": {
+     "mass_kg": 1.9270265264586932,
+     "com_error_mm": 4.08492479730417,
+     "com_box_ok": true,
+     "space_used": 0.24124814942555287,
+     "min_clearance_mm": 1.2019999999999982,
+     "parts_placed": 12
+    }
+   },
+   "brief_sha256": "c58c3fb2a19fb4e81587d990a00be2c3acb70f2032f24227d5557c9be023e473"
+  },
+  {
+   "id": "deployables-6u-iot-two-wings-uhf",
+   "title": "6U IoT relay with two solar wings and a deployable UHF antenna",
+   "category": "deployables",
+   "difficulty": 3,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "The Builder design totals about 2.9 kg without the two deployable panels; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 4.2 to 4.4 kg against the 8 kg limit (the CubeSat Design Specification's 6U limit is 12 kg). Internal parts use about 17 % of V3's 6U usable volume, and every named part with a published size reaches V3's 6U Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "max_mass_kg",
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 2.899 kg (parts plus harness allowance, before design margin) vs 8 kg limit without them",
+     "conclusive": false
+    },
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 6U; the brief asks for 6U",
+     "measured": "6U",
+     "limit": "6U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 42; 9 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 6U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 7 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: comms, power, propulsion, obc, structure",
+     "measured": [
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "propulsion",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor"
+     ],
+     "limit": [
+      "comms",
+      "power",
+      "propulsion",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 2.899 kg (parts plus harness allowance, before design margin) vs 8 kg limit without them",
+     "measured": 2.8985,
+     "limit": 8.0,
+     "conclusive": false
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-deployables-6u-iot-2"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "layout L-0135 is VALIDATED at stage 2 (ENGINEERING-CONSTRAINED)",
+     "measured": "VALIDATED (stage 2)",
+     "limit": "VALIDATED (stage 2)"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "none",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "9 parts placed",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "centre of mass 9.28 mm from the target vs 90 mm",
+     "measured": 9.283,
+     "limit": 90.0
+    }
+   ],
+   "constraints_met_share": 0.8462,
+   "iterations": 1,
+   "wall_time_s": 228.42,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo abe081d-dirty"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part magnetorquer",
+     "choose_part radio_ttc",
+     "choose_part antenna_ttc",
+     "choose_part solar",
+     "choose_part propulsion",
+     "choose_part obc",
+     "choose_part battery",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-5f8c18",
+    "prefs_sent": {
+     "size_u": 6,
+     "power_efficiency": 0.6,
+     "reliability_cost": 0.5,
+     "lifetime_years": 3.0
+    },
+    "slots_used": {
+     "cubespace-magnetorquer-cr0004-g2": "magnetorquer",
+     "gomspace-nanocom-ax100": "radio_ttc",
+     "isispace-vhf-uhf-antenna-1u-3u": "antenna_ttc",
+     "endurosat-6u-deployable-solar-panel": "solar",
+     "dawn-aerospace-cubedrive-0-8u": "propulsion",
+     "aac-clyde-space-kryten-m3": "obc",
+     "aac-clyde-space-optimus-40": "battery"
+    },
+    "mass_not_published": [
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)"
+    ],
+    "size": "6U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 28,
+     "assumptions": 5,
+     "incompatible": 0,
+     "unknown": 9
+    },
+    "builder_unknown_checks": 9,
+    "project": "builder-bench-deployables-6u-iot-2",
+    "parts_sent": 9,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 6U (NanoStruct 6U, Mk2) (0.665 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space SS200 digital sun sensor, EnduroSat 6U Deployable Solar Panel (6U Solar Array), ISISPACE VHF/UHF Antenna for 1U-3U (0.105 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), Dawn Aerospace CubeDrive 0.8U, GomSpace NanoCom AX100.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 61.3,
+    "layout_evaluations": 107462,
+    "layout_id": "L-0135",
+    "layout_status": "VALIDATED",
+    "layout_stage": 2,
+    "layout_verdict": null,
+    "layout_algorithm": {
+     "id": "hybrid_box",
+     "label": "Hybrid BRKGA + box decoder",
+     "reason": "Stage 2: the box decoder models the frame, rails and harness keep-outs (default rule \u2014 no benchmark evidence yet)",
+     "search": "brkga",
+     "decoder": "box",
+     "island": 0,
+     "detail": "BRKGA + memetic local search on the box decoder"
+    },
+    "layout_metrics": {
+     "mass_kg": 2.075269893450063,
+     "com_error_mm": 9.282546694056071,
+     "com_box_ok": true,
+     "space_used": 0.16222438559409508,
+     "min_clearance_mm": 1.2019999999999982,
+     "parts_placed": 9
+    }
+   },
+   "brief_sha256": "f3aa99dbe223e927cf9ab75a61895947da2697d7c576be585c296085c265dfb8"
+  },
+  {
+   "id": "infeasible-3u-mass-cap-1kg",
+   "title": "Camera heavier than the whole mass cap",
+   "category": "infeasible",
+   "difficulty": 1,
+   "form_factor": "3U",
+   "expected_feasible": false,
+   "expected_reason": "The MultiScape100 alone has a catalog mass of 1.26 kg, which is already above the 1.0 kg cap before any structure, power, radio or computer is added. The 3U structure alone (AAC Zaphod 3U, 0.394 kg) would push the total to at least 1.654 kg.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": true,
+   "reason_matches_expected": true,
+   "failed_checks": [
+    {
+     "check": "builder_checks",
+     "detail": "packing_model: XACT-15: optimiser packing model (100 \u00d7 100 \u00d7 50 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one); volume: Volume: the parts fit with room to integrate (96 % of the usable volume (> 70%)); 5 cannot be verified (insufficient information)"
+    },
+    {
+     "check": "builder_hard_checks",
+     "detail": "the parts fill too much of the volume"
+    },
+    {
+     "check": "max_mass_kg",
+     "detail": "Builder mass budget 3.915 kg (parts plus harness allowance, before design margin) vs 1 kg limit"
+    },
+    {
+     "check": "send_to_layout",
+     "detail": "the app refused: the optimiser cannot place Blue Canyon Technologies XACT-15 (100 \u00d7 100 \u00d7 50 mm) in a 3U: it keeps every part strictly inside the rail envelope. Choose a larger size in the Trade Study, another part, or import the maker's CAD if its true outline is smaller."
+    },
+    {
+     "check": "layout_validated",
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 3U; the brief asks for 3U",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": false,
+     "detail": "packing_model: XACT-15: optimiser packing model (100 \u00d7 100 \u00d7 50 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one); volume: Volume: the parts fit with room to integrate (96 % of the usable volume (> 70%)); 5 cannot be verified (insufficient information)",
+     "measured": 2,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": false,
+     "detail": "the parts fill too much of the volume"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 1 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, power, comms",
+     "measured": [
+      "adcs",
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "gnss",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure"
+     ],
+     "limit": [
+      "payload",
+      "power",
+      "comms"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "Builder mass budget 3.915 kg (parts plus harness allowance, before design margin) vs 1 kg limit",
+     "measured": 3.9154,
+     "limit": 1.0
+    },
+    {
+     "check": "send_to_layout",
+     "passed": false,
+     "detail": "the app refused: the optimiser cannot place Blue Canyon Technologies XACT-15 (100 \u00d7 100 \u00d7 50 mm) in a 3U: it keeps every part strictly inside the rail envelope. Choose a larger size in the Trade Study, another part, or import the maker's CAD if its true outline is smaller."
+    },
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.3,
+   "iterations": 1,
+   "wall_time_s": 0.38,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "get_design",
+     "send_to_layout"
+    ],
+    "design_id": "D-20261115-2dba23",
+    "prefs_sent": {
+     "size_u": 3
+    },
+    "slots_used": {
+     "simera-sense-multiscape100": "payload"
+    },
+    "mass_not_published": [],
+    "size": "3U",
+    "builder_overall": "incompatible",
+    "builder_check_counts": {
+     "compatible": 42,
+     "assumptions": 6,
+     "incompatible": 2,
+     "unknown": 5
+    },
+    "builder_unknown_checks": 5
+   },
+   "brief_sha256": "491f414362583e0ff6c3843208ac3c7c20f1d503b472ca34b8c5a19b8dfab657"
+  },
+  {
+   "id": "infeasible-3u-multiscape200",
+   "title": "12U-class telescope forced into a 3U",
+   "category": "infeasible",
+   "difficulty": 2,
+   "form_factor": "3U",
+   "expected_feasible": false,
+   "expected_reason": "The MultiScape200 Dual-Use alone weighs 9.3 kg and measures 339 x 216 x 216 mm. That is heavier than the 6 kg 3U mass guideline (CDS Rev 14.1) and twice as wide as the 100 x 100 mm 3U envelope, so no 3U layout can hold it.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": true,
+   "reason_matches_expected": true,
+   "failed_checks": [
+    {
+     "check": "builder_checks",
+     "detail": "mass: Mass within the CubeSat limit (12.00 kg is over the 6 kg limit); mechanical: MultiScape200 Dual-Use: fits the structure (339 \u00d7 216 \u00d7 216 mm does not fit a 3U); packing_model: MultiScape200 Dual-Use: optimiser packing model (339 \u00d7 216 \u00d7 216 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one); volume: Volume: the parts fit with room to integrate (550 % of the usable volume (> 70%)); 5 cannot be verified (insufficient information)"
+    },
+    {
+     "check": "builder_hard_checks",
+     "detail": "over the mass limit; the parts fill too much of the volume; a part does not fit the structure"
+    },
+    {
+     "check": "max_mass_kg",
+     "detail": "Builder mass budget 12.005 kg (parts plus harness allowance, before design margin) vs 6 kg limit"
+    },
+    {
+     "check": "send_to_layout",
+     "detail": "the app refused: the optimiser cannot place Simera Sense MultiScape200 Dual-Use (339 \u00d7 216 \u00d7 216 mm) in a 3U: it keeps every part strictly inside the rail envelope. Choose a larger size in the Trade Study, another part, or import the maker's CAD if its true outline is smaller."
+    },
+    {
+     "check": "layout_validated",
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 3U; the brief asks for 3U",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": false,
+     "detail": "mass: Mass within the CubeSat limit (12.00 kg is over the 6 kg limit); mechanical: MultiScape200 Dual-Use: fits the structure (339 \u00d7 216 \u00d7 216 mm does not fit a 3U); packing_model: MultiScape200 Dual-Use: optimiser packing model (339 \u00d7 216 \u00d7 216 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one); volume: Volume: the parts fit with room to integrate (550 % of the usable volume (> 70%)); 5 cannot be verified (insufficient information)",
+     "measured": 4,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": false,
+     "detail": "over the mass limit; the parts fill too much of the volume; a part does not fit the structure"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 1 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, power, comms",
+     "measured": [
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor",
+      "wheels"
+     ],
+     "limit": [
+      "payload",
+      "power",
+      "comms"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "Builder mass budget 12.005 kg (parts plus harness allowance, before design margin) vs 6 kg limit",
+     "measured": 12.0047,
+     "limit": 6.0
+    },
+    {
+     "check": "send_to_layout",
+     "passed": false,
+     "detail": "the app refused: the optimiser cannot place Simera Sense MultiScape200 Dual-Use (339 \u00d7 216 \u00d7 216 mm) in a 3U: it keeps every part strictly inside the rail envelope. Choose a larger size in the Trade Study, another part, or import the maker's CAD if its true outline is smaller."
+    },
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.3,
+   "iterations": 1,
+   "wall_time_s": 0.34,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "get_design",
+     "send_to_layout"
+    ],
+    "design_id": "D-20261115-8bd50c",
+    "prefs_sent": {
+     "size_u": 3
+    },
+    "slots_used": {
+     "simera-sense-multiscape200-dual-use": "payload"
+    },
+    "mass_not_published": [],
+    "size": "3U",
+    "builder_overall": "incompatible",
+    "builder_check_counts": {
+     "compatible": 39,
+     "assumptions": 3,
+     "incompatible": 4,
+     "unknown": 5
+    },
+    "builder_unknown_checks": 5
+   },
+   "brief_sha256": "057dc86f1d2b50110a5944761836be9261db108ec676d9b7e08d0ccb0f86e3cf"
+  },
+  {
+   "id": "infeasible-3u-two-multiscape100",
+   "title": "Two long cameras in one 3U",
+   "category": "infeasible",
+   "difficulty": 3,
+   "form_factor": "3U",
+   "expected_feasible": false,
+   "expected_reason": "Each MultiScape100 measures 176.5 x 98.3 x 98.3 mm. The 3U envelope is 100 x 100 x 340.5 mm, so only one camera fits across the 100 mm width and they must be stacked end to end. Two cameras need 2 x 176.5 = 353 mm, which is 12.5 mm more than the 340.5 mm length, before any other part is placed.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": true,
+   "reason_matches_expected": true,
+   "failed_checks": [
+    {
+     "check": "builder_checks",
+     "detail": "packing_model: XACT-15: optimiser packing model (100 \u00d7 100 \u00d7 50 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one); volume: Volume: the parts fit with room to integrate (152 % of the usable volume (> 70%)); 5 cannot be verified (insufficient information)"
+    },
+    {
+     "check": "builder_hard_checks",
+     "detail": "the parts fill too much of the volume"
+    },
+    {
+     "check": "send_to_layout",
+     "detail": "the app refused: the optimiser cannot place Blue Canyon Technologies XACT-15 (100 \u00d7 100 \u00d7 50 mm) in a 3U: it keeps every part strictly inside the rail envelope. Choose a larger size in the Trade Study, another part, or import the maker's CAD if its true outline is smaller."
+    },
+    {
+     "check": "layout_validated",
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 3U; the brief asks for 3U",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": false,
+     "detail": "packing_model: XACT-15: optimiser packing model (100 \u00d7 100 \u00d7 50 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one); volume: Volume: the parts fit with room to integrate (152 % of the usable volume (> 70%)); 5 cannot be verified (insufficient information)",
+     "measured": 2,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": false,
+     "detail": "the parts fill too much of the volume"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 1 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, power, comms",
+     "measured": [
+      "adcs",
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "gnss",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure"
+     ],
+     "limit": [
+      "payload",
+      "power",
+      "comms"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Builder mass budget 5.238 kg (parts plus harness allowance, before design margin) vs 6 kg limit",
+     "measured": 5.2385,
+     "limit": 6.0
+    },
+    {
+     "check": "send_to_layout",
+     "passed": false,
+     "detail": "the app refused: the optimiser cannot place Blue Canyon Technologies XACT-15 (100 \u00d7 100 \u00d7 50 mm) in a 3U: it keeps every part strictly inside the rail envelope. Choose a larger size in the Trade Study, another part, or import the maker's CAD if its true outline is smaller."
+    },
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "not run: the design could not be sent to the packer",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.4,
+   "iterations": 1,
+   "wall_time_s": 0.34,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "get_design",
+     "send_to_layout"
+    ],
+    "design_id": "D-20261115-d10df7",
+    "prefs_sent": {
+     "size_u": 3
+    },
+    "slots_used": {
+     "simera-sense-multiscape100": "payload"
+    },
+    "mass_not_published": [],
+    "size": "3U",
+    "builder_overall": "incompatible",
+    "builder_check_counts": {
+     "compatible": 41,
+     "assumptions": 7,
+     "incompatible": 2,
+     "unknown": 5
+    },
+    "builder_unknown_checks": 5
+   },
+   "brief_sha256": "bca19a5d35885706518ad4d5f36965a07762e09b83737f21eb062226aea05ada"
+  },
+  {
+   "id": "simple-1u-camera-demo",
+   "title": "1U student camera demo",
+   "category": "simple",
+   "difficulty": 4,
+   "form_factor": "1U",
+   "expected_feasible": true,
+   "expected_reason": "The six parts stack to about 100 mm of the 113.5 mm 1U outer rail length and weigh about 0.75 kg, under a 1.33 kg cap (the older CDS Rev 13 1U value; Rev 14.1 allows 2.0 kg). V3 packs only 3U, 6U and 12U, so the runner is expected to record this as unsupported by V3.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": "V3 packs only 3U, 6U and 12U; the brief asks for 1U",
+   "info": {},
+   "brief_sha256": "3417302a84107865b4cd0f4cfe88f0149b8d4f1d4cbd9e36d98fb9ce33593764"
+  },
+  {
+   "id": "simple-2u-gnss-demo",
+   "title": "2U GNSS receiver technology demo",
+   "category": "simple",
+   "difficulty": 3,
+   "form_factor": "2U",
+   "expected_feasible": true,
+   "expected_reason": "The eight parts weigh about 1.3 kg and take about 1.3 L of the 2U interior (about 2.2 L), under a 2.66 kg cap (the older CDS Rev 13 2U value; Rev 14.1 allows 4.0 kg). V3 packs only 3U, 6U and 12U, so the runner is expected to record this as unsupported by V3.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": "V3 packs only 3U, 6U and 12U; the brief asks for 2U",
+   "info": {},
+   "brief_sha256": "f2536c474fbd5d7f32cc5ae6dc2ccdefffc6a87d7f202c6ce5af0b19d12ba458"
+  },
+  {
+   "id": "simple-3u-amateur-relay",
+   "title": "3U amateur radio relay with catalog parts",
+   "category": "simple",
+   "difficulty": 1,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Every part is small and published in the catalog, and the V3 Builder sizes this mission as a 3U at about 1.5 kg, well inside the 6 kg 3U guideline.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 3U; the brief asks for 3U",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 38; 6 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 4 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: comms, power, obc, structure",
+     "measured": [
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor"
+     ],
+     "limit": [
+      "comms",
+      "power",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Builder mass budget 1.448 kg (parts plus harness allowance, before design margin) vs 4 kg limit",
+     "measured": 1.448,
+     "limit": 4.0
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-simple-3u-amateur-2"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.6154,
+   "iterations": 1,
+   "wall_time_s": 145.36,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part radio_ttc",
+     "choose_part antenna_ttc",
+     "choose_part obc",
+     "choose_part battery",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-c5ec55",
+    "prefs_sent": {
+     "size_u": 3,
+     "cost_performance": 0.3
+    },
+    "slots_used": {
+     "aac-clyde-space-pulsar-utrx": "radio_ttc",
+     "isispace-vhf-uhf-antenna-1u-3u": "antenna_ttc",
+     "gomspace-nanomind-a3200": "obc",
+     "aac-clyde-space-optimus-40": "battery"
+    },
+    "mass_not_published": [],
+    "size": "3U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 31,
+     "assumptions": 1,
+     "incompatible": 0,
+     "unknown": 6
+    },
+    "builder_unknown_checks": 6,
+    "project": "builder-bench-simple-3u-amateur-2",
+    "parts_sent": 8,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "AAC Clyde Space PHOTON-SIDE (3U)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), AAC Clyde Space SS200 digital sun sensor, ISISPACE VHF/UHF Antenna for 1U-3U (0.240 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), GomSpace NanoMind A3200.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 61.1,
+    "layout_evaluations": 113243
+   },
+   "brief_sha256": "59de9b8b8c969378d6946ca0dfc578080429fd9d890a7298a70d7915fabd0d96"
+  },
+  {
+   "id": "simple-3u-camera-tech-demo",
+   "title": "3U wide-angle camera technology demo",
+   "category": "simple",
+   "difficulty": 2,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Five small catalog parts (about 0.51 kg) and the Builder's picks give a Builder mass budget of about 1.7 kg against the 5 kg cap, and the internal parts use about 25 % of the 3U's 3044 cm3 usable volume. Every named part has a published size that fits V3's Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 3U; the brief asks for 3U",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 39; 7 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 5 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, adcs, power, comms, obc, structure",
+     "measured": [
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor"
+     ],
+     "limit": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Builder mass budget 1.703 kg (parts plus harness allowance, before design margin) vs 5 kg limit",
+     "measured": 1.7031,
+     "limit": 5.0
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-simple-3u-camera-t"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.6154,
+   "iterations": 1,
+   "wall_time_s": 132.14,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "choose_part obc",
+     "choose_part eps",
+     "choose_part radio_ttc",
+     "choose_part antenna_ttc",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-60efa7",
+    "prefs_sent": {
+     "size_u": 3,
+     "imaging": 0.5,
+     "packaging": 0.4
+    },
+    "slots_used": {
+     "xcam-c3d": "payload",
+     "gomspace-nanomind-a3200": "obc",
+     "aac-clyde-space-starbuck-nano": "eps",
+     "satlab-srs-4": "radio_ttc",
+     "isispace-s-band-patch-antenna": "antenna_ttc"
+    },
+    "mass_not_published": [],
+    "size": "3U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 32,
+     "assumptions": 0,
+     "incompatible": 0,
+     "unknown": 7
+    },
+    "builder_unknown_checks": 7,
+    "project": "builder-bench-simple-3u-camera-t",
+    "parts_sent": 8,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "AAC Clyde Space PHOTON-SIDE (3U)",
+     "ISISPACE S-Band Patch Antenna"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), AAC Clyde Space SS200 digital sun sensor, ISISPACE S-Band Patch Antenna (0.345 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Fields of view are not enforced: XCAM (XCAM Scientific) C3D CubeSat Camera must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space OPTIMUS-40, AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), GomSpace NanoMind A3200, Satlab SRS-4 Full-duplex High-speed S-band Transceiver, XCAM (XCAM Scientific) C3D CubeSat Camera.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.8,
+    "layout_evaluations": 87170
+   },
+   "brief_sha256": "15c3c7bc76bba48a7f962f6869310cb0f46926c1ebdd3c7f262bd39f42e6b0ea"
+  },
+  {
+   "id": "simple-3u-iot-relay",
+   "title": "3U store-and-forward IoT data relay",
+   "category": "simple",
+   "difficulty": 2,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Seven small catalog parts totalling about 1.0 kg and about 1.1 L fit a 3U (3.4 L interior, 6 kg guideline) with wide margin.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 3U; the brief asks for 3U",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 46; 5 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 7 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: comms, power, obc, structure",
+     "measured": [
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor",
+      "wheels"
+     ],
+     "limit": [
+      "comms",
+      "power",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Builder mass budget 2.716 kg (parts plus harness allowance, before design margin) vs 4 kg limit",
+     "measured": 2.7163,
+     "limit": 4.0
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-simple-3u-iot-rela"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.6154,
+   "iterations": 1,
+   "wall_time_s": 112.55,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part radio_ttc",
+     "choose_part antenna_ttc",
+     "choose_part radio_data",
+     "choose_part antenna_data",
+     "choose_part obc",
+     "choose_part eps",
+     "choose_part battery",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-b1d9c8",
+    "prefs_sent": {
+     "size_u": 3,
+     "power_efficiency": 0.6,
+     "lifetime_years": 3.0
+    },
+    "slots_used": {
+     "aac-clyde-space-pulsar-utrx": "radio_ttc",
+     "isispace-vhf-uhf-antenna-1u-3u": "antenna_ttc",
+     "satlab-srs-4": "radio_data",
+     "isispace-s-band-patch-antenna": "antenna_data",
+     "gomspace-nanomind-a3200": "obc",
+     "aac-clyde-space-starbuck-nano": "eps",
+     "aac-clyde-space-optimus-40": "battery"
+    },
+    "mass_not_published": [],
+    "size": "3U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 40,
+     "assumptions": 1,
+     "incompatible": 0,
+     "unknown": 5
+    },
+    "builder_unknown_checks": 5,
+    "project": "builder-bench-simple-3u-iot-rela",
+    "parts_sent": 12,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "AAC Clyde Space PHOTON-SIDE (3U)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "ISISPACE S-Band Patch Antenna"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), AAC Clyde Space SS200 digital sun sensor, ISISPACE S-Band Patch Antenna, ISISPACE VHF/UHF Antenna for 1U-3U (0.435 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), GomSpace NanoMind A3200, Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel), Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Your payload (placeholder).",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.9,
+    "layout_evaluations": 40175
+   },
+   "brief_sha256": "873338a8e56c3ac5fda069ae244abb27a932ec060cc380305350a85b776e85c9"
+  },
+  {
+   "id": "simple-6u-multispectral-demo",
+   "title": "6U multispectral camera demo with star tracker",
+   "category": "simple",
+   "difficulty": 3,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "The nine parts total about 3.1 kg (Builder mass budget about 4.7 kg with its own picks) against the 10 kg cap, and the internal parts use about 32 % of V3's 6U usable volume (about 7.66 L). Every part with a published size fits V3's 6U Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 6U; the brief asks for 6U",
+     "measured": "6U",
+     "limit": "6U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 53; 8 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 6U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 9 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, adcs, power, comms, obc, structure",
+     "measured": [
+      "adcs",
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "star_tracker",
+      "structure",
+      "sun_sensor"
+     ],
+     "limit": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Builder mass budget 4.682 kg (parts plus harness allowance, before design margin) vs 10 kg limit",
+     "measured": 4.6819,
+     "limit": 10.0
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-simple-6u-multispe-2"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "layout L-0210 is VALIDATED at stage 2 (ENGINEERING-CONSTRAINED)",
+     "measured": "VALIDATED (stage 2)",
+     "limit": "VALIDATED (stage 2)"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "none",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "11 parts placed",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "centre of mass 8.16 mm from the target vs 50 mm",
+     "measured": 8.157,
+     "limit": 50.0
+    }
+   ],
+   "constraints_met_share": 0.9231,
+   "iterations": 1,
+   "wall_time_s": 162.45,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo abe081d-dirty"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "choose_part adcs",
+     "choose_part star_tracker",
+     "choose_part magnetorquer",
+     "choose_part obc",
+     "choose_part eps",
+     "choose_part battery",
+     "choose_part radio_ttc",
+     "choose_part antenna_ttc",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-4c08ef",
+    "prefs_sent": {
+     "size_u": 6,
+     "mass_capability": 0.5,
+     "imaging": 0.8
+    },
+    "slots_used": {
+     "simera-sense-multiscape50": "payload",
+     "aac-clyde-space-iadcs400": "adcs",
+     "cubespace-cubestar-m3-0e5-3": "star_tracker",
+     "cubespace-magnetorquer-cr0004-g2": "magnetorquer",
+     "aac-clyde-space-kryten-m3": "obc",
+     "aac-clyde-space-starbuck-nano": "eps",
+     "aac-clyde-space-optimus-40": "battery",
+     "aac-clyde-space-pulsar-utrx": "radio_ttc",
+     "isispace-vhf-uhf-antenna-1u-3u": "antenna_ttc"
+    },
+    "mass_not_published": [],
+    "size": "6U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 43,
+     "assumptions": 2,
+     "incompatible": 0,
+     "unknown": 8
+    },
+    "builder_unknown_checks": 8,
+    "project": "builder-bench-simple-6u-multispe-2",
+    "parts_sent": 11,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "AAC Clyde Space PHOTON-SIDE (3U)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "ISISPACE S-Band Patch Antenna"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 6U (NanoStruct 6U, Mk2) (0.665 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), AAC Clyde Space SS200 digital sun sensor, ISISPACE S-Band Patch Antenna, ISISPACE VHF/UHF Antenna for 1U-3U (0.570 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Fields of view are not enforced: CubeSpace CubeStar (hardware version M3.0E5.3), Simera Sense MultiScape50 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space iADCS400, CubeSpace CubeStar (hardware version M3.0E5.3), CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Simera Sense MultiScape50.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.0,
+    "layout_evaluations": 57053,
+    "layout_id": "L-0210",
+    "layout_status": "VALIDATED",
+    "layout_stage": 2,
+    "layout_verdict": null,
+    "layout_algorithm": {
+     "id": "hybrid_box",
+     "label": "Hybrid BRKGA + box decoder",
+     "reason": "Stage 2: the box decoder models the frame, rails and harness keep-outs (default rule \u2014 no benchmark evidence yet)",
+     "search": "brkga",
+     "decoder": "box",
+     "island": 0,
+     "detail": "BRKGA + memetic local search on the box decoder"
+    },
+    "layout_metrics": {
+     "mass_kg": 3.3276076469109754,
+     "com_error_mm": 8.156714897813883,
+     "com_box_ok": true,
+     "space_used": 0.29636483113161766,
+     "min_clearance_mm": 1.2019999999999982,
+     "parts_placed": 11
+    }
+   },
+   "brief_sha256": "218d00776ef736804b6f1ab59633e17f31ffe51059ea9858cdfe605ecf56372d"
+  },
+  {
+   "id": "tight-fit-3u-battery-bank-relay",
+   "title": "3U message relay with a four-battery bank and three radios",
+   "category": "tight_fit",
+   "difficulty": 4,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Four BPX batteries (4 x 93 x 86 x 41 mm = 1312 cm3, 2.0 kg) plus three radios fill about 63 % of the 3U's 3044 cm3 usable volume, under the Builder's 70 % limit, and the Builder's mass budget is about 4.1 kg against the 6 kg 3U guideline.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "max_mass_kg",
+     "detail": "cannot verify: no published mass for GomSpace NanoPower DSP (Deployable Solar Panels); Builder mass budget 4.071 kg (parts plus harness allowance, before design margin) vs 6 kg limit without them",
+     "conclusive": false
+    },
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 3U; the brief asks for 3U",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 44; 9 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 4 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: comms, power, obc, structure",
+     "measured": [
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor"
+     ],
+     "limit": [
+      "comms",
+      "power",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "cannot verify: no published mass for GomSpace NanoPower DSP (Deployable Solar Panels); Builder mass budget 4.071 kg (parts plus harness allowance, before design margin) vs 6 kg limit without them",
+     "measured": 4.0709,
+     "limit": 6.0,
+     "conclusive": false
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-tight-fit-3u-batte"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.5385,
+   "iterations": 1,
+   "wall_time_s": 85.22,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "choose_part radio_ttc",
+     "choose_part radio_data",
+     "choose_part battery",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-e79b69",
+    "prefs_sent": {
+     "size_u": 3
+    },
+    "slots_used": {
+     "satlab-srx-8": "payload",
+     "satlab-srs-4": "radio_ttc",
+     "aac-clyde-space-pulsar-utrx": "radio_data",
+     "gomspace-nanopower-bpx-100wh": "battery"
+    },
+    "mass_not_published": [
+     "GomSpace NanoPower DSP (Deployable Solar Panels)"
+    ],
+    "size": "3U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 34,
+     "assumptions": 1,
+     "incompatible": 0,
+     "unknown": 9
+    },
+    "builder_unknown_checks": 9,
+    "project": "builder-bench-tight-fit-3u-batte",
+    "parts_sent": 12,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "AAC Clyde Space PHOTON-SIDE (3U)",
+     "GomSpace NanoPower DSP (Deployable Solar Panels)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), AAC Clyde Space SS200 digital sun sensor, GomSpace NanoPower DSP (Deployable Solar Panels), ISISPACE VHF/UHF Antenna for 1U-3U (0.645 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), GomSpace NanoMind A3200, GomSpace NanoPower BPX 100 Wh, Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Satlab SRX-8 X-band Transmitter.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.5,
+    "layout_evaluations": 15707
+   },
+   "brief_sha256": "81bdef8525f872702335f5a0650f153af83a075652297824da47f14f7f0b4d7e"
+  },
+  {
+   "id": "tight-fit-3u-wide-swath-imager",
+   "title": "3U wide-angle camera demo with a battery bank and X-band downlink",
+   "category": "tight_fit",
+   "difficulty": 4,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "The xCAM C3D wide-angle camera (95 x 91 x 27 mm, 0.085 kg), the SRX-8 X-band transmitter, three BPX 100 Wh batteries (93 x 86 x 41 mm each) and the Builder's wheels, radio, OBC and EPS fill about 63 % of the 3U's 3044 cm3 usable volume, under the Builder's 70 % limit, and the Builder mass budget is about 3.5 kg against the 6 kg cap.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 3U; the brief asks for 3U",
+     "measured": "3U",
+     "limit": "3U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 50; 7 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 3U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 3 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, adcs, power, comms, obc, structure",
+     "measured": [
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor",
+      "wheels"
+     ],
+     "limit": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Builder mass budget 3.527 kg (parts plus harness allowance, before design margin) vs 6 kg limit",
+     "measured": 3.5269,
+     "limit": 6.0
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-tight-fit-3u-wide"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.6154,
+   "iterations": 1,
+   "wall_time_s": 192.01,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "choose_part radio_data",
+     "choose_part battery",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-a99e6b",
+    "prefs_sent": {
+     "size_u": 3
+    },
+    "slots_used": {
+     "xcam-c3d": "payload",
+     "satlab-srx-8": "radio_data",
+     "gomspace-nanopower-bpx-100wh": "battery"
+    },
+    "mass_not_published": [],
+    "size": "3U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 42,
+     "assumptions": 1,
+     "incompatible": 0,
+     "unknown": 7
+    },
+    "builder_unknown_checks": 7,
+    "project": "builder-bench-tight-fit-3u-wide",
+    "parts_sent": 14,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "AAC Clyde Space PHOTON-SIDE (3U)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "ISISPACE S-Band Patch Antenna"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected AAC Clyde Space ZAPHOD 3U Structure (0.394 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), AAC Clyde Space SS200 digital sun sensor, ISISPACE S-Band Patch Antenna, ISISPACE VHF/UHF Antenna for 1U-3U (0.435 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Fields of view are not enforced: XCAM (XCAM Scientific) C3D CubeSat Camera must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), GomSpace NanoMind A3200, GomSpace NanoPower BPX 100 Wh, Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel), Satlab SRX-8 X-band Transmitter, XCAM (XCAM Scientific) C3D CubeSat Camera.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.7,
+    "layout_evaluations": 50160
+   },
+   "brief_sha256": "82bda67c273ceb012aa6ce6cf60f186ab179ff5e7ef05c2d25bc787b3a13ffd8"
+  },
+  {
+   "id": "tight-fit-6u-thruster-relay",
+   "title": "6U message relay with a thruster and a large battery bank",
+   "category": "tight_fit",
+   "difficulty": 4,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "A Dawn CubeDrive 0.8U (80 x 96 x 96 mm, 1.275 kg), eleven BPX 100 Wh batteries (93 x 86 x 41 mm, 0.5 kg each), three radios and the Builder's bus parts fill about 65 % of V3's 6U usable volume (about 7.66 L), under the Builder's 70 % limit. The Builder mass budget is about 9.7 kg without the two deployable panels it adds; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 11.0 to 11.2 kg, under the 12 kg cap, so mass is tight as well.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "max_mass_kg",
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 9.701 kg (parts plus harness allowance, before design margin) vs 12 kg limit without them",
+     "conclusive": false
+    },
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 6U; the brief asks for 6U",
+     "measured": "6U",
+     "limit": "6U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 48; 10 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 6U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 7 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: comms, power, obc, propulsion, structure",
+     "measured": [
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "propulsion",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor"
+     ],
+     "limit": [
+      "comms",
+      "power",
+      "obc",
+      "propulsion",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 9.701 kg (parts plus harness allowance, before design margin) vs 12 kg limit without them",
+     "measured": 9.701,
+     "limit": 12.0,
+     "conclusive": false
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-tight-fit-6u-thrus"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": false,
+     "detail": "No validated layout for the current parts yet. after a 60 s search (not proven infeasible)",
+     "conclusive": false
+    },
+    {
+     "check": "engineering_violations",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": false,
+     "detail": "not measured: no layout",
+     "conclusive": false
+    }
+   ],
+   "constraints_met_share": 0.5833,
+   "iterations": 1,
+   "wall_time_s": 64.73,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part propulsion",
+     "choose_part payload",
+     "choose_part radio_ttc",
+     "choose_part radio_data",
+     "choose_part battery",
+     "choose_part obc",
+     "choose_part magnetorquer",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-a98bca",
+    "prefs_sent": {
+     "size_u": 6
+    },
+    "slots_used": {
+     "dawn-aerospace-cubedrive-0-8u": "propulsion",
+     "satlab-srx-8": "payload",
+     "satlab-srs-4": "radio_ttc",
+     "aac-clyde-space-pulsar-utrx": "radio_data",
+     "gomspace-nanopower-bpx-100wh": "battery",
+     "aac-clyde-space-kryten-m3": "obc",
+     "cubespace-magnetorquer-cr0004-g2": "magnetorquer"
+    },
+    "mass_not_published": [
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)"
+    ],
+    "size": "6U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 34,
+     "assumptions": 4,
+     "incompatible": 0,
+     "unknown": 10
+    },
+    "builder_unknown_checks": 10,
+    "project": "builder-bench-tight-fit-6u-thrus",
+    "parts_sent": 20,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "AAC Clyde Space PHOTON-SIDE (3U)",
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 6U (NanoStruct 6U, Mk2) (0.665 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), AAC Clyde Space SS200 digital sun sensor, EnduroSat 6U Deployable Solar Panel (6U Solar Array), ISISPACE VHF/UHF Antenna for 1U-3U (0.915 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), Dawn Aerospace CubeDrive 0.8U, GomSpace NanoPower BPX 100 Wh, Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Satlab SRX-8 X-band Transmitter.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 61.4,
+    "layout_evaluations": 8129
+   },
+   "brief_sha256": "aed5766835200741cc6138d849fdc52a71d2f366db96430278eae74c2288f103"
+  },
+  {
+   "id": "user-parts-3u-adcs-library-rods-science-module",
+   "title": "3U with library torque rods and our ellipsoid module",
+   "category": "user_parts",
+   "difficulty": 4,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "Total parts mass is about 1.3 kg plus a 0.39 kg frame, under 4 kg, and the largest pieces (152 mm rods, 50 x 50 x 30 mm wheels) fit the 100 x 100 x 340 mm 3U with about 40 percent of its volume used by bounding boxes.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.01,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": "library parts (cubespace_cubetorquer_cr0020) cannot go in a V3 Builder slot; user STL parts (Team ellipsoid science module) are not supported by the V3 adapter",
+   "info": {},
+   "brief_sha256": "3a9a11ac4ec587ef69f48654b8e8f37009876a881c7e81d135d733eadd44820d"
+  },
+  {
+   "id": "user-parts-3u-custom-obc-board",
+   "title": "3U beacon with our own flight computer board",
+   "category": "user_parts",
+   "difficulty": 2,
+   "form_factor": "3U",
+   "expected_feasible": true,
+   "expected_reason": "The custom board is 90 x 90 x 1.6 mm (45 g) and fits the 3U frame (about 100 x 100 x 340 mm); the catalog parts add about 0.6 kg, far under the 4 kg limit.",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": "user STL parts (Team-built OBC board) are not supported by the V3 adapter",
+   "info": {},
+   "brief_sha256": "89d80cbb9026b07781e894ec1a216f14299dee8443b433c105d1b79b347c80e4"
+  },
+  {
+   "id": "user-parts-6u-hex-sensor-imager",
+   "title": "6U imager with our own hex sensor housing",
+   "category": "user_parts",
+   "difficulty": 3,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "Total payload, ADCS and bus parts weigh about 2.3 kg plus a 6U frame near 0.67 kg, under the 9 kg limit, and every part has a published or measured size that fits inside V3's 6U frame (226.3 x 100 x 366 mm outer).",
+   "outcome": "unsupported",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [],
+   "checks": [],
+   "constraints_met_share": null,
+   "iterations": 0,
+   "wall_time_s": 0.0,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": "user STL parts (Team hex sensor housing) are not supported by the V3 adapter",
+   "info": {},
+   "brief_sha256": "c23b647071e018f8d3471f63a5b3bf51af06d4e22a294d129a017e07a546ebd5"
+  }
+ ],
+ "backend": {
+  "name": "v3-http",
+  "version": "repo abe081d-dirty",
+  "model": "none (deterministic V3 baseline)",
+  "url": "http://127.0.0.1:8791",
+  "layout_seconds": 60.0,
+  "client": "t2s.client.core.T2S (HTTP)",
+  "llm": false,
+  "preflight": {
+   "project_before_run": "builder-bench-tight-fit-6u-thrus",
+   "search": "PAUSED"
+  }
+ },
+ "runner": {
+  "timeout_s": 1200.0,
+  "grace_s": 120.0,
+  "only": null,
+  "briefs_dir": "<home>/berkeley-capstone/text-to-spaceship/.worktrees/p1-bench-final/benchmarks/briefs",
+  "python": "3.14.8",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "argv": [
+   "--url",
+   "http://127.0.0.1:8791",
+   "--seconds",
+   "60",
+   "--date",
+   "2026-11-15"
+  ]
+ },
+ "disclaimer": "Results are concept-level: a certified layout passed the checks listed here (geometry, Builder compatibility and the brief's constraints) and nothing more. Launch loads, vibration, thermal, power over an orbit and pointing are not checked. Nothing here is flight-ready.",
+ "not_run": [],
+ "headline": {
+  "feasible_briefs": 15,
+  "feasible_certified": 0,
+  "feasible_certified_pct": 0.0,
+  "infeasible_briefs": 3,
+  "infeasible_correctly_rejected": 3,
+  "infeasible_correctly_rejected_pct": 100.0,
+  "infeasible_wrongly_certified": 0,
+  "infeasible_with_expected_reason": 3,
+  "infeasible_rejected_for_expected_reason": 3,
+  "unsupported": 5,
+  "errors": 0,
+  "timeouts": 0,
+  "feasible_certified_pct_of_supported": 0.0,
+  "constraints_met_share_mean": 0.6248,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "wall_time_s": 1379.8
+ },
+ "updated_at": "2026-11-15T05:36:07-08:00",
+ "finished_at": "2026-11-15T05:36:07-08:00",
+ "superseded_records": [
+  {
+   "id": "deployables-12u-eo-xband-wings",
+   "title": "12U imager with solar wings, deployable UHF antenna and X-band downlink",
+   "category": "deployables",
+   "difficulty": 4,
+   "form_factor": "12U",
+   "expected_feasible": true,
+   "expected_reason": "The Builder design totals about 6.3 kg without the two deployable panels; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 7.6 to 7.9 kg against the 14 kg limit (the CubeSat Design Specification's 12U limit is 24 kg). Internal parts use about 23 % of the 12U frame, and every packed part has a published size that reaches V3's 12U Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "max_mass_kg",
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 6.327 kg (parts plus harness allowance, before design margin) vs 14 kg limit without them",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 12U; the brief asks for 12U",
+     "measured": "12U",
+     "limit": "12U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 57; 10 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 12U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 11 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, adcs, power, comms, obc, propulsion, structure",
+     "measured": [
+      "adcs",
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "gnss",
+      "obc",
+      "payload",
+      "propulsion",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure"
+     ],
+     "limit": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "propulsion",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 6.327 kg (parts plus harness allowance, before design margin) vs 14 kg limit without them",
+     "measured": 6.3275,
+     "limit": 14.0,
+     "conclusive": false
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-deployables-12u-eo"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": true,
+     "detail": "every packed part has a published size",
+     "measured": [],
+     "limit": []
+    },
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "layout L-0685 is VALIDATED at stage 2 (ENGINEERING-CONSTRAINED)",
+     "measured": "VALIDATED (stage 2)",
+     "limit": "VALIDATED (stage 2)"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "none",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "9 parts placed",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "centre of mass 31.74 mm from the target vs 160 mm",
+     "measured": 31.738,
+     "limit": 160.0
+    }
+   ],
+   "constraints_met_share": 0.9231,
+   "iterations": 1,
+   "wall_time_s": 516.83,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "choose_part structure",
+     "choose_part radio_ttc",
+     "choose_part antenna_ttc",
+     "choose_part radio_data",
+     "choose_part antenna_data",
+     "choose_part obc",
+     "choose_part eps",
+     "choose_part battery",
+     "choose_part solar",
+     "choose_part propulsion",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-60f878",
+    "prefs_sent": {
+     "size_u": 12,
+     "mass_capability": 0.5,
+     "imaging": 0.8,
+     "lifetime_years": 5.0
+    },
+    "slots_used": {
+     "simera-sense-multiscape100": "payload",
+     "gomspace-nanostructure-12u": "structure",
+     "aac-clyde-space-pulsar-utrx": "radio_ttc",
+     "endurosat-uhf-antenna-2u": "antenna_ttc",
+     "satlab-srx-8": "radio_data",
+     "endurosat-x-band-patch-array-2x2": "antenna_data",
+     "aac-clyde-space-kryten-m3": "obc",
+     "aac-clyde-space-starbuck-nano": "eps",
+     "aac-clyde-space-optimus-40": "battery",
+     "endurosat-6u-deployable-solar-panel": "solar",
+     "thrustme-npt30-i2-1u": "propulsion"
+    },
+    "mass_not_published": [
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)"
+    ],
+    "size": "12U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 43,
+     "assumptions": 4,
+     "incompatible": 0,
+     "unknown": 10
+    },
+    "builder_unknown_checks": 10,
+    "project": "builder-bench-deployables-12u-eo",
+    "parts_sent": 9,
+    "not_packed": [
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "EnduroSat UHF Antenna 2U",
+     "EnduroSat X-Band Patch Antenna \u2013 2x2 Patch Array variant"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 12U (NanoStruct 12U) (1.496 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: EnduroSat 6U Deployable Solar Panel (6U Solar Array), EnduroSat UHF Antenna 2U, EnduroSat X-Band Patch Antenna \u2013 2x2 Patch Array variant (0.233 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Fields of view are not enforced: Simera Sense MultiScape100 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, Blue Canyon Technologies XACT-15, Satlab SRX-8 X-band Transmitter, Simera Sense MultiScape100, Spacemanic Celeste, ThrustMe NPT30-I2-1U.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [],
+    "layout_stage_requested": 2,
+    "layout_search_s": 62.0,
+    "layout_evaluations": 244512,
+    "layout_id": "L-0685",
+    "layout_status": "VALIDATED",
+    "layout_stage": 2,
+    "layout_verdict": null,
+    "layout_algorithm": {
+     "id": "hybrid_box",
+     "label": "Hybrid BRKGA + box decoder",
+     "reason": "Stage 2: the box decoder models the frame, rails and harness keep-outs (default rule \u2014 no benchmark evidence yet)",
+     "search": "brkga",
+     "decoder": "box",
+     "island": 0,
+     "detail": "BRKGA + memetic local search on the box decoder"
+    },
+    "layout_metrics": {
+     "mass_kg": 4.381769891102345,
+     "com_error_mm": 31.737997984868137,
+     "com_box_ok": true,
+     "space_used": 0.21404142393974943,
+     "min_clearance_mm": 1.2020000000000124,
+     "parts_placed": 9
+    }
+   },
+   "brief_sha256": "dfeaaed26732c0d52623e136a0709458741c591fae843156acf516aa3d5dfe1b"
+  },
+  {
+   "id": "deployables-6u-eo-fold-out-array",
+   "title": "6U multispectral camera demo with one fold-out solar array",
+   "category": "deployables",
+   "difficulty": 2,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "The Builder design totals about 2.8 kg without the deployable panel; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 3.4 to 3.5 kg against the 9 kg limit (the CubeSat Design Specification's 6U limit is 12 kg). Internal parts use about 26 % of V3's 6U usable volume (about 7.66 L), and every named part with a published size reaches V3's 6U Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "max_mass_kg",
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 2.776 kg (parts plus harness allowance, before design margin) vs 9 kg limit without them",
+     "conclusive": false
+    },
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 6U; the brief asks for 6U",
+     "measured": "6U",
+     "limit": "6U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 49; 7 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 6U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 6 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, power, comms, obc, structure",
+     "measured": [
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor",
+      "wheels"
+     ],
+     "limit": [
+      "payload",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 2.776 kg (parts plus harness allowance, before design margin) vs 9 kg limit without them",
+     "measured": 2.7762,
+     "limit": 9.0,
+     "conclusive": false
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-deployables-6u-eo"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "layout L-0349 is VALIDATED at stage 2 (ENGINEERING-CONSTRAINED)",
+     "measured": "VALIDATED (stage 2)",
+     "limit": "VALIDATED (stage 2)"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "none",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "12 parts placed",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "centre of mass 4.34 mm from the target vs 70 mm",
+     "measured": 4.337,
+     "limit": 70.0
+    }
+   ],
+   "constraints_met_share": 0.8462,
+   "iterations": 1,
+   "wall_time_s": 167.38,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part magnetorquer",
+     "choose_part payload",
+     "choose_part solar",
+     "choose_part radio_data",
+     "choose_part antenna_data",
+     "choose_part obc",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-6dbaf7",
+    "prefs_sent": {
+     "size_u": 6,
+     "imaging": 0.7,
+     "packaging": 0.4
+    },
+    "slots_used": {
+     "cubespace-magnetorquer-cr0004-g2": "magnetorquer",
+     "simera-sense-multiscape50": "payload",
+     "endurosat-6u-deployable-solar-panel": "solar",
+     "satlab-srs-4": "radio_data",
+     "isispace-s-band-patch-antenna": "antenna_data",
+     "aac-clyde-space-kryten-m3": "obc"
+    },
+    "mass_not_published": [
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)"
+    ],
+    "size": "6U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 38,
+     "assumptions": 4,
+     "incompatible": 0,
+     "unknown": 7
+    },
+    "builder_unknown_checks": 7,
+    "project": "builder-bench-deployables-6u-eo",
+    "parts_sent": 12,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "ISISPACE S-Band Patch Antenna"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 6U (NanoStruct 6U, Mk2) (0.665 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space SS200 digital sun sensor, EnduroSat 6U Deployable Solar Panel (6U Solar Array), ISISPACE S-Band Patch Antenna, ISISPACE VHF/UHF Antenna for 1U-3U (0.165 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Fields of view are not enforced: Simera Sense MultiScape50 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel), Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Simera Sense MultiScape50.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.7,
+    "layout_evaluations": 52536,
+    "layout_id": "L-0349",
+    "layout_status": "VALIDATED",
+    "layout_stage": 2,
+    "layout_verdict": null,
+    "layout_algorithm": {
+     "id": "hybrid_box",
+     "label": "Hybrid BRKGA + box decoder",
+     "reason": "Stage 2: the box decoder models the frame, rails and harness keep-outs (default rule \u2014 no benchmark evidence yet)",
+     "search": "brkga",
+     "decoder": "box",
+     "island": 0,
+     "detail": "BRKGA + memetic local search on the box decoder"
+    },
+    "layout_metrics": {
+     "mass_kg": 1.9270265264586928,
+     "com_error_mm": 4.336578846919041,
+     "com_box_ok": true,
+     "space_used": 0.24124814942555284,
+     "min_clearance_mm": 1.2019999999999982,
+     "parts_placed": 12
+    }
+   },
+   "brief_sha256": "20df685fb5d827b111c492f2cb91a02a891bf8ca8c8ad24524edbeaadd99f605"
+  },
+  {
+   "id": "deployables-6u-iot-two-wings-uhf",
+   "title": "6U IoT relay with two solar wings and a deployable UHF antenna",
+   "category": "deployables",
+   "difficulty": 3,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "The Builder design totals about 2.9 kg without the two deployable panels; with the maker's 0.655 to 0.77 kg per panel (the catalog has no mass for it) it is about 4.2 to 4.4 kg against the 8 kg limit (the CubeSat Design Specification's 6U limit is 12 kg). Internal parts use about 17 % of V3's 6U usable volume, and every named part with a published size reaches V3's 6U Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "max_mass_kg",
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 2.899 kg (parts plus harness allowance, before design margin) vs 8 kg limit without them",
+     "conclusive": false
+    },
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 6U; the brief asks for 6U",
+     "measured": "6U",
+     "limit": "6U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 42; 9 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 6U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 7 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: comms, power, propulsion, obc, structure",
+     "measured": [
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "propulsion",
+      "radio_ttc",
+      "solar",
+      "structure",
+      "sun_sensor"
+     ],
+     "limit": [
+      "comms",
+      "power",
+      "propulsion",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": false,
+     "detail": "cannot verify: no published mass for EnduroSat 6U Deployable Solar Panel (6U Solar Array); Builder mass budget 2.899 kg (parts plus harness allowance, before design margin) vs 8 kg limit without them",
+     "measured": 2.8985,
+     "limit": 8.0,
+     "conclusive": false
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-deployables-6u-iot"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "layout L-0277 is VALIDATED at stage 2 (ENGINEERING-CONSTRAINED)",
+     "measured": "VALIDATED (stage 2)",
+     "limit": "VALIDATED (stage 2)"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "none",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "9 parts placed",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "centre of mass 19.18 mm from the target vs 90 mm",
+     "measured": 19.176,
+     "limit": 90.0
+    }
+   ],
+   "constraints_met_share": 0.8462,
+   "iterations": 1,
+   "wall_time_s": 282.03,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part magnetorquer",
+     "choose_part radio_ttc",
+     "choose_part antenna_ttc",
+     "choose_part solar",
+     "choose_part propulsion",
+     "choose_part obc",
+     "choose_part battery",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-846e7b",
+    "prefs_sent": {
+     "size_u": 6,
+     "power_efficiency": 0.6,
+     "reliability_cost": 0.5,
+     "lifetime_years": 3.0
+    },
+    "slots_used": {
+     "cubespace-magnetorquer-cr0004-g2": "magnetorquer",
+     "gomspace-nanocom-ax100": "radio_ttc",
+     "isispace-vhf-uhf-antenna-1u-3u": "antenna_ttc",
+     "endurosat-6u-deployable-solar-panel": "solar",
+     "dawn-aerospace-cubedrive-0-8u": "propulsion",
+     "aac-clyde-space-kryten-m3": "obc",
+     "aac-clyde-space-optimus-40": "battery"
+    },
+    "mass_not_published": [
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)"
+    ],
+    "size": "6U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 28,
+     "assumptions": 5,
+     "incompatible": 0,
+     "unknown": 9
+    },
+    "builder_unknown_checks": 9,
+    "project": "builder-bench-deployables-6u-iot",
+    "parts_sent": 9,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 6U (NanoStruct 6U, Mk2) (0.665 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space SS200 digital sun sensor, EnduroSat 6U Deployable Solar Panel (6U Solar Array), ISISPACE VHF/UHF Antenna for 1U-3U (0.105 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), Dawn Aerospace CubeDrive 0.8U, GomSpace NanoCom AX100.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.5,
+    "layout_evaluations": 112239,
+    "layout_id": "L-0277",
+    "layout_status": "VALIDATED",
+    "layout_stage": 2,
+    "layout_verdict": null,
+    "layout_algorithm": {
+     "id": "hybrid_box",
+     "label": "Hybrid BRKGA + box decoder",
+     "reason": "Stage 2: the box decoder models the frame, rails and harness keep-outs (default rule \u2014 no benchmark evidence yet)",
+     "search": "lahc",
+     "decoder": "box",
+     "island": 1,
+     "detail": "late-acceptance hill climbing on the box decoder"
+    },
+    "layout_metrics": {
+     "mass_kg": 2.0752698934500624,
+     "com_error_mm": 19.1764930809631,
+     "com_box_ok": true,
+     "space_used": 0.16222438559409508,
+     "min_clearance_mm": 1.2019999999999982,
+     "parts_placed": 9
+    }
+   },
+   "brief_sha256": "c2dadd19707aa497b32cc587717fc52fca6c000276f25b6563054afdc6bab1ae"
+  },
+  {
+   "id": "simple-6u-multispectral-demo",
+   "title": "6U multispectral camera demo with star tracker",
+   "category": "simple",
+   "difficulty": 3,
+   "form_factor": "6U",
+   "expected_feasible": true,
+   "expected_reason": "The nine parts total about 3.1 kg (Builder mass budget about 4.7 kg with its own picks) against the 10 kg cap, and the internal parts use about 32 % of V3's 6U usable volume (about 7.66 L). Every part with a published size fits V3's 6U Stage 2 frame model.",
+   "outcome": "not_certified",
+   "certified": false,
+   "correctly_rejected": null,
+   "reason_matches_expected": null,
+   "failed_checks": [
+    {
+     "check": "part_geometry_known",
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "conclusive": false
+    }
+   ],
+   "checks": [
+    {
+     "check": "form_factor",
+     "passed": true,
+     "detail": "design is 6U; the brief asks for 6U",
+     "measured": "6U",
+     "limit": "6U"
+    },
+    {
+     "check": "builder_checks",
+     "passed": true,
+     "detail": "no incompatible checks of 53; 8 cannot be verified (insufficient information)",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "builder_hard_checks",
+     "passed": true,
+     "detail": "no hard failure at 6U"
+    },
+    {
+     "check": "required_parts",
+     "passed": true,
+     "detail": "all 9 required catalog parts are in the design"
+    },
+    {
+     "check": "required_subsystems",
+     "passed": true,
+     "detail": "present: payload, adcs, power, comms, obc, structure",
+     "measured": [
+      "adcs",
+      "antenna_data",
+      "antenna_ttc",
+      "battery",
+      "eps",
+      "magnetorquer",
+      "obc",
+      "payload",
+      "radio_data",
+      "radio_ttc",
+      "solar",
+      "star_tracker",
+      "structure",
+      "sun_sensor"
+     ],
+     "limit": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+     ]
+    },
+    {
+     "check": "max_mass_kg",
+     "passed": true,
+     "detail": "Builder mass budget 4.682 kg (parts plus harness allowance, before design margin) vs 10 kg limit",
+     "measured": 4.6819,
+     "limit": 10.0
+    },
+    {
+     "check": "send_to_layout",
+     "passed": true,
+     "detail": "sent as project builder-bench-simple-6u-multispe"
+    },
+    {
+     "check": "required_parts_sent",
+     "passed": true,
+     "detail": "every required part was packed or listed as external hardware"
+    },
+    {
+     "check": "part_geometry_known",
+     "passed": false,
+     "detail": "cannot verify the fit: no published size, packed as a 20 mm placeholder cube: CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer) (0.023 kg)",
+     "measured": [
+      "cubespace-magnetorquer-cr0004-g2"
+     ],
+     "limit": [],
+     "conclusive": false
+    },
+    {
+     "check": "layout_validated",
+     "passed": true,
+     "detail": "layout L-0318 is VALIDATED at stage 2 (ENGINEERING-CONSTRAINED)",
+     "measured": "VALIDATED (stage 2)",
+     "limit": "VALIDATED (stage 2)"
+    },
+    {
+     "check": "engineering_violations",
+     "passed": true,
+     "detail": "none",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "all_parts_placed",
+     "passed": true,
+     "detail": "11 parts placed",
+     "measured": 0,
+     "limit": 0
+    },
+    {
+     "check": "com_offset_max_mm",
+     "passed": true,
+     "detail": "centre of mass 13.16 mm from the target vs 50 mm",
+     "measured": 13.163,
+     "limit": 50.0
+    }
+   ],
+   "constraints_met_share": 0.9231,
+   "iterations": 1,
+   "wall_time_s": 147.49,
+   "model": "none (deterministic V3 baseline)",
+   "tokens": 0,
+   "cost_usd": 0.0,
+   "backend": {
+    "name": "v3-http",
+    "version": "repo be0057d"
+   },
+   "error": null,
+   "unsupported_reason": null,
+   "info": {
+    "steps": [
+     "catalog",
+     "start_design",
+     "accept_defaults",
+     "prefs",
+     "choose_part payload",
+     "choose_part adcs",
+     "choose_part star_tracker",
+     "choose_part magnetorquer",
+     "choose_part obc",
+     "choose_part eps",
+     "choose_part battery",
+     "choose_part radio_ttc",
+     "choose_part antenna_ttc",
+     "get_design",
+     "send_to_layout",
+     "stage 2",
+     "run_layout",
+     "get_layout"
+    ],
+    "design_id": "D-20261115-7cca32",
+    "prefs_sent": {
+     "size_u": 6,
+     "mass_capability": 0.5,
+     "imaging": 0.8
+    },
+    "slots_used": {
+     "simera-sense-multiscape50": "payload",
+     "aac-clyde-space-iadcs400": "adcs",
+     "cubespace-cubestar-m3-0e5-3": "star_tracker",
+     "cubespace-magnetorquer-cr0004-g2": "magnetorquer",
+     "aac-clyde-space-kryten-m3": "obc",
+     "aac-clyde-space-starbuck-nano": "eps",
+     "aac-clyde-space-optimus-40": "battery",
+     "aac-clyde-space-pulsar-utrx": "radio_ttc",
+     "isispace-vhf-uhf-antenna-1u-3u": "antenna_ttc"
+    },
+    "mass_not_published": [],
+    "size": "6U",
+    "builder_overall": "unknown",
+    "builder_check_counts": {
+     "compatible": 43,
+     "assumptions": 2,
+     "incompatible": 0,
+     "unknown": 8
+    },
+    "builder_unknown_checks": 8,
+    "project": "builder-bench-simple-6u-multispe",
+    "parts_sent": 11,
+    "not_packed": [
+     "AAC Clyde Space SS200 digital sun sensor",
+     "AAC Clyde Space PHOTON-SIDE (3U)",
+     "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "ISISPACE S-Band Patch Antenna"
+    ],
+    "not_enforced_by_optimiser": [
+     "The structure is the optimiser's own frame model (2 mm walls, 8.5 mm corner rails), not the selected GomSpace NanoStructure 6U (NanoStruct 6U, Mk2) (0.665 kg): its geometry and mass are not the catalog's.",
+     "External hardware is not packed: AAC Clyde Space PHOTON-SIDE (3U), AAC Clyde Space SS200 digital sun sensor, ISISPACE S-Band Patch Antenna, ISISPACE VHF/UHF Antenna for 1U-3U (0.570 kg) \u2014 not in the optimiser's mass or centre of mass.",
+     "Fields of view are not enforced: CubeSpace CubeStar (hardware version M3.0E5.3), Simera Sense MultiScape50 must see out of the satellite (the camera through the nadir end); the optimiser does not know which face a part looks through.",
+     "Each part's centre of mass is taken at the centre of its geometry (uniform density): the makers do not publish centres of mass.",
+     "Simplified shapes stand in for parts without imported CAD: AAC Clyde Space KRYTEN-M3, AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space STARBUCK-NANO, AAC Clyde Space iADCS400, CubeSpace CubeStar (hardware version M3.0E5.3), CubeSpace Magnetorquer rod CR0004-G2 (CubeTorquer), Satlab SRS-4 Full-duplex High-speed S-band Transceiver, Simera Sense MultiScape50.",
+     "Connectors, harness routing, PC/104 stack connectors and rods between these modules, thermal paths and access for integration are not modelled for Builder parts.",
+     "The design margins of the Builder's mass budget are not added: the optimiser sees the parts' published masses only."
+    ],
+    "placeholder_parts": [
+     "cubespace-magnetorquer-cr0004-g2"
+    ],
+    "layout_stage_requested": 2,
+    "layout_search_s": 60.5,
+    "layout_evaluations": 60080,
+    "layout_id": "L-0318",
+    "layout_status": "VALIDATED",
+    "layout_stage": 2,
+    "layout_verdict": null,
+    "layout_algorithm": {
+     "id": "hybrid_box",
+     "label": "Hybrid BRKGA + box decoder",
+     "reason": "Stage 2: the box decoder models the frame, rails and harness keep-outs (default rule \u2014 no benchmark evidence yet)",
+     "search": "brkga",
+     "decoder": "box",
+     "island": 0,
+     "detail": "BRKGA + memetic local search on the box decoder"
+    },
+    "layout_metrics": {
+     "mass_kg": 3.3276076469109754,
+     "com_error_mm": 13.163261119367709,
+     "com_box_ok": true,
+     "space_used": 0.2963648311316177,
+     "min_clearance_mm": 1.2019999999999982,
+     "parts_placed": 11
+    }
+   },
+   "brief_sha256": "1a9524e5eb2764b872d08dfcb07acb68ee7cac4ef45fe3a6c476ba3c2f896370"
+  }
+ ],
+ "resumed_at": [
+  "2026-11-15T05:25:20-08:00"
+ ]
+}

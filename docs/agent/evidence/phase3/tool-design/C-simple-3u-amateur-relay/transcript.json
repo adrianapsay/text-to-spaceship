@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 8600,
+ "stop_reason": "end_turn",
+ "session_id": "8ca00fc5-bd6f-46da-9529-8ccc6e8aedb3",
+ "total_cost_usd": 0.1327115,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 29304,
+  "cache_read_input_tokens": 43555,
+  "output_tokens": 1112,
+  "output_tokens_details": {
+   "thinking_tokens": 83
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 29304,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 700,
+    "cache_read_input_tokens": 20494,
+    "cache_creation_input_tokens": 12381,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 12381
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 1112,
+   "cacheReadInputTokens": 43555,
+   "cacheCreationInputTokens": 29304,
+   "webSearchRequests": 0,
+   "costUSD": 0.1327115,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 83,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 29304,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine did not certify a layout for this brief. The run finished with the verdict `no_certified_layout`, and none of the 6 variants passed every check.\n\n| Variants | Result | Why they failed |\n|---|---|---|\n| V1 packer, seeds 1 to 3 (`v1-s1`, `v1-s2`, `v1-s3`) | 4 of 8 checks pass | The packer placed only 1 of 3 packed units and could not place the AAC Clyde Space PULSAR-UTRX or the AAC Clyde Space OPTIMUS-40. That fails `layout_validated` and `all_parts_placed`. The centre of mass was 153.0 mm from the envelope centre against the brief's 40 mm, which fails `com_offset_max_mm` and `engineering_violations`. |\n| V4 packer, seeds 1 to 3 (`v4-s1`, `v4-s2`, `v4-s3`) | 6 of 8 checks pass | All 3 packed units were placed. `layout_validated` fails with status INFEASIBLE and `engineering_violations` fails with 1 violation. In each, the centre of mass of the packed parts sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm, about 5.1 mm too far. |\n\nThe V4 variants did pass the brief's own `com_offset_max_mm` limit, at 25.5 to 26.1 mm against the 40 mm allowed. The failing limit is the stricter CDS box.\n\nThe engine's closing note says the search found no certified layout, \"which is not a proof that none exists\". I stopped there because the run tools I can use here only start and follow a run, and none of them can generate more seeds or propose custom poses.\n\nRUN_ID: run-20261115-063552-a163\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 982,
+ "type": "result",
+ "duration_ms": 10620,
+ "ttft_stream_ms": 639,
+ "time_to_request_ms": 37,
+ "first_content_frame_ms": 639,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

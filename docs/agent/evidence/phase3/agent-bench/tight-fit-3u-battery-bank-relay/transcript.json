@@ -1,0 +1,100 @@
+{
+ "duration_api_ms": 32238,
+ "stop_reason": "end_turn",
+ "session_id": "9153de8c-4948-4b52-a6d4-3b6132d8c7c1",
+ "total_cost_usd": 0.3875602999999999,
+ "usage": {
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 77477,
+  "cache_read_input_tokens": 471103,
+  "output_tokens": 3049,
+  "output_tokens_details": {
+   "thinking_tokens": 561
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 77477,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1042,
+    "cache_read_input_tokens": 79424,
+    "cache_creation_input_tokens": 4672,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 4672
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 26,
+   "outputTokens": 3049,
+   "cacheReadInputTokens": 471103,
+   "cacheCreationInputTokens": 77477,
+   "webSearchRequests": 0,
+   "costUSD": 0.3875602999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 561,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 77477,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 14,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I found no certified layout for this brief. The engine did not certify any variant I checked, so the verdict is no_certified_layout.\n\nThe run packed 6 variants (V1 and V4, seeds 1\u20133, 2,000 evals each). None passed. I then added 5 seeds at 20,000 evals each. Of those, the five V1 retries and `v4-s2-r2` finished and also failed. Four V4 retries (`v4-s1-r2`, `v4-s3-r2`, `v4-s4`, `v4-s5`) were still packing when I stopped, so I have no verdict on them. The run's own note says \"the search found no certified layout, which is not a proof that none exists.\"\n\n**Failing checks.** Every variant that finished passes 5 of 8 checks and fails the same three. The engine marks each of these failures `conclusive: false`.\n\n| Check | Measured | Limit | Conclusive |\n|---|---|---|---|\n| `layout_validated` | REJECTED. In `v1-s1`, a BPX 100 Wh sits \u221215.308 mm from a wall, and the NanoMind A3200 is outside the enclosure by 58.71 mm. | VALIDATED (1.2 mm wall clearance) | no |\n| `engineering_violations` | 7 in the V1 variants, such as `v1-s1`. The V4 variants show 1 or 2. | 0 | no |\n| `all_parts_placed` | 7 of 8 in the V1 variants. 5 or 6 of 8 in the V4 variants. | 8 | no |\n\n- **`layout_validated`:** V1 variants also have the layout reaching 58.7 mm past the usable length. V4 variants fail mainly because parts are left unplaced.\n- **`engineering_violations`:** these are parts that cannot be mounted. For example, \"every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)\" for a BPX 100 Wh, and \"no wall, end plate or corner rail within 40 mm\" for the Satlab SRX-8 and SRS-4.\n- **`all_parts_placed`:** the AAC PULSAR-UTRX radio was never placed by V1. V4 variants also left out one or two BPX 100 Wh batteries and sometimes the SRX-8.\n\nThe other five checks pass in every finished variant: `form_factor`, `required_parts`, `required_subsystems`, `max_mass_kg` (3.071 kg against 6 kg) and `com_offset_max_mm` (4.2\u201312.1 mm against 40 mm). Mass and centre of mass are not the problem. The fit is: four 93\u00d786\u00d741 mm batteries and three radios do not fit in the 100\u00d7100\u00d7340.5 mm 3U envelope while also meeting wall, part and mounting clearances. I did not hand-place parts with `propose_layout`.\n\nRUN_ID: run-20261115-081352-1df3\nVARIANT_ID: none\nVERDICT: no_certified_layout",
+ "ttft_ms": 1617,
+ "type": "result",
+ "duration_ms": 82498,
+ "ttft_stream_ms": 955,
+ "time_to_request_ms": 40,
+ "first_content_frame_ms": 956,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

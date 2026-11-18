@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-06T00:47:43+00:00",
+  "title": "Design System: TEXT-TO-SPACESHIP",
+  "extensions": {
+    "colorMeta": {
+      "stage-black": {
+        "role": "neutral",
+        "displayName": "Stage Black",
+        "canonical": "#050506",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424244",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9cb",
+          "#eeeef0"
+        ]
+      },
+      "raised-surface": {
+        "role": "neutral",
+        "displayName": "Raised Surface",
+        "canonical": "#0e0e10",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252527",
+          "#424244",
+          "#616163",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9cc",
+          "#eeeef1"
+        ]
+      },
+      "sunken-surface": {
+        "role": "neutral",
+        "displayName": "Sunken Surface",
+        "canonical": "#09090a",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616162",
+          "#828284",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeef0"
+        ]
+      },
+      "shell-ground": {
+        "role": "neutral",
+        "displayName": "Shell Ground",
+        "canonical": "#0b0b0d",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252527",
+          "#424244",
+          "#616164",
+          "#828285",
+          "#a5a5a8",
+          "#c9c9cc",
+          "#eeeef1"
+        ]
+      },
+      "hover-surface": {
+        "role": "neutral",
+        "displayName": "Hover Surface",
+        "canonical": "#19191c",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252528",
+          "#424245",
+          "#616164",
+          "#828286",
+          "#a4a4a9",
+          "#c9c9cd",
+          "#eeeef2"
+        ]
+      },
+      "shell-hover": {
+        "role": "neutral",
+        "displayName": "Shell Hover",
+        "canonical": "#1c1c1f",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252528",
+          "#424245",
+          "#616164",
+          "#828286",
+          "#a4a4a8",
+          "#c9c9cd",
+          "#eeeef2"
+        ]
+      },
+      "selected-wash": {
+        "role": "secondary",
+        "displayName": "Selected Wash",
+        "canonical": "#1b1f38",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252d",
+          "#3e4150",
+          "#5b6077",
+          "#7a809f",
+          "#9ea4bc",
+          "#c4c8da",
+          "#ebeef8"
+        ]
+      },
+      "soft-white": {
+        "role": "primary",
+        "displayName": "Soft White",
+        "canonical": "#f4f4f6",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9cb",
+          "#eeeef0"
+        ]
+      },
+      "pure-white": {
+        "role": "primary",
+        "displayName": "Pure White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "grey-secondary": {
+        "role": "neutral",
+        "displayName": "Grey Secondary",
+        "canonical": "#a1a1a6",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252528",
+          "#414146",
+          "#616165",
+          "#828287",
+          "#a4a4a9",
+          "#c8c8ce",
+          "#eeeef3"
+        ]
+      },
+      "control-edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#6b6b72",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616166",
+          "#818189",
+          "#a4a4aa",
+          "#c9c9cd",
+          "#eeeef1"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#232327",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252529",
+          "#414146",
+          "#616165",
+          "#828287",
+          "#a4a4aa",
+          "#c8c8ce",
+          "#eeeef3"
+        ]
+      },
+      "softbox-periwinkle": {
+        "role": "secondary",
+        "displayName": "Softbox Periwinkle",
+        "canonical": "#a9b8ff",
+        "tonalRamp": [
+          "#090b12",
+          "#202435",
+          "#393f60",
+          "#545d8f",
+          "#707dbf",
+          "#96a2d6",
+          "#bec7ed",
+          "#e8edff"
+        ]
+      },
+      "softbox-glow": {
+        "role": "secondary",
+        "displayName": "Softbox Glow",
+        "canonical": "rgba(169, 184, 255, 0.2)",
+        "tonalRamp": [
+          "#090b12",
+          "#202435",
+          "#393f60",
+          "#545d8f",
+          "#707dbf",
+          "#96a2d6",
+          "#bec7ed",
+          "#e8edff"
+        ]
+      },
+      "floor-shadow": {
+        "role": "neutral",
+        "displayName": "Floor Shadow",
+        "canonical": "rgba(0, 0, 0, 0.85)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "enclosure-grey": {
+        "role": "neutral",
+        "displayName": "Enclosure Grey",
+        "canonical": "#8e8e93",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252529",
+          "#414146",
+          "#616165",
+          "#828287",
+          "#a4a4a9",
+          "#c8c8ce",
+          "#eeeef3"
+        ]
+      },
+      "ok-green": {
+        "role": "status",
+        "displayName": "OK Green",
+        "canonical": "#5ee39a",
+        "tonalRamp": [
+          "#040e07",
+          "#0b2c1a",
+          "#074f2e",
+          "#007542",
+          "#009c5a",
+          "#5fbb86",
+          "#9ddab3",
+          "#d6f9e2"
+        ]
+      },
+      "warn-amber": {
+        "role": "status",
+        "displayName": "Warn Amber",
+        "canonical": "#f6c46b",
+        "tonalRamp": [
+          "#0f0a04",
+          "#2f230d",
+          "#553e11",
+          "#7d5a11",
+          "#a77915",
+          "#c39f60",
+          "#dfc59a",
+          "#fcecd4"
+        ]
+      },
+      "err-red": {
+        "role": "status",
+        "displayName": "Err Red",
+        "canonical": "#ff7b72",
+        "tonalRamp": [
+          "#140706",
+          "#3b1a17",
+          "#6a2b28",
+          "#9d3e39",
+          "#d1544d",
+          "#e8857c",
+          "#fcb4ac",
+          "#ffe3de"
+        ]
+      },
+      "payload-magenta": {
+        "role": "tertiary",
+        "displayName": "Payload Magenta",
+        "canonical": "#e0458a",
+        "tonalRamp": [
+          "#15060b",
+          "#3d1525",
+          "#6d2242",
+          "#a22f62",
+          "#d73f83",
+          "#ee79a6",
+          "#ffacca",
+          "#ffdfef"
+        ]
+      },
+      "attitude-green": {
+        "role": "tertiary",
+        "displayName": "Attitude Green",
+        "canonical": "#22a06b",
+        "tonalRamp": [
+          "#040e08",
+          "#0f2b1d",
+          "#154e34",
+          "#16734c",
+          "#1b9a66",
+          "#69b98f",
+          "#a2d8b9",
+          "#d9f7e5"
+        ]
+      },
+      "comms-cyan": {
+        "role": "tertiary",
+        "displayName": "Comms Cyan",
+        "canonical": "#0ea5c6",
+        "tonalRamp": [
+          "#040d10",
+          "#0a2932",
+          "#054a5a",
+          "#006d85",
+          "#0092b2",
+          "#5db3cb",
+          "#9bd4e5",
+          "#d5f5ff"
+        ]
+      },
+      "computer-violet": {
+        "role": "tertiary",
+        "displayName": "Computer Violet",
+        "canonical": "#8b5cf6",
+        "tonalRamp": [
+          "#0c0818",
+          "#271d44",
+          "#46317c",
+          "#6846b8",
+          "#8b5df5",
+          "#aa8eff",
+          "#cbbbff",
+          "#efe7ff"
+        ]
+      },
+      "power-gold": {
+        "role": "tertiary",
+        "displayName": "Power Gold",
+        "canonical": "#f5b700",
+        "tonalRamp": [
+          "#100a02",
+          "#322200",
+          "#593c00",
+          "#845800",
+          "#b07600",
+          "#ca9d39",
+          "#e5c586",
+          "#ffecc9"
+        ]
+      },
+      "structure-slate": {
+        "role": "tertiary",
+        "displayName": "Structure Slate",
+        "canonical": "#94a3b8",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252b",
+          "#3b434d",
+          "#576271",
+          "#758497",
+          "#9ba6b6",
+          "#c2cad5",
+          "#eaeff6"
+        ]
+      },
+      "propulsion-orange": {
+        "role": "tertiary",
+        "displayName": "Propulsion Orange",
+        "canonical": "#f97316",
+        "tonalRamp": [
+          "#150703",
+          "#3c1a07",
+          "#6c2c00",
+          "#a03f00",
+          "#d55400",
+          "#eb8751",
+          "#ffb691",
+          "#ffe4cf"
+        ]
+      },
+      "unassigned-mist": {
+        "role": "tertiary",
+        "displayName": "Unassigned Mist",
+        "canonical": "#cbd5e1",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#3e4248",
+          "#5b626a",
+          "#7a838e",
+          "#9fa6ae",
+          "#c4cad0",
+          "#eceff2"
+        ]
+      },
+      "collision-red": {
+        "role": "tertiary",
+        "displayName": "Collision Red",
+        "canonical": "#ef4444",
+        "tonalRamp": [
+          "#160605",
+          "#401513",
+          "#732120",
+          "#ab2c2d",
+          "#e33b3c",
+          "#f87971",
+          "#ffada5",
+          "#ffdfd9"
+        ]
+      },
+      "additive-violet": {
+        "role": "tertiary",
+        "displayName": "Additive Violet",
+        "canonical": "#b48cff",
+        "tonalRamp": [
+          "#0c0914",
+          "#281f3c",
+          "#49356c",
+          "#6b4da0",
+          "#9068d6",
+          "#af93e9",
+          "#d0bdfb",
+          "#f2e8ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The landing statement only, two lines, the second in grey secondary."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The page heading of the Mission step and Benchmarks."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Spec strip and readout values; 24px in the Pack metric strip, 20px in compact readouts."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The verdict sentence beside its status icon."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one line under the landing statement."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Panel and walkthrough headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and controls; paragraphs held to 70ch to 75ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Readout keys, status pills, legends and notes, in sentence case."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code and file text only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "resting-edge",
+        "value": "0 0 0 1px rgba(255, 255, 255, 0.07)",
+        "purpose": "Panels, the verdict, the manifest, the size switch, the walkthrough."
+      },
+      {
+        "name": "float",
+        "value": "0 18px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1)",
+        "purpose": "Tooltips, dialogs, the viewport view panel and bar tips."
+      },
+      {
+        "name": "hairline-divider",
+        "value": "0 1px 0 #232327",
+        "purpose": "Between regions (top bar, subbar, status line); inset 1px inside spec cells."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 1px #a9b8ff, 0 0 0 6px rgba(169, 184, 255, 0.12)",
+        "purpose": "The ask field when focused."
+      },
+      {
+        "name": "stage-light",
+        "value": "radial-gradient(42% 46% at 50% 44%, rgba(169, 184, 255, 0.2), transparent 70%), radial-gradient(30% 9% at 50% 86%, rgba(0, 0, 0, 0.85), transparent 72%), #050506",
+        "purpose": "The softbox pool and floor shadow behind every 3D view (a background, not a box-shadow)."
+      },
+      {
+        "name": "shell-glass",
+        "value": "background: rgba(11, 11, 13, 0.78); backdrop-filter: saturate(1.4) blur(14px)",
+        "purpose": "The translucent top bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "motion",
+        "value": "160ms",
+        "purpose": "Hover and state transitions."
+      },
+      {
+        "name": "motion-load",
+        "value": "420ms",
+        "purpose": "Figure ticks, stack segments sliding, walkthrough marks."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "The one easing for every transition."
+      },
+      {
+        "name": "tick-glow",
+        "value": "16% periwinkle, in 120ms, out 900ms",
+        "purpose": "Marks a figure that just changed."
+      },
+      {
+        "name": "reveal-light",
+        "value": "1.6s ease-out, opacity from 0",
+        "purpose": "The landing's light coming up, once."
+      },
+      {
+        "name": "reveal-rise",
+        "value": "1.4s ease-out, from translateY(16px) and brightness(0.35)",
+        "purpose": "The landing satellite lifting into the light, once."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0ms",
+        "purpose": "Under prefers-reduced-motion every duration is zero and the reveal is skipped; only the tick glow marks a change."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "narrow",
+        "value": "900px"
+      },
+      {
+        "name": "medium",
+        "value": "1100px"
+      },
+      {
+        "name": "wide",
+        "value": "1279px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (white pill)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action per view: a soft white pill with black text.",
+      "html": "<button class=\"ds-btn-primary\">Send to packing</button>",
+      "css": ".ds-btn-primary { height: 34px; padding: 0 18px; border: 1px solid var(--primary, #f4f4f6); border-radius: 999px; background: var(--primary, #f4f4f6); color: var(--primary-text, #050506); font: 550 14px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; cursor: pointer; transition: background 160ms cubic-bezier(0.2,0.7,0.2,1), border-color 160ms cubic-bezier(0.2,0.7,0.2,1); } .ds-btn-primary:hover { background: #ffffff; border-color: #ffffff; } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus, #a9b8ff); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action: the raised surface with a hairline edge.",
+      "html": "<button class=\"ds-btn\">Add parts</button>",
+      "css": ".ds-btn { height: 34px; padding: 0 14px; border: 1px solid var(--border-subtle, #232327); border-radius: 8px; background: var(--bg-panel, #0e0e10); color: var(--text, #f4f4f6); font: 550 14px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; cursor: pointer; transition: background 160ms cubic-bezier(0.2,0.7,0.2,1), border-color 160ms cubic-bezier(0.2,0.7,0.2,1); } .ds-btn:hover { background: var(--bg-hover, #19191c); border-color: var(--border, #6b6b72); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #a9b8ff); outline-offset: 2px; } .ds-btn[aria-pressed='true'] { background: var(--bg-selected, #1b1f38); border-color: var(--accent, #a9b8ff); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet secondary actions: grey text, no fill until hover.",
+      "html": "<button class=\"ds-btn-ghost\">How each step works</button>",
+      "css": ".ds-btn-ghost { height: 34px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text-muted, #a1a1a6); font: 550 14px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; cursor: pointer; } .ds-btn-ghost:hover { color: var(--text, #f4f4f6); background: var(--bg-hover, #19191c); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--focus, #a9b8ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ask Field",
+      "kind": "input",
+      "refersTo": "ask-field",
+      "description": "The landing's one-sentence start: a pill bar with the white pill inside, ringed in periwinkle on focus.",
+      "html": "<div class=\"ds-ask\"><textarea rows=\"1\" aria-label=\"Mission description\" placeholder=\"For example, I want to build a satellite that photographs California from orbit.\"></textarea><button class=\"ds-ask-go\">Start designing</button></div>",
+      "css": ".ds-ask { display: flex; align-items: center; gap: 10px; width: min(760px, 100%); padding: 7px 7px 7px 24px; border-radius: 30px; background: var(--bg-panel, #0e0e10); box-shadow: 0 0 0 1px var(--border-subtle, #232327); transition: box-shadow 160ms cubic-bezier(0.2,0.7,0.2,1); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-ask:focus-within { box-shadow: 0 0 0 1px var(--accent, #a9b8ff), 0 0 0 6px rgba(169, 184, 255, 0.12); } .ds-ask textarea { flex: 1; padding: 11px 0; border: 0; background: transparent; color: var(--text, #f4f4f6); font: 400 17px/1.4 inherit; resize: none; outline: none; } .ds-ask textarea::placeholder { color: var(--text-muted, #a1a1a6); } .ds-ask-go { flex: none; height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--primary, #f4f4f6); color: var(--primary-text, #050506); font: 550 15px/1 inherit; cursor: pointer; } .ds-ask-go:hover { background: #ffffff; } .ds-ask-go:focus-visible { outline: 2px solid var(--focus, #a9b8ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Numeric and text inputs: raised surface, control-edge stroke, tabular right-aligned numbers.",
+      "html": "<input class=\"ds-input\" type=\"number\" value=\"550\" aria-label=\"Altitude in km\">",
+      "css": ".ds-input { height: 34px; width: 120px; padding: 0 10px; border: 1px solid var(--border, #6b6b72); border-radius: 8px; background: var(--bg-panel, #0e0e10); color: var(--text, #f4f4f6); font: 400 14px ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums; text-align: right; } .ds-input:focus-visible { outline: 2px solid var(--focus, #a9b8ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Subnav",
+      "kind": "nav",
+      "refersTo": "subnav-item",
+      "description": "Views inside a step: grey pill buttons, the current one filled soft white.",
+      "html": "<nav class=\"ds-subnav\"><button>Mission</button><button aria-current=\"page\">Design</button><button>Analysis</button><button>Trade-offs</button></nav>",
+      "css": ".ds-subnav { display: flex; gap: 2px; padding: 9px 24px; background: var(--bg-panel, #0e0e10); box-shadow: 0 1px 0 var(--border-subtle, #232327); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-subnav button { height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--text-muted, #a1a1a6); font: 500 14px/1 inherit; cursor: pointer; } .ds-subnav button:hover { background: var(--bg-hover, #19191c); color: var(--text, #f4f4f6); } .ds-subnav button[aria-current='page'] { background: var(--primary, #f4f4f6); color: var(--primary-text, #050506); } .ds-subnav button:focus-visible { outline: 2px solid var(--focus, #a9b8ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill-ok",
+      "description": "Status always as icon and word in a 12% tint of its tone.",
+      "html": "<span class=\"ds-badge ds-ok\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 6.2 5 8.5l4.5-5\"/></svg>meets</span> <span class=\"ds-badge ds-warn\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.6\"/><path d=\"M6 3.6v2.8M6 8.3v.1\"/></svg>meets, unverified</span> <span class=\"ds-badge ds-err\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 3l6 6M9 3 3 9\"/></svg>1 incompatible</span>",
+      "css": ".ds-badge { --tone: var(--text-muted, #a1a1a6); display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent); font: 600 12px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; white-space: nowrap; } .ds-ok { --tone: var(--ok, #5ee39a); } .ds-warn { --tone: var(--warn, #f6c46b); } .ds-err { --tone: var(--err, #ff7b72); }"
+    },
+    {
+      "name": "Tech-Specs Strip",
+      "kind": "custom",
+      "refersTo": "spec-cell",
+      "description": "Large tabular figures in hairline-divided cells; the lines live inside each cell and the outer edge is clipped.",
+      "html": "<dl class=\"ds-specs\"><div><dt>70</dt><dd>real commercial parts</dd></div><div><dt>14</dt><dd>makers’ own CAD files</dd></div><div><dt>1U to 12U</dt><dd>sizes weighed for every mission</dd></div><div><dt>Offline</dt><dd>runs on your own computer</dd></div></dl>",
+      "css": ".ds-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0; overflow: hidden; background: var(--bg-app, #050506); color: var(--text, #f4f4f6); box-shadow: 0 -1px 0 var(--border-subtle, #232327); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-specs > div { margin: -1px 0 0 -1px; padding: 26px 22px 8px; box-shadow: inset 1px 0 0 var(--border-subtle, #232327), inset 0 1px 0 var(--border-subtle, #232327); } .ds-specs dt { font: 650 30px/1.1 ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .ds-specs dd { margin: 6px 0 0; font-size: 13px; color: var(--text-muted, #a1a1a6); }"
+    },
+    {
+      "name": "Reveal Stage",
+      "kind": "custom",
+      "refersTo": "stage",
+      "description": "The soft periwinkle light pool and floor shadow on black behind every 3D view.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-stage-sat\"></div><span class=\"ds-stage-chip\">3U</span></div>",
+      "css": ".ds-stage { position: relative; height: 260px; border-radius: 18px; overflow: hidden; background: radial-gradient(42% 46% at 50% 44%, rgba(169, 184, 255, 0.2), transparent 70%), radial-gradient(30% 9% at 50% 86%, rgba(0, 0, 0, 0.85), transparent 72%), #050506; } .ds-stage-sat { position: absolute; left: 50%; top: 22%; width: 70px; height: 140px; transform: translateX(-50%); background: linear-gradient(90deg, #2a2c32, #3b3e46); border-top: 2px solid #6b6f79; } .ds-stage-chip { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border: 1px solid rgba(238, 242, 248, 0.22); border-radius: 999px; background: rgba(14, 14, 16, 0.8); backdrop-filter: blur(6px); color: #f4f4f6; font: 600 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Launch-Day Reveal",
+    "overview": "The satellite is unveiled, not configured. Every step presents the design the way a product launch presents a new machine: lit in one pool of soft periwinkle light on a black stage, with its tech specs set beneath it as a strip of large figures. The app is dark in both OS themes, because the satellite is always shown lit on its stage. Around the stage everything is quiet: near-black raised surfaces divided by hairlines, soft white type with grey secondary, and system sans set very large and tight for statements and figures.\n\nDensity follows the engineering, not the stagecraft. Pack and verify keeps three working columns (parts, stage, goals) over a strip of readouts and a status line; the Builder keeps the manifest, the size switch and the readouts beside the model. The reveal decides what leads (one statement, one sentence to start, the satellite, its specs) and the engineering keeps every real term, unit, honesty label and source one step away.\n\nThe world rejects the dashboard arrangement of sidebar, card grid and blue accent, the sci-fi HUD costume, marketing fluff and CAD's grey toolbars. Light is the only ornament, and it falls only on the satellite.",
+    "keyCharacteristics": [
+      "A black stage (stage-black) with a soft periwinkle light pool and a floor shadow behind every 3D view.",
+      "Near-black raised surfaces that sit one step above the ground, edged by a 1px white ring at 7% and divided inside by hairlines.",
+      "Statements and figures in the system display cut, 650 to 700 weight, tracked tight (down to -0.04em).",
+      "One soft white pill carries the action; the periwinkle softbox carries glow, focus, selection and progress.",
+      "Tech specs as hairline-divided strips of large tabular figures that tick to new values without moving.",
+      "Subsystem colours only on data; status always as a tinted pill with an icon and a word."
+    ],
+    "rules": [
+      {
+        "name": "The Softbox Rule",
+        "body": "Periwinkle is the light, not a paint. It is used for the stage glow, focus, selection and progress, never as the fill of an action and never to signal a check result.",
+        "section": "colors"
+      },
+      {
+        "name": "The White Pill Rule",
+        "body": "Soft white fill means \"the action\" or \"you are here\". One white pill action per view; everything else is a raised-surface or ghost button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data Colour Rule",
+        "body": "A subsystem colour means that subsystem and nothing else, appears only on data (bars, dots, model parts), and always sits beside the subsystem's name. A status colour never marks a subsystem, and a subsystem colour never marks a status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that can change is set in tabular figures with its unit, and right-aligned in tables, so a recompute changes digits without moving columns.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings, labels and buttons are sentence case in plain words. The honesty labels (ASSUMED, IDEALIZED, ENGINEERING-CONSTRAINED, VALIDATED, not flight-qualified) keep their exact names and casing; nothing else is uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The System Stack Rule",
+        "body": "Type comes from the operating system's own stacks. No hosted or bundled fonts; the app runs offline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Still Layout Rule",
+        "body": "A recompute changes values, never positions. Columns hold, stack segments slide to their new lengths, and figures tick to their new values.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hairline and Surface Rule",
+        "body": "Regions are separated by hairlines and by the step from stage-black to the raised surface. No cards inside cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Reveal Stage Rule",
+        "body": "Every 3D view and the landing satellite sit in the soft periwinkle light pool on black, with the floor shadow beneath and no raised surface around them. The satellite is the hero of each step; nothing else on the page is lit.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Float Rule",
+        "body": "Resting surfaces get the resting edge and nothing more. The float shadow is reserved for what hovers over the page.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Shared Scale Rule",
+        "body": "Within a stack every segment is drawn on the same scale, so a part's share of mass or power is its segment's length.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do put every 3D view and the landing satellite in the softbox light pool on stage-black with the floor shadow beneath, and keep the satellite the largest lit thing on the step.",
+      "Do set a design's numbers as a tech-specs strip: large tabular figures in hairline-divided cells, each with its unit and a grey line of meaning.",
+      "Do keep one soft white pill action per view, and use the soft white fill for the current place (step, view, size).",
+      "Do reserve periwinkle for the stage glow, focus, selection and progress.",
+      "Do give every status an icon and a word inside a tinted pill; never colour alone.",
+      "Do use the subsystem colour everywhere that subsystem appears on data (stack, list, model), always with its name nearby.",
+      "Do separate regions with hairlines and the step from stage-black to the raised surface.",
+      "Do let changed figures tick and glow while columns stay put.",
+      "Do keep the honesty labels (ASSUMED, IDEALIZED, ENGINEERING-CONSTRAINED, VALIDATED, not flight-qualified) visible and unrenamed.",
+      "Do write UI copy as natural sentences (\"Parts outlined in red don't fit this quick arrangement\")."
+    ],
+    "donts": [
+      "Don't paint actions or check results in periwinkle, or add a second accent hue.",
+      "Don't put a stage inside a raised panel or light anything other than the satellite.",
+      "Don't nest cards inside cards.",
+      "Don't use a subsystem colour for status, or a status colour for a subsystem.",
+      "Don't move the layout on a recompute, or show a stale value as current.",
+      "Don't offer a light theme; the stage stays dark in both OS themes.",
+      "Don't load hosted fonts or remote assets; the app runs offline on the system stacks.",
+      "Don't write \"Label: explanation\" colon constructions or em dashes in UI copy (data labels in tables are fine).",
+      "Don't add uppercase eyebrow labels above headings.",
+      "Don't dress it as a sci-fi HUD, a generic dark SaaS dashboard, a marketing page or CAD (grey toolbars, rows of equal tabs, everything visible at once)."
+    ]
+  }
+}

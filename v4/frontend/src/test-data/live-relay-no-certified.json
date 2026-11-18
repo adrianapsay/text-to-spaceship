@@ -1,0 +1,6797 @@
+{
+ "_about": "Recorded from the live V4 API (GET /runs/{id}, /compare, /variants/{vid}) on 2026-11-15, run run-20261115-070055-466d, brief simple-3u-amateur-relay, by e2e/record-test-data.mjs. Test data only.",
+ "run": {
+  "run_id": "run-20261115-070055-466d",
+  "status": "done",
+  "verdict": "no_certified_layout",
+  "brief_rev": 1,
+  "best_variant_id": null,
+  "events": [
+   {
+    "seq": 1,
+    "ts": "2026-11-15T07:00:55.491782-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "brief",
+    "kind": "brief.validated",
+    "actor": {
+     "role": "system",
+     "who": "validate_brief",
+     "model": null
+    },
+    "variant_id": null,
+    "summary": "Brief is valid.",
+    "data": {
+     "ok": true,
+     "brief_id": "simple-3u-amateur-relay",
+     "brief_sha256": "5bd9ab210d0f541ace59d74f8389cfdbb0584e34a17cc3915efd51a44ea6c29d",
+     "errors": [],
+     "unsupported_reason": null
+    },
+    "evidence": [
+     {
+      "kind": "file",
+      "ref": "brief.json",
+      "sha256": "5bd9ab210d0f541ace59d74f8389cfdbb0584e34a17cc3915efd51a44ea6c29d",
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.301,
+    "supersedes": null
+   },
+   {
+    "seq": 2,
+    "ts": "2026-11-15T07:00:55.492104-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "parts",
+    "kind": "parts.chosen",
+    "actor": {
+     "role": "proposer",
+     "who": "rules",
+     "model": null
+    },
+    "variant_id": null,
+    "summary": "Chose 3 packed units, 1 external and 1 frame.",
+    "data": {
+     "parts": [
+      {
+       "catalog_id": "aac-clyde-space-pulsar-utrx",
+       "qty": 1,
+       "role": "packed",
+       "subsystem": "comms",
+       "shape": "idealized_box",
+       "source": "brief",
+       "reason": null
+      },
+      {
+       "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+       "qty": 1,
+       "role": "external",
+       "subsystem": "comms",
+       "shape": "idealized_box",
+       "source": "brief",
+       "reason": null
+      },
+      {
+       "catalog_id": "gomspace-nanomind-a3200",
+       "qty": 1,
+       "role": "packed",
+       "subsystem": "obc",
+       "shape": "idealized_box",
+       "source": "brief",
+       "reason": null
+      },
+      {
+       "catalog_id": "aac-clyde-space-optimus-40",
+       "qty": 1,
+       "role": "packed",
+       "subsystem": "power",
+       "shape": "idealized_box",
+       "source": "brief",
+       "reason": null
+      },
+      {
+       "catalog_id": "aac-clyde-space-zaphod-3u",
+       "qty": 1,
+       "role": "frame",
+       "subsystem": "structure",
+       "shape": "idealized_box",
+       "source": "builder",
+       "reason": "The brief names no 3U frame, so the rules proposer takes V3's Builder pick for the structure slot (not packed)."
+      }
+     ],
+     "reason": "The rules proposer takes the brief's catalog parts as given, adds V3's Builder pick for the 3U frame (aac-clyde-space-zaphod-3u) because the brief names none. External hardware is not packed, and the frame is not packed."
+    },
+    "evidence": [],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 3,
+    "ts": "2026-11-15T07:00:55.492301-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "parts",
+    "kind": "note",
+    "actor": {
+     "role": "system",
+     "who": "engine adapter",
+     "model": null
+    },
+    "variant_id": null,
+    "summary": "No imported CAD for AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), GomSpace NanoMind A3200, so each is a box of its catalog dimensions (IDEALIZED, simplified shape).",
+    "data": {
+     "text": "No imported CAD for AAC Clyde Space OPTIMUS-40, AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), GomSpace NanoMind A3200, so each is a box of its catalog dimensions (IDEALIZED, simplified shape)."
+    },
+    "evidence": [],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 4,
+    "ts": "2026-11-15T07:00:55.761324-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "pack",
+    "kind": "variant.packed",
+    "actor": {
+     "role": "engine",
+     "who": "V1 packer",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 packed by V1 seed 2: 1 parts placed, 2 could not be placed.",
+    "data": {
+     "packer": "V1",
+     "seed": 2,
+     "status": "done",
+     "budget_evals": 2000,
+     "evals_used": 2016,
+     "setup_s": 0.152,
+     "pack_s": 0.092,
+     "placed": 1,
+     "unplaced": [
+      "aac-clyde-space-optimus-40",
+      "aac-clyde-space-pulsar-utrx"
+     ],
+     "fill_pct": null
+    },
+    "evidence": [
+     {
+      "kind": "variant",
+      "ref": "variants/v1-s2/variant.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.244,
+    "supersedes": null
+   },
+   {
+    "seq": 5,
+    "ts": "2026-11-15T07:00:55.763920-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 layout_validated fails. The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+    "data": {
+     "result": {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": "REJECTED",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "layout_validated",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 6,
+    "ts": "2026-11-15T07:00:55.764216-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+    "data": {
+     "result": {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "engineering_violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 147.05,
+      "limit": 70,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 77.05,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "engineering_violations",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 7,
+    "ts": "2026-11-15T07:00:55.764560-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 all_parts_placed fails. 1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+    "data": {
+     "result": {
+      "check": "all_parts_placed",
+      "passed": false,
+      "sentence": "1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "level": null,
+      "source": "packer result",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "all_parts_placed",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "all_parts_placed",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 8,
+    "ts": "2026-11-15T07:00:55.764743-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+    "data": {
+     "result": {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "form_factor",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 9,
+    "ts": "2026-11-15T07:00:55.764906-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 required_parts passes. All 4 required units are in the design, in the asked quantities.",
+    "data": {
+     "result": {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_parts",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 10,
+    "ts": "2026-11-15T07:00:55.765093-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 required_subsystems passes. Every required subsystem (comms, power, obc, structure) has a part.",
+    "data": {
+     "result": {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_subsystems",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 11,
+    "ts": "2026-11-15T07:00:55.765245-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 max_mass_kg passes. Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+    "data": {
+     "result": {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "max_mass_kg",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 12,
+    "ts": "2026-11-15T07:00:55.765402-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 com_offset_max_mm fails. The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+    "data": {
+     "result": {
+      "check": "com_offset_max_mm",
+      "passed": false,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "com_offset_max_mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 147.05,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "com_offset_max_mm",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 13,
+    "ts": "2026-11-15T07:00:55.765576-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "certify.verdict",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s2",
+    "summary": "v1-s2 is not certified: 4 of 8 checks pass.",
+    "data": {
+     "certified": false,
+     "verdict": "not_certified",
+     "checks_passed": 4,
+     "checks_total": 8,
+     "failed_checks": [
+      "layout_validated",
+      "engineering_violations",
+      "all_parts_placed",
+      "com_offset_max_mm"
+     ]
+    },
+    "evidence": [
+     {
+      "kind": "file",
+      "ref": "variants/v1-s2/failure_report.md",
+      "sha256": null,
+      "note": null
+     },
+     {
+      "kind": "file",
+      "ref": "variants/v1-s2/geometry.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.002,
+    "supersedes": null
+   },
+   {
+    "seq": 14,
+    "ts": "2026-11-15T07:00:55.765779-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "pack",
+    "kind": "variant.packed",
+    "actor": {
+     "role": "engine",
+     "who": "V1 packer",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 packed by V1 seed 3: 1 parts placed, 2 could not be placed.",
+    "data": {
+     "packer": "V1",
+     "seed": 3,
+     "status": "done",
+     "budget_evals": 2000,
+     "evals_used": 2016,
+     "setup_s": 0.154,
+     "pack_s": 0.094,
+     "placed": 1,
+     "unplaced": [
+      "aac-clyde-space-optimus-40",
+      "aac-clyde-space-pulsar-utrx"
+     ],
+     "fill_pct": null
+    },
+    "evidence": [
+     {
+      "kind": "variant",
+      "ref": "variants/v1-s3/variant.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.248,
+    "supersedes": null
+   },
+   {
+    "seq": 15,
+    "ts": "2026-11-15T07:00:55.767235-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 layout_validated fails. The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+    "data": {
+     "result": {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": "REJECTED",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "layout_validated",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 16,
+    "ts": "2026-11-15T07:00:55.767413-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+    "data": {
+     "result": {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "engineering_violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 147.05,
+      "limit": 70,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 77.05,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "engineering_violations",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 17,
+    "ts": "2026-11-15T07:00:55.767575-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 all_parts_placed fails. 1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+    "data": {
+     "result": {
+      "check": "all_parts_placed",
+      "passed": false,
+      "sentence": "1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "level": null,
+      "source": "packer result",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "all_parts_placed",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "all_parts_placed",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 18,
+    "ts": "2026-11-15T07:00:55.767740-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+    "data": {
+     "result": {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "form_factor",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 19,
+    "ts": "2026-11-15T07:00:55.767920-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 required_parts passes. All 4 required units are in the design, in the asked quantities.",
+    "data": {
+     "result": {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_parts",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 20,
+    "ts": "2026-11-15T07:00:55.768069-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 required_subsystems passes. Every required subsystem (comms, power, obc, structure) has a part.",
+    "data": {
+     "result": {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_subsystems",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 21,
+    "ts": "2026-11-15T07:00:55.768213-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 max_mass_kg passes. Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+    "data": {
+     "result": {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "max_mass_kg",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 22,
+    "ts": "2026-11-15T07:00:55.768351-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 com_offset_max_mm fails. The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+    "data": {
+     "result": {
+      "check": "com_offset_max_mm",
+      "passed": false,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "com_offset_max_mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 147.05,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "com_offset_max_mm",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 23,
+    "ts": "2026-11-15T07:00:55.768531-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "certify.verdict",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s3",
+    "summary": "v1-s3 is not certified: 4 of 8 checks pass.",
+    "data": {
+     "certified": false,
+     "verdict": "not_certified",
+     "checks_passed": 4,
+     "checks_total": 8,
+     "failed_checks": [
+      "layout_validated",
+      "engineering_violations",
+      "all_parts_placed",
+      "com_offset_max_mm"
+     ]
+    },
+    "evidence": [
+     {
+      "kind": "file",
+      "ref": "variants/v1-s3/failure_report.md",
+      "sha256": null,
+      "note": null
+     },
+     {
+      "kind": "file",
+      "ref": "variants/v1-s3/geometry.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.001,
+    "supersedes": null
+   },
+   {
+    "seq": 24,
+    "ts": "2026-11-15T07:00:55.768730-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "pack",
+    "kind": "variant.packed",
+    "actor": {
+     "role": "engine",
+     "who": "V1 packer",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 packed by V1 seed 1: 1 parts placed, 2 could not be placed.",
+    "data": {
+     "packer": "V1",
+     "seed": 1,
+     "status": "done",
+     "budget_evals": 2000,
+     "evals_used": 2016,
+     "setup_s": 0.153,
+     "pack_s": 0.093,
+     "placed": 1,
+     "unplaced": [
+      "aac-clyde-space-optimus-40",
+      "aac-clyde-space-pulsar-utrx"
+     ],
+     "fill_pct": null
+    },
+    "evidence": [
+     {
+      "kind": "variant",
+      "ref": "variants/v1-s1/variant.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.246,
+    "supersedes": null
+   },
+   {
+    "seq": 25,
+    "ts": "2026-11-15T07:00:55.770044-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 layout_validated fails. The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+    "data": {
+     "result": {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": "REJECTED",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "layout_validated",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 26,
+    "ts": "2026-11-15T07:00:55.770211-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+    "data": {
+     "result": {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "engineering_violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 147.05,
+      "limit": 70,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 77.05,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "engineering_violations",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 27,
+    "ts": "2026-11-15T07:00:55.770369-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 all_parts_placed fails. 1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+    "data": {
+     "result": {
+      "check": "all_parts_placed",
+      "passed": false,
+      "sentence": "1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "level": null,
+      "source": "packer result",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "all_parts_placed",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "all_parts_placed",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 28,
+    "ts": "2026-11-15T07:00:55.770533-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+    "data": {
+     "result": {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "form_factor",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 29,
+    "ts": "2026-11-15T07:00:55.770676-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 required_parts passes. All 4 required units are in the design, in the asked quantities.",
+    "data": {
+     "result": {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_parts",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 30,
+    "ts": "2026-11-15T07:00:55.770894-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 required_subsystems passes. Every required subsystem (comms, power, obc, structure) has a part.",
+    "data": {
+     "result": {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_subsystems",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 31,
+    "ts": "2026-11-15T07:00:55.771102-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 max_mass_kg passes. Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+    "data": {
+     "result": {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "max_mass_kg",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 32,
+    "ts": "2026-11-15T07:00:55.771258-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 com_offset_max_mm fails. The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+    "data": {
+     "result": {
+      "check": "com_offset_max_mm",
+      "passed": false,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "com_offset_max_mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 147.05,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "com_offset_max_mm",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 33,
+    "ts": "2026-11-15T07:00:55.771428-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "certify.verdict",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v1-s1",
+    "summary": "v1-s1 is not certified: 4 of 8 checks pass.",
+    "data": {
+     "certified": false,
+     "verdict": "not_certified",
+     "checks_passed": 4,
+     "checks_total": 8,
+     "failed_checks": [
+      "layout_validated",
+      "engineering_violations",
+      "all_parts_placed",
+      "com_offset_max_mm"
+     ]
+    },
+    "evidence": [
+     {
+      "kind": "file",
+      "ref": "variants/v1-s1/failure_report.md",
+      "sha256": null,
+      "note": null
+     },
+     {
+      "kind": "file",
+      "ref": "variants/v1-s1/geometry.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.001,
+    "supersedes": null
+   },
+   {
+    "seq": 34,
+    "ts": "2026-11-15T07:00:57.675304-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "pack",
+    "kind": "variant.packed",
+    "actor": {
+     "role": "engine",
+     "who": "V4 packer",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 packed by V4 seed 1: 3 parts placed.",
+    "data": {
+     "packer": "V4",
+     "seed": 1,
+     "status": "done",
+     "budget_evals": 2000,
+     "evals_used": 2000,
+     "setup_s": 0.161,
+     "pack_s": 1.991,
+     "placed": 3,
+     "unplaced": [],
+     "fill_pct": null
+    },
+    "evidence": [
+     {
+      "kind": "variant",
+      "ref": "variants/v4-s1/variant.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 2.152,
+    "supersedes": null
+   },
+   {
+    "seq": 35,
+    "ts": "2026-11-15T07:00:57.677626-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 layout_validated fails. The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+    "data": {
+     "result": {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": "INFEASIBLE",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "layout_validated",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 36,
+    "ts": "2026-11-15T07:00:57.677904-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+    "data": {
+     "result": {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "engineering_violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "engineering_violations",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 37,
+    "ts": "2026-11-15T07:00:57.678226-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 all_parts_placed passes. All 3 packed units are placed.",
+    "data": {
+     "result": {
+      "check": "all_parts_placed",
+      "passed": true,
+      "sentence": "All 3 packed units are placed.",
+      "measured": 3,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "packer result",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "all_parts_placed",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 38,
+    "ts": "2026-11-15T07:00:57.678450-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+    "data": {
+     "result": {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "form_factor",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 39,
+    "ts": "2026-11-15T07:00:57.678641-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 required_parts passes. All 4 required units are in the design, in the asked quantities.",
+    "data": {
+     "result": {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_parts",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 40,
+    "ts": "2026-11-15T07:00:57.678813-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 required_subsystems passes. Every required subsystem (comms, power, obc, structure) has a part.",
+    "data": {
+     "result": {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_subsystems",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 41,
+    "ts": "2026-11-15T07:00:57.678979-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 max_mass_kg passes. Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+    "data": {
+     "result": {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "max_mass_kg",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 42,
+    "ts": "2026-11-15T07:00:57.679170-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 com_offset_max_mm passes. The centre of mass of the packed parts (frame and external hardware excluded) is 26.1 mm from the envelope centre, and the brief allows 40 mm.",
+    "data": {
+     "result": {
+      "check": "com_offset_max_mm",
+      "passed": true,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 26.1 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 26.12,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "com_offset_max_mm",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 43,
+    "ts": "2026-11-15T07:00:57.679335-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "certify.verdict",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s1",
+    "summary": "v4-s1 is not certified: 6 of 8 checks pass.",
+    "data": {
+     "certified": false,
+     "verdict": "not_certified",
+     "checks_passed": 6,
+     "checks_total": 8,
+     "failed_checks": [
+      "layout_validated",
+      "engineering_violations"
+     ]
+    },
+    "evidence": [
+     {
+      "kind": "file",
+      "ref": "variants/v4-s1/failure_report.md",
+      "sha256": null,
+      "note": null
+     },
+     {
+      "kind": "file",
+      "ref": "variants/v4-s1/geometry.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.005,
+    "supersedes": null
+   },
+   {
+    "seq": 44,
+    "ts": "2026-11-15T07:00:57.716533-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "pack",
+    "kind": "variant.packed",
+    "actor": {
+     "role": "engine",
+     "who": "V4 packer",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 packed by V4 seed 2: 3 parts placed.",
+    "data": {
+     "packer": "V4",
+     "seed": 2,
+     "status": "done",
+     "budget_evals": 2000,
+     "evals_used": 2000,
+     "setup_s": 0.154,
+     "pack_s": 2.039,
+     "placed": 3,
+     "unplaced": [],
+     "fill_pct": null
+    },
+    "evidence": [
+     {
+      "kind": "variant",
+      "ref": "variants/v4-s2/variant.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 2.193,
+    "supersedes": null
+   },
+   {
+    "seq": 45,
+    "ts": "2026-11-15T07:00:57.718762-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 layout_validated fails. The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+    "data": {
+     "result": {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": "INFEASIBLE",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "layout_validated",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 46,
+    "ts": "2026-11-15T07:00:57.719037-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+    "data": {
+     "result": {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "engineering_violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "engineering_violations",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 47,
+    "ts": "2026-11-15T07:00:57.719297-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 all_parts_placed passes. All 3 packed units are placed.",
+    "data": {
+     "result": {
+      "check": "all_parts_placed",
+      "passed": true,
+      "sentence": "All 3 packed units are placed.",
+      "measured": 3,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "packer result",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "all_parts_placed",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 48,
+    "ts": "2026-11-15T07:00:57.719515-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+    "data": {
+     "result": {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "form_factor",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 49,
+    "ts": "2026-11-15T07:00:57.719714-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 required_parts passes. All 4 required units are in the design, in the asked quantities.",
+    "data": {
+     "result": {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_parts",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 50,
+    "ts": "2026-11-15T07:00:57.720491-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 required_subsystems passes. Every required subsystem (comms, power, obc, structure) has a part.",
+    "data": {
+     "result": {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_subsystems",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 51,
+    "ts": "2026-11-15T07:00:57.720745-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 max_mass_kg passes. Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+    "data": {
+     "result": {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "max_mass_kg",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 52,
+    "ts": "2026-11-15T07:00:57.720965-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 com_offset_max_mm passes. The centre of mass of the packed parts (frame and external hardware excluded) is 25.5 mm from the envelope centre, and the brief allows 40 mm.",
+    "data": {
+     "result": {
+      "check": "com_offset_max_mm",
+      "passed": true,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 25.5 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 25.46,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "com_offset_max_mm",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 53,
+    "ts": "2026-11-15T07:00:57.721159-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "certify.verdict",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s2",
+    "summary": "v4-s2 is not certified: 6 of 8 checks pass.",
+    "data": {
+     "certified": false,
+     "verdict": "not_certified",
+     "checks_passed": 6,
+     "checks_total": 8,
+     "failed_checks": [
+      "layout_validated",
+      "engineering_violations"
+     ]
+    },
+    "evidence": [
+     {
+      "kind": "file",
+      "ref": "variants/v4-s2/failure_report.md",
+      "sha256": null,
+      "note": null
+     },
+     {
+      "kind": "file",
+      "ref": "variants/v4-s2/geometry.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.005,
+    "supersedes": null
+   },
+   {
+    "seq": 54,
+    "ts": "2026-11-15T07:00:57.721422-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "pack",
+    "kind": "variant.packed",
+    "actor": {
+     "role": "engine",
+     "who": "V4 packer",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 packed by V4 seed 3: 3 parts placed.",
+    "data": {
+     "packer": "V4",
+     "seed": 3,
+     "status": "done",
+     "budget_evals": 2000,
+     "evals_used": 2000,
+     "setup_s": 0.157,
+     "pack_s": 2.039,
+     "placed": 3,
+     "unplaced": [],
+     "fill_pct": null
+    },
+    "evidence": [
+     {
+      "kind": "variant",
+      "ref": "variants/v4-s3/variant.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 2.196,
+    "supersedes": null
+   },
+   {
+    "seq": 55,
+    "ts": "2026-11-15T07:00:57.723352-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 layout_validated fails. The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+    "data": {
+     "result": {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": "INFEASIBLE",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "layout_validated",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 56,
+    "ts": "2026-11-15T07:00:57.723596-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 engineering_violations fails. 1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+    "data": {
+     "result": {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     "failure": {
+      "check": "engineering_violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     }
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "engineering_violations",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 57,
+    "ts": "2026-11-15T07:00:57.723782-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 all_parts_placed passes. All 3 packed units are placed.",
+    "data": {
+     "result": {
+      "check": "all_parts_placed",
+      "passed": true,
+      "sentence": "All 3 packed units are placed.",
+      "measured": 3,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "packer result",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "all_parts_placed",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 58,
+    "ts": "2026-11-15T07:00:57.723957-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 form_factor passes. The layout is packed in the 3U envelope the brief asks for.",
+    "data": {
+     "result": {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "form_factor",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 59,
+    "ts": "2026-11-15T07:00:57.724140-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 required_parts passes. All 4 required units are in the design, in the asked quantities.",
+    "data": {
+     "result": {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_parts",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 60,
+    "ts": "2026-11-15T07:00:57.724330-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 required_subsystems passes. Every required subsystem (comms, power, obc, structure) has a part.",
+    "data": {
+     "result": {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "required_subsystems",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 61,
+    "ts": "2026-11-15T07:00:57.724507-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 max_mass_kg passes. Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+    "data": {
+     "result": {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "max_mass_kg",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 62,
+    "ts": "2026-11-15T07:00:57.724724-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "check.result",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 com_offset_max_mm passes. The centre of mass of the packed parts (frame and external hardware excluded) is 25.6 mm from the envelope centre, and the brief allows 40 mm.",
+    "data": {
+     "result": {
+      "check": "com_offset_max_mm",
+      "passed": true,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 25.6 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 25.65,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": null
+     },
+     "failure": null
+    },
+    "evidence": [
+     {
+      "kind": "check",
+      "ref": "com_offset_max_mm",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   },
+   {
+    "seq": 63,
+    "ts": "2026-11-15T07:00:57.724958-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "certify.verdict",
+    "actor": {
+     "role": "certifier",
+     "who": "certify_layout",
+     "model": null
+    },
+    "variant_id": "v4-s3",
+    "summary": "v4-s3 is not certified: 6 of 8 checks pass.",
+    "data": {
+     "certified": false,
+     "verdict": "not_certified",
+     "checks_passed": 6,
+     "checks_total": 8,
+     "failed_checks": [
+      "layout_validated",
+      "engineering_violations"
+     ]
+    },
+    "evidence": [
+     {
+      "kind": "file",
+      "ref": "variants/v4-s3/failure_report.md",
+      "sha256": null,
+      "note": null
+     },
+     {
+      "kind": "file",
+      "ref": "variants/v4-s3/geometry.json",
+      "sha256": null,
+      "note": null
+     }
+    ],
+    "cost": null,
+    "wall_s": 0.005,
+    "supersedes": null
+   },
+   {
+    "seq": 64,
+    "ts": "2026-11-15T07:00:57.727722-08:00",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "stage": "certify",
+    "kind": "note",
+    "actor": {
+     "role": "system",
+     "who": "t2s_v4 service",
+     "model": null
+    },
+    "variant_id": null,
+    "summary": "Run finished in 2.3 s. No certified layout. None of the 6 variants passed every check. The checks that failed most often were layout_validated (6 of 6), engineering_violations (6 of 6), all_parts_placed (3 of 6). The search found no certified layout, which is not a proof that none exists.",
+    "data": {
+     "text": "Run finished in 2.3 s. No certified layout. None of the 6 variants passed every check. The checks that failed most often were layout_validated (6 of 6), engineering_violations (6 of 6), all_parts_placed (3 of 6). The search found no certified layout, which is not a proof that none exists."
+    },
+    "evidence": [],
+    "cost": null,
+    "wall_s": 0,
+    "supersedes": null
+   }
+  ],
+  "last_seq": 64
+ },
+ "compare": {
+  "run_id": "run-20261115-070055-466d",
+  "brief_rev": 1,
+  "rows": [
+   {
+    "variant_id": "v4-s1",
+    "certified": false,
+    "checks_passed": 6,
+    "checks_total": 8,
+    "fill_pct": 13.5,
+    "mass_kg": 0.968,
+    "com_offset_mm": 26.12,
+    "min_clearance_mm": 2.202,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 1,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanomind-a3200",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v4-s2",
+    "certified": false,
+    "checks_passed": 6,
+    "checks_total": 8,
+    "fill_pct": 13.5,
+    "mass_kg": 0.968,
+    "com_offset_mm": 25.46,
+    "min_clearance_mm": 2.202,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 2,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanomind-a3200",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v4-s3",
+    "certified": false,
+    "checks_passed": 6,
+    "checks_total": 8,
+    "fill_pct": 13.5,
+    "mass_kg": 0.968,
+    "com_offset_mm": 25.65,
+    "min_clearance_mm": 2.202,
+    "min_clearance_exact": false,
+    "packer": "V4",
+    "seed": 3,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanomind-a3200",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v1-s1",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "fill_pct": 0.6,
+    "mass_kg": 0.968,
+    "com_offset_mm": 152.98,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 1,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanomind-a3200",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v1-s2",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "fill_pct": 0.6,
+    "mass_kg": 0.968,
+    "com_offset_mm": 152.98,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 2,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanomind-a3200",
+     "aac-clyde-space-optimus-40"
+    ]
+   },
+   {
+    "variant_id": "v1-s3",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "fill_pct": 0.6,
+    "mass_kg": 0.968,
+    "com_offset_mm": 152.98,
+    "min_clearance_mm": null,
+    "min_clearance_exact": false,
+    "packer": "V1",
+    "seed": 3,
+    "status": "done",
+    "verdict": "not_certified",
+    "idealized_parts": [
+     "aac-clyde-space-pulsar-utrx",
+     "gomspace-nanomind-a3200",
+     "aac-clyde-space-optimus-40"
+    ]
+   }
+  ]
+ },
+ "variants": [
+  {
+   "run_id": "run-20261115-070055-466d",
+   "brief_rev": 1,
+   "stale": false,
+   "variant": {
+    "variant_id": "v4-s1",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "packer": "V4",
+    "seed": 1,
+    "form_factor": "3U",
+    "status": "done",
+    "verdict": "not_certified",
+    "certified": false,
+    "checks_passed": 6,
+    "checks_total": 8,
+    "checks": [
+     {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": "INFEASIBLE",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     {
+      "check": "all_parts_placed",
+      "passed": true,
+      "sentence": "All 3 packed units are placed.",
+      "measured": 3,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "packer result",
+      "conclusive": null
+     },
+     {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     {
+      "check": "com_offset_max_mm",
+      "passed": true,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 26.1 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 26.12,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": null
+     }
+    ],
+    "failures": [
+     {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     },
+     {
+      "check": "engineering_violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     }
+    ],
+    "metrics": {
+     "fill_pct": 13.5,
+     "mass_kg": 0.968,
+     "mass_packed_kg": 0.484,
+     "mass_external_kg": 0.09,
+     "mass_frame_kg": 0.394,
+     "mass_limit_kg": 4,
+     "com_mm": [
+      -25.115,
+      -3.701,
+      -6.141
+     ],
+     "com_offset_mm": 26.12,
+     "min_clearance_mm": 2.202,
+     "min_clearance_exact": false,
+     "min_clearance_pair": [
+      "gomspace-nanomind-a3200",
+      "aac-clyde-space-pulsar-utrx"
+     ],
+     "overflow_mm": 0
+    },
+    "placements": [
+     {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 14,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       -38.617
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -86.562
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       9.328
+      ]
+     },
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 23,
+      "position_mm": [
+       -7.798,
+       -41.448,
+       31.53
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       11.53
+      ],
+      "world_max_mm": [
+       24.702,
+       -37.898,
+       51.53
+      ]
+     },
+     {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 14,
+      "position_mm": [
+       -30.323,
+       -1.798,
+       101.732
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       53.732
+      ],
+      "world_max_mm": [
+       -22.148,
+       43.202,
+       149.732
+      ]
+     }
+    ],
+    "unplaced": [],
+    "pairs": [
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "gomspace-nanomind-a3200",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 2.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 44.404,
+      "required_mm": 2.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 2.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 52.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 52.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 49.148,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "bracket:gomspace-nanomind-a3200",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "bracket:aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 63.604,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 16.798,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 1.202,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 13.298,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "bracket:aac-clyde-space-optimus-40",
+      "level": "G0",
+      "gap_lb_mm": 21.38,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "bracket:aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 21.402,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 63.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 63.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 60.148,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "bracket:aac-clyde-space-optimus-40",
+      "level": "G0",
+      "gap_lb_mm": 63.582,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "bracket:gomspace-nanomind-a3200",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 1.2,
+      "ok": true
+     }
+    ],
+    "levels": {
+     "G0": 3
+    },
+    "violations": [
+     "The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm."
+    ],
+    "budget_evals": 2000,
+    "evals_used": 2000,
+    "setup_s": 0.161,
+    "pack_s": 1.991,
+    "certify_s": 0.005,
+    "bom": [
+     {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+      "qty": 1,
+      "mass_kg": 0.1,
+      "line_mass_kg": 0.1,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+      "qty": 1,
+      "mass_kg": 0.09,
+      "line_mass_kg": 0.09,
+      "vendor": "ISISPACE",
+      "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+      "role": "external",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "name": "GomSpace NanoMind A3200",
+      "qty": 1,
+      "mass_kg": 0.024,
+      "line_mass_kg": 0.024,
+      "vendor": "GomSpace",
+      "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-optimus-40",
+      "name": "AAC Clyde Space OPTIMUS-40",
+      "qty": 1,
+      "mass_kg": 0.36,
+      "line_mass_kg": 0.36,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-zaphod-3u",
+      "name": "AAC Clyde Space ZAPHOD 3U Structure",
+      "qty": 1,
+      "mass_kg": 0.394,
+      "line_mass_kg": 0.394,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+      "role": "frame",
+      "mass_source": "catalog S2"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "part_id": "aac-clyde-space-pulsar-utrx",
+     "catalog_id": "aac-clyde-space-pulsar-utrx",
+     "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+     "vendor": "AAC Clyde Space",
+     "category": "radio",
+     "subsystem": "comms",
+     "role": "packed",
+     "mass_kg": 0.1,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+     "dimensions_mm": [
+      96,
+      90,
+      16.35
+     ],
+     "bbox_min_mm": [
+      -48,
+      -45,
+      -8.175
+     ],
+     "bbox_max_mm": [
+      48,
+      45,
+      8.175
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "vendor": "ISISPACE",
+     "category": "antenna",
+     "subsystem": "comms",
+     "role": "external",
+     "mass_kg": 0.09,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+     "dimensions_mm": [
+      98,
+      98,
+      7
+     ],
+     "bbox_min_mm": [
+      -49,
+      -49,
+      -3.5
+     ],
+     "bbox_max_mm": [
+      49,
+      49,
+      3.5
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "gomspace-nanomind-a3200",
+     "catalog_id": "gomspace-nanomind-a3200",
+     "name": "GomSpace NanoMind A3200",
+     "vendor": "GomSpace",
+     "category": "obc",
+     "subsystem": "obc",
+     "role": "packed",
+     "mass_kg": 0.024,
+     "mass_source": "catalog S1",
+     "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+     "dimensions_mm": [
+      65,
+      40,
+      7.1
+     ],
+     "bbox_min_mm": [
+      -32.5,
+      -20,
+      -3.55
+     ],
+     "bbox_max_mm": [
+      32.5,
+      20,
+      3.55
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-optimus-40",
+     "catalog_id": "aac-clyde-space-optimus-40",
+     "name": "AAC Clyde Space OPTIMUS-40",
+     "vendor": "AAC Clyde Space",
+     "category": "battery",
+     "subsystem": "power",
+     "role": "packed",
+     "mass_kg": 0.36,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+     "dimensions_mm": [
+      95.89,
+      90.169998,
+      27.35
+     ],
+     "bbox_min_mm": [
+      -47.945,
+      -45.084999,
+      -13.675
+     ],
+     "bbox_max_mm": [
+      47.945,
+      45.084999,
+      13.675
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-zaphod-3u",
+     "catalog_id": "aac-clyde-space-zaphod-3u",
+     "name": "AAC Clyde Space ZAPHOD 3U Structure",
+     "vendor": "AAC Clyde Space",
+     "category": "structure",
+     "subsystem": "structure",
+     "role": "frame",
+     "mass_kg": 0.394,
+     "mass_source": "catalog S2",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+     "dimensions_mm": [
+      100,
+      100,
+      340.5
+     ],
+     "bbox_min_mm": [
+      -50,
+      -50,
+      -170.25
+     ],
+     "bbox_max_mm": [
+      50,
+      50,
+      170.25
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape",
+      "filled by V3's Builder"
+     ],
+     "source": "builder"
+    }
+   ],
+   "envelope": {
+    "form_factor": "3U",
+    "envelope_mm": [
+     100,
+     100,
+     340.5
+    ],
+    "lo_mm": [
+     -50,
+     -50,
+     -170.25
+    ],
+    "hi_mm": [
+     50,
+     50,
+     170.25
+    ],
+    "com_box_mm": [
+     20,
+     20,
+     70
+    ],
+    "wall_clearance_mm": 1.2,
+    "part_clearance_mm": 2.2,
+    "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+   },
+   "labels": [
+    "Conceptual design only",
+    "not flight-qualified"
+   ]
+  },
+  {
+   "run_id": "run-20261115-070055-466d",
+   "brief_rev": 1,
+   "stale": false,
+   "variant": {
+    "variant_id": "v4-s2",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "packer": "V4",
+    "seed": 2,
+    "form_factor": "3U",
+    "status": "done",
+    "verdict": "not_certified",
+    "certified": false,
+    "checks_passed": 6,
+    "checks_total": 8,
+    "checks": [
+     {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": "INFEASIBLE",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     {
+      "check": "all_parts_placed",
+      "passed": true,
+      "sentence": "All 3 packed units are placed.",
+      "measured": 3,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "packer result",
+      "conclusive": null
+     },
+     {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     {
+      "check": "com_offset_max_mm",
+      "passed": true,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 25.5 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 25.46,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": null
+     }
+    ],
+    "failures": [
+     {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     },
+     {
+      "check": "engineering_violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     }
+    ],
+    "metrics": {
+     "fill_pct": 13.5,
+     "mass_kg": 0.968,
+     "mass_packed_kg": 0.484,
+     "mass_external_kg": 0.09,
+     "mass_frame_kg": 0.394,
+     "mass_limit_kg": 4,
+     "com_mm": [
+      -25.115,
+      -3.701,
+      -1.886
+     ],
+     "com_offset_mm": 25.46,
+     "min_clearance_mm": 2.202,
+     "min_clearance_exact": false,
+     "min_clearance_pair": [
+      "gomspace-nanomind-a3200",
+      "aac-clyde-space-pulsar-utrx"
+     ],
+     "overflow_mm": 0
+    },
+    "placements": [
+     {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 14,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       -34.362
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -82.307
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       13.583
+      ]
+     },
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 3,
+      "position_mm": [
+       -7.798,
+       -41.448,
+       35.785
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       15.785
+      ],
+      "world_max_mm": [
+       24.702,
+       -37.898,
+       55.785
+      ]
+     },
+     {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 14,
+      "position_mm": [
+       -30.323,
+       -1.798,
+       105.987
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       57.987
+      ],
+      "world_max_mm": [
+       -22.148,
+       43.202,
+       153.987
+      ]
+     }
+    ],
+    "unplaced": [],
+    "pairs": [
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "gomspace-nanomind-a3200",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 2.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 44.404,
+      "required_mm": 2.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 2.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 52.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 52.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 49.148,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "bracket:gomspace-nanomind-a3200",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "bracket:aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 63.604,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 16.798,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 1.202,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 13.298,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "bracket:aac-clyde-space-optimus-40",
+      "level": "G0",
+      "gap_lb_mm": 21.38,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "bracket:aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 21.402,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 63.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 63.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 60.148,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "bracket:aac-clyde-space-optimus-40",
+      "level": "G0",
+      "gap_lb_mm": 63.582,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "bracket:gomspace-nanomind-a3200",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 1.2,
+      "ok": true
+     }
+    ],
+    "levels": {
+     "G0": 3
+    },
+    "violations": [
+     "The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm."
+    ],
+    "budget_evals": 2000,
+    "evals_used": 2000,
+    "setup_s": 0.154,
+    "pack_s": 2.039,
+    "certify_s": 0.005,
+    "bom": [
+     {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+      "qty": 1,
+      "mass_kg": 0.1,
+      "line_mass_kg": 0.1,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+      "qty": 1,
+      "mass_kg": 0.09,
+      "line_mass_kg": 0.09,
+      "vendor": "ISISPACE",
+      "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+      "role": "external",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "name": "GomSpace NanoMind A3200",
+      "qty": 1,
+      "mass_kg": 0.024,
+      "line_mass_kg": 0.024,
+      "vendor": "GomSpace",
+      "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-optimus-40",
+      "name": "AAC Clyde Space OPTIMUS-40",
+      "qty": 1,
+      "mass_kg": 0.36,
+      "line_mass_kg": 0.36,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-zaphod-3u",
+      "name": "AAC Clyde Space ZAPHOD 3U Structure",
+      "qty": 1,
+      "mass_kg": 0.394,
+      "line_mass_kg": 0.394,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+      "role": "frame",
+      "mass_source": "catalog S2"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "part_id": "aac-clyde-space-pulsar-utrx",
+     "catalog_id": "aac-clyde-space-pulsar-utrx",
+     "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+     "vendor": "AAC Clyde Space",
+     "category": "radio",
+     "subsystem": "comms",
+     "role": "packed",
+     "mass_kg": 0.1,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+     "dimensions_mm": [
+      96,
+      90,
+      16.35
+     ],
+     "bbox_min_mm": [
+      -48,
+      -45,
+      -8.175
+     ],
+     "bbox_max_mm": [
+      48,
+      45,
+      8.175
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "vendor": "ISISPACE",
+     "category": "antenna",
+     "subsystem": "comms",
+     "role": "external",
+     "mass_kg": 0.09,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+     "dimensions_mm": [
+      98,
+      98,
+      7
+     ],
+     "bbox_min_mm": [
+      -49,
+      -49,
+      -3.5
+     ],
+     "bbox_max_mm": [
+      49,
+      49,
+      3.5
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "gomspace-nanomind-a3200",
+     "catalog_id": "gomspace-nanomind-a3200",
+     "name": "GomSpace NanoMind A3200",
+     "vendor": "GomSpace",
+     "category": "obc",
+     "subsystem": "obc",
+     "role": "packed",
+     "mass_kg": 0.024,
+     "mass_source": "catalog S1",
+     "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+     "dimensions_mm": [
+      65,
+      40,
+      7.1
+     ],
+     "bbox_min_mm": [
+      -32.5,
+      -20,
+      -3.55
+     ],
+     "bbox_max_mm": [
+      32.5,
+      20,
+      3.55
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-optimus-40",
+     "catalog_id": "aac-clyde-space-optimus-40",
+     "name": "AAC Clyde Space OPTIMUS-40",
+     "vendor": "AAC Clyde Space",
+     "category": "battery",
+     "subsystem": "power",
+     "role": "packed",
+     "mass_kg": 0.36,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+     "dimensions_mm": [
+      95.89,
+      90.169998,
+      27.35
+     ],
+     "bbox_min_mm": [
+      -47.945,
+      -45.084999,
+      -13.675
+     ],
+     "bbox_max_mm": [
+      47.945,
+      45.084999,
+      13.675
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-zaphod-3u",
+     "catalog_id": "aac-clyde-space-zaphod-3u",
+     "name": "AAC Clyde Space ZAPHOD 3U Structure",
+     "vendor": "AAC Clyde Space",
+     "category": "structure",
+     "subsystem": "structure",
+     "role": "frame",
+     "mass_kg": 0.394,
+     "mass_source": "catalog S2",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+     "dimensions_mm": [
+      100,
+      100,
+      340.5
+     ],
+     "bbox_min_mm": [
+      -50,
+      -50,
+      -170.25
+     ],
+     "bbox_max_mm": [
+      50,
+      50,
+      170.25
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape",
+      "filled by V3's Builder"
+     ],
+     "source": "builder"
+    }
+   ],
+   "envelope": {
+    "form_factor": "3U",
+    "envelope_mm": [
+     100,
+     100,
+     340.5
+    ],
+    "lo_mm": [
+     -50,
+     -50,
+     -170.25
+    ],
+    "hi_mm": [
+     50,
+     50,
+     170.25
+    ],
+    "com_box_mm": [
+     20,
+     20,
+     70
+    ],
+    "wall_clearance_mm": 1.2,
+    "part_clearance_mm": 2.2,
+    "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+   },
+   "labels": [
+    "Conceptual design only",
+    "not flight-qualified"
+   ]
+  },
+  {
+   "run_id": "run-20261115-070055-466d",
+   "brief_rev": 1,
+   "stale": false,
+   "variant": {
+    "variant_id": "v4-s3",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "packer": "V4",
+    "seed": 3,
+    "form_factor": "3U",
+    "status": "done",
+    "verdict": "not_certified",
+    "certified": false,
+    "checks_passed": 6,
+    "checks_total": 8,
+    "checks": [
+     {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is INFEASIBLE, not VALIDATED, with 1 problem. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": "INFEASIBLE",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     {
+      "check": "all_parts_placed",
+      "passed": true,
+      "sentence": "All 3 packed units are placed.",
+      "measured": 3,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "packer result",
+      "conclusive": null
+     },
+     {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     {
+      "check": "com_offset_max_mm",
+      "passed": true,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 25.6 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 25.65,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": null
+     }
+    ],
+    "failures": [
+     {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     },
+     {
+      "check": "engineering_violations",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "gomspace-nanomind-a3200",
+       "aac-clyde-space-pulsar-utrx"
+      ],
+      "measured": 25.12,
+      "limit": 20,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+x",
+       "mm": 5.12,
+       "direction": null
+      }
+     }
+    ],
+    "metrics": {
+     "fill_pct": 13.5,
+     "mass_kg": 0.968,
+     "mass_packed_kg": 0.484,
+     "mass_external_kg": 0.09,
+     "mass_frame_kg": 0.394,
+     "mass_limit_kg": 4,
+     "com_mm": [
+      -25.115,
+      -3.701,
+      -3.653
+     ],
+     "com_offset_mm": 25.65,
+     "min_clearance_mm": 2.202,
+     "min_clearance_exact": false,
+     "min_clearance_pair": [
+      "gomspace-nanomind-a3200",
+      "aac-clyde-space-pulsar-utrx"
+     ],
+     "overflow_mm": 0
+    },
+    "placements": [
+     {
+      "part_id": "aac-clyde-space-optimus-40",
+      "orient": 15,
+      "position_mm": [
+       -24.823,
+       -1.713,
+       -36.129
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       -84.074
+      ],
+      "world_max_mm": [
+       -11.148,
+       43.372,
+       11.816
+      ]
+     },
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 23,
+      "position_mm": [
+       -7.798,
+       -41.448,
+       34.018
+      ],
+      "world_min_mm": [
+       -40.298,
+       -44.998,
+       14.018
+      ],
+      "world_max_mm": [
+       24.702,
+       -37.898,
+       54.018
+      ]
+     },
+     {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "orient": 14,
+      "position_mm": [
+       -30.323,
+       -1.798,
+       104.22
+      ],
+      "world_min_mm": [
+       -38.498,
+       -46.798,
+       56.22
+      ],
+      "world_max_mm": [
+       -22.148,
+       43.202,
+       152.22
+      ]
+     }
+    ],
+    "unplaced": [],
+    "pairs": [
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "gomspace-nanomind-a3200",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 2.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 44.404,
+      "required_mm": 2.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 2.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 52.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 52.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 49.148,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "bracket:gomspace-nanomind-a3200",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-optimus-40",
+      "b": "bracket:aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 63.604,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 16.798,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 1.202,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 13.298,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "bracket:aac-clyde-space-optimus-40",
+      "level": "G0",
+      "gap_lb_mm": 21.38,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "bracket:aac-clyde-space-pulsar-utrx",
+      "level": "G0",
+      "gap_lb_mm": 21.402,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 63.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 63.648,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 3.002,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 60.148,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "bracket:aac-clyde-space-optimus-40",
+      "level": "G0",
+      "gap_lb_mm": 63.582,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "aac-clyde-space-pulsar-utrx",
+      "b": "bracket:gomspace-nanomind-a3200",
+      "level": "G0",
+      "gap_lb_mm": 2.202,
+      "required_mm": 1.2,
+      "ok": true
+     }
+    ],
+    "levels": {
+     "G0": 3
+    },
+    "violations": [
+     "The centre of mass of the packed parts (frame and external hardware excluded) sits 25.1 mm off centre along x, outside the CDS box of plus or minus 20 mm."
+    ],
+    "budget_evals": 2000,
+    "evals_used": 2000,
+    "setup_s": 0.157,
+    "pack_s": 2.039,
+    "certify_s": 0.005,
+    "bom": [
+     {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+      "qty": 1,
+      "mass_kg": 0.1,
+      "line_mass_kg": 0.1,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+      "qty": 1,
+      "mass_kg": 0.09,
+      "line_mass_kg": 0.09,
+      "vendor": "ISISPACE",
+      "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+      "role": "external",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "name": "GomSpace NanoMind A3200",
+      "qty": 1,
+      "mass_kg": 0.024,
+      "line_mass_kg": 0.024,
+      "vendor": "GomSpace",
+      "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-optimus-40",
+      "name": "AAC Clyde Space OPTIMUS-40",
+      "qty": 1,
+      "mass_kg": 0.36,
+      "line_mass_kg": 0.36,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-zaphod-3u",
+      "name": "AAC Clyde Space ZAPHOD 3U Structure",
+      "qty": 1,
+      "mass_kg": 0.394,
+      "line_mass_kg": 0.394,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+      "role": "frame",
+      "mass_source": "catalog S2"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "part_id": "aac-clyde-space-pulsar-utrx",
+     "catalog_id": "aac-clyde-space-pulsar-utrx",
+     "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+     "vendor": "AAC Clyde Space",
+     "category": "radio",
+     "subsystem": "comms",
+     "role": "packed",
+     "mass_kg": 0.1,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+     "dimensions_mm": [
+      96,
+      90,
+      16.35
+     ],
+     "bbox_min_mm": [
+      -48,
+      -45,
+      -8.175
+     ],
+     "bbox_max_mm": [
+      48,
+      45,
+      8.175
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "vendor": "ISISPACE",
+     "category": "antenna",
+     "subsystem": "comms",
+     "role": "external",
+     "mass_kg": 0.09,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+     "dimensions_mm": [
+      98,
+      98,
+      7
+     ],
+     "bbox_min_mm": [
+      -49,
+      -49,
+      -3.5
+     ],
+     "bbox_max_mm": [
+      49,
+      49,
+      3.5
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "gomspace-nanomind-a3200",
+     "catalog_id": "gomspace-nanomind-a3200",
+     "name": "GomSpace NanoMind A3200",
+     "vendor": "GomSpace",
+     "category": "obc",
+     "subsystem": "obc",
+     "role": "packed",
+     "mass_kg": 0.024,
+     "mass_source": "catalog S1",
+     "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+     "dimensions_mm": [
+      65,
+      40,
+      7.1
+     ],
+     "bbox_min_mm": [
+      -32.5,
+      -20,
+      -3.55
+     ],
+     "bbox_max_mm": [
+      32.5,
+      20,
+      3.55
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-optimus-40",
+     "catalog_id": "aac-clyde-space-optimus-40",
+     "name": "AAC Clyde Space OPTIMUS-40",
+     "vendor": "AAC Clyde Space",
+     "category": "battery",
+     "subsystem": "power",
+     "role": "packed",
+     "mass_kg": 0.36,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+     "dimensions_mm": [
+      95.89,
+      90.169998,
+      27.35
+     ],
+     "bbox_min_mm": [
+      -47.945,
+      -45.084999,
+      -13.675
+     ],
+     "bbox_max_mm": [
+      47.945,
+      45.084999,
+      13.675
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-zaphod-3u",
+     "catalog_id": "aac-clyde-space-zaphod-3u",
+     "name": "AAC Clyde Space ZAPHOD 3U Structure",
+     "vendor": "AAC Clyde Space",
+     "category": "structure",
+     "subsystem": "structure",
+     "role": "frame",
+     "mass_kg": 0.394,
+     "mass_source": "catalog S2",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+     "dimensions_mm": [
+      100,
+      100,
+      340.5
+     ],
+     "bbox_min_mm": [
+      -50,
+      -50,
+      -170.25
+     ],
+     "bbox_max_mm": [
+      50,
+      50,
+      170.25
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape",
+      "filled by V3's Builder"
+     ],
+     "source": "builder"
+    }
+   ],
+   "envelope": {
+    "form_factor": "3U",
+    "envelope_mm": [
+     100,
+     100,
+     340.5
+    ],
+    "lo_mm": [
+     -50,
+     -50,
+     -170.25
+    ],
+    "hi_mm": [
+     50,
+     50,
+     170.25
+    ],
+    "com_box_mm": [
+     20,
+     20,
+     70
+    ],
+    "wall_clearance_mm": 1.2,
+    "part_clearance_mm": 2.2,
+    "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+   },
+   "labels": [
+    "Conceptual design only",
+    "not flight-qualified"
+   ]
+  },
+  {
+   "run_id": "run-20261115-070055-466d",
+   "brief_rev": 1,
+   "stale": false,
+   "variant": {
+    "variant_id": "v1-s1",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "packer": "V1",
+    "seed": 1,
+    "form_factor": "3U",
+    "status": "done",
+    "verdict": "not_certified",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "checks": [
+     {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": "REJECTED",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     {
+      "check": "all_parts_placed",
+      "passed": false,
+      "sentence": "1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "level": null,
+      "source": "packer result",
+      "conclusive": false
+     },
+     {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     {
+      "check": "com_offset_max_mm",
+      "passed": false,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": false
+     }
+    ],
+    "failures": [
+     {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     },
+     {
+      "check": "layout_validated",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 147.05,
+      "limit": 70,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 77.05,
+       "direction": null
+      }
+     },
+     {
+      "check": "com_offset_max_mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 147.05,
+       "direction": null
+      }
+     },
+     {
+      "check": "engineering_violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 147.05,
+      "limit": 70,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 77.05,
+       "direction": null
+      }
+     },
+     {
+      "check": "all_parts_placed",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     }
+    ],
+    "metrics": {
+     "fill_pct": 0.6,
+     "mass_kg": 0.968,
+     "mass_packed_kg": 0.484,
+     "mass_external_kg": 0.09,
+     "mass_frame_kg": 0.394,
+     "mass_limit_kg": 4,
+     "com_mm": [
+      -7.798,
+      41.448,
+      -147.048
+     ],
+     "com_offset_mm": 152.98,
+     "min_clearance_mm": null,
+     "min_clearance_exact": false,
+     "min_clearance_pair": null,
+     "overflow_mm": 0
+    },
+    "placements": [
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -147.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -167.048
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -127.048
+      ]
+     }
+    ],
+    "unplaced": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-optimus-40"
+    ],
+    "pairs": [
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 16.798,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 1.202,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 13.298,
+      "required_mm": 1.2,
+      "ok": true
+     }
+    ],
+    "levels": {},
+    "violations": [
+     "The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm."
+    ],
+    "budget_evals": 2000,
+    "evals_used": 2016,
+    "setup_s": 0.153,
+    "pack_s": 0.093,
+    "certify_s": 0.001,
+    "bom": [
+     {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+      "qty": 1,
+      "mass_kg": 0.1,
+      "line_mass_kg": 0.1,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+      "qty": 1,
+      "mass_kg": 0.09,
+      "line_mass_kg": 0.09,
+      "vendor": "ISISPACE",
+      "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+      "role": "external",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "name": "GomSpace NanoMind A3200",
+      "qty": 1,
+      "mass_kg": 0.024,
+      "line_mass_kg": 0.024,
+      "vendor": "GomSpace",
+      "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-optimus-40",
+      "name": "AAC Clyde Space OPTIMUS-40",
+      "qty": 1,
+      "mass_kg": 0.36,
+      "line_mass_kg": 0.36,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-zaphod-3u",
+      "name": "AAC Clyde Space ZAPHOD 3U Structure",
+      "qty": 1,
+      "mass_kg": 0.394,
+      "line_mass_kg": 0.394,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+      "role": "frame",
+      "mass_source": "catalog S2"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "part_id": "aac-clyde-space-pulsar-utrx",
+     "catalog_id": "aac-clyde-space-pulsar-utrx",
+     "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+     "vendor": "AAC Clyde Space",
+     "category": "radio",
+     "subsystem": "comms",
+     "role": "packed",
+     "mass_kg": 0.1,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+     "dimensions_mm": [
+      96,
+      90,
+      16.35
+     ],
+     "bbox_min_mm": [
+      -48,
+      -45,
+      -8.175
+     ],
+     "bbox_max_mm": [
+      48,
+      45,
+      8.175
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "vendor": "ISISPACE",
+     "category": "antenna",
+     "subsystem": "comms",
+     "role": "external",
+     "mass_kg": 0.09,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+     "dimensions_mm": [
+      98,
+      98,
+      7
+     ],
+     "bbox_min_mm": [
+      -49,
+      -49,
+      -3.5
+     ],
+     "bbox_max_mm": [
+      49,
+      49,
+      3.5
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "gomspace-nanomind-a3200",
+     "catalog_id": "gomspace-nanomind-a3200",
+     "name": "GomSpace NanoMind A3200",
+     "vendor": "GomSpace",
+     "category": "obc",
+     "subsystem": "obc",
+     "role": "packed",
+     "mass_kg": 0.024,
+     "mass_source": "catalog S1",
+     "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+     "dimensions_mm": [
+      65,
+      40,
+      7.1
+     ],
+     "bbox_min_mm": [
+      -32.5,
+      -20,
+      -3.55
+     ],
+     "bbox_max_mm": [
+      32.5,
+      20,
+      3.55
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-optimus-40",
+     "catalog_id": "aac-clyde-space-optimus-40",
+     "name": "AAC Clyde Space OPTIMUS-40",
+     "vendor": "AAC Clyde Space",
+     "category": "battery",
+     "subsystem": "power",
+     "role": "packed",
+     "mass_kg": 0.36,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+     "dimensions_mm": [
+      95.89,
+      90.169998,
+      27.35
+     ],
+     "bbox_min_mm": [
+      -47.945,
+      -45.084999,
+      -13.675
+     ],
+     "bbox_max_mm": [
+      47.945,
+      45.084999,
+      13.675
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-zaphod-3u",
+     "catalog_id": "aac-clyde-space-zaphod-3u",
+     "name": "AAC Clyde Space ZAPHOD 3U Structure",
+     "vendor": "AAC Clyde Space",
+     "category": "structure",
+     "subsystem": "structure",
+     "role": "frame",
+     "mass_kg": 0.394,
+     "mass_source": "catalog S2",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+     "dimensions_mm": [
+      100,
+      100,
+      340.5
+     ],
+     "bbox_min_mm": [
+      -50,
+      -50,
+      -170.25
+     ],
+     "bbox_max_mm": [
+      50,
+      50,
+      170.25
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape",
+      "filled by V3's Builder"
+     ],
+     "source": "builder"
+    }
+   ],
+   "envelope": {
+    "form_factor": "3U",
+    "envelope_mm": [
+     100,
+     100,
+     340.5
+    ],
+    "lo_mm": [
+     -50,
+     -50,
+     -170.25
+    ],
+    "hi_mm": [
+     50,
+     50,
+     170.25
+    ],
+    "com_box_mm": [
+     20,
+     20,
+     70
+    ],
+    "wall_clearance_mm": 1.2,
+    "part_clearance_mm": 2.2,
+    "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+   },
+   "labels": [
+    "Conceptual design only",
+    "not flight-qualified"
+   ]
+  },
+  {
+   "run_id": "run-20261115-070055-466d",
+   "brief_rev": 1,
+   "stale": false,
+   "variant": {
+    "variant_id": "v1-s2",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "packer": "V1",
+    "seed": 2,
+    "form_factor": "3U",
+    "status": "done",
+    "verdict": "not_certified",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "checks": [
+     {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": "REJECTED",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     {
+      "check": "all_parts_placed",
+      "passed": false,
+      "sentence": "1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "level": null,
+      "source": "packer result",
+      "conclusive": false
+     },
+     {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     {
+      "check": "com_offset_max_mm",
+      "passed": false,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": false
+     }
+    ],
+    "failures": [
+     {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     },
+     {
+      "check": "layout_validated",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 147.05,
+      "limit": 70,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 77.05,
+       "direction": null
+      }
+     },
+     {
+      "check": "com_offset_max_mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 147.05,
+       "direction": null
+      }
+     },
+     {
+      "check": "engineering_violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 147.05,
+      "limit": 70,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 77.05,
+       "direction": null
+      }
+     },
+     {
+      "check": "all_parts_placed",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     }
+    ],
+    "metrics": {
+     "fill_pct": 0.6,
+     "mass_kg": 0.968,
+     "mass_packed_kg": 0.484,
+     "mass_external_kg": 0.09,
+     "mass_frame_kg": 0.394,
+     "mass_limit_kg": 4,
+     "com_mm": [
+      -7.798,
+      41.448,
+      -147.048
+     ],
+     "com_offset_mm": 152.98,
+     "min_clearance_mm": null,
+     "min_clearance_exact": false,
+     "min_clearance_pair": null,
+     "overflow_mm": 0
+    },
+    "placements": [
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -147.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -167.048
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -127.048
+      ]
+     }
+    ],
+    "unplaced": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-optimus-40"
+    ],
+    "pairs": [
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 16.798,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 1.202,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 13.298,
+      "required_mm": 1.2,
+      "ok": true
+     }
+    ],
+    "levels": {},
+    "violations": [
+     "The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm."
+    ],
+    "budget_evals": 2000,
+    "evals_used": 2016,
+    "setup_s": 0.152,
+    "pack_s": 0.092,
+    "certify_s": 0.002,
+    "bom": [
+     {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+      "qty": 1,
+      "mass_kg": 0.1,
+      "line_mass_kg": 0.1,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+      "qty": 1,
+      "mass_kg": 0.09,
+      "line_mass_kg": 0.09,
+      "vendor": "ISISPACE",
+      "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+      "role": "external",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "name": "GomSpace NanoMind A3200",
+      "qty": 1,
+      "mass_kg": 0.024,
+      "line_mass_kg": 0.024,
+      "vendor": "GomSpace",
+      "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-optimus-40",
+      "name": "AAC Clyde Space OPTIMUS-40",
+      "qty": 1,
+      "mass_kg": 0.36,
+      "line_mass_kg": 0.36,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-zaphod-3u",
+      "name": "AAC Clyde Space ZAPHOD 3U Structure",
+      "qty": 1,
+      "mass_kg": 0.394,
+      "line_mass_kg": 0.394,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+      "role": "frame",
+      "mass_source": "catalog S2"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "part_id": "aac-clyde-space-pulsar-utrx",
+     "catalog_id": "aac-clyde-space-pulsar-utrx",
+     "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+     "vendor": "AAC Clyde Space",
+     "category": "radio",
+     "subsystem": "comms",
+     "role": "packed",
+     "mass_kg": 0.1,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+     "dimensions_mm": [
+      96,
+      90,
+      16.35
+     ],
+     "bbox_min_mm": [
+      -48,
+      -45,
+      -8.175
+     ],
+     "bbox_max_mm": [
+      48,
+      45,
+      8.175
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "vendor": "ISISPACE",
+     "category": "antenna",
+     "subsystem": "comms",
+     "role": "external",
+     "mass_kg": 0.09,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+     "dimensions_mm": [
+      98,
+      98,
+      7
+     ],
+     "bbox_min_mm": [
+      -49,
+      -49,
+      -3.5
+     ],
+     "bbox_max_mm": [
+      49,
+      49,
+      3.5
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "gomspace-nanomind-a3200",
+     "catalog_id": "gomspace-nanomind-a3200",
+     "name": "GomSpace NanoMind A3200",
+     "vendor": "GomSpace",
+     "category": "obc",
+     "subsystem": "obc",
+     "role": "packed",
+     "mass_kg": 0.024,
+     "mass_source": "catalog S1",
+     "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+     "dimensions_mm": [
+      65,
+      40,
+      7.1
+     ],
+     "bbox_min_mm": [
+      -32.5,
+      -20,
+      -3.55
+     ],
+     "bbox_max_mm": [
+      32.5,
+      20,
+      3.55
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-optimus-40",
+     "catalog_id": "aac-clyde-space-optimus-40",
+     "name": "AAC Clyde Space OPTIMUS-40",
+     "vendor": "AAC Clyde Space",
+     "category": "battery",
+     "subsystem": "power",
+     "role": "packed",
+     "mass_kg": 0.36,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+     "dimensions_mm": [
+      95.89,
+      90.169998,
+      27.35
+     ],
+     "bbox_min_mm": [
+      -47.945,
+      -45.084999,
+      -13.675
+     ],
+     "bbox_max_mm": [
+      47.945,
+      45.084999,
+      13.675
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-zaphod-3u",
+     "catalog_id": "aac-clyde-space-zaphod-3u",
+     "name": "AAC Clyde Space ZAPHOD 3U Structure",
+     "vendor": "AAC Clyde Space",
+     "category": "structure",
+     "subsystem": "structure",
+     "role": "frame",
+     "mass_kg": 0.394,
+     "mass_source": "catalog S2",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+     "dimensions_mm": [
+      100,
+      100,
+      340.5
+     ],
+     "bbox_min_mm": [
+      -50,
+      -50,
+      -170.25
+     ],
+     "bbox_max_mm": [
+      50,
+      50,
+      170.25
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape",
+      "filled by V3's Builder"
+     ],
+     "source": "builder"
+    }
+   ],
+   "envelope": {
+    "form_factor": "3U",
+    "envelope_mm": [
+     100,
+     100,
+     340.5
+    ],
+    "lo_mm": [
+     -50,
+     -50,
+     -170.25
+    ],
+    "hi_mm": [
+     50,
+     50,
+     170.25
+    ],
+    "com_box_mm": [
+     20,
+     20,
+     70
+    ],
+    "wall_clearance_mm": 1.2,
+    "part_clearance_mm": 2.2,
+    "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+   },
+   "labels": [
+    "Conceptual design only",
+    "not flight-qualified"
+   ]
+  },
+  {
+   "run_id": "run-20261115-070055-466d",
+   "brief_rev": 1,
+   "stale": false,
+   "variant": {
+    "variant_id": "v1-s3",
+    "run_id": "run-20261115-070055-466d",
+    "brief_rev": 1,
+    "packer": "V1",
+    "seed": 3,
+    "form_factor": "3U",
+    "status": "done",
+    "verdict": "not_certified",
+    "certified": false,
+    "checks_passed": 4,
+    "checks_total": 8,
+    "checks": [
+     {
+      "check": "layout_validated",
+      "passed": false,
+      "sentence": "The layout is REJECTED, not VALIDATED, with 2 problems. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": "REJECTED",
+      "limit": "VALIDATED",
+      "unit": "status",
+      "parts": [
+       "aac-clyde-space-optimus-40",
+       "aac-clyde-space-pulsar-utrx",
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "t2s collision ladder G0-G4 and the Stage 2 model (VALIDATED, ENGINEERING-CONSTRAINED)",
+      "conclusive": false
+     },
+     {
+      "check": "engineering_violations",
+      "passed": false,
+      "sentence": "1 engineering violation. The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm.",
+      "measured": 1,
+      "limit": 0,
+      "unit": "violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "Stage 2 model (overflow, mounting, feasibility) and the CDS Rev 14.1 COM box on the packed parts",
+      "conclusive": false
+     },
+     {
+      "check": "all_parts_placed",
+      "passed": false,
+      "sentence": "1 of 3 packed units are placed. The packer could not place AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur), AAC Clyde Space OPTIMUS-40.",
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "level": null,
+      "source": "packer result",
+      "conclusive": false
+     },
+     {
+      "check": "form_factor",
+      "passed": true,
+      "sentence": "The layout is packed in the 3U envelope the brief asks for.",
+      "measured": "3U",
+      "limit": "3U",
+      "unit": "size",
+      "parts": [],
+      "level": null,
+      "source": "brief form_factor",
+      "conclusive": null
+     },
+     {
+      "check": "required_parts",
+      "passed": true,
+      "sentence": "All 4 required units are in the design, in the asked quantities.",
+      "measured": 4,
+      "limit": 4,
+      "unit": "parts",
+      "parts": [],
+      "level": null,
+      "source": "brief required_parts",
+      "conclusive": null
+     },
+     {
+      "check": "required_subsystems",
+      "passed": true,
+      "sentence": "Every required subsystem (comms, power, obc, structure) has a part.",
+      "measured": "comms, power, obc, structure",
+      "limit": "comms, power, obc, structure",
+      "unit": "subsystems",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.required_subsystems",
+      "conclusive": null
+     },
+     {
+      "check": "max_mass_kg",
+      "passed": true,
+      "sentence": "Total mass is 0.968 kg (0.484 kg packed, 0.090 kg external, 0.394 kg frame) against a 4 kg limit.",
+      "measured": 0.968,
+      "limit": 4,
+      "unit": "kg",
+      "parts": [],
+      "level": null,
+      "source": "brief constraints.max_mass_kg; packed parts + external hardware + frame, catalog masses",
+      "conclusive": null
+     },
+     {
+      "check": "com_offset_max_mm",
+      "passed": false,
+      "sentence": "The centre of mass of the packed parts (frame and external hardware excluded) is 153.0 mm from the envelope centre, and the brief allows 40 mm.",
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "level": null,
+      "source": "brief constraints.com_offset_max_mm; centre of mass of the packed parts (frame and external hardware excluded)",
+      "conclusive": false
+     }
+    ],
+    "failures": [
+     {
+      "check": "layout_validated",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     },
+     {
+      "check": "layout_validated",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 147.05,
+      "limit": 70,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 77.05,
+       "direction": null
+      }
+     },
+     {
+      "check": "com_offset_max_mm",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 152.98,
+      "limit": 40,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 147.05,
+       "direction": null
+      }
+     },
+     {
+      "check": "engineering_violations",
+      "parts": [
+       "gomspace-nanomind-a3200"
+      ],
+      "measured": 147.05,
+      "limit": 70,
+      "unit": "mm",
+      "level": null,
+      "hint": {
+       "axis": "+z",
+       "mm": 77.05,
+       "direction": null
+      }
+     },
+     {
+      "check": "all_parts_placed",
+      "parts": [
+       "aac-clyde-space-pulsar-utrx",
+       "aac-clyde-space-optimus-40"
+      ],
+      "measured": 1,
+      "limit": 3,
+      "unit": "parts",
+      "level": null,
+      "hint": null
+     }
+    ],
+    "metrics": {
+     "fill_pct": 0.6,
+     "mass_kg": 0.968,
+     "mass_packed_kg": 0.484,
+     "mass_external_kg": 0.09,
+     "mass_frame_kg": 0.394,
+     "mass_limit_kg": 4,
+     "com_mm": [
+      -7.798,
+      41.448,
+      -147.048
+     ],
+     "com_offset_mm": 152.98,
+     "min_clearance_mm": null,
+     "min_clearance_exact": false,
+     "min_clearance_pair": null,
+     "overflow_mm": 0
+    },
+    "placements": [
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "orient": 2,
+      "position_mm": [
+       -7.798,
+       41.448,
+       -147.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.898,
+       -167.048
+      ],
+      "world_max_mm": [
+       24.702,
+       44.998,
+       -127.048
+      ]
+     }
+    ],
+    "unplaced": [
+     "aac-clyde-space-pulsar-utrx",
+     "aac-clyde-space-optimus-40"
+    ],
+    "pairs": [
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x+y",
+      "level": "G0",
+      "gap_lb_mm": 16.798,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail+x-y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x+y",
+      "level": "G0",
+      "gap_lb_mm": 1.202,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "rail-x-y",
+      "level": "G0",
+      "gap_lb_mm": 79.398,
+      "required_mm": 1.2,
+      "ok": true
+     },
+     {
+      "a": "gomspace-nanomind-a3200",
+      "b": "harness0",
+      "level": "G0",
+      "gap_lb_mm": 13.298,
+      "required_mm": 1.2,
+      "ok": true
+     }
+    ],
+    "levels": {},
+    "violations": [
+     "The centre of mass of the packed parts (frame and external hardware excluded) sits 147.0 mm off centre along z, outside the CDS box of plus or minus 70 mm."
+    ],
+    "budget_evals": 2000,
+    "evals_used": 2016,
+    "setup_s": 0.154,
+    "pack_s": 0.094,
+    "certify_s": 0.001,
+    "bom": [
+     {
+      "part_id": "aac-clyde-space-pulsar-utrx",
+      "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+      "qty": 1,
+      "mass_kg": 0.1,
+      "line_mass_kg": 0.1,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+      "qty": 1,
+      "mass_kg": 0.09,
+      "line_mass_kg": 0.09,
+      "vendor": "ISISPACE",
+      "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+      "role": "external",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "gomspace-nanomind-a3200",
+      "name": "GomSpace NanoMind A3200",
+      "qty": 1,
+      "mass_kg": 0.024,
+      "line_mass_kg": 0.024,
+      "vendor": "GomSpace",
+      "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-optimus-40",
+      "name": "AAC Clyde Space OPTIMUS-40",
+      "qty": 1,
+      "mass_kg": 0.36,
+      "line_mass_kg": 0.36,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+      "role": "packed",
+      "mass_source": "catalog S1"
+     },
+     {
+      "part_id": "aac-clyde-space-zaphod-3u",
+      "name": "AAC Clyde Space ZAPHOD 3U Structure",
+      "qty": 1,
+      "mass_kg": 0.394,
+      "line_mass_kg": 0.394,
+      "vendor": "AAC Clyde Space",
+      "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+      "role": "frame",
+      "mass_source": "catalog S2"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "part_id": "aac-clyde-space-pulsar-utrx",
+     "catalog_id": "aac-clyde-space-pulsar-utrx",
+     "name": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+     "vendor": "AAC Clyde Space",
+     "category": "radio",
+     "subsystem": "comms",
+     "role": "packed",
+     "mass_kg": 0.1,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Pulsar_UTRX-4.pdf",
+     "dimensions_mm": [
+      96,
+      90,
+      16.35
+     ],
+     "bbox_min_mm": [
+      -48,
+      -45,
+      -8.175
+     ],
+     "bbox_max_mm": [
+      48,
+      45,
+      8.175
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+     "name": "ISISPACE VHF/UHF Antenna for 1U-3U",
+     "vendor": "ISISPACE",
+     "category": "antenna",
+     "subsystem": "comms",
+     "role": "external",
+     "mass_kg": 0.09,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.isispace.nl/product/vhf-uhf-antenna-for-1u-3u/",
+     "dimensions_mm": [
+      98,
+      98,
+      7
+     ],
+     "bbox_min_mm": [
+      -49,
+      -49,
+      -3.5
+     ],
+     "bbox_max_mm": [
+      49,
+      49,
+      3.5
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "gomspace-nanomind-a3200",
+     "catalog_id": "gomspace-nanomind-a3200",
+     "name": "GomSpace NanoMind A3200",
+     "vendor": "GomSpace",
+     "category": "obc",
+     "subsystem": "obc",
+     "role": "packed",
+     "mass_kg": 0.024,
+     "mass_source": "catalog S1",
+     "source_url": "https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf",
+     "dimensions_mm": [
+      65,
+      40,
+      7.1
+     ],
+     "bbox_min_mm": [
+      -32.5,
+      -20,
+      -3.55
+     ],
+     "bbox_max_mm": [
+      32.5,
+      20,
+      3.55
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-optimus-40",
+     "catalog_id": "aac-clyde-space-optimus-40",
+     "name": "AAC Clyde Space OPTIMUS-40",
+     "vendor": "AAC Clyde Space",
+     "category": "battery",
+     "subsystem": "power",
+     "role": "packed",
+     "mass_kg": 0.36,
+     "mass_source": "catalog S1",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/10/AAC_DataSheet_Optimus.pdf",
+     "dimensions_mm": [
+      95.89,
+      90.169998,
+      27.35
+     ],
+     "bbox_min_mm": [
+      -47.945,
+      -45.084999,
+      -13.675
+     ],
+     "bbox_max_mm": [
+      47.945,
+      45.084999,
+      13.675
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape"
+     ],
+     "source": "brief"
+    },
+    {
+     "part_id": "aac-clyde-space-zaphod-3u",
+     "catalog_id": "aac-clyde-space-zaphod-3u",
+     "name": "AAC Clyde Space ZAPHOD 3U Structure",
+     "vendor": "AAC Clyde Space",
+     "category": "structure",
+     "subsystem": "structure",
+     "role": "frame",
+     "mass_kg": 0.394,
+     "mass_source": "catalog S2",
+     "source_url": "https://www.aac-clyde.space/wp-content/uploads/2021/11/AAC_DataSheet_Zaphod-2.pdf",
+     "dimensions_mm": [
+      100,
+      100,
+      340.5
+     ],
+     "bbox_min_mm": [
+      -50,
+      -50,
+      -170.25
+     ],
+     "bbox_max_mm": [
+      50,
+      50,
+      170.25
+     ],
+     "shape": "idealized_box",
+     "labels": [
+      "IDEALIZED",
+      "simplified shape",
+      "filled by V3's Builder"
+     ],
+     "source": "builder"
+    }
+   ],
+   "envelope": {
+    "form_factor": "3U",
+    "envelope_mm": [
+     100,
+     100,
+     340.5
+    ],
+    "lo_mm": [
+     -50,
+     -50,
+     -170.25
+    ],
+    "hi_mm": [
+     50,
+     50,
+     170.25
+    ],
+    "com_box_mm": [
+     20,
+     20,
+     70
+    ],
+    "wall_clearance_mm": 1.2,
+    "part_clearance_mm": 2.2,
+    "source": "CDS Rev 14.1 (CP-CDS-R14.1), as t2s.core.formfactor"
+   },
+   "labels": [
+    "Conceptual design only",
+    "not flight-qualified"
+   ]
+  }
+ ]
+}

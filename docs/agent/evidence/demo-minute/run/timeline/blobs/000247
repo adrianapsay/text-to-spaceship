@@ -1,0 +1,1083 @@
+{
+ "schema": "t2s-steps/1",
+ "available": true,
+ "reason": null,
+ "packer": "V1",
+ "seed": 2,
+ "budget_evals": 2000,
+ "placement": {
+  "order": [
+   "spacemanic-celeste",
+   "cubespace-cubewheel-cw0162.2",
+   "gomspace-nanotorque-gst-600-mk2",
+   "cubespace-cubewheel-cw0162.3",
+   "satlab-srs-4",
+   "cubespace-cubewheel-cw0162.1"
+  ],
+  "is_decoder_order": true,
+  "how": "This is the order the decoder placed the parts in. Each part went in one at a time, at the free corner point that keeps the used length shortest where a bracket can reach it, against the parts already placed. No centre-of-mass shift followed, so each frame shows the part where the decoder put it. 5 parts could not be placed and are not in the order.",
+  "frames": [
+   {
+    "part_id": "spacemanic-celeste",
+    "pose": {
+     "part_id": "spacemanic-celeste",
+     "orient": 2,
+     "position_mm": [
+      -6.798,
+      41.248,
+      -146.048
+     ],
+     "world_min_mm": [
+      -40.298,
+      37.498,
+      -167.048
+     ],
+     "world_max_mm": [
+      26.702,
+      44.998,
+      -125.048
+     ]
+    },
+    "note": "First of 6. Spacemanic Celeste goes in from z -167.0 to -125.0 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the bottom end plate, against a corner rail. It sets the used length at 43.2 of 336.5 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "end_plate",
+       "id": null,
+       "name": "the bottom end plate",
+       "side": "-z"
+      },
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+     },
+     "length_mm": 43.202,
+     "length_before_mm": null,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -40.298,
+      37.498,
+      -167.048
+     ],
+     "decoded_max_mm": [
+      26.702,
+      44.998,
+      -125.048
+     ]
+    }
+   },
+   {
+    "part_id": "cubespace-cubewheel-cw0162.2",
+    "pose": {
+     "part_id": "cubespace-cubewheel-cw0162.2",
+     "orient": 2,
+     "position_mm": [
+      -17.298,
+      32.998,
+      -99.846
+     ],
+     "world_min_mm": [
+      -40.298,
+      20.998,
+      -122.846
+     ],
+     "world_max_mm": [
+      5.702,
+      44.998,
+      -76.846
+     ]
+    },
+    "note": "Second of 6. CubeSpace CubeWheel CW0162 goes in from z -122.8 to -76.8 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the Spacemanic Celeste, against a corner rail. It raises the used length from 43.2 to 91.4 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "spacemanic-celeste",
+       "name": "the Spacemanic Celeste",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+     },
+     "length_mm": 91.404,
+     "length_before_mm": 43.202,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -40.298,
+      20.998,
+      -122.846
+     ],
+     "decoded_max_mm": [
+      5.702,
+      44.998,
+      -76.846
+     ]
+    }
+   },
+   {
+    "part_id": "gomspace-nanotorque-gst-600-mk2",
+    "pose": {
+     "part_id": "gomspace-nanotorque-gst-600-mk2",
+     "orient": 12,
+     "position_mm": [
+      16.504,
+      -1.548,
+      -74.396
+     ],
+     "world_min_mm": [
+      7.904,
+      -46.798,
+      -122.846
+     ],
+     "world_max_mm": [
+      25.104,
+      43.702,
+      -25.946
+     ]
+    },
+    "note": "Third of 6. GomSpace NanoTorque GST-600 Mk2 goes in from z -122.8 to -25.9 mm, but no bracket can hold it there.",
+    "why": {
+     "sentence": "Rests on the Spacemanic Celeste, against the near left wall, beside the CubeSpace CubeWheel CW0162. It raises the used length from 91.4 to 142.3 mm, though no bracket can reach it there.",
+     "touches": [
+      {
+       "what": "wall",
+       "id": null,
+       "name": "the near left wall",
+       "side": "-y"
+      },
+      {
+       "what": "part",
+       "id": "spacemanic-celeste",
+       "name": "the Spacemanic Celeste",
+       "side": "-z"
+      },
+      {
+       "what": "part",
+       "id": "cubespace-cubewheel-cw0162.2",
+       "name": "the CubeSpace CubeWheel CW0162",
+       "side": "-x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": false,
+      "to": null,
+      "type": null,
+      "gap_mm": null,
+      "how": "every bracket path is blocked (cheapest: sheet to the +x wall, blocked by harness0)"
+     },
+     "length_mm": 142.304,
+     "length_before_mm": 91.404,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      7.904,
+      -46.798,
+      -122.846
+     ],
+     "decoded_max_mm": [
+      25.104,
+      43.702,
+      -25.946
+     ]
+    }
+   },
+   {
+    "part_id": "cubespace-cubewheel-cw0162.3",
+    "pose": {
+     "part_id": "cubespace-cubewheel-cw0162.3",
+     "orient": 2,
+     "position_mm": [
+      -17.298,
+      32.998,
+      -51.644
+     ],
+     "world_min_mm": [
+      -40.298,
+      20.998,
+      -74.644
+     ],
+     "world_max_mm": [
+      5.702,
+      44.998,
+      -28.644
+     ]
+    },
+    "note": "Fourth of 6. CubeSpace CubeWheel CW0162 goes in from z -74.6 to -28.6 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the CubeSpace CubeWheel CW0162, against a corner rail, beside the GomSpace NanoTorque GST-600 Mk2. It fits within the used length, which stays 142.3 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "cubespace-cubewheel-cw0162.2",
+       "name": "the CubeSpace CubeWheel CW0162",
+       "side": "-z"
+      },
+      {
+       "what": "part",
+       "id": "gomspace-nanotorque-gst-600-mk2",
+       "name": "the GomSpace NanoTorque GST-600 Mk2",
+       "side": "+x"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+     },
+     "length_mm": 142.304,
+     "length_before_mm": 142.304,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -40.298,
+      20.998,
+      -74.644
+     ],
+     "decoded_max_mm": [
+      5.702,
+      44.998,
+      -28.644
+     ]
+    }
+   },
+   {
+    "part_id": "satlab-srs-4",
+    "pose": {
+     "part_id": "satlab-srs-4",
+     "orient": 12,
+     "position_mm": [
+      -31.548,
+      -0.298,
+      17.158
+     ],
+     "world_min_mm": [
+      -40.298,
+      -46.798,
+      -26.442
+     ],
+     "world_max_mm": [
+      -22.798,
+      46.202,
+      60.758
+     ]
+    },
+    "note": "Fifth of 6. Satlab SRS-4 Full-duplex High-speed S-band Transceiver goes in from z -26.4 to 60.8 mm, but no bracket can hold it there.",
+    "why": {
+     "sentence": "Rests on the CubeSpace CubeWheel CW0162, against the near left wall and two corner rails. It raises the used length from 142.3 to 229.0 mm, though no bracket can reach it there.",
+     "touches": [
+      {
+       "what": "wall",
+       "id": null,
+       "name": "the near left wall",
+       "side": "-y"
+      },
+      {
+       "what": "rail",
+       "id": "rail-x+y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "rail",
+       "id": "rail-x-y",
+       "name": "a corner rail",
+       "side": "-x"
+      },
+      {
+       "what": "part",
+       "id": "cubespace-cubewheel-cw0162.3",
+       "name": "the CubeSpace CubeWheel CW0162",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": false,
+      "to": null,
+      "type": null,
+      "gap_mm": null,
+      "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (+x) \u2014 not within reach"
+     },
+     "length_mm": 229.008,
+     "length_before_mm": 142.304,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -40.298,
+      -46.798,
+      -26.442
+     ],
+     "decoded_max_mm": [
+      -22.798,
+      46.202,
+      60.758
+     ]
+    }
+   },
+   {
+    "part_id": "cubespace-cubewheel-cw0162.1",
+    "pose": {
+     "part_id": "cubespace-cubewheel-cw0162.1",
+     "orient": 2,
+     "position_mm": [
+      4.204,
+      32.998,
+      -0.744
+     ],
+     "world_min_mm": [
+      -18.796,
+      20.998,
+      -23.744
+     ],
+     "world_max_mm": [
+      27.204,
+      44.998,
+      22.256
+     ]
+    },
+    "note": "Sixth of 6. CubeSpace CubeWheel CW0162 goes in from z -23.7 to 22.3 mm, fixed to the far right wall.",
+    "why": {
+     "sentence": "Rests on the GomSpace NanoTorque GST-600 Mk2. It fits within the used length, which stays 229.0 mm, and its bracket reaches the far right wall.",
+     "touches": [
+      {
+       "what": "part",
+       "id": "gomspace-nanotorque-gst-600-mk2",
+       "name": "the GomSpace NanoTorque GST-600 Mk2",
+       "side": "-z"
+      }
+     ],
+     "turned": true,
+     "bracket": {
+      "ok": true,
+      "to": "the far right wall",
+      "type": "direct (M3 fasteners + spacer washers)",
+      "gap_mm": 3.0,
+      "how": "direct (M3 fasteners + spacer washers) to the +y wall (3.0 mm)"
+     },
+     "length_mm": 229.008,
+     "length_before_mm": 229.008,
+     "limit_mm": 336.5,
+     "decoded_min_mm": [
+      -18.796,
+      20.998,
+      -23.744
+     ],
+     "decoded_max_mm": [
+      27.204,
+      44.998,
+      22.256
+     ]
+    }
+   }
+  ],
+  "rule": "The packer puts each part, in this order, at the free corner that keeps the used length shortest (how far the parts reach up from the bottom end plate), and among those the lowest. A spot no bracket can reach counts as worse than any spot one can. Touching means at the clearance it keeps, 2.2 mm between parts and 1.2 mm from a wall or rail.",
+  "shift": null
+ },
+ "search": {
+  "evals_total": 2016.0,
+  "improvements": [
+   {
+    "index": 1,
+    "evals": 24.0,
+    "score": {
+     "cv": 8.531010305996167,
+     "g": 0.10316294965449205
+    },
+    "placed": [
+     "cubespace-cubewheel-cw0162.1",
+     "cubespace-cubewheel-cw0162.2",
+     "cubespace-cubewheel-cw0162.3",
+     "satlab-srs-4",
+     "gomspace-nanotorque-gst-600-mk2",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "cubespace-cubewheel-cw0162.1": {
+      "part_id": "cubespace-cubewheel-cw0162.1",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -144.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -167.048
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -121.048
+      ]
+     },
+     "cubespace-cubewheel-cw0162.2": {
+      "part_id": "cubespace-cubewheel-cw0162.2",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -95.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -118.846
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -72.846
+      ]
+     },
+     "cubespace-cubewheel-cw0162.3": {
+      "part_id": "cubespace-cubewheel-cw0162.3",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -47.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -70.644
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -24.644
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       16.654,
+       -0.298,
+       -123.448
+      ],
+      "world_min_mm": [
+       7.904,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       25.404,
+       46.202,
+       -79.848
+      ]
+     },
+     "gomspace-nanotorque-gst-600-mk2": {
+      "part_id": "gomspace-nanotorque-gst-600-mk2",
+      "orient": 12,
+      "position_mm": [
+       16.504,
+       -1.548,
+       -29.196
+      ],
+      "world_min_mm": [
+       7.904,
+       -46.798,
+       -77.646
+      ],
+      "world_max_mm": [
+       25.104,
+       43.702,
+       19.254
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       42.456
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       21.456
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       63.456
+      ]
+     }
+    },
+    "note": "Improvement 1 of 5, the first layout the search tried. It still has 5 parts left out, 2 parts no bracket can hold and the centre of mass 16.3 mm outside the CDS box along z."
+   },
+   {
+    "index": 2,
+    "evals": 48.0,
+    "score": {
+     "cv": 7.562951333347779,
+     "g": 0.0920007050823955
+    },
+    "placed": [
+     "cubespace-cubewheel-cw0162.1",
+     "cubespace-cubewheel-cw0162.3",
+     "cubespace-cubewheel-cw0162.2",
+     "gomspace-nanotorque-gst-600-mk2",
+     "satlab-srs-4",
+     "spacemanic-celeste"
+    ],
+    "poses": {
+     "cubespace-cubewheel-cw0162.1": {
+      "part_id": "cubespace-cubewheel-cw0162.1",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -144.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -167.048
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -121.048
+      ]
+     },
+     "cubespace-cubewheel-cw0162.3": {
+      "part_id": "cubespace-cubewheel-cw0162.3",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -95.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -118.846
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -72.846
+      ]
+     },
+     "cubespace-cubewheel-cw0162.2": {
+      "part_id": "cubespace-cubewheel-cw0162.2",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -47.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -70.644
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -24.644
+      ]
+     },
+     "gomspace-nanotorque-gst-600-mk2": {
+      "part_id": "gomspace-nanotorque-gst-600-mk2",
+      "orient": 12,
+      "position_mm": [
+       16.504,
+       -1.548,
+       -118.598
+      ],
+      "world_min_mm": [
+       7.904,
+       -46.798,
+       -167.048
+      ],
+      "world_max_mm": [
+       25.104,
+       43.702,
+       -70.148
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       16.654,
+       -0.298,
+       -24.346
+      ],
+      "world_min_mm": [
+       7.904,
+       -46.798,
+       -67.946
+      ],
+      "world_max_mm": [
+       25.404,
+       46.202,
+       19.254
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       42.456
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       21.456
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       63.456
+      ]
+     }
+    },
+    "note": "Improvement 2 of 5, after 48 evaluations. It still has 5 parts left out, 2 parts no bracket can hold and the centre of mass 6.2 mm outside the CDS box along z."
+   },
+   {
+    "index": 3,
+    "evals": 72.0,
+    "score": {
+     "cv": 7.0,
+     "g": 0.0813085009705637
+    },
+    "placed": [
+     "cubespace-cubewheel-cw0162.2",
+     "spacemanic-celeste",
+     "satlab-srs-4",
+     "cubespace-cubewheel-cw0162.3",
+     "cubespace-cubewheel-cw0162.1",
+     "gomspace-nanotorque-gst-600-mk2"
+    ],
+    "poses": {
+     "cubespace-cubewheel-cw0162.2": {
+      "part_id": "cubespace-cubewheel-cw0162.2",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -144.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -167.048
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -121.048
+      ]
+     },
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -97.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -118.846
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -76.846
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       -31.548,
+       -0.298,
+       -31.044
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       -74.644
+      ],
+      "world_max_mm": [
+       -22.798,
+       46.202,
+       12.556
+      ]
+     },
+     "cubespace-cubewheel-cw0162.3": {
+      "part_id": "cubespace-cubewheel-cw0162.3",
+      "orient": 2,
+      "position_mm": [
+       4.204,
+       32.998,
+       -51.644
+      ],
+      "world_min_mm": [
+       -18.796,
+       20.998,
+       -74.644
+      ],
+      "world_max_mm": [
+       27.204,
+       44.998,
+       -28.644
+      ]
+     },
+     "cubespace-cubewheel-cw0162.1": {
+      "part_id": "cubespace-cubewheel-cw0162.1",
+      "orient": 2,
+      "position_mm": [
+       4.204,
+       32.998,
+       -3.442
+      ],
+      "world_min_mm": [
+       -18.796,
+       20.998,
+       -26.442
+      ],
+      "world_max_mm": [
+       27.204,
+       44.998,
+       19.558
+      ]
+     },
+     "gomspace-nanotorque-gst-600-mk2": {
+      "part_id": "gomspace-nanotorque-gst-600-mk2",
+      "orient": 12,
+      "position_mm": [
+       -31.698,
+       -1.548,
+       63.208
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       14.758
+      ],
+      "world_max_mm": [
+       -23.098,
+       43.702,
+       111.658
+      ]
+     }
+    },
+    "note": "Improvement 3 of 5, after 72 evaluations. It still has 5 parts left out and 2 parts no bracket can hold."
+   },
+   {
+    "index": 4,
+    "evals": 96.0,
+    "score": {
+     "cv": 7.0,
+     "g": 0.06095857322614773
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "cubespace-cubewheel-cw0162.2",
+     "cubespace-cubewheel-cw0162.1",
+     "gomspace-nanotorque-gst-600-mk2",
+     "cubespace-cubewheel-cw0162.3",
+     "satlab-srs-4"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -125.048
+      ]
+     },
+     "cubespace-cubewheel-cw0162.2": {
+      "part_id": "cubespace-cubewheel-cw0162.2",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -99.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -122.846
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -76.846
+      ]
+     },
+     "cubespace-cubewheel-cw0162.1": {
+      "part_id": "cubespace-cubewheel-cw0162.1",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -51.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -74.644
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -28.644
+      ]
+     },
+     "gomspace-nanotorque-gst-600-mk2": {
+      "part_id": "gomspace-nanotorque-gst-600-mk2",
+      "orient": 12,
+      "position_mm": [
+       16.504,
+       -1.548,
+       -74.396
+      ],
+      "world_min_mm": [
+       7.904,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       25.104,
+       43.702,
+       -25.946
+      ]
+     },
+     "cubespace-cubewheel-cw0162.3": {
+      "part_id": "cubespace-cubewheel-cw0162.3",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -3.442
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -26.442
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       19.558
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       16.654,
+       -0.298,
+       19.856
+      ],
+      "world_min_mm": [
+       7.904,
+       -46.798,
+       -23.744
+      ],
+      "world_max_mm": [
+       25.404,
+       46.202,
+       63.456
+      ]
+     }
+    },
+    "note": "Improvement 4 of 5, after 96 evaluations. It still has 5 parts left out and 2 parts no bracket can hold."
+   },
+   {
+    "index": 5,
+    "evals": 168.0,
+    "score": {
+     "cv": 7.0,
+     "g": 0.059820219275220805
+    },
+    "placed": [
+     "spacemanic-celeste",
+     "cubespace-cubewheel-cw0162.2",
+     "gomspace-nanotorque-gst-600-mk2",
+     "cubespace-cubewheel-cw0162.3",
+     "satlab-srs-4",
+     "cubespace-cubewheel-cw0162.1"
+    ],
+    "poses": {
+     "spacemanic-celeste": {
+      "part_id": "spacemanic-celeste",
+      "orient": 2,
+      "position_mm": [
+       -6.798,
+       41.248,
+       -146.048
+      ],
+      "world_min_mm": [
+       -40.298,
+       37.498,
+       -167.048
+      ],
+      "world_max_mm": [
+       26.702,
+       44.998,
+       -125.048
+      ]
+     },
+     "cubespace-cubewheel-cw0162.2": {
+      "part_id": "cubespace-cubewheel-cw0162.2",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -99.846
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -122.846
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -76.846
+      ]
+     },
+     "gomspace-nanotorque-gst-600-mk2": {
+      "part_id": "gomspace-nanotorque-gst-600-mk2",
+      "orient": 12,
+      "position_mm": [
+       16.504,
+       -1.548,
+       -74.396
+      ],
+      "world_min_mm": [
+       7.904,
+       -46.798,
+       -122.846
+      ],
+      "world_max_mm": [
+       25.104,
+       43.702,
+       -25.946
+      ]
+     },
+     "cubespace-cubewheel-cw0162.3": {
+      "part_id": "cubespace-cubewheel-cw0162.3",
+      "orient": 2,
+      "position_mm": [
+       -17.298,
+       32.998,
+       -51.644
+      ],
+      "world_min_mm": [
+       -40.298,
+       20.998,
+       -74.644
+      ],
+      "world_max_mm": [
+       5.702,
+       44.998,
+       -28.644
+      ]
+     },
+     "satlab-srs-4": {
+      "part_id": "satlab-srs-4",
+      "orient": 12,
+      "position_mm": [
+       -31.548,
+       -0.298,
+       17.158
+      ],
+      "world_min_mm": [
+       -40.298,
+       -46.798,
+       -26.442
+      ],
+      "world_max_mm": [
+       -22.798,
+       46.202,
+       60.758
+      ]
+     },
+     "cubespace-cubewheel-cw0162.1": {
+      "part_id": "cubespace-cubewheel-cw0162.1",
+      "orient": 2,
+      "position_mm": [
+       4.204,
+       32.998,
+       -0.744
+      ],
+      "world_min_mm": [
+       -18.796,
+       20.998,
+       -23.744
+      ],
+      "world_max_mm": [
+       27.204,
+       44.998,
+       22.256
+      ]
+     }
+    },
+    "note": "Improvement 5 of 5, after 168 evaluations. It still has 5 parts left out and 2 parts no bracket can hold."
+   }
+  ],
+  "recorded": 5,
+  "kept": 5,
+  "dropped": 0,
+  "how": "The Builder packer (internally V1) builds one layout per part order (largest smallest side first, then random orders), trying every allowed orientation of each part, and keeps the best. An improvement is a layout better than every layout the search had tried before it, first by fewer violations (parts left out, parts no bracket can hold, length past the end plate, centre of mass outside the CDS box, as the search estimates them), then by a lower weighted score. Each frame's note measures the centre of mass the certifier's way. The search spent 2,016 evaluations (box-decode equivalents) and found 5 improvements. All 5 are kept."
+ },
+ "record_s": 0.0002
+}

@@ -1,0 +1,120 @@
+/* The packer explorer (?run=<id>&packers) and the "How we got here" chain. Built on the paper system (paper.css):
+   space and surface instead of borders, one ink, colour only for status, mono caps labels as annotation. */
+
+/* ------------------------------------------------------------------------------------------- explorer panel */
+.pk-panel { overflow-y: auto; gap: 14px; }
+.pk-now { flex: none; padding: 20px 22px 20px; background: var(--p-raised); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--p-edge); }
+.pk-title { font-size: 25px; }
+.pk-verdict { display: inline-flex; align-items: center; gap: 6px; font: 600 11px/1 var(--p-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.pk-seeds { margin-top: 12px; }
+.pk-here-h { margin-top: 16px; font: 500 11px/1.2 var(--p-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-ink-3); }
+.pk-values { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.pk-pad { padding: 0 22px; }
+.pk-links { display: flex; gap: 18px; align-items: center; }
+.pk-why { flex: none; padding: 14px 22px 16px; background: var(--p-raised); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--p-edge); font-size: 13px; line-height: 1.5; color: var(--p-ink-2); }
+.pk-why summary { cursor: pointer; font: 500 11px/1.2 var(--p-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-ink); }
+.pk-why p { margin-top: 8px; }
+.pk-why .pk-numbers { font-size: 12.5px; color: var(--p-ink-3); font-variant-numeric: tabular-nums; }
+.pk-how { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--p-ink-2); }
+.pk-how summary { cursor: pointer; font: 500 11px/1.2 var(--p-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-ink); }
+.pk-how p { margin-top: 8px; }
+.pk-algo, .bench-algo { font: 500 12px/1.4 var(--p-mono); color: var(--p-ink-3); }
+.pk .lv-tiles { grid-auto-columns: 176px; }
+.pk .tile-n { font-size: 12px; }
+
+/* ------------------------------------------------------------------------------------------- the chart */
+.bench { flex: none; padding: 16px 22px 18px; background: var(--p-raised); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--p-edge); }
+.bench-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.bench-tabs button[aria-selected='true'], .bench-tabs button[aria-selected='true']:hover:not(:disabled) { background: var(--p-ink); color: var(--p-paper); }
+.bench-tabs button { padding: 0 8px; }
+.bench-body { margin-top: 12px; }
+.bench-read { font-size: 13px; line-height: 1.45; color: var(--p-ink-2); }
+.bench-plot { position: relative; margin-top: 8px; }
+.bench-plot svg { display: block; overflow: visible; }
+.bench-grid { stroke: var(--p-sunken); stroke-width: 1; }
+.bench-tick { font: 500 11px var(--p-mono); fill: var(--p-ink-3); }
+.bench-axis { font: 500 12px var(--p-mono); letter-spacing: 0.04em; fill: var(--p-ink-3); }
+.bench-label { font: 500 12px var(--p-display); fill: var(--p-ink-3); }
+.bench-id { font: 600 11px var(--p-mono); }
+.bench-hit { fill: transparent; }
+.bench-row { outline: none; cursor: default; }
+.bench-row:focus-visible .bench-hit { fill: var(--p-sunken); }
+.bench-row:hover .bench-hit { fill: var(--p-sunken); }
+.bench-bar { stroke: var(--p-rule); stroke-width: 4; stroke-linecap: round; }
+.bench-dot { fill: var(--p-may); stroke: var(--p-raised); stroke-width: 2; }
+.bench-hollow { fill: var(--p-raised); stroke: var(--p-may); stroke-width: 1.5; }
+.bench-in .bench-label { fill: var(--p-ink); }
+.bench-in .bench-bar { stroke: #8f96ab; }
+.bench-in .bench-dot { fill: var(--p-ink); }
+.bench-ring { fill: none; stroke: var(--p-current); stroke-width: 2; }
+.bench-cur .bench-label { font-weight: 700; }
+.bench-track { stroke: var(--p-sunken); stroke-width: 8; stroke-linecap: round; }
+.bench-fill { stroke: var(--p-ink); stroke-width: 8; stroke-linecap: round; }
+.bench-out .bench-fill { stroke: var(--p-may); }
+.bench-val { font: 500 11px var(--p-mono); fill: var(--p-ink); }
+.bench-tip { position: absolute; right: 0; transform: translateY(4px); max-width: 240px; padding: 8px 10px; background: var(--p-box); border-radius: 4px; box-shadow: var(--p-float), inset 0 0 0 1px var(--p-edge); font-size: 12px; line-height: 1.4; color: var(--p-ink-2); pointer-events: none; z-index: 2; }
+.bench-tip b { color: var(--p-ink); }
+.bench-key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font: 500 11px/1.2 var(--p-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-ink-3); }
+.bench-key li { display: inline-flex; align-items: center; gap: 6px; }
+.bench-key-in { fill: var(--p-ink); } .bench-key-out { fill: var(--p-may); } .bench-key-hollow { fill: none; stroke: var(--p-may); stroke-width: 1.5; }
+.bench-note { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--p-ink-2); }
+.bench-src { margin-top: 6px; font: 500 12px/1.45 var(--p-mono); color: var(--p-ink-3); overflow-wrap: anywhere; }
+.bench-table-btn { margin-top: 8px; padding: 4px 0; border: 0; background: none; font: 600 11px/1 var(--p-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-ink); text-decoration: underline; text-decoration-color: var(--p-rule); text-underline-offset: 3px; }
+.bench-table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 12px; }
+.bench-table th, .bench-table td { padding: 6px 4px; text-align: left; box-shadow: inset 0 -1px 0 var(--p-edge); font-variant-numeric: tabular-nums; }
+.bench-table thead th { font: 500 11px var(--p-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-ink-3); }
+.bench-table tr[aria-current] th { font-weight: 700; }
+.bench-words { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--p-ink-2); }
+.bench-words ul { margin-top: 8px; display: grid; gap: 8px; }
+.bench-tag, .trail-tag { font: 600 11px/1.3 var(--p-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-unproven); }
+
+/* ------------------------------------------------------------------------------------------- how we got here */
+.trail-open { padding: 8px 2px; border: 0; background: none; font: 600 11px/1 var(--p-mono); letter-spacing: 0.03em; text-transform: uppercase; color: var(--p-ink); white-space: nowrap; text-decoration: none; cursor: pointer; }
+.trail-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+.trail-scrim { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end; background: rgba(24, 33, 61, 0.18); }
+.trail-sheet { width: min(560px, 100%); height: 100%; overflow-y: auto; padding: 28px 32px 40px; background: var(--p-paper); box-shadow: -1px 0 0 var(--p-edge), var(--p-float); color: var(--p-ink); }
+.trail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.trail-title { margin-top: 12px; font: 700 24px/1.15 var(--p-display); letter-spacing: -0.02em; text-wrap: balance; }
+.trail-x { flex: none; }
+.trail-note { margin-top: 12px; }
+.trail-chain { margin-top: 22px; }
+.trail-link { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding-bottom: 6px; }
+.trail-link::before { content: ''; position: absolute; left: 13.5px; top: 28px; bottom: -2px; width: 1px; background: var(--p-rule); }
+.trail-link.is-last::before { display: none; }
+.trail-node { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--p-raised); box-shadow: inset 0 0 0 1px var(--p-ink); font: 600 11px/1 var(--p-mono); }
+.trail-link.is-open .trail-node { background: var(--p-ink); color: var(--p-paper); }
+.trail-body { min-width: 0; padding-bottom: 12px; }
+.trail-row { display: flex; align-items: flex-start; gap: 12px; }
+.trail-btn { flex: 1; min-width: 0; display: grid; gap: 4px; padding: 4px 0 0; border: 0; background: none; text-align: left; color: var(--p-ink); cursor: pointer; }
+.trail-k { font: 500 11px/1.2 var(--p-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-ink-3); }
+.trail-line { font-size: 14.5px; line-height: 1.42; }
+.trail-btn:hover .trail-line { text-decoration: underline; text-decoration-color: var(--p-rule); text-underline-offset: 3px; }
+.trail-row .who { margin-top: 4px; flex: none; }
+.trail-detail { margin-top: 10px; padding: 14px 16px 16px; background: var(--p-raised); border-radius: 4px; font-size: 13px; line-height: 1.5; color: var(--p-ink-2); }
+.trail-sentence { color: var(--p-ink); }
+.trail-inferred { margin-top: 10px; padding: 10px 12px; background: var(--p-unproven-wash); border-radius: 3px; color: var(--p-ink); }
+.trail-inferred p + p { margin-top: 4px; }
+.trail-numbers { margin-top: 8px; }
+.trail-numbers summary { cursor: pointer; width: fit-content; font: 500 11px/1.2 var(--p-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-ink-2); }
+.trail-numbers p { margin-top: 6px; font-size: 12.5px; color: var(--p-ink-2); font-variant-numeric: tabular-nums; }
+.trail-rows { margin-top: 10px; display: grid; }
+.trail-r { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 12px; padding: 7px 0; box-shadow: inset 0 -1px 0 var(--p-edge); }
+.trail-r dt { color: var(--p-ink); }
+.trail-r dd { display: flex; gap: 6px; align-items: baseline; }
+.trail-r dd svg { flex: none; transform: translateY(1px); }
+.trail-src { margin-top: 10px; font-size: 12px; color: var(--p-ink-3); }
+.trail-src b { font-weight: 600; color: var(--p-ink-2); }
+.trail-cli { margin-top: 8px; }
+.trail-cli code { font: 500 11.5px/1.4 var(--p-mono); color: var(--p-ink); overflow-wrap: anywhere; }
+.trail-more { display: inline-block; margin-top: 10px; font: 600 11px/1 var(--p-mono); letter-spacing: 0.03em; text-transform: uppercase; }
+
+@media (max-width: 600px) {
+  .trail-sheet { padding: 20px 16px 32px; }
+  .trail-r { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pk-links { gap: 12px; flex-wrap: wrap; }
+  .pk-now, .bench, .pk-why { border-radius: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trail-sheet { animation: trail-in 0.18s ease-out; }
+  @keyframes trail-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+}

@@ -1,0 +1,26 @@
+{
+ "run_id": "run-20261115-063309-ce61",
+ "path": "<worktree>/v4/out/evidence/phase4/fixed/index.html",
+ "size_bytes": 260326,
+ "sha256": "cabcf967045d8e3af756b4e5dbc71c6ba5829fe6cafdefade4c25d50ab79ca0f",
+ "events": 76,
+ "variants": 7,
+ "verdict": "certified",
+ "steps": [
+  "The brief",
+  "Timeline",
+  "How the layout is decided",
+  "Variants",
+  "Step drawings",
+  "Issue log",
+  "Latest layout",
+  "Parts",
+  "Not checked yet"
+ ],
+ "gaps": [
+  "V4 does not record sizing equations yet, so this log cannot show which equation chose a part or a size.",
+  "The run records the poses of each proposed layout but not why the proposer chose them; the changes shown are computed by comparing poses.",
+  "V4 does not make manufacturing drawings or mounting hardware yet. The drawings here are simplified isometric views of the recorded part boxes, and the BOM is the only output.",
+  "Layouts came through propose_layout, but the run files do not record who called it, which model or how many tokens it used."
+ ]
+}

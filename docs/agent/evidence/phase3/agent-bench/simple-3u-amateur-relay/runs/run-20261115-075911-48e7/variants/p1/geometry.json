@@ -1,0 +1,457 @@
+{
+ "valid": false,
+ "violations": [
+  "aac-clyde-space-optimus-40 outside the enclosure by 1.1450 mm",
+  "aac-clyde-space-pulsar-utrx outside the enclosure by 1.2000 mm",
+  "aac-clyde-space-optimus-40 \u2013 rail+x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-optimus-40 \u2013 rail+x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-optimus-40 \u2013 rail-x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-optimus-40 \u2013 rail-x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-optimus-40 \u2013 harness0: clearance to harness -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx \u2013 rail+x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx \u2013 rail+x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx \u2013 rail-x+y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx \u2013 rail-x-y: clearance to rail -1.000 mm < required 1.200 mm",
+  "aac-clyde-space-pulsar-utrx \u2013 harness0: clearance to harness -1.000 mm < required 1.200 mm"
+ ],
+ "containment": [
+  {
+   "part": "aac-clyde-space-optimus-40",
+   "ok": false,
+   "margin_lo_mm": [
+    -1.1449996948242216,
+    1.715000915527341,
+    133.37499980926515
+   ],
+   "margin_hi_mm": [
+    -1.1449996948242216,
+    1.715000915527341,
+    173.37499980926515
+   ]
+  },
+  {
+   "part": "aac-clyde-space-pulsar-utrx",
+   "ok": false,
+   "margin_lo_mm": [
+    -1.2000000000000028,
+    1.7999999999999972,
+    164.87499980926515
+   ],
+   "margin_hi_mm": [
+    -1.2000000000000028,
+    1.7999999999999972,
+    152.87499980926515
+   ]
+  },
+  {
+   "part": "gomspace-nanomind-a3200",
+   "ok": true,
+   "margin_lo_mm": [
+    14.299999999999997,
+    26.799999999999997,
+    184.50000004768373
+   ],
+   "margin_hi_mm": [
+    14.299999999999997,
+    26.799999999999997,
+    142.50000004768373
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "aac-clyde-space-pulsar-utrx",
+   "level": "G0",
+   "gap_lb_mm": 4.149999618530273,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 23.774999856948853,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "gomspace-nanomind-a3200",
+   "level": "G0",
+   "gap_lb_mm": 3.2749998569488525,
+   "required_mm": 2.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "statics": [
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail+x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to rail -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail+x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to rail -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail-x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to rail -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "rail-x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to rail -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "aac-clyde-space-optimus-40",
+   "b": "harness0",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to harness -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail+x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to rail -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail+x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to rail -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail-x+y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to rail -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "rail-x-y",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to rail -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "aac-clyde-space-pulsar-utrx",
+   "b": "harness0",
+   "level": "OVERLAP",
+   "gap_lb_mm": -1.0,
+   "required_mm": 1.2,
+   "ok": false,
+   "detail": "clearance to harness -1.000 mm < required 1.200 mm"
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x+y",
+   "level": "G0",
+   "gap_lb_mm": 21.5,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail+x-y",
+   "level": "G0",
+   "gap_lb_mm": 21.5,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x+y",
+   "level": "G0",
+   "gap_lb_mm": 21.5,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "rail-x-y",
+   "level": "G0",
+   "gap_lb_mm": 21.5,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "a": "gomspace-nanomind-a3200",
+   "b": "harness0",
+   "level": "G0",
+   "gap_lb_mm": 5.5,
+   "required_mm": 1.2,
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "static_pairs": [],
+ "levels": {
+  "G0": 3,
+  "G1": 0,
+  "G2": 0,
+  "G3": 0,
+  "G4": 0,
+  "OVERLAP": 0,
+  "INDETERMINATE": 0
+ },
+ "static_boxes": {
+  "rail+x+y": {
+   "kind": "rail",
+   "lo": [
+    41.5,
+    41.5,
+    -168.25
+   ],
+   "hi": [
+    50.0,
+    50.0,
+    168.25
+   ]
+  },
+  "rail+x-y": {
+   "kind": "rail",
+   "lo": [
+    41.5,
+    -50.0,
+    -168.25
+   ],
+   "hi": [
+    50.0,
+    -41.5,
+    168.25
+   ]
+  },
+  "rail-x+y": {
+   "kind": "rail",
+   "lo": [
+    -50.0,
+    41.5,
+    -168.25
+   ],
+   "hi": [
+    -41.5,
+    50.0,
+    168.25
+   ]
+  },
+  "rail-x-y": {
+   "kind": "rail",
+   "lo": [
+    -50.0,
+    -50.0,
+    -168.25
+   ],
+   "hi": [
+    -41.5,
+    -41.5,
+    168.25
+   ]
+  },
+  "harness0": {
+   "kind": "harness",
+   "lo": [
+    38.0,
+    -41.5,
+    -168.25
+   ],
+   "hi": [
+    48.0,
+    41.5,
+    168.25
+   ]
+  }
+ },
+ "envelope_bounds": {
+  "lo": [
+   -46.8,
+   -46.8,
+   -167.05
+  ],
+  "hi": [
+   46.8,
+   46.8,
+   167.05
+  ]
+ },
+ "inner_mm": {
+  "lo": [
+   -48.0,
+   -48.0,
+   -168.25
+  ],
+  "hi": [
+   48.0,
+   48.0,
+   168.25
+  ]
+ },
+ "feasible": false,
+ "meta": {
+  "mode": "default",
+  "overflow_mm": 0.0,
+  "unmounted": [
+   "aac-clyde-space-optimus-40",
+   "aac-clyde-space-pulsar-utrx",
+   "gomspace-nanomind-a3200"
+  ],
+  "mounts": {
+   "aac-clyde-space-optimus-40": {
+    "ok": false,
+    "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) \u2014 not within reach"
+   },
+   "aac-clyde-space-pulsar-utrx": {
+    "ok": false,
+    "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) \u2014 not within reach"
+   },
+   "gomspace-nanomind-a3200": {
+    "ok": false,
+    "how": "no wall, end plate or corner rail within 40 mm in front of its mounting side (-z) \u2014 not within reach"
+   }
+  },
+  "brackets": [],
+  "com_shift_mm": null,
+  "dropped": []
+ },
+ "poses": [
+  [
+   "aac-clyde-space-optimus-40",
+   0,
+   [
+    0.0,
+    0.0,
+    -20.0
+   ]
+  ],
+  [
+   "aac-clyde-space-pulsar-utrx",
+   0,
+   [
+    0.0,
+    0.0,
+    6.0
+   ]
+  ],
+  [
+   "gomspace-nanomind-a3200",
+   0,
+   [
+    0.0,
+    0.0,
+    21.0
+   ]
+  ]
+ ],
+ "unplaced": [],
+ "world": {
+  "aac-clyde-space-optimus-40": [
+   [
+    -47.94499969482422,
+    -45.084999084472656,
+    -33.67500019073486
+   ],
+   [
+    47.94499969482422,
+    45.084999084472656,
+    -6.324999809265137
+   ]
+  ],
+  "aac-clyde-space-pulsar-utrx": [
+   [
+    -48.0,
+    -45.0,
+    -2.1750001907348633
+   ],
+   [
+    48.0,
+    45.0,
+    14.175000190734863
+   ]
+  ],
+  "gomspace-nanomind-a3200": [
+   [
+    -32.5,
+    -20.0,
+    17.450000047683716
+   ],
+   [
+    32.5,
+    20.0,
+    24.549999952316284
+   ]
+  ]
+ },
+ "mass": {
+  "aac-clyde-space-optimus-40": {
+   "mass_kg": 0.36,
+   "com_mm": [
+    0.0,
+    0.0,
+    -20.0
+   ]
+  },
+  "aac-clyde-space-pulsar-utrx": {
+   "mass_kg": 0.1,
+   "com_mm": [
+    0.0,
+    0.0,
+    6.0
+   ]
+  },
+  "gomspace-nanomind-a3200": {
+   "mass_kg": 0.024,
+   "com_mm": [
+    0.0,
+    0.0,
+    21.0
+   ]
+  }
+ },
+ "volume_mm3": {
+  "aac-clyde-space-pulsar-utrx": 141264.00329589844,
+  "gomspace-nanomind-a3200": 18459.999752044678,
+  "aac-clyde-space-optimus-40": 236479.07254601363
+ },
+ "overlap_dirs": {},
+ "certificate": null,
+ "validate_s": 0.03356108255684376
+}

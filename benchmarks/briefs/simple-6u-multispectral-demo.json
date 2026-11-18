@@ -1,0 +1,83 @@
+{
+  "format": "t2s-brief/1",
+  "id": "simple-6u-multispectral-demo",
+  "title": "6U multispectral camera demo with star tracker",
+  "category": "simple",
+  "difficulty": 3,
+  "mission_summary": "A 6U CubeSat technology demonstration that flies a multispectral camera in low Earth orbit to test it, with an integrated attitude unit and a star tracker, and sends test pictures down to a ground station.",
+  "form_factor": "6U",
+  "required_parts": [
+    {
+      "catalog_id": "simera-sense-multiscape50",
+      "qty": 1,
+      "slot": "payload",
+      "subsystem": "payload"
+    },
+    {
+      "catalog_id": "aac-clyde-space-iadcs400",
+      "qty": 1,
+      "slot": "adcs",
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "cubespace-cubestar-m3-0e5-3",
+      "qty": 1,
+      "slot": "star_tracker",
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "cubespace-magnetorquer-cr0004-g2",
+      "qty": 3,
+      "slot": "magnetorquer",
+      "subsystem": "adcs"
+    },
+    {
+      "catalog_id": "aac-clyde-space-kryten-m3",
+      "qty": 1,
+      "subsystem": "obc"
+    },
+    {
+      "catalog_id": "aac-clyde-space-starbuck-nano",
+      "qty": 1,
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "aac-clyde-space-optimus-40",
+      "qty": 1,
+      "slot": "battery",
+      "subsystem": "power"
+    },
+    {
+      "catalog_id": "aac-clyde-space-pulsar-utrx",
+      "qty": 1,
+      "slot": "radio_ttc",
+      "subsystem": "comms"
+    },
+    {
+      "catalog_id": "isispace-vhf-uhf-antenna-1u-3u",
+      "qty": 1,
+      "subsystem": "comms"
+    }
+  ],
+  "constraints": {
+    "max_mass_kg": 10.0,
+    "com_offset_max_mm": 50.0,
+    "required_subsystems": [
+      "payload",
+      "adcs",
+      "power",
+      "comms",
+      "obc",
+      "structure"
+    ]
+  },
+  "preferences": {
+    "imaging": 0.8,
+    "mass_capability": 0.5
+  },
+  "expected": {
+    "feasible": true,
+    "reason": "The nine parts total about 3.1 kg (Builder mass budget about 4.7 kg with its own picks) against the 10 kg cap, and the internal parts use about 32 % of V3's 6U usable volume (about 7.66 L). Every part with a published size fits V3's 6U Stage 2 frame model."
+  },
+  "notes": "Replaces the earlier simple-6u-science-chameleon brief, which was infeasible as written: the Dragonfly Chameleon (100 x 100 x 215 mm) cannot be placed in a 6U, because the thin axis is 100 mm outer and 96 mm inner and the packer needs every part strictly inside the rail envelope (send_to_layout refuses it); it also failed the Builder's pixel-size, attitude-knowledge and thermal checks, and the Builder's default GST-600 magnetorquer needs 5.5 V and 3.6 V that the STARBUCK-NANO does not give. Parts (catalog): MultiScape50 120.5 x 95.88 x 90.17 mm, 0.51 kg (Stage 2 in a 6U, Stage 1 only in a 3U); iADCS400 95.4 x 95.9 x 67.3 mm, 1.7 kg; CubeStar 43 x 24 x 63.75 mm, 0.07 kg; 3 CubeSpace CR0004 rods 0.069 kg (named to replace the GST-600; no full published size, so V3 packs them as 20 mm placeholder cubes); KRYTEN-M3 0.07 kg; STARBUCK-NANO 0.092 kg; Optimus-40 0.36 kg; PULSAR-UTRX 0.10 kg; ISIS VHF/UHF antenna 0.09 kg (external) = 3.06 kg. V3's 6U frame is 226.3 x 100 x 366 mm outer (222.3 x 96 x 362 mm inner, about 7.66 L usable). The mission is worded as a technology demo so the Builder asks for no ground pixel size or image geolocation accuracy. Concept-level only. Image quality and pointing are not checked. V3 witness, 2026-11-15 (benchmarks/backends/v3.py against the real API in-process, layout search stubbed): every design-stage check and send_to_layout pass except part_geometry_known (the CubeSpace CR0004 magnetorquer rods have no full published size and are packed as 20 mm placeholder cubes); both failures are inconclusive (\"could not check\"), so V3 cannot certify this brief even with a valid layout. Stage 2 layout witness: the V3 baseline run (benchmarks/results/2026-11-15-v3-baseline-60s.json; V3 starts a sent project at the idealized Stage 1 and the adapter selects Stage 2) found a Stage 2 VALIDATED (ENGINEERING-CONSTRAINED) layout with all 11 packed parts placed and no engineering violation in its 60 s search; that record gives the layout id, stage and metrics. Earlier \"VALIDATED\" claims were Stage 1 layouts."
+}
