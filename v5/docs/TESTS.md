@@ -24,7 +24,7 @@ These were written after the code, to see what breaks. The reader was then widen
 | Sentence | Layout | Result |
 |---|---|---|
 | A satellite that provides internet of things connectivity for remote sensors. | 3U, certified 7 of 7 | **Nothing fails.** 0.89 kg, first frequency 448 Hz. |
-| Weather monitoring cubesat, 3U, sun-synchronous at 600 km. | 3U, 5 of 7 | **Fails:** three parts do not fit a 3U (73 % of the volume). The fix loop swapped the thruster back and forth over three rounds without gain; it now keeps its best round. What would work: a 6U. |
+| Weather monitoring cubesat, 3U, sun-synchronous at 600 km. | 3U, 5 of 7 | **Fails:** two parts (the camera and the thruster) do not fit a 3U with the rest. Three layout rounds with swaps; the app kept the round that placed the most. 532 Hz. What would work: a 6U. |
 | A 6U satellite with a 15 W laser communication payload, 3 kg, pointing 0.005 deg. | 6U, 6 of 7 | All parts placed, 124 Hz. Not certified: a deployable panel publishes no mass. The pointing number is shown as not used. |
 | A 12U technology demonstration satellite with electric propulsion and an X-band downlink. | 12U, certified 7 of 7 | 4.63 kg, 113 Hz. Power margin +15 %, under the 20 % target. Thruster temperature range fails in the nominal case. |
 | I need a 6U CubeSat for hyperspectral imaging of farmland at 10 m resolution, 5 year mission. | 6U, 4 of 7 | **Fails:** the hyperspectral camera does not fit a 6U, and the radio returns only 19 % of the daily data. What would work: a 12U. |
@@ -36,7 +36,7 @@ Sentences the reader refuses or flags, checked without a layout:
 
 | Sentence | What it says |
 |---|---|
-| Send a CubeSat to the Moon to take pictures. | Not supported: a destination beyond Earth orbit. It still shows an Earth-orbit design, marked as such. |
+| Send a CubeSat to the Moon to take pictures. | Not supported: a destination beyond Earth orbit, shown in red. It still shows the Earth-orbit design it would make (run end to end, on the page), marked as such. |
 | Design a 16U satellite with a 30 kg payload. | 16U has no frame; a 30 kg payload is outside the Builder's range. Both listed as not used. |
 | Make a spaceship. | No word set a requirement; every value is a default. |
 | Build me a small satellite to track ships at sea. | Read as an AIS mission. Fails: the catalog has no AIS receiver payload. |
