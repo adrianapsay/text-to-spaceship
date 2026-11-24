@@ -1,0 +1,480 @@
+"""One V5 design from a sentence: requirements, real parts, checks, layout, structure and the build package.
+
+    python -m t2s_v5.design "Design a CubeSat that takes pictures of Earth" --size 6 --name earth-imager
+
+What runs, in order (all of it existing V3/V4 code, now working on the library's parts):
+1. The library is added to the Builder catalog (t2s_v5.library).
+2. The Builder reads the sentence (keyword rules), fills what it does not say with documented defaults (marked ASSUMED),
+   picks one part per slot from the catalog and runs its engineering checks.
+3. The picks become a V4 brief. The library STL of each packed part is registered so the packer uses its shape.
+4. V4 packs the parts and its gate checks the layout. The structure check and the Fusion package follow.
+5. Everything is written to v5/data/designs/<name>/design.json for the V5 page.
+
+No language model runs in here. Every result is a concept from published data, not flight-qualified.
+"""
+import os
+import re
+import sys
+import json
+import time
+import argparse
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DESIGNS_FOLDER = os.path.abspath(os.path.join(HERE, "..", "..", "data", "designs"))
+CDS_MASS_LIMIT_KG = {1: 2.0, 1.5: 3.0, 2: 4.0, 3: 6.0, 6: 12.0, 12: 24.0}
+FORM_FACTOR = {3: "3U", 6: "6U", 12: "12U"}
+
+
+def slug_of(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "design"
+
+
+def builder_design(statement, size_u, preferences, selections=None):
+    """(design, findings, analysis). `selections` are parts the fix loop chose: {slot: (catalog id, qty)}."""
+    from t2s.builder import engine, questions
+    from t2s.builder import recommend
+    from t2s.builder.intake import apply_statement
+    from t2s.builder.model import new_design
+    from t2s_v5 import prompt
+    design = new_design("v5", "")
+    stated = prompt.read(statement)
+    mission_first = [finding for finding in stated["answers"] if finding["qid"] == "mission.type"]
+    if mission_first:
+        questions.answer(design, "mission.type", mission_first[0]["value"], source="statement")
+    design, found = apply_statement(design, statement)
+    found = list(found) + prompt.apply(design, stated)
+    questions.accept_defaults(design, False)
+    prefs = dict(design.get("prefs") or {})
+    merged = dict(stated["prefs"])
+    merged.update(preferences)
+    for key in recommend.SLIDERS:
+        if key in merged:
+            prefs[key] = min(1.0, max(0.0, float(merged[key])))
+    if "lifetime_years" in merged:
+        prefs["lifetime_years"] = float(merged["lifetime_years"])
+    design["prefs"] = prefs
+    size = size_u or stated["size_u"]
+    if size:
+        design["size_u"] = size
+    for slot, chosen in (selections or {}).items():
+        design.setdefault("selections", {})[slot] = {"component": chosen[0], "qty": chosen[1]}
+    analysis = engine.analyse(design)
+    return design, {"found": found, "not_used": stated["not_used"], "stated_prefs": stated["prefs"]}, analysis
+
+
+# parts the packer left out in an earlier layout round of the design being made (cleared for each design)
+COULD_NOT_PLACE = set()
+
+
+def slot_of_part(analysis, catalog_id):
+    for slot, pick in (analysis.get("picks") or {}).items():
+        for item in pick.get("items") or []:
+            if item["id"] == catalog_id:
+                return slot, int(item["qty"])
+    return None, 0
+
+
+def problems_to_fix(analysis):
+    """Checks a different part could fix: (slot, part id, qty, what is wrong)."""
+    out = []
+    for check in analysis.get("checks") or []:
+        wrong = None
+        if check["rule"] == "packing_model" and check["status"] != "compatible":
+            wrong = "does not fit the frame model"
+        if check["rule"] in ("voltage", "data_interface") and check["status"] == "incompatible":
+            wrong = "is not compatible: " + check["title"]
+        if wrong is None:
+            continue
+        for catalog_id in check.get("items") or []:
+            slot, qty = slot_of_part(analysis, catalog_id)
+            if slot is not None and slot not in ("solar", "structure"):
+                out.append((slot, catalog_id, qty, wrong))
+    from t2s.builder import catalog, recommend
+    from t2s.builder.analysis import structure as frame_model
+    for slot, pick in (analysis.get("picks") or {}).items():
+        if slot not in recommend.SLOT or recommend.SLOT[slot].place != "internal":
+            continue
+        for item in pick.get("items") or []:
+            entry = catalog.by_id(item["id"])
+            if entry is None:
+                continue
+            fit = frame_model.packing_fit(catalog.dims_mm(entry), analysis["size_u"])
+            already = [p for p in out if p[1] == item["id"]]
+            if fit in ("stage1", "too_big") and not already:
+                out.append((slot, item["id"], int(item["qty"]), "does not fit the frame model"))
+            if item["id"] in COULD_NOT_PLACE and not already and fit == "stage2":
+                out.append((slot, item["id"], int(item["qty"]), "could not be placed by the packer with the other parts"))
+    return out
+
+
+def count_bad(analysis):
+    statuses = [check["status"] for check in analysis.get("checks") or []]
+    return statuses.count("incompatible"), statuses.count("unknown")
+
+
+def fix_loop(statement, size_u, preferences, max_rounds=8):
+    """Design, then swap a part for the next-ranked one whenever a check says that part cannot work.
+    A swap is kept only if it removes the problem without adding an incompatible check. Every swap is logged."""
+    from t2s.builder import catalog
+    selections = {}
+    log = []
+    tried = {}
+    design, findings, analysis = builder_design(statement, size_u, preferences, selections)
+    first_alternatives = dict((slot, list(pick.get("alternatives") or [])) for slot, pick in (analysis.get("picks") or {}).items())
+    for _ in range(max_rounds):
+        problems = problems_to_fix(analysis)
+        if not problems:
+            break
+        slot, part_id, qty, wrong = problems[0]
+        candidates = [alt for alt in first_alternatives.get(slot, []) if alt.get("score") is not None and alt["id"] not in tried.setdefault(slot, set())]
+        old_name = catalog.by_id(part_id)["manufacturer"] + " " + catalog.by_id(part_id)["product"]
+        fixed = False
+        for alternative in candidates:
+            tried[slot].add(alternative["id"])
+            trial_selections = dict(selections)
+            trial_selections[slot] = (alternative["id"], qty)
+            trial_design, trial_findings, trial_analysis = builder_design(statement, size_u, preferences, trial_selections)
+            still_wrong = [p for p in problems_to_fix(trial_analysis) if p[0] == slot]
+            if still_wrong or count_bad(trial_analysis)[0] > count_bad(analysis)[0]:
+                log.append({"slot": slot, "tried": alternative["name"], "kept": False, "why": "it " + (still_wrong[0][3] if still_wrong else "adds an incompatible check")})
+                continue
+            selections = trial_selections
+            design, findings, analysis = trial_design, trial_findings, trial_analysis
+            log.append({"slot": slot, "replaced": old_name, "with": alternative["name"], "kept": True, "why": old_name + " " + wrong})
+            fixed = True
+            break
+        if not fixed:
+            log.append({"slot": slot, "replaced": old_name, "kept": False, "why": old_name + " " + wrong + "; no other ranked part in the catalog fixes it"})
+            tried[slot].add(part_id)
+            if all(p[0] in tried and p[1] in tried[p[0]] for p in problems_to_fix(analysis)):
+                break
+    return design, findings, analysis, log
+
+
+NEXT_SIZE = {1: 2, 1.5: 2, 2: 3, 3: 6, 6: 12}
+
+
+def fix_loop_with_size(statement, size_u, preferences):
+    """The fix loop, and when a part still cannot fit the frame and the person named no size, the next size up."""
+    from t2s_v5 import prompt
+    stated_size = size_u or prompt.read(statement)["size_u"]
+    design, findings, analysis, log = fix_loop(statement, size_u, preferences)
+    if stated_size:
+        return design, findings, analysis, log
+    for _ in range(2):
+        unfit = [p for p in problems_to_fix(analysis) if p[3] == "does not fit the frame model"]
+        bigger = NEXT_SIZE.get(analysis["size_u"])
+        if not unfit or bigger is None:
+            break
+        log.append({"slot": "size", "replaced": "%gU" % analysis["size_u"], "with": "%gU" % bigger, "kept": True,
+                    "why": "a chosen part does not fit the %gU frame model and you named no size" % analysis["size_u"]})
+        design, findings, analysis, more = fix_loop(statement, bigger, preferences)
+        log = log + more
+    return design, findings, analysis, log
+
+
+def container_design(statement, name, preferences, budget_evals, wall_limit_s, packers):
+    """A design that is not a satellite: named kinds of parts packed into the box the person gave."""
+    from t2s.builder import catalog
+    from t2s.builder import recommend
+    from t2s_v4.engine.parts import CATEGORY_SUBSYSTEM
+    from t2s_v5 import library, prompt, extra_checks
+    started_at = time.time()
+    library.install()
+    stated = prompt.read(statement)
+    box = stated["container"]
+    inner = sorted(box["inner_mm"])
+    weights = recommend.weights(recommend.prefs_of({"prefs": preferences}))
+    rows = []
+    required_parts = []
+    for wanted in stated["wanted_kinds"]:
+        candidates = []
+        rejected = 0
+        for entry in catalog.by_category(wanted["kind"]):
+            dims = catalog.dims_mm(entry)
+            if recommend.unpublished(entry) or dims is None:
+                rejected = rejected + 1
+                continue
+            fits = all(d <= limit - 6.0 for d, limit in zip(sorted(dims), inner))
+            if not fits:
+                rejected = rejected + 1
+                continue
+            candidates.append(entry)
+        ranked = recommend.rank(candidates, weights)
+        if not ranked:
+            rows.append({"slot": wanted["kind"], "slot_label": catalog.CATEGORIES[wanted["kind"]], "missing": True, "why": "no part of this kind with published mass, size and power fits the box"})
+            continue
+        entry = ranked[0][1]
+        why = "Ranked first of %d parts of this kind that fit the box and publish their mass, size and power (%d others left out)." % (len(ranked), rejected)
+        pick = {"label": catalog.CATEGORIES[wanted["kind"]], "why": why, "need": "", "flags": [], "items": [{"id": entry["id"], "qty": wanted["qty"]}],
+                "alternatives": [{"id": r[1]["id"], "name": recommend.name(r[1]), "score": round(r[0], 3), "reason": "ranked lower"} for r in ranked[1:]]}
+        rows = rows + part_rows({"picks": {wanted["kind"]: pick}})
+        required_parts.append({"catalog_id": entry["id"], "qty": wanted["qty"], "subsystem": CATEGORY_SUBSYSTEM.get(entry["category"])})
+    container = {"inner_mm": box["inner_mm"], "wall_mm": 2.0, "name": box.get("name") or "Box"}
+    constraints = dict(stated["limits"])
+    brief = {"format": "t2s-brief/1", "id": name, "title": statement[:80], "category": "custom_container", "difficulty": 2, "mission_summary": statement,
+             "form_factor": "choose", "container": container, "required_parts": required_parts, "constraints": constraints, "expected": {"feasible": True}}
+    out = {"format": "t2s-v5-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "container",
+           "found_in_statement": {"found": [], "not_used": stated["not_used"], "container": container, "limits": stated["limits"], "wanted_kinds": stated["wanted_kinds"]},
+           "fix_log": [], "parts": rows, "brief": brief,
+           "library": {"catalog_parts": len(catalog.components()), "library_parts_added": len(library._installed["entries"]), "left_out": library.skipped()}}
+    out["extra_checks"] = extra_checks.run_container(rows)
+    out["cad"] = library.register_cad([part["catalog_id"] for part in required_parts])
+    run_id, run, compare = run_layout(brief, budget_evals, wall_limit_s, packers)
+    if run_id is None:
+        out["layout"] = {"status": "not_run", "why": "V4 could not take the brief", "detail": run}
+        return save(out, started_at)
+    out["run_id"] = run_id
+    out["run"] = run
+    out["compare"] = compare
+    best = run.get("best_variant_id")
+    if not best and compare.get("rows"):
+        best = compare["rows"][0]["variant_id"]
+    if best:
+        out["variant"] = call("get_variant", {"run_id": run_id, "variant_id": best})
+        try:
+            out["package"] = call("export_package", {"run_id": run_id, "variant_id": best})
+        except RuntimeError as error:
+            out["package"] = {"status": "error", "why": str(error)}
+        out["pipeline"] = call("get_pipeline", {"run_id": run_id, "variant_id": best, "detail": "full"})
+    return save(out, started_at)
+
+
+def brief_from_picks(name, statement, analysis, preferences):
+    """The Builder's picks as a V4 brief (t2s-brief/1)."""
+    from t2s.builder import catalog
+    from t2s_v4.engine.parts import CATEGORY_SUBSYSTEM
+    size_u = analysis["size_u"]
+    required_parts = []
+    subsystems = []
+    for slot, pick in (analysis.get("picks") or {}).items():
+        for item in pick.get("items") or []:
+            entry = catalog.by_id(item["id"])
+            if entry is None:
+                continue
+            subsystem = CATEGORY_SUBSYSTEM.get(entry["category"])
+            same = [part for part in required_parts if part["catalog_id"] == item["id"]]
+            if same:
+                same[0]["qty"] = same[0]["qty"] + int(item["qty"])
+                continue
+            required_parts.append({"catalog_id": item["id"], "qty": int(item["qty"]), "slot": slot, "subsystem": subsystem})
+            if subsystem and subsystem not in subsystems:
+                subsystems.append(subsystem)
+    brief = {
+        "format": "t2s-brief/1", "id": name, "title": statement[:80], "category": "simple", "difficulty": 3,
+        "mission_summary": statement, "form_factor": FORM_FACTOR[size_u], "required_parts": required_parts,
+        "constraints": {"max_mass_kg": CDS_MASS_LIMIT_KG[size_u], "required_subsystems": subsystems},
+        "preferences": dict((key, value) for key, value in preferences.items() if key != "lifetime_years"),
+        "expected": {"feasible": True, "reason": "V5 run: the Builder's own picks from the catalog with the library added."},
+    }
+    return brief
+
+
+def call(operation, arguments):
+    from t2s_v4 import service
+    result = service.call(operation, arguments)
+    if isinstance(result, dict) and result.get("error"):
+        raise RuntimeError(operation + ": " + json.dumps(result["error"])[:600])
+    return result
+
+
+def run_layout(brief, budget_evals, wall_limit_s, packers):
+    """Pack with V4 and return (run id, run record, compare rows)."""
+    from t2s_v4 import service
+    validation = call("validate_brief", {"brief": brief})
+    if not validation.get("ok") or validation.get("unsupported_reason"):
+        return None, {"validation": validation}, None
+    arguments = {"brief": brief, "budget_evals": budget_evals, "wall_limit_s": float(wall_limit_s)}
+    if packers:
+        arguments["packers"] = packers
+    started = call("start_run", arguments)
+    service.wait_job(started["job_id"], timeout=3600)
+    run = call("get_run", {"run_id": started["run_id"]})
+    compare = call("compare_variants", {"run_id": started["run_id"]})
+    return started["run_id"], run, compare
+
+
+def design(statement, name=None, size_u=None, preferences=None, budget_evals=2000, wall_limit_s=300, packers=None, structure=True):
+    from t2s_v5 import library, extra_checks
+    from t2s.builder import catalog
+    preferences = preferences or {}
+    name = name or slug_of(statement)
+    started_at = time.time()
+    COULD_NOT_PLACE.clear()
+    library.install()
+    if prompt_has_box(statement):
+        return container_design(statement, name, preferences, budget_evals, wall_limit_s, packers)
+    design_record, found, analysis, fix_log = fix_loop_with_size(statement, size_u, preferences)
+    out = {"format": "t2s-v5-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "kind": "cubesat", "found_in_statement": found, "fix_log": fix_log, "analysis": analysis, "requirements": design_record.get("requirements"),
+           "answers": design_record.get("answers"),
+           "library": {"catalog_parts": len(catalog.components()), "library_parts_added": len(library._installed["entries"]), "left_out": library.skipped()}}
+    out["parts"] = part_rows(analysis)
+    out["extra_checks"] = extra_checks.run(analysis)
+    if analysis["size_u"] not in FORM_FACTOR:
+        out["layout"] = {"status": "not_run", "why": "V4's packer handles 3U, 6U and 12U frames; this design is %gU." % analysis["size_u"]}
+        return save(out, started_at)
+    layout_rounds = []
+    for layout_round in range(3):
+        brief = brief_from_picks(name, statement, analysis, preferences)
+        out["brief"] = brief
+        packed_ids = [part["catalog_id"] for part in brief["required_parts"]]
+        out["cad"] = library.register_cad(packed_ids)
+        run_id, run, compare = run_layout(brief, budget_evals, wall_limit_s, packers)
+        if run_id is None:
+            out["layout"] = {"status": "not_run", "why": "V4 could not take the brief", "detail": run}
+            return save(out, started_at)
+        rows = compare.get("rows") or []
+        top = call("get_variant", {"run_id": run_id, "variant_id": rows[0]["variant_id"]})["variant"] if rows else {}
+        unplaced = sorted(set(part_id.split(".")[0] for part_id in top.get("unplaced") or []))
+        layout_rounds.append({"run_id": run_id, "certified": bool(rows and rows[0]["certified"]), "unplaced": unplaced})
+        if not unplaced or layout_round == 2:
+            break
+        before = json.dumps(sorted(packed_ids))
+        COULD_NOT_PLACE.update(unplaced)
+        design_record, found, analysis, more_log = fix_loop_with_size(statement, analysis["size_u"], preferences)
+        fix_log = fix_log + [entry for entry in more_log if entry not in fix_log]
+        after = json.dumps(sorted(part["catalog_id"] for part in brief_from_picks(name, statement, analysis, preferences)["required_parts"]))
+        if after == before:
+            break
+        out["analysis"] = analysis
+        out["fix_log"] = fix_log
+        out["requirements"] = design_record.get("requirements")
+        out["answers"] = design_record.get("answers")
+        out["parts"] = part_rows(analysis)
+        out["extra_checks"] = extra_checks.run(analysis)
+    out["layout_rounds"] = layout_rounds
+    out["run_id"] = run_id
+    out["run"] = run
+    out["compare"] = compare
+    best = run.get("best_variant_id")
+    if not best and compare.get("rows"):
+        best = compare["rows"][0]["variant_id"]
+    if best:
+        out["variant"] = call("get_variant", {"run_id": run_id, "variant_id": best})
+        if structure:
+            try:
+                for _ in range(6):
+                    out["structure"] = call("check_structure", {"run_id": run_id, "variant_id": best, "wait_s": 300.0})
+                    if out["structure"].get("status") in ("done", "failed"):
+                        break
+            except RuntimeError as error:
+                out["structure"] = {"status": "error", "why": str(error)}
+        try:
+            out["package"] = call("export_package", {"run_id": run_id, "variant_id": best})
+        except RuntimeError as error:
+            out["package"] = {"status": "error", "why": str(error)}
+    out["pipeline"] = pipeline_of(run_id, best, design_record, analysis)
+    return save(out, started_at)
+
+
+def pipeline_of(run_id, variant_id, design_record, analysis):
+    """V4's pipeline for the run. V4 would re-read the sentence itself and hold one part per slot, which loses the
+    numbers V5 read (a 40 W payload) and a second kind of solar panel. So V4 is handed V5's own analysis instead."""
+    from t2s_v4 import pipeline as v4_pipeline
+    v4_pipeline._CACHE.clear()
+    v4_pipeline._analyse = lambda run, brief, form_factor: (design_record, analysis, [])
+    pipeline_arguments = {"run_id": run_id, "detail": "full"}
+    if variant_id:
+        pipeline_arguments["variant_id"] = variant_id
+    return call("get_pipeline", pipeline_arguments)
+
+
+def refresh(name):
+    """Rebuild the checks of a saved design from its saved layout (no packing, no structure run)."""
+    from t2s_v5 import library, extra_checks
+    path = os.path.join(DESIGNS_FOLDER, name, "design.json")
+    out = json.load(open(path, encoding="utf-8"))
+    if out["kind"] != "cubesat" or not out.get("run_id"):
+        return "nothing to refresh"
+    library.install()
+    COULD_NOT_PLACE.clear()
+    for layout_round in out.get("layout_rounds") or []:
+        COULD_NOT_PLACE.update(layout_round["unplaced"])
+    design_record, found, analysis, fix_log = fix_loop_with_size(out["statement"], out["analysis"]["size_u"], {})
+    old_parts = sorted(row["id"] for row in out["parts"])
+    new_parts = sorted(row["id"] for row in part_rows(analysis))
+    if old_parts != new_parts:
+        return "the parts differ from the saved layout; run the design again"
+    out["analysis"] = analysis
+    out["extra_checks"] = extra_checks.run(analysis)
+    best = (out.get("variant") or {}).get("variant", {}).get("variant_id") or out["run"].get("best_variant_id") or out["compare"]["rows"][0]["variant_id"]
+    out["pipeline"] = pipeline_of(out["run_id"], best, design_record, analysis)
+    json.dump(out, open(path, "w", encoding="utf-8"), indent=1, default=str)
+    return "refreshed"
+
+
+def prompt_has_box(statement):
+    from t2s_v5 import prompt
+    return prompt.read(statement)["container"] is not None
+
+
+def part_rows(analysis):
+    """One row per chosen part: what it is, why it was picked, and how much data stands behind it."""
+    from t2s.builder import catalog
+    rows = []
+    for slot, pick in (analysis.get("picks") or {}).items():
+        for item in pick.get("items") or []:
+            entry = catalog.by_id(item["id"])
+            if entry is None:
+                continue
+            library_info = entry.get("_library")
+            price = catalog.price(entry)
+            rows.append({
+                "slot": slot, "slot_label": pick.get("label"), "id": entry["id"], "qty": int(item["qty"]),
+                "name": (entry.get("manufacturer") or "") + " " + (entry.get("product") or ""),
+                "category": entry["category"], "from_library": library_info is not None,
+                "why": pick.get("why"), "need": pick.get("need"), "flags": pick.get("flags") or [],
+                "alternatives": len(pick.get("alternatives") or []),
+                "top_alternatives": (pick.get("alternatives") or [])[:5],
+                "mass_kg": catalog.mass_kg(entry), "dims_mm": catalog.dims_mm(entry),
+                "power_w": {"typical": catalog.power_w(entry, "typical"), "peak": catalog.power_w(entry, "peak")},
+                "supply_voltage": catalog.voltage_text(entry), "data_interfaces": catalog.data_interfaces(entry),
+                "temp_range_c": catalog.temp_range(entry), "price": price, "datasheet_url": entry.get("datasheet_url"),
+                "source_kind": (library_info or {}).get("source_type") or "maker page",
+                "has_photo": (library_info or {}).get("has_photo"), "has_datasheet_page": (library_info or {}).get("has_datasheet_page"),
+            })
+    return rows
+
+
+def save(out, started_at):
+    out["seconds"] = round(time.time() - started_at, 1)
+    folder = os.path.join(DESIGNS_FOLDER, out["name"])
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, "design.json")
+    json.dump(out, open(path, "w", encoding="utf-8"), indent=1, default=str)
+    out["_path"] = path
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("statement")
+    parser.add_argument("--refresh", action="store_true", help="the statement is a saved design's name: rebuild its checks only")
+    parser.add_argument("--name")
+    parser.add_argument("--size", type=float)
+    parser.add_argument("--budget", type=int, default=2000)
+    parser.add_argument("--wall", type=float, default=300)
+    parser.add_argument("--packers")
+    parser.add_argument("--no-structure", action="store_true")
+    parser.add_argument("--pref", action="append", default=[], help="slider=value, e.g. cost_performance=0")
+    arguments = parser.parse_args()
+    if arguments.refresh:
+        print(arguments.statement + ": " + refresh(arguments.statement))
+        return
+    preferences = {}
+    for text in arguments.pref:
+        key, value = text.split("=")
+        preferences[key] = float(value)
+    size_u = arguments.size
+    if size_u is not None and size_u == int(size_u):
+        size_u = int(size_u)
+    packers = arguments.packers.split(",") if arguments.packers else None
+    out = design(arguments.statement, arguments.name, size_u, preferences, arguments.budget, arguments.wall, packers, not arguments.no_structure)
+    print("saved " + out["_path"] + " in " + str(out["seconds"]) + " s")
+    summary = (out.get("compare") or {}).get("summary") or (out.get("layout") or {}).get("why")
+    print(summary)
+
+
+if __name__ == "__main__":
+    main()

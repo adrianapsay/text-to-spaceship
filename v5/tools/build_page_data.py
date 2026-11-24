@@ -1,0 +1,266 @@
+"""Turns the saved designs (v5/data/designs/<name>/design.json) into the small files the V5 page reads.
+    python v5/tools/build_page_data.py <V4 data folder> <output folder>
+Writes <output>/index.json and <output>/<name>.json. Run from backend/ with the V5 environment (needs numpy, trimesh, t2s).
+"""
+import os
+import sys
+import glob
+import json
+
+import numpy
+import trimesh
+
+from t2s.core.rotations import ROTATIONS_F
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DESIGNS_FOLDER = os.path.abspath(os.path.join(HERE, "..", "data", "designs"))
+V4_DATA = sys.argv[1]
+OUTPUT = sys.argv[2]
+
+# V5 stage -> the V4 pipeline (stage, group) pairs shown in it, in order
+STAGES = [
+    ("requirements", "Requirements", "What the design has to do, and where each value came from.", [("requirements", "brief"), ("requirements", "mission"), ("requirements", "orbit")]),
+    ("parts", "Parts", "The real parts chosen, and whether they suit the mission.", [("subsystems", "payload"), ("subsystems", "attitude"), ("subsystems", "frame_fit")]),
+    ("power", "Power and compatibility", "Do the parts work together, and is there enough power and data link?", [("subsystems", "interfaces"), ("verification", "power"), ("verification", "link")]),
+    ("layout", "Layout", "Do the parts fit, with clearances, mass and balance inside the limits?", [("layout", "packing"), ("verification", "fit"), ("verification", "mass_balance"), ("layout", "limits"), ("layout", "not_modelled")]),
+    ("structure", "Structure and vibration", "Does it survive launch loads, and how is each part held?", [("verification", "structure")]),
+    ("thermal", "Thermal", "Do the parts stay inside their temperature ranges?", [("verification", "thermal")]),
+    ("environment", "Radiation and lifetime", "Orbit lifetime, disposal and radiation dose.", [("verification", "orbit"), ("verification", "radiation")]),
+    ("build", "Cost and build package", "What to buy, what to make and how, and the files.", [("build", "buy"), ("build", "make"), ("build", "assemble")]),
+]
+RULE_STAGE = {"voltage": "power", "data_interface": "power", "power": "power", "battery": "power", "eps_input": "power", "data": "power", "image_path": "power", "gnss_limits": "power",
+              "thermal": "thermal", "mass": "layout", "volume": "layout", "mechanical": "layout", "packing_model": "layout", "clearance": "layout",
+              "lifetime": "environment", "disposal": "environment", "bands": "parts", "gsd": "parts", "aperture": "parts", "revisit": "parts",
+              "adcs_knowledge": "parts", "adcs_pointing": "parts", "adcs_momentum": "parts"}
+BUILDER_STATUS = {"compatible": "pass", "incompatible": "fail", "unknown": "unproven", "assumptions": "pass"}
+EXTRA_STATUS = {"estimate_ok": "estimate", "estimate_concern": "estimate_concern", "no_data": "unproven"}
+EXTRA_STAGE = {"battery_cycles": "power", "radiation_dose": "environment", "runtime": "power"}
+RANK = {"fail": 6, "estimate_concern": 5, "unproven": 4, "not_checked": 3, "estimate": 2, "pass": 1, "given": 0, "not_applicable": 0}
+
+
+def short_item(item):
+    checked = item.get("checked_by")
+    how = None
+    if isinstance(checked, dict):
+        software = ", ".join((s.get("name") or "") + (" " + s["version"] if s.get("version") else "") for s in checked.get("software") or [])
+        how = {"method": checked.get("method"), "software": software, "reference": checked.get("reference")}
+    elif isinstance(checked, str):
+        how = {"method": checked, "software": "", "reference": None}
+    inputs = []
+    for one in item.get("inputs") or []:
+        inputs.append({"name": one.get("name"), "value": one.get("value"), "unit": one.get("unit"), "source": one.get("source")})
+    return {"key": item.get("key"), "title": item.get("title"), "status": item.get("status"), "value": item.get("value"), "unit": item.get("unit"), "limit": item.get("limit"),
+            "sentence": item.get("sentence"), "fix": item.get("fix"), "source": item.get("source"), "equation": item.get("equation"), "inputs": inputs,
+            "assumptions": item.get("assumptions") or [], "how": how}
+
+
+def extra_item(check):
+    item = short_item({"key": check["key"], "title": check["title"], "status": EXTRA_STATUS[check["status"]], "value": check.get("value"), "unit": check.get("unit"),
+                       "sentence": check.get("sentence"), "equation": check.get("equation"), "inputs": check.get("inputs"), "assumptions": check.get("assumptions"),
+                       "checked_by": check.get("checked_by"), "source": "V5 estimate"})
+    if check.get("parts"):
+        item["rows"] = check["parts"]
+    return item
+
+
+def stage_line(items):
+    counts = {}
+    for item in items:
+        counts[item["status"]] = counts.get(item["status"], 0) + 1
+    words = (("fail", "fail", "fails"), ("estimate_concern", "estimate outside its guide", "estimates outside their guide"), ("unproven", "has no data", "have no data"),
+             ("not_checked", "not checked yet", "not checked yet"), ("pass", "passes", "pass"), ("estimate", "estimate inside its guide", "estimates inside their guide"))
+    parts = []
+    for status, one, many in words:
+        n = counts.get(status, 0)
+        if n:
+            parts.append("%d %s" % (n, one if n == 1 else many))
+    worst = "given"
+    for item in items:
+        if RANK.get(item["status"], 0) > RANK.get(worst, 0):
+            worst = item["status"]
+    if worst == "not_checked" and (counts.get("pass") or counts.get("estimate")):
+        worst = "pass"
+    first = [item for item in items if item["status"] == worst and item.get("sentence")]
+    lead = ""
+    if worst in ("fail", "estimate_concern", "unproven") and first:
+        lead = first[0]["title"] + ": " + first[0]["sentence"]
+    return worst, ", ".join(parts), lead
+
+
+def scene_of(design):
+    """The placed parts as meshes in the envelope frame, read from the Fusion package (its parts_world files are the
+    packer's own placed meshes), each checked against the packer's box for that part."""
+    import io
+    import zipfile
+    variant = design.get("variant")
+    package = design.get("package") or {}
+    if not variant or not package.get("path") or not os.path.exists(package["path"]):
+        return None
+    archive = zipfile.ZipFile(package["path"])
+    names = set(archive.namelist())
+    parts_by_id = dict((part["part_id"], part) for part in variant["parts"])
+    meshes = []
+    for placement in variant["variant"].get("placements") or []:
+        part = parts_by_id.get(placement["part_id"]) or {}
+        member = "parts_world/" + placement["part_id"] + ".stl"
+        if member not in names:
+            continue
+        loaded = trimesh.load(io.BytesIO(archive.read(member)), file_type="stl", force="mesh")
+        vertices = numpy.asarray(loaded.vertices)
+        mesh = {"v": numpy.round(vertices, 1).ravel().tolist(), "f": numpy.asarray(loaded.faces).ravel().tolist()}
+        mesh["box_error_mm"] = round(float(max(numpy.abs(vertices.min(axis=0) - numpy.asarray(placement["world_min_mm"])).max(), numpy.abs(vertices.max(axis=0) - numpy.asarray(placement["world_max_mm"])).max())), 2)
+        mesh["id"] = placement["part_id"]
+        mesh["name"] = part.get("name")
+        mesh["category"] = part.get("category")
+        mesh["shape"] = part.get("shape")
+        mesh["mass_kg"] = part.get("mass_kg")
+        mesh["dims"] = part.get("dimensions_mm")
+        meshes.append(mesh)
+    envelope = variant["envelope"]
+    container = envelope.get("container") or {}
+    return {"lo": envelope["lo_mm"], "hi": envelope["hi_mm"], "form_factor": envelope["form_factor"], "container_name": container.get("name"),
+            "com_box": envelope.get("com_box_mm"), "meshes": meshes, "unplaced": variant["variant"].get("unplaced") or [],
+            "com": ((variant["variant"].get("metrics") or {}).get("com_mm"))}
+
+
+def made_rows(design):
+    """What is made and how: one row per mount from the structure check."""
+    structure = design.get("structure") or {}
+    brackets = dict((b["part_id"], b) for b in structure.get("brackets") or [])
+    rows = []
+    for mount in structure.get("mounts") or []:
+        bracket = brackets.get(mount["part_id"]) or {}
+        rows.append({"part": mount["part"], "how": mount["how"], "kind": mount["kind"], "fasteners": mount.get("fasteners"), "designed": bool(bracket),
+                     "label": bracket.get("label"), "mass_g": bracket.get("mass_g"), "passed": bracket.get("passed"), "f1_hz": bracket.get("f1_hz"),
+                     "ms_yield": bracket.get("ms_yield"), "reason": bracket.get("reason")})
+    return rows
+
+
+def tidy_fix_log(log):
+    """Only the last kept swap of a slot stands; an earlier kept one was undone by a later layout round, so it is shown as tried."""
+    last_kept = {}
+    for number, entry in enumerate(log):
+        if entry.get("kept"):
+            last_kept[entry["slot"]] = number
+    out = []
+    for number, entry in enumerate(log):
+        entry = dict(entry)
+        if entry.get("kept") and last_kept[entry["slot"]] != number:
+            entry["kept"] = False
+            entry["tried"] = entry.get("with")
+            entry["why"] = "it was chosen first, but the packer could not place it with the other parts"
+            entry.pop("replaced", None)
+        out.append(entry)
+    return out
+
+
+def page_data(design):
+    pipeline = design.get("pipeline")
+    by_stage = dict((key, []) for key, _, _, _ in STAGES)
+    group_titles = {}
+    if pipeline:
+        for stage in pipeline["stages"]:
+            for group in stage["groups"]:
+                for key, _, _, pairs in STAGES:
+                    if (stage["key"], group["key"]) in pairs:
+                        for item in group["items"]:
+                            short = short_item(item)
+                            short["group"] = group["title"]
+                            if "packing_model" in short["key"]:
+                                by_stage["parts"].append(short)
+                                continue
+                            by_stage[key].append(short)
+    elif design.get("analysis"):
+        for number, check in enumerate(design["analysis"].get("checks") or []):
+            key = RULE_STAGE.get(check["rule"], "parts")
+            by_stage[key].append({"key": "builder:%d" % number, "title": check["title"], "status": BUILDER_STATUS.get(check["status"], "unproven"), "value": None, "unit": None,
+                                  "limit": None, "sentence": check["detail"], "fix": check.get("fix"), "source": "V3's Builder analysis", "equation": None, "inputs": [],
+                                  "assumptions": [], "how": {"method": "V3's Builder analysis, closed-form equations on published data.", "software": "", "reference": None}, "group": "Builder checks"})
+        for key, requirement in (design.get("requirements") or {}).items():
+            by_stage["requirements"].append({"key": "req:" + key, "title": key, "status": "given", "value": requirement.get("value"), "unit": requirement.get("unit"), "limit": None,
+                                             "sentence": requirement.get("note") or "", "fix": None, "source": requirement.get("source"), "equation": None, "inputs": [],
+                                             "assumptions": [requirement["note"]] if requirement.get("source") == "default" and requirement.get("note") else [], "how": None, "group": "Requirements"})
+        by_stage["layout"].append({"key": "layout:not_run", "title": "Layout", "status": "not_checked", "value": None, "unit": None, "limit": None,
+                                   "sentence": (design.get("layout") or {}).get("why") or "The layout was not run.", "fix": None, "source": "V5", "equation": None, "inputs": [],
+                                   "assumptions": [], "how": None, "group": "Packing"})
+    for check in design.get("extra_checks") or []:
+        key = EXTRA_STAGE.get(check["key"], "power")
+        item = extra_item(check)
+        item["group"] = "V5 estimates"
+        # the V4 pipeline lists these two as "not checked yet"; the estimate replaces that line
+        replaced = {"battery_cycles": "power.cycles", "radiation_dose": "gap:radiation"}.get(check["key"])
+        by_stage[key] = [old for old in by_stage[key] if old["key"] != replaced]
+        by_stage[key].append(item)
+    found = design.get("found_in_statement") or {}
+    for unused in found.get("not_used") or []:
+        by_stage["requirements"].append({"key": "unused:" + unused["what"], "title": "Stated but not used: " + unused["what"], "status": "not_checked", "value": None, "unit": None,
+                                         "limit": None, "sentence": unused["why"], "fix": None, "source": "the prompt", "equation": None, "inputs": [], "assumptions": [], "how": None,
+                                         "group": "From the prompt"})
+    stages = []
+    totals = {}
+    for key, title, question, _ in STAGES:
+        items = by_stage[key]
+        status, counts, lead = stage_line(items)
+        if key == "parts" and design.get("parts"):
+            missing = [row for row in design["parts"] if row.get("missing")]
+            counts = "%d parts chosen" % sum(row.get("qty", 0) for row in design["parts"] if not row.get("missing")) + ("; " + counts if counts else "")
+            if missing and RANK[status] < RANK["fail"]:
+                status = "fail"
+                lead = "No part found for: " + ", ".join(row["slot_label"] for row in missing)
+        unused = [item for item in items if item["key"].startswith("unused:")]
+        if key == "requirements" and unused:
+            lead = unused[0]["title"] + ". " + unused[0]["sentence"]
+        if key == "requirements" and items:
+            assumed = len([item for item in items if item["assumptions"]])
+            counts = "%d values set, %d of them assumed" % (len([item for item in items if item["status"] == "given"]), assumed)
+        best_row = ((design.get("compare") or {}).get("rows") or [None])[0]
+        if key == "layout" and best_row and status == "pass":
+            lead = ("Certified: all %d layout checks pass. " % best_row["checks_total"] if best_row["certified"] else "") + "%.2f kg, %.0f %% of the volume used." % (best_row["mass_kg"] or 0.0, best_row["fill_pct"] or 0.0)
+        whole = (design.get("structure") or {}).get("whole_satellite")
+        if key == "structure" and whole and status == "pass":
+            lead = "First natural frequency %.0f Hz against a %.0f Hz guide. %d mounts checked." % (whole["f1_hz"], whole["f1_guidance_hz"], len((design.get("structure") or {}).get("mounts") or []))
+        if key == "build":
+            cost = [item for item in items if item["key"] == "budget.cost"]
+            if cost and RANK[status] <= RANK["pass"]:
+                lead = cost[0]["sentence"]
+        if not items and key != "parts":
+            status = "not_applicable"
+            counts = "does not apply to this design" if design["kind"] == "container" else "nothing to show"
+        for item in items:
+            totals[item["status"]] = totals.get(item["status"], 0) + 1
+        stages.append({"key": key, "title": title, "question": question, "status": status, "counts": counts, "lead": lead, "items": items})
+    rows = (design.get("compare") or {}).get("rows") or []
+    best = rows[0] if rows else None
+    summary = {"fail": totals.get("fail", 0), "concern": totals.get("estimate_concern", 0), "unproven": totals.get("unproven", 0), "not_checked": totals.get("not_checked", 0),
+               "pass": totals.get("pass", 0), "estimate": totals.get("estimate", 0), "layout_certified": bool(best and best["certified"]),
+               "layout_checks": "%d of %d" % (best["checks_passed"], best["checks_total"]) if best else None}
+    analysis = design.get("analysis") or {}
+    structure = design.get("structure") or {}
+    package = design.get("package") or {}
+    return {
+        "name": design["name"], "statement": design["statement"], "kind": design["kind"], "made_at": design["made_at"], "seconds": design.get("seconds"),
+        "size": ("%gU" % analysis["size_u"]) if analysis.get("size_u") else ((design.get("found_in_statement") or {}).get("container") or {}).get("name"),
+        "size_why": analysis.get("size_why"), "orbit_why": (analysis.get("orbit") or {}).get("why"), "mission_years": analysis.get("mission_years"),
+        "summary": summary, "stages": stages, "parts": design.get("parts") or [], "fix_log": tidy_fix_log(design.get("fix_log") or []),
+        "found": found.get("found") or [], "library": design.get("library"), "best": best, "variants": rows,
+        "mass_properties": (pipeline or {}).get("mass_properties"), "scene": scene_of(design), "made": made_rows(design),
+        "whole_satellite": structure.get("whole_satellite"), "structure_status": structure.get("status"), "structure_problem": structure.get("problem"),
+        "structure_environment": structure.get("environment_name"), "bolts": structure.get("bolts") or [],
+        "package": {"files": len(package.get("files") or []), "bytes": package.get("bytes")} if package.get("files") else None,
+        "layout_note": (design.get("layout") or {}).get("why"), "layout_rounds": design.get("layout_rounds") or [],
+        "disclaimer": (pipeline or {}).get("disclaimer") or analysis.get("disclaimer"),
+    }
+
+
+os.makedirs(OUTPUT, exist_ok=True)
+index = []
+for path in sorted(glob.glob(os.path.join(DESIGNS_FOLDER, "*", "design.json"))):
+    design = json.load(open(path, encoding="utf-8"))
+    if not design["name"].startswith("t"):
+        continue
+    data = page_data(design)
+    json.dump(data, open(os.path.join(OUTPUT, design["name"] + ".json"), "w", encoding="utf-8"), separators=(",", ":"), default=str)
+    worst_box = max([mesh["box_error_mm"] for mesh in (data["scene"] or {}).get("meshes", [])] or [0.0])
+    index.append({"name": data["name"], "statement": data["statement"], "kind": data["kind"], "size": data["size"], "summary": data["summary"]})
+    print(data["name"], os.path.getsize(os.path.join(OUTPUT, design["name"] + ".json")), "bytes;", data["summary"], "; mesh box error", worst_box, "mm")
+json.dump(index, open(os.path.join(OUTPUT, "index.json"), "w", encoding="utf-8"), indent=1)

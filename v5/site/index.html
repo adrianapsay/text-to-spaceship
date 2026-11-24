@@ -1,0 +1,311 @@
+<meta charset="utf-8">
+<title>T2S V5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one calm screen per level. Home lists the saved designs; a design shows its stages beside the 3D model; a stage opens as its own view with every check. */
+:root {
+  --bg: #fafafa; --surface: #ffffff; --sunk: #eef0f2; --fg: #1a1d21; --muted: #555d66; --line: #e3e6ea; --line-strong: #d5d9de; --accent: #2b55c4;
+  --pass: #1f7a4d; --pass-bg: #e2f2e9; --fail: #b3362f; --fail-bg: #fbe7e5; --warn: #8a5a00; --warn-bg: #fbefd6; --idle: #555d66; --idle-bg: #e9edf1;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --font-body: "Inter", "Segoe UI", system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121519; --surface: #1a1e24; --sunk: #0e1114; --fg: #e5e8ec; --muted: #9aa3ad; --line: #2a3038; --line-strong: #363d47; --accent: #8fb0ff;
+  --pass: #6fcf9b; --pass-bg: #163327; --fail: #f08b84; --fail-bg: #3a1d1b; --warn: #e8bd63; --warn-bg: #33280f; --idle: #9aa3ad; --idle-bg: #242a32; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121519; --surface: #1a1e24; --sunk: #0e1114; --fg: #e5e8ec; --muted: #9aa3ad; --line: #2a3038; --line-strong: #363d47; --accent: #8fb0ff;
+  --pass: #6fcf9b; --pass-bg: #163327; --fail: #f08b84; --fail-bg: #3a1d1b; --warn: #e8bd63; --warn-bg: #33280f; --idle: #9aa3ad; --idle-bg: #242a32; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font-body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 1280px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.brand { all: unset; cursor: pointer; font: 600 17px var(--font-display); }
+.crumb { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; min-width: 0; }
+.crumb button { all: unset; cursor: pointer; color: var(--accent); font-size: 14px; }
+.muted { color: var(--muted); }
+.small { font-size: 13.5px; }
+.pill { display: inline-block; font: 500 12.5px/1.2 var(--font-body); padding: 5px 11px; border-radius: 999px; background: var(--idle-bg); color: var(--idle); }
+.pill.pass { background: var(--pass-bg); color: var(--pass); } .pill.fail { background: var(--fail-bg); color: var(--fail); } .pill.warn { background: var(--warn-bg); color: var(--warn); }
+/* status marks: shape and colour both carry the state */
+.mark { width: 11px; height: 11px; flex: none; display: inline-block; box-sizing: border-box; }
+.mark.pass { border-radius: 50%; background: var(--pass); }
+.mark.fail { border-radius: 2px; background: var(--fail); }
+.mark.unproven { border: 2px solid var(--warn); border-radius: 2px; }
+.mark.estimate { border-radius: 50%; border: 2px solid var(--pass); }
+.mark.estimate_concern { border: 2px solid var(--fail); border-radius: 2px; }
+.mark.not_checked, .mark.not_applicable { height: 2px; background: var(--idle); align-self: center; }
+.mark.given { border-radius: 50%; background: var(--line-strong); }
+/* home */
+.home { display: grid; gap: 24px; padding-block: 48px 24px; max-width: 820px; margin: 0 auto; }
+.home h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; text-align: center; }
+.promptbox { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; padding: 18px 20px; display: grid; gap: 8px; }
+.cards { display: grid; gap: 10px; }
+.card { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card:hover { border-color: var(--accent); }
+.card .t { font-weight: 500; }
+/* design */
+.design { display: flex; flex-wrap: wrap; }
+.stages { flex: 1 1 420px; min-width: 0; padding: 22px 24px 28px 0; display: grid; gap: 7px; align-content: start; }
+.stage { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.stage:hover { border-color: var(--accent); }
+.stage b { font-weight: 600; }
+.stage .line { display: block; color: var(--muted); font-size: 13.5px; }
+.stage .mark { justify-self: center; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); padding-top: 6px; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.viewer { flex: 2 1 520px; min-width: 0; background: var(--sunk); position: relative; min-height: 560px; }
+.viewer canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; touch-action: none; cursor: grab; }
+.over { position: absolute; padding: 12px 14px; font-size: 13.5px; max-width: min(300px, 70%); pointer-events: none; }
+.over.tl { left: 12px; top: 10px; } .over.br { right: 12px; bottom: 12px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; }
+.over.bl { left: 12px; bottom: 10px; color: var(--muted); font-size: 12.5px; }
+/* stage view */
+.sview { display: grid; gap: 18px; padding-block: 24px; }
+.sview h1 { font-size: 28px; }
+.cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: start; }
+.list { flex: 1 1 360px; min-width: 0; display: grid; gap: 5px; }
+.list h3 { font: 500 12px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: 12px 0 3px; }
+.chk { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 9px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+.chk[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.chk .v { color: var(--muted); font: 12.5px var(--font-mono); white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.detail { flex: 2 1 480px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 16px; position: sticky; top: 12px; }
+.detail h2 { font-size: 21px; }
+.label { font: 500 12px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.eq { font: 14px var(--font-mono); background: var(--sunk); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 12px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.block { display: grid; gap: 8px; min-width: 0; }
+.fixlog { display: grid; gap: 6px; }
+.fixlog div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 14px; }
+.kv { display: flex; gap: 22px; flex-wrap: wrap; }
+.kv div { min-width: 0; } .kv b { display: block; font: 600 20px var(--font-display); font-variant-numeric: tabular-nums; }
+.note { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 8px; }
+@media (max-width: 640px) { .stages { padding-right: 0; } .viewer { min-height: 420px; } .detail { position: static; } }
+</style>
+
+<div class="wrap">
+  <div class="top"><div class="crumb" id="crumb"><button class="brand" id="home-link">Text to Spaceship · V5</button></div><span id="verdict"></span></div>
+  <main id="main"><p class="muted" style="padding-block:32px">Loading the saved designs…</p></main>
+  <p class="note" id="note">Every design here is a concept from published part data and simplified physics. None is flight-qualified. A check passes only when fixed code can decide it from published data; estimates and missing data are marked as such.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var index = [], cache = {}, current = null, viewer = null, selectedCheck = {};
+  var STATUS_WORD = { pass: 'Passes', fail: 'Fails', unproven: 'No data to decide', not_checked: 'Not checked yet', given: 'Given', not_applicable: 'Does not apply', estimate: 'Estimate, inside its guide', estimate_concern: 'Estimate, outside its guide' };
+  var STATUS_PILL = { pass: 'pass', fail: 'fail', unproven: 'warn', estimate_concern: 'fail', estimate: 'pass' };
+  var CATEGORY_COLOR = { camera: 0x8fa8d6, payload: 0x8fa8d6, obc: 0x9cc48a, radio: 0xa9b4bf, eps: 0xd9a35f, battery: 0xd8c66a, adcs_unit: 0xc49ad0, reaction_wheel: 0xd08f7a, magnetorquer: 0x7fb7b0, star_tracker: 0xb39ddb, gnss: 0x86c5da, propulsion: 0xcf8f9f, user: 0x9aa3ad };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function num(v) { if (typeof v !== 'number') return v == null ? '' : String(v); var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : String(+v.toPrecision(3)); }
+  function valueText(i) { if (i.value == null || typeof i.value === 'object') return ''; return num(i.value) + (i.unit ? ' ' + i.unit : ''); }
+  function mark(s) { return '<span class="mark ' + s + '" title="' + STATUS_WORD[s] + '"></span>'; }
+  function verdictText(d) {
+    var s = d.summary, parts = [];
+    if (s.fail) parts.push(s.fail + (s.fail === 1 ? ' check fails' : ' checks fail'));
+    if (s.concern) parts.push(s.concern + (s.concern === 1 ? ' estimate is outside its guide' : ' estimates are outside their guide'));
+    if (s.unproven) parts.push(s.unproven + ' have no data');
+    if (s.not_checked) parts.push(s.not_checked + ' not checked yet');
+    var bad = s.fail || s.concern;
+    return { cls: bad ? 'fail' : (s.unproven || s.not_checked ? 'warn' : 'pass'), text: (bad ? 'Not verified: ' : (s.unproven || s.not_checked ? 'Nothing fails; not verified: ' : 'Every check passes')) + parts.join(', ') };
+  }
+  function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
+
+  /* ---------- home ---------- */
+  function home() {
+    current = null; stopViewer();
+    $('crumb').innerHTML = '<button class="brand" id="home-link">Text to Spaceship · V5</button>'; $('verdict').innerHTML = '';
+    var html = '<div class="home"><h1>Describe what you want to build</h1>' +
+      '<div class="promptbox"><span class="small muted">How to run a new brief</span><span>This page shows saved runs. A new sentence is run from the repository: <code style="font-family:var(--font-mono);font-size:13px">python -m t2s_v5.design "your sentence"</code>. No AI model sits inside the app; fixed code reads the sentence, picks the parts and checks them.</span></div>' +
+      '<div class="small muted">The eight test prompts, each run end to end on real parts</div><div class="cards">';
+    index.forEach(function (d) {
+      var v = verdictText(d);
+      html += '<button class="card" data-go="' + d.name + '"><span class="t">' + esc(d.statement) + '</span><span class="pill ' + (d.summary.layout_certified ? 'pass' : d.summary.layout_checks ? 'fail' : '') + '">' + (d.summary.layout_certified ? 'Layout certified' : d.summary.layout_checks ? 'Layout ' + d.summary.layout_checks : 'No layout') + '</span>' +
+        '<span class="small muted" style="grid-column:1/-1">' + esc(d.size || '') + ' · ' + esc(v.text) + '</span></button>';
+    });
+    $('main').innerHTML = html + '</div></div>';
+  }
+
+  /* ---------- design overview ---------- */
+  function overview(d) {
+    current = d;
+    var v = verdictText(d);
+    $('crumb').innerHTML = '<button class="brand" id="home-link">Text to Spaceship · V5</button><span class="muted small">' + esc(d.size || '') + '</span>';
+    $('verdict').innerHTML = '<span class="pill ' + v.cls + '">' + esc(v.text) + '</span>';
+    var html = '<div class="design"><div class="stages"><p class="muted" style="margin-bottom:8px">“' + esc(d.statement) + '”</p>';
+    d.stages.forEach(function (s) {
+      var line = s.lead || s.counts || '';
+      if (line.length > 150) line = line.slice(0, 147) + '…';
+      html += '<button class="stage" data-go="' + d.name + '--' + s.key + '">' + mark(s.status) + '<span><b>' + s.title + '</b><span class="line">' + esc(line) + '</span></span><span class="muted">›</span></button>';
+    });
+    html += '<div class="legend"><span>' + mark('pass') + 'passes</span><span>' + mark('fail') + 'fails</span><span>' + mark('unproven') + 'no data to decide</span><span>' + mark('estimate') + 'estimate</span><span>' + mark('not_checked') + 'not checked yet</span></div></div>';
+    html += '<div class="viewer" id="viewer"><div class="over tl" id="over-tl"></div><div class="over bl">Drag to turn. Scroll to zoom. Select a part.</div><div class="over br" id="over-br" hidden></div></div></div>';
+    $('main').innerHTML = html;
+    startViewer(d);
+  }
+
+  /* ---------- stage view ---------- */
+  function extraBlocks(d, s) {
+    var h = '';
+    if (s.key === 'requirements' && d.found.length) {
+      h += '<div class="block"><div class="label">Read from your sentence</div><div class="tw"><table><thead><tr><th>Requirement</th><th>Value</th><th>From the words</th></tr></thead><tbody>' +
+        d.found.map(function (f) { return '<tr><td>' + esc(f.qid) + '</td><td>' + esc(Array.isArray(f.value) ? f.value.join(', ') : f.value) + '</td><td class="muted">' + esc(f.why) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        (d.size_why ? '<p class="small muted">' + esc(d.size_why) + '</p>' : '') + (d.orbit_why ? '<p class="small muted">' + esc(d.orbit_why) + '</p>' : '') + '</div>';
+    }
+    if (s.key === 'parts') {
+      var kept = d.fix_log.filter(function (f) { return f.kept; }), tried = d.fix_log.length - kept.length;
+      if (d.fix_log.length) {
+        h += '<div class="block"><div class="label">What the app changed, and why</div><div class="fixlog">' + kept.map(function (f) { return '<div><b>' + esc(f.replaced) + '</b> → <b>' + esc(f['with']) + '</b><br><span class="muted small">' + esc(f.why) + '</span></div>'; }).join('') +
+          d.fix_log.filter(function (f) { return !f.kept && f.replaced; }).map(function (f) { return '<div><b>' + esc(f.replaced) + '</b> kept<br><span class="muted small">' + esc(f.why) + '</span></div>'; }).join('') + '</div>' +
+          (tried ? '<p class="small muted">' + tried + ' other swap' + (tried === 1 ? ' was' : 's were') + ' tried and rejected because the replacement failed a check too.</p>' : '') + '</div>';
+      }
+      h += '<div class="block"><div class="label">Chosen parts' + (d.library ? ' · from a catalog of ' + d.library.catalog_parts + ' parts (' + d.library.library_parts_added + ' from the team library)' : '') + '</div><div class="tw"><table><thead><tr><th>Job</th><th>Part</th><th>Why this one</th><th>Mass</th><th>Power</th><th>Price</th><th>Data behind it</th></tr></thead><tbody>' +
+        d.parts.map(function (p) {
+          if (p.missing) return '<tr><td>' + esc(p.slot_label) + '</td><td colspan="6" class="muted">' + esc(p.why) + '</td></tr>';
+          var price = p.price && p.price.value != null ? num(p.price.value) + ' ' + (p.price.currency || '') : 'Quote';
+          var data = (p.from_library ? 'Team library' : 'Builder catalog') + ' · ' + esc(p.source_kind) + (p.has_photo ? ' · photo' : '') + (p.has_datasheet_page ? ' · datasheet page' : '');
+          var pw = p.power_w.typical != null ? num(p.power_w.typical) + ' W' : p.power_w.peak != null ? num(p.power_w.peak) + ' W peak' : '<span class="muted">not published</span>';
+          return '<tr><td class="muted">' + esc(p.slot_label) + '</td><td><b style="font-weight:600">' + (p.qty > 1 ? p.qty + ' × ' : '') + (p.datasheet_url ? '<a href="' + esc(p.datasheet_url) + '" target="_blank" rel="noopener">' + esc(p.name.trim()) + '</a>' : esc(p.name.trim())) + '</b><br><span class="muted small">' + (p.dims_mm ? p.dims_mm.map(num).join(' × ') + ' mm' : 'size not published') + '</span></td>' +
+            '<td class="small">' + esc(p.why || '') + '<br><span class="muted">' + p.alternatives + ' others considered</span>' + (p.flags.length ? '<br><span style="color:var(--warn)">' + esc(p.flags.join(' ')) + '</span>' : '') + '</td>' +
+            '<td>' + (p.mass_kg != null ? num(p.mass_kg * 1000) + ' g' : '<span class="muted">not published</span>') + '</td><td>' + pw + '</td><td>' + esc(price) + '</td><td class="small muted">' + data + '</td></tr>';
+        }).join('') + '</tbody></table></div></div>';
+    }
+    if (s.key === 'layout' && d.best) {
+      var mp = d.mass_properties;
+      h += '<div class="block"><div class="kv"><div><span class="small muted">Layout</span><b>' + (d.best.certified ? 'Certified' : d.best.checks_passed + ' of ' + d.best.checks_total + ' checks') + '</b></div><div><span class="small muted">Mass</span><b>' + num(d.best.mass_kg) + ' kg</b></div><div><span class="small muted">Volume used</span><b>' + num(d.best.fill_pct) + ' %</b></div>' +
+        (mp ? '<div><span class="small muted">Centre of mass from centre</span><b>' + num(mp.com_offset_mm) + ' mm</b></div>' : '') + '<div><span class="small muted">Layouts tried</span><b>' + d.variants.length + '</b></div></div>' +
+        (d.layout_rounds.length > 1 ? '<p class="small muted">' + d.layout_rounds.length + ' layout rounds: after a round left a part out, the app swapped that part and packed again.</p>' : '') + '</div>';
+    }
+    if (s.key === 'layout' && d.layout_note) h += '<p>' + esc(d.layout_note) + '</p>';
+    if (s.key === 'structure') {
+      var w = d.whole_satellite;
+      if (w) h += '<div class="block"><div class="kv"><div><span class="small muted">First natural frequency</span><b>' + num(w.f1_hz) + ' Hz</b></div><div><span class="small muted">Guide minimum</span><b>' + num(w.f1_guidance_hz) + ' Hz</b></div><div><span class="small muted">Largest deflection</span><b>' + num(w.max_deflection_mm) + ' mm</b></div><div><span class="small muted">Static load</span><b>' + num(w.static_g) + ' g</b></div></div><p class="small muted">' + esc(d.structure_environment || '') + '. ' + esc(w.guidance_source || '') + '</p></div>';
+      else if (d.structure_problem) h += '<p>' + esc(d.structure_problem) + '</p>';
+      else if (d.kind === 'container') h += '<p class="muted">A plain box is not checked for launch loads: its walls and how parts are fixed are not modelled.</p>';
+    }
+    if ((s.key === 'structure' || s.key === 'build') && d.made.length) {
+      h += '<div class="block"><div class="label">How each part is held' + (s.key === 'build' ? ', and what has to be made' : '') + '</div><div class="tw"><table><thead><tr><th>Part</th><th>Mount</th><th>Made how</th><th>Mass</th><th>Screws</th><th>Check</th></tr></thead><tbody>' +
+        d.made.map(function (m) { return '<tr><td>' + esc(m.part) + '</td><td>' + esc(m.how) + '</td><td class="small">' + (m.label ? esc(m.label) : m.kind === 'direct' ? '<span class="muted">bought fasteners and spacers; nothing to make</span>' : 'to be made; shape not designed or analysed yet') + '</td><td>' + (m.mass_g != null ? num(m.mass_g) + ' g' : '') + '</td><td>' + (m.fasteners || '') + '</td><td>' + (m.designed ? (m.passed ? mark('pass') + ' passes' : mark('fail') + ' ' + esc(m.reason || 'fails')) : '<span class="muted">' + (m.kind === 'direct' ? 'bolt check only' : 'not checked yet') + '</span>') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    }
+    if (s.key === 'build' && d.package) h += '<p class="small muted">Package for Autodesk Fusion: ' + d.package.files + ' files, ' + num(d.package.bytes / 1000) + ' kB, written with the run. It holds the placed meshes, their transforms and the fit proof. Nothing has been run in Fusion.</p>';
+    return h;
+  }
+  function detailHtml(i) {
+    if (!i) return '<p class="muted">Select a check to see its numbers, the rule and how it was checked.</p>';
+    var h = '<div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap"><h2>' + esc(i.title) + '</h2><span class="pill ' + (STATUS_PILL[i.status] || '') + '">' + STATUS_WORD[i.status] + '</span></div>';
+    if (i.sentence) h += '<p>' + esc(i.sentence) + '</p>';
+    var vt = valueText(i);
+    if (vt || i.limit) h += '<div class="kv">' + (vt ? '<div><span class="small muted">Value</span><b>' + esc(vt) + '</b></div>' : '') + (i.limit ? '<div><span class="small muted">Limit</span><b>' + esc(i.limit) + '</b></div>' : '') + '</div>';
+    if (i.inputs && i.inputs.length) h += '<div><div class="label">Inputs</div><div class="tw"><table><thead><tr><th>Input</th><th>Value</th><th>Source</th></tr></thead><tbody>' + i.inputs.map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + (x.value == null ? '<span class="muted">not published</span>' : esc(num(x.value)) + ' ' + esc(x.unit || '')) + '</td><td class="muted small">' + esc(x.source || '') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    if (i.rows) h += '<div><div class="label">Part by part</div><div class="tw"><table><thead><tr><th>Part</th><th>Published tolerance</th><th></th></tr></thead><tbody>' + i.rows.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + (r.tolerance_krad == null ? '<span class="muted">not published</span>' : r.tolerance_krad + ' krad') + '</td><td class="small muted">' + esc(r.note || '') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+    if (i.equation) h += '<div><div class="label">Rule</div><div class="eq">' + esc(i.equation) + '</div></div>';
+    if (i.assumptions && i.assumptions.length) h += '<div><div class="label">Assumptions</div><ul style="margin:0;padding-left:20px" class="small">' + i.assumptions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+    if (i.fix) h += '<div><div class="label">Way to fix it</div><p>' + esc(i.fix) + '</p></div>';
+    if (i.how && i.how.method) h += '<div><div class="label">How it was checked</div><p class="small">' + esc(i.how.method) + '</p>' + (i.how.software ? '<p class="small muted">Software: ' + esc(i.how.software) + '</p>' : '') + (i.how.reference ? '<p class="small muted">Reference: ' + esc(i.how.reference) + '</p>' : '') + '</div>';
+    if (i.source) h += '<p class="small muted">Source: ' + esc(i.source) + '</p>';
+    return h;
+  }
+  function stageView(d, key) {
+    current = d; stopViewer();
+    var s = d.stages.filter(function (x) { return x.key === key; })[0];
+    if (!s) return overview(d);
+    var v = verdictText(d);
+    $('crumb').innerHTML = '<button class="brand" id="home-link">Text to Spaceship · V5</button><button data-go="' + d.name + '">‹ ' + esc(d.statement.length > 60 ? d.statement.slice(0, 57) + '…' : d.statement) + '</button>';
+    $('verdict').innerHTML = '<span class="pill ' + v.cls + '">' + esc(v.text) + '</span>';
+    var order = { fail: 0, estimate_concern: 1, unproven: 2, not_checked: 3, estimate: 4, pass: 5, given: 6, not_applicable: 7 };
+    var groups = [], seen = {};
+    s.items.forEach(function (i) { if (!seen[i.group]) { seen[i.group] = []; groups.push(i.group); } seen[i.group].push(i); });
+    var first = s.items.slice().sort(function (a, b) { return order[a.status] - order[b.status]; })[0];
+    var sel = selectedCheck[d.name + key] || (first && first.key);
+    var list = '';
+    groups.forEach(function (g) {
+      list += '<h3>' + esc(g) + '</h3>';
+      seen[g].slice().sort(function (a, b) { return order[a.status] - order[b.status]; }).forEach(function (i) {
+        list += '<button class="chk" aria-pressed="' + (i.key === sel) + '" data-chk="' + esc(i.key) + '">' + mark(i.status) + '<span>' + esc(i.title) + '</span><span class="v">' + esc(valueText(i)) + '</span></button>';
+      });
+    });
+    var chosen = s.items.filter(function (i) { return i.key === sel; })[0];
+    $('main').innerHTML = '<div class="sview"><div class="block"><h1>' + s.title + '</h1><p class="muted">' + esc(s.question) + ' ' + esc(s.counts ? s.counts.charAt(0).toUpperCase() + s.counts.slice(1) + '.' : '') + '</p></div>' + extraBlocks(d, s) +
+      (s.items.length ? '<div class="cols"><div class="list">' + list + '</div><div class="detail" id="detail">' + detailHtml(chosen) + '</div></div>' : '') + '</div>';
+    $('main').dataset.stage = key;
+  }
+
+  /* ---------- 3D ---------- */
+  function stopViewer() { if (viewer) { cancelAnimationFrame(viewer.raf); viewer.ro.disconnect(); viewer.renderer.dispose(); viewer = null; } }
+  function startViewer(d) {
+    var el = $('viewer'), sc = d.scene;
+    var tl = d.best ? '<b style="font-weight:600">' + esc(d.size || '') + '</b> · ' + (d.best.certified ? 'layout certified' : 'layout: ' + d.best.checks_passed + ' of ' + d.best.checks_total + ' checks') + '<br><span class="muted">' + num(d.best.mass_kg) + ' kg · ' + (sc ? sc.meshes.length : 0) + ' parts placed' + (sc && sc.unplaced.length ? ' · ' + sc.unplaced.length + ' left out' : '') + '</span>' : '<span class="muted">' + esc(d.layout_note || 'No layout was run for this design.') + '</span>';
+    $('over-tl').innerHTML = tl;
+    if (!sc || !window.THREE) return;
+    var T = window.THREE, renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); el.insertBefore(renderer.domElement, el.firstChild);
+    var scene = new T.Scene(), cam = new T.PerspectiveCamera(35, 1, 1, 20000);
+    scene.add(new T.AmbientLight(0xffffff, 0.75)); var dl = new T.DirectionalLight(0xffffff, 0.6); dl.position.set(300, 500, 400); scene.add(dl);
+    var size = [sc.hi[0] - sc.lo[0], sc.hi[1] - sc.lo[1], sc.hi[2] - sc.lo[2]], centre = [(sc.hi[0] + sc.lo[0]) / 2, (sc.hi[1] + sc.lo[1]) / 2, (sc.hi[2] + sc.lo[2]) / 2];
+    var ink = getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#1a1d21';
+    var box = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(size[0], size[1], size[2])), new T.LineBasicMaterial({ color: new T.Color(ink) }));
+    box.position.set(centre[0], centre[1], centre[2]); scene.add(box);
+    var meshes = [];
+    sc.meshes.forEach(function (m) {
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(m.v, 3)); g.setIndex(m.f); g.computeVertexNormals();
+      var mat = new T.MeshLambertMaterial({ color: CATEGORY_COLOR[m.category] || 0x9aa3ad, flatShading: true });
+      var mesh = new T.Mesh(g, mat); mesh.userData = m; scene.add(mesh); meshes.push(mesh);
+      scene.add(new T.LineSegments(new T.EdgesGeometry(g, 25), new T.LineBasicMaterial({ color: new T.Color(ink), transparent: true, opacity: 0.45 })));
+    });
+    var r = Math.max(size[0], size[1], size[2]) * 2.2, th = 0.7, ph = 0.35, drag = null, moved = false;
+    function place() { cam.position.set(centre[0] + r * Math.cos(ph) * Math.sin(th), centre[1] + r * Math.cos(ph) * Math.cos(th), centre[2] + r * Math.sin(ph)); cam.up.set(0, 0, 1); cam.lookAt(centre[0], centre[1], centre[2]); }
+    function draw() { place(); renderer.render(scene, cam); }
+    function resize() { var w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); draw(); }
+    var c = renderer.domElement;
+    c.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; moved = false; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; th -= dx * 0.008; ph = Math.max(-1.4, Math.min(1.4, ph + dy * 0.008)); drag = [e.clientX, e.clientY]; draw(); });
+    c.addEventListener('pointerup', function (e) {
+      drag = null; if (moved) return;
+      var b = c.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam);
+      var hit = ray.intersectObjects(meshes)[0], card = $('over-br');
+      meshes.forEach(function (m) { m.material.emissive.setHex(0x000000); });
+      if (!hit) { card.hidden = true; draw(); return; }
+      hit.object.material.emissive.setHex(0x333333); var u = hit.object.userData;
+      card.hidden = false; card.innerHTML = '<b style="font-weight:600">' + esc(u.name) + '</b><br><span class="muted">' + (u.dims ? u.dims.map(num).join(' × ') + ' mm · ' : '') + (u.mass_kg != null ? num(u.mass_kg * 1000) + ' g' : '') + '<br>' + (u.shape === 'idealized_box' ? 'Shown as a box of its published size (no model).' : 'Shape from the team library model.') + '</span>';
+      draw();
+    });
+    c.addEventListener('wheel', function (e) { e.preventDefault(); r = Math.max(120, Math.min(6000, r * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); }, { passive: false });
+    var ro = new ResizeObserver(resize); ro.observe(el);
+    viewer = { renderer: renderer, ro: ro, raf: 0 }; resize();
+  }
+
+  /* ---------- routing ---------- */
+  function load(name, then) {
+    if (cache[name]) return then(cache[name]);
+    fetch('designs/' + name + '.json').then(function (r) { return r.json(); }).then(function (d) { cache[name] = d; then(d); }).catch(function () { $('main').innerHTML = '<p style="padding-block:32px">That design did not load. Go back and pick another.</p>'; });
+  }
+  function route() {
+    var h = (location.hash || '').replace(/^#/, ''), parts = h.split('--');
+    var known = index.filter(function (d) { return d.name === parts[0]; })[0];
+    if (!known) return home();
+    load(parts[0], function (d) { if (parts[1]) stageView(d, parts[1]); else overview(d); window.scrollTo(0, 0); });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]'); if (t) { go(t.dataset.go); return; }
+    if (e.target.closest('#home-link')) { go('home'); return; }
+    var c = e.target.closest('[data-chk]');
+    if (c && current) {
+      var key = $('main').dataset.stage, s = current.stages.filter(function (x) { return x.key === key; })[0];
+      selectedCheck[current.name + key] = c.dataset.chk;
+      Array.prototype.forEach.call(document.querySelectorAll('.chk'), function (b) { b.setAttribute('aria-pressed', b === c); });
+      $('detail').innerHTML = detailHtml(s.items.filter(function (i) { return i.key === c.dataset.chk; })[0]);
+    }
+  });
+  window.addEventListener('hashchange', route);
+  fetch('designs/index.json').then(function (r) { return r.json(); }).then(function (d) { index = d; route(); }).catch(function () { $('main').innerHTML = '<p style="padding-block:32px">The saved designs did not load. Reload the page to try again.</p>'; });
+})();
+</script>

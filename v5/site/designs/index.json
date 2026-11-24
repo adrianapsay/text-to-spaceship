@@ -1,0 +1,130 @@
+[
+ {
+  "name": "t1-earth-imager",
+  "statement": "Design a CubeSat that takes pictures of Earth.",
+  "kind": "cubesat",
+  "size": "12U",
+  "summary": {
+   "fail": 1,
+   "concern": 0,
+   "unproven": 14,
+   "not_checked": 14,
+   "pass": 55,
+   "estimate": 1,
+   "layout_certified": true,
+   "layout_checks": "7 of 7"
+  }
+ },
+ {
+  "name": "t2-amateur-relay",
+  "statement": "A 3U amateur radio relay satellite for a 500 km orbit, as cheap as possible.",
+  "kind": "cubesat",
+  "size": "3U",
+  "summary": {
+   "fail": 1,
+   "concern": 0,
+   "unproven": 13,
+   "not_checked": 12,
+   "pass": 50,
+   "estimate": 1,
+   "layout_certified": true,
+   "layout_checks": "7 of 7"
+  }
+ },
+ {
+  "name": "t3-wildfire",
+  "statement": "A 6U satellite that spots wildfires with a thermal infrared camera and downlinks alerts within 30 minutes.",
+  "kind": "cubesat",
+  "size": "6U",
+  "summary": {
+   "fail": 2,
+   "concern": 0,
+   "unproven": 17,
+   "not_checked": 15,
+   "pass": 51,
+   "estimate": 1,
+   "layout_certified": false,
+   "layout_checks": "6 of 7"
+  }
+ },
+ {
+  "name": "t4-fine-pointing",
+  "statement": "A 6U satellite with a high-resolution camera that needs pointing better than 0.01 degrees.",
+  "kind": "cubesat",
+  "size": "6U",
+  "summary": {
+   "fail": 7,
+   "concern": 0,
+   "unproven": 17,
+   "not_checked": 15,
+   "pass": 47,
+   "estimate": 1,
+   "layout_certified": false,
+   "layout_checks": "4 of 7"
+  }
+ },
+ {
+  "name": "t5-radar-eclipse",
+  "statement": "A 3U satellite with a 40 W radar payload that runs through eclipse.",
+  "kind": "cubesat",
+  "size": "3U",
+  "summary": {
+   "fail": 1,
+   "concern": 1,
+   "unproven": 13,
+   "not_checked": 12,
+   "pass": 52,
+   "estimate": 0,
+   "layout_certified": true,
+   "layout_checks": "7 of 7"
+  }
+ },
+ {
+  "name": "t6-impossible-1u",
+  "statement": "A 1U satellite carrying a 2 kg payload.",
+  "kind": "cubesat",
+  "size": "1U",
+  "summary": {
+   "fail": 2,
+   "concern": 0,
+   "unproven": 5,
+   "not_checked": 1,
+   "pass": 26,
+   "estimate": 1,
+   "layout_certified": false,
+   "layout_checks": null
+  }
+ },
+ {
+  "name": "t7-drone-bay",
+  "statement": "Fit a GNSS receiver, a radio, a flight computer and a battery into a 300 \u00d7 200 \u00d7 120 mm drone avionics bay, under 2 kg.",
+  "kind": "container",
+  "size": "Drone avionics bay",
+  "summary": {
+   "fail": 0,
+   "concern": 2,
+   "unproven": 0,
+   "not_checked": 14,
+   "pass": 7,
+   "estimate": 2,
+   "layout_certified": true,
+   "layout_checks": "5 of 5"
+  }
+ },
+ {
+  "name": "t8-lab-case",
+  "statement": "Pack a battery, a camera and two reaction wheels into a 400 \u00d7 300 \u00d7 200 mm lab transport case with 5 mm between parts.",
+  "kind": "container",
+  "size": "Lab transport case",
+  "summary": {
+   "fail": 0,
+   "concern": 0,
+   "unproven": 2,
+   "not_checked": 13,
+   "pass": 7,
+   "estimate": 1,
+   "layout_certified": true,
+   "layout_checks": "5 of 5"
+  }
+ }
+]
