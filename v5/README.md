@@ -25,9 +25,10 @@ The design is saved in `v5/data/designs/<name>/design.json` (not committed). The
 A satellite takes 5 to 10 minutes (packing, then the structure check). A plain box takes under a minute.
 The structure check needs `ngsolve`; without it that stage reports not checked.
 
-## The test prompts
+## The test sentences
 
-Run on 2026-11-24. Results are in `docs/TESTS.md` and on the page.
+Eight planned sentences and twelve written afterwards to see what breaks. Results, with what each shows and what is
+still missing, are in `docs/TESTS.md` and on the page.
 
 ## Limits
 
