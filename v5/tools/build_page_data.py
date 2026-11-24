@@ -351,6 +351,22 @@ def tidy_fix_log(log):
     return out
 
 
+def box_findings(found):
+    """What was read from the sentence of a box design, in the same shape as a satellite's findings."""
+    rows = []
+    box = found.get("container")
+    if box:
+        rows.append({"qid": "the box", "value": "%s, %g x %g x %g mm inside" % ((box.get("name") or "Box",) + tuple(box["inner_mm"])), "why": "the three sizes in mm and the words beside them"})
+    limits = found.get("limits") or {}
+    if limits.get("max_mass_kg") is not None:
+        rows.append({"qid": "mass limit", "value": "%g kg" % limits["max_mass_kg"], "why": "you said under %g kg" % limits["max_mass_kg"]})
+    if limits.get("min_clearance_mm") is not None:
+        rows.append({"qid": "gap between parts", "value": "%g mm" % limits["min_clearance_mm"], "why": "you said %g mm between parts" % limits["min_clearance_mm"]})
+    for wanted in found.get("wanted_kinds") or []:
+        rows.append({"qid": "a part to fit", "value": "%d x %s" % (wanted["qty"], wanted["kind"].replace("_", " ")), "why": "you named it"})
+    return rows
+
+
 def suggestions_of(design):
     if design["kind"] != "cubesat":
         return []
@@ -465,7 +481,7 @@ def page_data(design):
         "size": ("%gU" % analysis["size_u"]) if analysis.get("size_u") else ((design.get("found_in_statement") or {}).get("container") or {}).get("name"),
         "size_why": analysis.get("size_why"), "orbit_why": (analysis.get("orbit") or {}).get("why"), "mission_years": analysis.get("mission_years"),
         "summary": summary, "stages": stages, "parts": design.get("parts") or [], "fix_log": tidy_fix_log(design.get("fix_log") or []),
-        "found": found.get("found") or [], "library": design.get("library"), "best": best, "variants": rows,
+        "found": (found.get("found") or []) + box_findings(found), "library": design.get("library"), "best": best, "variants": rows,
         "mass_properties": (pipeline or {}).get("mass_properties"), "scene": scene_of(design), "made": made_rows(design),
         "whole_satellite": structure.get("whole_satellite"), "structure_status": structure.get("status"), "structure_problem": structure.get("problem"),
         "structure_environment": structure.get("environment_name"), "bolts": structure.get("bolts") or [],
