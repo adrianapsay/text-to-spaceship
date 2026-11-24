@@ -319,7 +319,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   function stageBody(d, s) {
     var c = d.charts || {}, h = '';
     if (s.key === 'requirements') {
-      if (d.found.length) h += '<div class="tw"><table><thead><tr><th>Read from your sentence</th><th>Value</th><th>From the words</th></tr></thead><tbody>' + d.found.map(function (f) { return '<tr><td>' + esc(f.qid) + '</td><td>' + esc(Array.isArray(f.value) ? f.value.join(', ') : f.value) + '</td><td class="muted">' + esc(f.why) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      if (d.found.length) h += '<div class="tw"><table><thead><tr><th>Read from your sentence</th><th>Value</th><th>From the words</th></tr></thead><tbody>' + d.found.map(function (f) { return '<tr><td>' + esc(String(f.qid).replace('.', ': ').replace(/_/g, ' ')) + '</td><td>' + esc(String(Array.isArray(f.value) ? f.value.join(', ') : f.value).replace(/_/g, ' ')) + '</td><td class="muted">' + esc(f.why) + '</td></tr>'; }).join('') + '</tbody></table></div>';
       if (d.size_why) h += '<p class="small muted">' + esc(d.size_why) + '</p>';
     }
     if (s.key === 'parts') {
@@ -381,7 +381,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       startViewer(d);
     }
     $('panel').innerHTML = panelHtml(d);
-    if (stage && V && STAGE_VIEW[stage]) { var want = STAGE_VIEW[stage]; V.setMode(want[0] === 'vibration' && !d.has_fields ? 'layout' : want[0]); if (want[1]) V.setColour(d.kind === 'container' ? 'system' : want[1]); }
+    if (stage && V && STAGE_VIEW[stage]) { var want = STAGE_VIEW[stage]; V.setMode(want[0] === 'vibration' && !d.has_fields ? 'layout' : want[0]); if (want[1]) V.setColour(d.kind === 'container' ? 'system' : want[1]); V.setBalance(stage === 'layout'); }
   }
 
   /* ---------- 3D ---------- */
@@ -622,7 +622,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     el.addEventListener('input', function (e) { var t = e.target; if (t.dataset.range) st[t.dataset.range] = +t.value; });
     el.addEventListener('change', function (e) { var t = e.target; if (t.dataset.select) { st[t.dataset.select] = t.value; recolour(); } if (t.dataset.check) { st[t.dataset.check] = t.checked; recolour(); } });
     var ro = new ResizeObserver(resize); ro.observe(box3);
-    V = { renderer: renderer, ro: ro, raf: 0, name: d.name, setMode: setMode, setColour: function (c) { st.colour = c; st.hidden = {}; recolour(); },
+    V = { renderer: renderer, ro: ro, raf: 0, name: d.name, setMode: setMode, setColour: function (c) { st.colour = c; st.hidden = {}; recolour(); }, setBalance: function (on) { st.balance = on; recolour(); },
       select: function (id) { var hit = parts.filter(function (p) { return p.m.id.replace(/\.\d+$/, '') === id; })[0]; if (hit) { st.sel = hit; if (st.mode !== 'layout') setMode('layout'); recolour(); } } };
     resize(); recolour(); V.raf = requestAnimationFrame(frame); if (d.has_fields) needFields(function () { note = ''; loadShape(); recolour(); });
   }
