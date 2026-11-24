@@ -208,7 +208,10 @@ def fix_loop(statement, size_u, preferences, max_rounds=8):
         problems = problems_to_fix(analysis)
         if not problems:
             break
-        slot, part_id, qty, wrong = problems[0]
+        open_problems = [problem for problem in problems if problem[1] not in tried.get(problem[0], set())]
+        if not open_problems:
+            break
+        slot, part_id, qty, wrong = open_problems[0]
         candidates = [alt for alt in first_alternatives.get(slot, []) if alt.get("score") is not None and alt["id"] not in tried.setdefault(slot, set())]
         old_name = catalog.by_id(part_id)["manufacturer"] + " " + catalog.by_id(part_id)["product"]
         fixed = False
