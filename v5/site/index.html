@@ -314,7 +314,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       });
     });
     var bad = s.items.filter(function (i) { return ORDER[i.status] <= 1; }).length;
-    return '<details class="more"' + (bad || openCheck ? ' open' : '') + '><summary>All ' + s.items.length + ' items in this stage</summary><div class="checks">' + h + '</div></details>';
+    return '<details class="more"' + (bad || openCheck || s.items.length <= 4 ? ' open' : '') + '><summary>All ' + s.items.length + ' items in this stage</summary><div class="checks">' + h + '</div></details>';
   }
   function stageBody(d, s) {
     var c = d.charts || {}, h = '';
@@ -381,7 +381,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       startViewer(d);
     }
     $('panel').innerHTML = panelHtml(d);
-    if (stage && V && STAGE_VIEW[stage]) { var want = STAGE_VIEW[stage]; V.setMode(want[0] === 'vibration' && !d.has_fields ? 'layout' : want[0]); if (want[1]) V.setColour(want[1]); }
+    if (stage && V && STAGE_VIEW[stage]) { var want = STAGE_VIEW[stage]; V.setMode(want[0] === 'vibration' && !d.has_fields ? 'layout' : want[0]); if (want[1]) V.setColour(d.kind === 'container' ? 'system' : want[1]); }
   }
 
   /* ---------- 3D ---------- */

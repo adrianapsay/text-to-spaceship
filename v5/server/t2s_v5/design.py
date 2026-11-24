@@ -257,6 +257,17 @@ def fix_loop_with_size(statement, size_u, preferences):
     return design, findings, analysis, log
 
 
+def unplaced_before_kept_round(saved):
+    """The parts the packer had left out before the layout round whose parts the saved design uses."""
+    rounds = saved.get("layout_rounds") or []
+    kept = [number for number, layout_round in enumerate(rounds) if layout_round.get("kept")]
+    earlier = rounds[:kept[0]] if kept else rounds
+    names = set()
+    for layout_round in earlier:
+        names.update(layout_round["unplaced"])
+    return names
+
+
 def power_margin(analysis):
     return ((analysis.get("calcs") or {}).get("power.margin") or {}).get("value")
 
@@ -273,7 +284,8 @@ def what_would_work(saved):
     out = []
     rounds = saved.get("layout_rounds") or []
     crowded = [check for check in analysis.get("checks") or [] if check["rule"] in ("volume", "mass", "packing_model", "mechanical") and check["status"] == "incompatible"]
-    left_out = bool(rounds and rounds[-1]["unplaced"])
+    kept_rounds = [layout_round for layout_round in rounds if layout_round.get("kept")] or rounds[-1:]
+    left_out = bool(kept_rounds and kept_rounds[0]["unplaced"])
     if crowded or left_out:
         COULD_NOT_PLACE.clear()
         bigger = NEXT_SIZE.get(size)
@@ -293,8 +305,7 @@ def what_would_work(saved):
         COULD_NOT_PLACE.clear()
         return out
     COULD_NOT_PLACE.clear()
-    for layout_round in saved.get("layout_rounds") or []:
-        COULD_NOT_PLACE.update(layout_round["unplaced"])
+    COULD_NOT_PLACE.update(unplaced_before_kept_round(saved))
     duty = ((saved.get("requirements") or {}).get("payload.duty_pct") or {}).get("value")
     if isinstance(duty, (int, float)) and duty > 1:
         low = 0.0
@@ -475,6 +486,7 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         out["layout"] = {"status": "not_run", "why": "V4's packer handles 3U, 6U and 12U frames; this design is %gU." % analysis["size_u"]}
         return save(out, started_at)
     layout_rounds = []
+    round_states = []
     for layout_round in range(3):
         brief = brief_from_picks(name, statement, analysis, preferences)
         out["brief"] = brief
@@ -488,6 +500,8 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         top = call("get_variant", {"run_id": run_id, "variant_id": rows[0]["variant_id"]})["variant"] if rows else {}
         unplaced = sorted(set(part_id.split(".")[0] for part_id in top.get("unplaced") or []))
         layout_rounds.append({"run_id": run_id, "certified": bool(rows and rows[0]["certified"]), "unplaced": unplaced})
+        round_states.append({"run_id": run_id, "run": run, "compare": compare, "analysis": analysis, "design_record": design_record, "found": found,
+                             "brief": brief, "cad": out["cad"], "unplaced": len(unplaced)})
         if not unplaced or layout_round == 2:
             break
         before = json.dumps(sorted(packed_ids))
@@ -503,6 +517,25 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         out["answers"] = design_record.get("answers")
         out["parts"] = part_rows(analysis)
         out["extra_checks"] = extra_checks.run(analysis)
+    # A later round is a different set of parts, not always a better one. Keep the round that left the fewest parts out
+    # (the earliest of equals), so a swap that did not help is not what the person is shown.
+    best_round = min(range(len(round_states)), key=lambda number: (round_states[number]["unplaced"], number))
+    if best_round != len(round_states) - 1:
+        state = round_states[best_round]
+        run_id, run, compare, analysis, design_record, found = state["run_id"], state["run"], state["compare"], state["analysis"], state["design_record"], state["found"]
+        out["brief"] = state["brief"]
+        out["cad"] = state["cad"]
+        fix_log = fix_log + [{"slot": "layout", "tried": "the parts of layout round %d" % len(round_states), "kept": False,
+                              "why": "it placed no more parts than round %d, so the app went back to round %d" % (best_round + 1, best_round + 1)}]
+    out["analysis"] = analysis
+    out["found_in_statement"] = found
+    out["fix_log"] = fix_log
+    out["requirements"] = design_record.get("requirements")
+    out["answers"] = design_record.get("answers")
+    out["parts"] = part_rows(analysis)
+    out["extra_checks"] = extra_checks.run(analysis)
+    for number, layout_round in enumerate(layout_rounds):
+        layout_round["kept"] = number == best_round
     out["layout_rounds"] = layout_rounds
     out["run_id"] = run_id
     out["run"] = run
@@ -549,8 +582,7 @@ def refresh(name):
         return "nothing to refresh"
     library.install()
     COULD_NOT_PLACE.clear()
-    for layout_round in out.get("layout_rounds") or []:
-        COULD_NOT_PLACE.update(layout_round["unplaced"])
+    COULD_NOT_PLACE.update(unplaced_before_kept_round(out))
     design_record, found, analysis, fix_log = fix_loop_with_size(out["statement"], out["analysis"]["size_u"], {})
     old_parts = sorted(row["id"] for row in out["parts"])
     new_parts = sorted(row["id"] for row in part_rows(analysis))

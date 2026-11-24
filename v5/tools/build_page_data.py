@@ -88,6 +88,8 @@ def stage_line(items):
     lead = ""
     if worst in ("fail", "estimate_concern", "unproven") and first:
         lead = first[0]["title"] + ": " + first[0]["sentence"]
+    if not lead and worst == "estimate" and first:
+        lead = first[0]["sentence"]
     return worst, ", ".join(parts), lead
 
 
