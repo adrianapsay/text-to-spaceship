@@ -351,6 +351,15 @@ def tidy_fix_log(log):
     return out
 
 
+def suggestions_of(design):
+    if design["kind"] != "cubesat":
+        return []
+    from t2s_v5 import design as designer
+    from t2s_v5 import library
+    library.install()
+    return designer.what_would_work(design)
+
+
 def page_data(design):
     if design["kind"] == "cubesat" and design.get("analysis"):
         # the estimates are closed-form on the saved analysis, so they are always worked out with the current code
@@ -458,6 +467,7 @@ def page_data(design):
         "layout_note": (design.get("layout") or {}).get("why"), "layout_rounds": design.get("layout_rounds") or [],
         "disclaimer": (pipeline or {}).get("disclaimer") or analysis.get("disclaimer"),
         "charts": charts_of(design), "brackets": bracket_meshes(design),
+        "suggestions": suggestions_of(design),
         "warnings": [unused for unused in found.get("not_used") or [] if unused.get("serious")],
     }
 

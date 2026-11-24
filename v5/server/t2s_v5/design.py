@@ -29,8 +29,9 @@ def slug_of(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "design"
 
 
-def builder_design(statement, size_u, preferences, selections=None):
-    """(design, findings, analysis). `selections` are parts the fix loop chose: {slot: (catalog id, qty)}."""
+def builder_design(statement, size_u, preferences, selections=None, overrides=None):
+    """(design, findings, analysis). `selections` are parts the fix loop chose: {slot: (catalog id, qty)}.
+    `overrides` replace requirement values after the sentence is read: used to ask "what if" (see what_would_work)."""
     from t2s.builder import engine, questions
     from t2s.builder import recommend
     from t2s.builder.intake import apply_statement
@@ -54,6 +55,8 @@ def builder_design(statement, size_u, preferences, selections=None):
     if not found and not stated["size_u"]:
         stated["not_used"].append({"what": "the whole sentence", "serious": True,
                                    "why": "no word in it set a requirement, so every value below is a default. Say what the satellite should do, its size, orbit or payload."})
+    for qid, value in (overrides or {}).items():
+        questions.answer(design, qid, value, source="statement")
     questions.accept_defaults(design, False)
     prefs = dict(design.get("prefs") or {})
     merged = dict(stated["prefs"])
@@ -252,6 +255,61 @@ def fix_loop_with_size(statement, size_u, preferences):
         design, findings, analysis, more = fix_loop(statement, bigger, preferences)
         log = log + more
     return design, findings, analysis, log
+
+
+def power_margin(analysis):
+    return ((analysis.get("calcs") or {}).get("power.margin") or {}).get("value")
+
+
+def what_would_work(saved):
+    """For a design whose power does not balance: what change would make it balance. Nothing is changed in the design;
+    these are answers to "what if", each worked out by running the same Builder analysis again."""
+    analysis = saved.get("analysis") or {}
+    margin = power_margin(analysis)
+    if saved.get("kind") != "cubesat" or margin is None or power_status(analysis) != "incompatible":
+        return []
+    statement = saved["statement"]
+    size = analysis["size_u"]
+    out = []
+    COULD_NOT_PLACE.clear()
+    for layout_round in saved.get("layout_rounds") or []:
+        COULD_NOT_PLACE.update(layout_round["unplaced"])
+    duty = ((saved.get("requirements") or {}).get("payload.duty_pct") or {}).get("value")
+    if isinstance(duty, (int, float)) and duty > 1:
+        low = 0.0
+        high = float(duty)
+        for _ in range(9):
+            middle = (low + high) / 2.0
+            trial = builder_design(statement, size, {}, None, {"payload.duty_pct": round(middle, 2)})[2]
+            trial_margin = power_margin(trial)
+            if trial_margin is not None and trial_margin >= 20.0:
+                low = middle
+            else:
+                high = middle
+        if low >= 1.0:
+            out.append({"about": "power", "title": "Run the payload less of the time",
+                        "text": "With the same parts, the panels support the payload for about %.0f %% of each orbit with the 20 %% margin, against the %.0f %% asked for." % (low, duty)})
+        else:
+            out.append({"about": "power", "title": "Running the payload less is not enough",
+                        "text": "Even at 1 % of each orbit the power does not balance with these parts."})
+    bigger = NEXT_SIZE.get(size)
+    best = None
+    while bigger is not None:
+        trial = fix_loop(statement, bigger, {})[2]
+        trial_margin = power_margin(trial)
+        if trial_margin is not None and (best is None or trial_margin > best[1]):
+            best = (bigger, trial_margin)
+        if trial_margin is not None and trial_margin >= 20.0:
+            break
+        bigger = NEXT_SIZE.get(bigger)
+    if best is not None and best[1] >= 20.0:
+        out.append({"about": "power", "title": "Use a %gU" % best[0], "text": "A %gU carries more panels: the same mission then has a %+.0f %% energy margin (%+.0f %% now)." % (best[0], best[1], margin)})
+    elif best is not None:
+        out.append({"about": "power", "title": "A bigger size does not fix it", "text": "The best the catalog's panels reach is %+.0f %% on a %gU (%+.0f %% now)." % (best[1], best[0], margin)})
+    else:
+        out.append({"about": "power", "title": "No bigger size to try", "text": "%gU is the largest frame the Builder has, and the catalog has no deployable panel for it." % size})
+    COULD_NOT_PLACE.clear()
+    return out
 
 
 def container_design(statement, name, preferences, budget_evals, wall_limit_s, packers):
