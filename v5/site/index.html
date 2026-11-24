@@ -145,13 +145,18 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   function home() {
     current = null; stopViewer(); $('say').textContent = ''; $('verdict').innerHTML = '';
     var html = '<div class="home"><h1>One sentence in. A checked design out.</h1>' +
-      '<p class="muted">Fixed code reads the sentence, picks real parts from a catalog of 529, packs them, and checks power, fit, vibration, temperature and lifetime. Open a design to turn it, take it apart and see each check.</p><div class="cards">';
-    index.forEach(function (d) {
-      var v = verdictText(d);
-      html += '<button class="card" data-go="' + d.name + '"><span class="t">' + esc(d.statement) + '</span><span class="row"><span class="pill">' + esc(d.size || '') + '</span>' +
-        pill(d.summary.layout_certified ? 'pass' : d.summary.layout_checks ? 'fail' : '', d.summary.layout_certified ? 'Layout certified' : d.summary.layout_checks ? 'Layout ' + d.summary.layout_checks : 'No layout') + pill(v.cls, v.text) + '</span></button>';
-    });
-    $('main').innerHTML = html + '</div><p class="note">This page shows saved runs. A new sentence is run from the repository with <code style="font-family:var(--font-mono)">python -m t2s_v5.design "your sentence"</code>. Every design is a concept from published part data and simplified physics. None is flight-qualified.</p></div>';
+      '<p class="muted">Fixed code reads the sentence, picks real parts from a catalog of 529, packs them, and checks power, fit, vibration, temperature and lifetime. Open a design to turn it, take it apart and see each check.</p>';
+    function cards(list) {
+      return '<div class="cards">' + list.map(function (d) {
+        var v = verdictText(d);
+        return '<button class="card" data-go="' + d.name + '"><span class="t">' + esc(d.statement) + '</span><span class="row"><span class="pill">' + esc(d.size || '') + '</span>' +
+          pill(d.summary.layout_certified ? 'pass' : d.summary.layout_checks ? 'fail' : '', d.summary.layout_certified ? 'Layout certified' : d.summary.layout_checks ? 'Layout ' + d.summary.layout_checks : 'No layout') + pill(v.cls, v.text) + '</span></button>';
+      }).join('') + '</div>';
+    }
+    var tests = index.filter(function (d) { return d.name.charAt(0) === 't'; }), fresh = index.filter(function (d) { return d.name.charAt(0) !== 't'; });
+    html += '<h2 style="font-size:17px">The eight planned test sentences</h2>' + cards(tests);
+    if (fresh.length) html += '<h2 style="font-size:17px">New sentences, run without any tuning</h2>' + cards(fresh);
+    $('main').innerHTML = html + '<p class="note">This page shows saved runs. A new sentence is run from the repository with <code style="font-family:var(--font-mono)">python -m t2s_v5.design "your sentence"</code>. Every design is a concept from published part data and simplified physics. None is flight-qualified.</p></div>';
   }
 
   /* ---------- charts (inline SVG) ---------- */
@@ -337,7 +342,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var el = $('viewer'), sc = d.scene, T = window.THREE;
     if (!sc || !T) { el.innerHTML = '<div class="hud tl"><span class="cap">' + esc(d.layout_note || 'No layout was run for this design, so there is no model to show.') + '</span></div>'; return; }
     var partRow = {}; d.parts.forEach(function (p) { partRow[p.id] = p; });
-    var st = { mode: 'layout', shape: 'detailed', colour: 'system', hidden: {}, explode: 0, cut: 1, walls: 'cutaway', sel: null, modeIndex: 0, play: true, amp: 1, stressCase: 2 };
+    var st = { mode: 'layout', shape: 'detailed', colour: 'system', hidden: {}, explode: 0, cut: 1, walls: 'cutaway', outside: true, sel: null, modeIndex: 0, play: true, amp: 1, stressCase: 2 };
     var renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; el.appendChild(renderer.domElement);
     var scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 1, 30000);
     scene.add(new T.AmbientLight(0xffffff, 0.78)); var dl = new T.DirectionalLight(0xffffff, 0.55); scene.add(dl);
@@ -360,6 +365,47 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       var p = { m: m, row: row, group: group, mat: mat, meshes: meshes, edges: edges, centre: c, system: SYSTEM_OF[m.category] || 'other', motion: null };
       Object.keys(meshes).forEach(function (k) { meshes[k].userData.part = p; });
       return p;
+    });
+    /* parts that sit outside the frame (panels, antennas, sun sensors). The packer does not place these, so their real sizes are drawn at illustrative positions. */
+    var placedIds = {}; sc.meshes.forEach(function (m) { placedIds[m.id.replace(/\.\d+$/, '')] = 1; });
+    var reach = 0, shortAxes = [0, 1, 2].filter(function (k) { return k !== longAxis; }), faceUse = {}, endUse = 0, sensorUse = 0;
+    function outside(row, boxSize, pos, normal) {
+      var group = new T.Group(); group.matrixAutoUpdate = false;
+      var mat = new T.MeshLambertMaterial({ flatShading: true, transparent: true }), geo = new T.BoxGeometry(boxSize[0], boxSize[1], boxSize[2]); geo.translate(pos[0], pos[1], pos[2]);
+      var mesh = new T.Mesh(geo, mat), edge = new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({ color: ink, transparent: true, opacity: 0.4 })); group.add(mesh); group.add(edge); scene.add(group);
+      var p = { m: { id: row.id, name: row.name.trim(), category: row.category, mass_kg: row.mass_kg, dims: row.dims_mm, shape: 'outside' }, row: row, group: group, mat: mat, meshes: { detailed: mesh, hulls: mesh, boxes: mesh }, edges: { detailed: edge, hulls: edge, boxes: edge },
+        centre: new T.Vector3(pos[0], pos[1], pos[2]), system: SYSTEM_OF[row.category] || 'other', ext: true, normal: new T.Vector3(normal[0], normal[1], normal[2]) };
+      mesh.userData.part = p; parts.push(p);
+      for (var k3 = 0; k3 < 3; k3++) reach = Math.max(reach, Math.abs(pos[k3] - centre[k3]) + boxSize[k3] / 2);
+    }
+    if (d.kind === 'cubesat') d.parts.forEach(function (row) {
+      if (placedIds[row.id] || !row.dims_mm || ['solar_panel', 'antenna', 'sun_sensor'].indexOf(row.category) < 0) return;
+      var dm = row.dims_mm.slice().sort(function (a, b) { return a - b; }), thick = dm[0], mid = dm[1], big = dm[2], q, k;
+      for (q = 0; q < row.qty; q++) {
+        var bs = [0, 0, 0], pos = centre.slice(), nrm = [0, 0, 0];
+        if (row.category === 'solar_panel' && /deploy/i.test(row.name)) {       // a wing, hinged on a long edge, lying in the plane of one long face
+          var a = shortAxes[0], b = shortAxes[1], side = q % 2 ? -1 : 1;
+          bs[a] = mid; bs[b] = thick; bs[longAxis] = Math.min(big, size[longAxis]);
+          pos[a] = centre[a] + side * (size[a] / 2 + mid / 2 + 4 + Math.floor(q / 2) * (mid + 4)); pos[b] = sc.hi[b] + thick / 2; nrm[a] = 0;
+          outside(row, bs, pos, [0, 0, 0]);
+        } else if (row.category === 'solar_panel') {                              // body panels on the four long faces, in rows along the long axis
+          var f = q % 4, ax = shortAxes[f % 2], sgn = f < 2 ? 1 : -1, other = shortAxes[(f + 1) % 2], n = faceUse[f] || 0; faceUse[f] = n + 1;
+          var perFace = Math.ceil(row.qty / 4), pitch = size[longAxis] / Math.max(perFace, Math.round(size[longAxis] / 113.5));
+          bs[ax] = thick; bs[other] = Math.min(mid, size[other]); bs[longAxis] = Math.min(big, pitch - 4);
+          pos[ax] = centre[ax] + sgn * (size[ax] / 2 + thick / 2 + 0.5); pos[longAxis] = sc.lo[longAxis] + pitch * (n + 0.5); nrm[ax] = sgn;
+          outside(row, bs, pos, nrm);
+        } else if (row.category === 'antenna') {                                   // on an end face
+          var end = endUse++ % 2 ? -1 : 1; bs[shortAxes[0]] = Math.min(big, size[shortAxes[0]]); bs[shortAxes[1]] = Math.min(mid, size[shortAxes[1]]); bs[longAxis] = thick;
+          pos[longAxis] = centre[longAxis] + end * (size[longAxis] / 2 + thick / 2 + 0.5); nrm[longAxis] = end;
+          outside(row, bs, pos, nrm);
+        } else {                                                                   // sun sensors: one per face
+          var faces = [[shortAxes[0], 1], [shortAxes[0], -1], [shortAxes[1], 1], [shortAxes[1], -1], [longAxis, 1], [longAxis, -1]], fc = faces[sensorUse++ % 6];
+          for (k = 0; k < 3; k++) bs[k] = k === fc[0] ? thick : (k === longAxis ? big : mid);
+          if (fc[0] === longAxis) { bs[shortAxes[0]] = big; bs[shortAxes[1]] = mid; }
+          pos[fc[0]] = centre[fc[0]] + fc[1] * (size[fc[0]] / 2 + thick / 2 + 5.5); if (fc[0] !== longAxis) pos[longAxis] = sc.hi[longAxis] - 18; nrm[fc[0]] = fc[1];
+          outside(row, bs, pos, nrm);
+        }
+      }
     });
     var bracketMeshes = (d.brackets || []).map(function (b) { var mesh = new T.Mesh(geometry(b.v, b.f), new T.MeshLambertMaterial({ color: 0x8d8b84, flatShading: true, clippingPlanes: [clip] })); scene.add(mesh); return mesh; });
     // centre of mass marker
@@ -416,7 +462,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         p.mat.color.copy(c);
         var ghost = !!st.hidden[p.system], dim = st.mode !== 'layout';
         p.mat.opacity = ghost ? 0.05 : 1; p.mat.depthWrite = !ghost; p.mat.emissive.setHex(st.sel === p ? 0x2a2a2a : 0x000000);
-        Object.keys(p.meshes).forEach(function (k) { p.meshes[k].visible = k === st.shape; p.edges[k].visible = k === st.shape && !ghost; });
+        Object.keys(p.meshes).forEach(function (k) { p.meshes[k].visible = p.ext || k === st.shape; p.edges[k].visible = (p.ext || k === st.shape) && !ghost; });
       });
       if (fe) {
         fe.mesh.visible = st.walls !== 'hidden'; fe.mat.uniforms.uDoll.value = st.walls === 'cutaway' ? 1 : 0;
@@ -429,13 +475,15 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     }
 
     /* camera and frame loop */
-    var r = longest * 2.6, th = 0.75, ph = 0.3, drag = null, moved = false, t0 = performance.now(), m4 = new T.Matrix4(), ma = new T.Matrix4(), mb = new T.Matrix4(), eul = new T.Euler();
+    var r = Math.max(longest * 2.9, reach * 4.4), th = 0.75, ph = 0.3, drag = null, moved = false, t0 = performance.now(), m4 = new T.Matrix4(), ma = new T.Matrix4(), mb = new T.Matrix4(), eul = new T.Euler();
     function frame(now) {
       V.raf = requestAnimationFrame(frame);
       var phase = st.mode === 'vibration' && st.play ? Math.sin((now - t0) / 1000 * 2 * Math.PI * 0.6) : st.mode === 'vibration' ? 1 : 0, amp = st.mode === 'vibration' ? phase * st.amp * longest * 0.045 : 0;
       if (fe) { fe.mat.uniforms.uCamDir.value.set(Math.cos(ph) * Math.sin(th), Math.cos(ph) * Math.cos(th), Math.sin(ph)); fe.mat.uniforms.uAmp.value = amp; fe.mat.uniforms.uCut.value = st.cut >= 1 ? 1e9 : sc.lo[longAxis] + size[longAxis] * st.cut; }
       clip.normal.set(longAxis === 0 ? -1 : 0, longAxis === 1 ? -1 : 0, longAxis === 2 ? -1 : 0); clip.constant = st.cut >= 1 ? 1e9 : sc.lo[longAxis] + size[longAxis] * st.cut;
+      var camDir = new T.Vector3(Math.cos(ph) * Math.sin(th), Math.cos(ph) * Math.cos(th), Math.sin(ph));
       parts.forEach(function (p) {
+        if (p.ext) { p.group.visible = st.mode === 'layout' && st.outside && !st.hidden[p.system] && !(st.walls === 'cutaway' && p.normal.dot(camDir) > 0.1); var push = st.explode * longest * 0.3; p.group.matrix.makeTranslation(p.normal.x * push, p.normal.y * push, p.normal.z * push); p.group.matrixWorldNeedsUpdate = true; return; }
         var ex = st.mode === 'layout' ? st.explode * 0.9 : 0, mo = fe && st.mode === 'vibration' ? fe.partMotion[p.m.id] : null;
         var tx = (p.centre.x - centre[0]) * ex, ty = (p.centre.y - centre[1]) * ex, tz = (p.centre.z - centre[2]) * ex;
         if (mo) { var q = mo.mode[st.modeIndex]; ma.makeTranslation(mo.com[0] + q[0] * amp + tx, mo.com[1] + q[1] * amp + ty, mo.com[2] + q[2] * amp + tz); eul.set(q[3] * amp, q[4] * amp, q[5] * amp); m4.makeRotationFromEuler(eul); mb.makeTranslation(-mo.com[0], -mo.com[1], -mo.com[2]); p.group.matrix.copy(ma).multiply(m4).multiply(mb); }
@@ -453,11 +501,11 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     cv.addEventListener('pointerup', function (e) {
       drag = null; if (moved) return;
       var b = cv.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam);
-      var targets = parts.filter(function (p) { return !st.hidden[p.system]; }).map(function (p) { return p.meshes[st.shape]; });
+      var targets = parts.filter(function (p) { return !st.hidden[p.system] && (!p.ext || p.group.visible); }).map(function (p) { return p.meshes[st.shape]; });
       var hit = ray.intersectObjects(targets).filter(function (h) { return st.cut >= 1 || h.point.getComponent(longAxis) <= sc.lo[longAxis] + size[longAxis] * st.cut; })[0];
       st.sel = hit ? hit.object.userData.part : null; recolour();
     });
-    cv.addEventListener('wheel', function (e) { e.preventDefault(); r = Math.max(longest * 0.5, Math.min(longest * 12, r * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
+    cv.addEventListener('wheel', function (e) { e.preventDefault(); r = Math.max(longest * 0.5, Math.min(longest * 16, r * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
 
     /* controls drawn over the model */
     var top = document.createElement('div'); top.className = 'hud tl'; el.appendChild(top);
@@ -472,6 +520,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       if (st.mode === 'layout') {
         h += segHtml('shape', [['detailed', 'Detailed'], ['hulls', 'Hulls'], ['boxes', 'Boxes']], st.shape);
         h += '<label class="tool">Colour <select data-select="colour">' + [['system', 'System'], ['mass', 'Mass'], ['power', 'Power draw'], ['thermal', 'Temperature room']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st.colour ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
+        if (parts.some(function (p) { return p.ext; })) h += '<label class="tool"><input type="checkbox" data-check="outside"' + (st.outside ? ' checked' : '') + '> Outside parts</label>';
         h += '<label class="tool">Explode <input type="range" min="0" max="1" step="0.01" value="' + st.explode + '" data-range="explode"></label>';
         } else if (fe) {
         if (st.mode === 'vibration') {
@@ -502,7 +551,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
           '<dt>Size</dt><dd>' + (p.m.dims ? p.m.dims.map(num).join(' × ') + ' mm' : '–') + '</dd><dt>Mass</dt><dd>' + (p.m.mass_kg != null ? num(p.m.mass_kg * 1000) + ' g' : 'not published') + '</dd><dt>Power</dt><dd>' + (pw || 'not published') + '</dd>' +
           '<dt>Supply</dt><dd>' + esc(row.supply_voltage || 'not published') + '</dd><dt>Works from</dt><dd>' + (tr && tr[0] != null ? tr[0] + ' to ' + tr[1] + ' °C' : 'not published') + '</dd><dt>Data links</dt><dd>' + esc((row.data_interfaces || []).join(', ') || 'not published') + '</dd></dl>' +
           (related.length ? '<div style="display:grid;gap:4px">' + related.slice(0, 6).map(function (i) { return '<span style="display:flex;gap:8px;align-items:center">' + mark(i.status) + '<span>' + esc(i.title.split(':').slice(1).join(':').trim()) + '</span></span>'; }).join('') + '</div>' : '') +
-          '<span class="small muted">' + (p.m.shape === 'idealized_box' ? 'Shown as a box of its published size.' : 'Shape: a simplified model made from the maker\'s published sizes.') + (row.datasheet_url ? ' <a href="' + esc(row.datasheet_url) + '" target="_blank" rel="noopener">Datasheet</a>' : '') + '</span>';
+          '<span class="small muted">' + (p.m.shape === 'outside' ? 'Mounted outside the frame. Its real size is drawn at an illustrative position: the packer does not place outside parts.' : p.m.shape === 'idealized_box' ? 'Shown as a box of its published size.' : 'Shape: a simplified model made from the maker\'s published sizes.') + (row.datasheet_url ? ' <a href="' + esc(row.datasheet_url) + '" target="_blank" rel="noopener">Datasheet</a>' : '') + '</span>';
       }
     }
     function setMode(mode) {
@@ -516,7 +565,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       if (e.target.closest('[data-close]')) { st.sel = null; recolour(); }
     });
     el.addEventListener('input', function (e) { var t = e.target; if (t.dataset.range) st[t.dataset.range] = +t.value; });
-    el.addEventListener('change', function (e) { var t = e.target; if (t.dataset.select) { st[t.dataset.select] = t.value; recolour(); } });
+    el.addEventListener('change', function (e) { var t = e.target; if (t.dataset.select) { st[t.dataset.select] = t.value; recolour(); } if (t.dataset.check) { st[t.dataset.check] = t.checked; recolour(); } });
     var ro = new ResizeObserver(resize); ro.observe(el);
     V = { renderer: renderer, ro: ro, raf: 0, name: d.name, setMode: setMode, setColour: function (c) { st.colour = c; st.hidden = {}; recolour(); },
       select: function (id) { var hit = parts.filter(function (p) { return p.m.id.replace(/\.\d+$/, '') === id; })[0]; if (hit) { st.sel = hit; if (st.mode !== 'layout') setMode('layout'); recolour(); } } };

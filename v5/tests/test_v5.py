@@ -68,3 +68,53 @@ def test_library_install_adds_to_the_builder_catalog():
 def test_estimates_are_never_a_plain_pass():
     for check in extra_checks.run_container([]):
         assert check["status"] != "pass"
+
+
+def test_reader_maps_words_to_builder_fields():
+    findings = prompt.read("A 6U satellite that spots wildfires with a thermal infrared camera.")
+    assert answer_of(findings, "imaging.bands") == ["tir"]
+    findings = prompt.read("Weather monitoring cubesat, 3U, sun-synchronous at 600 km.")
+    assert answer_of(findings, "orbit.altitude_km") == 600.0
+    assert answer_of(findings, "imaging.subject") == ["weather"]
+    findings = prompt.read("A 6U satellite with a 15 W laser communication payload, 3 kg.")
+    assert answer_of(findings, "mission.type") == "tech_demo"
+    assert answer_of(findings, "payload.power_w") == 15.0
+    assert answer_of(findings, "payload.mass_kg") == 3.0
+
+
+def test_reader_flags_what_it_cannot_design():
+    findings = prompt.read("Send a CubeSat to the Moon to take pictures.")
+    serious = [unused for unused in findings["not_used"] if unused.get("serious")]
+    assert len(serious) == 1
+    findings = prompt.read("Design a 16U satellite.")
+    assert findings["size_u"] is None
+    assert "16U" in findings["not_used"][0]["what"]
+
+
+def test_reader_names_a_box_from_the_words_around_its_size():
+    findings = prompt.read("Rover electronics box 250 x 200 x 100 mm with a battery, a radio and a camera.")
+    assert findings["container"]["name"] == "Rover electronics box"
+    findings = prompt.read("Fit a GNSS receiver into a 300 x 200 x 120 mm drone avionics bay, under 2 kg.")
+    assert findings["container"]["name"] == "Drone avionics bay"
+
+
+def analysis_with_power(generation_wh, load_w):
+    calcs = {"power.energy_need": {"value": 1.0, "T_e_min": 35.0, "T_d_min": 60.0, "inputs": {"P_e": {"value": load_w}}},
+             "power.battery": {"value": 40.0}, "power.generation": {"value": generation_wh}, "power.load_avg": {"value": load_w, "items": [{"name": "load", "w_on": load_w, "duty": 1.0}]}}
+    return {"calcs": calcs}
+
+
+def test_battery_estimate_sees_a_shortfall_and_a_surplus():
+    short = extra_checks.battery_through_orbits(analysis_with_power(2.0, 10.0))
+    assert short["status"] == "estimate_concern"
+    plenty = extra_checks.battery_through_orbits(analysis_with_power(40.0, 5.0))
+    assert plenty["status"] == "estimate_ok"
+    assert min(plenty["series"]) > 70.0
+
+
+def test_peak_power_rate():
+    check = extra_checks.peak_power(analysis_with_power(40.0, 20.0))
+    assert check["status"] == "estimate_ok"
+    assert abs(check["value"] - 20.0) < 1e-9
+    check = extra_checks.peak_power(analysis_with_power(40.0, 60.0))
+    assert check["status"] == "estimate_concern"

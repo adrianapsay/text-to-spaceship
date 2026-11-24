@@ -29,8 +29,10 @@ A failed check in 5 or 6 sends the design back to 4 (the fix loop), at most 8 sw
 | Input | One sentence |
 | Output | Findings `[{qid, value, why}]`; `size_u`; trade preferences; a box `{inner_mm, name}`; limits `{max_mass_kg, min_clearance_mm}`; `wanted_kinds`; `not_used` |
 | Must pass | Nothing. It never blocks. Every finding says which words it came from. |
-| Reads | size ("6U"), ground resolution ("5 m resolution"), altitude ("500 km orbit"), lifetime ("3 years"), payload power and mass, "runs through eclipse", "as cheap as possible", a box ("300 x 200 x 120 mm"), "under 2 kg", "5 mm between" |
-| Not handled | Anything outside those patterns. A stated pointing accuracy and a delivery time are returned in `not_used` with the reason, and shown on the page. |
+| Reads, numbers | size ("6U"), ground resolution ("5 m resolution"), altitude ("500 km orbit", "at 600 km"), lifetime ("3 years"), payload power and mass, "runs through eclipse", "as cheap as possible", a box ("300 x 200 x 120 mm") and its name, "under 2 kg", "5 mm between" |
+| Reads, words | A table of 35 patterns (`KEYWORDS`) that set the Builder's own fields: mission type, radio service (ships, amateur, ground sensors), science instrument, technology item, image bands (thermal infrared, hyperspectral, near and short-wave infrared), image subject, orbit (sun-synchronous, space station), launch, radio band, propulsion, redundancy |
+| Says it cannot | `UNSUPPORTED`: a destination beyond Earth orbit, an orbit above low Earth orbit, crew, a vehicle that is not a satellite or a box. These are shown at the top of the design, in red. A size with no frame (16U) and a value the Builder refuses (a 30 kg payload) are listed as not used. A sentence that sets nothing says so. |
+| Not handled | Any wording outside the patterns. A stated pointing accuracy and a delivery time are returned in `not_used` with the reason. There is no language model, so a new way of saying something needs a new pattern. |
 
 ## 2. Requirements
 
@@ -63,6 +65,7 @@ A failed check in 5 or 6 sends the design back to 4 (the fix loop), at most 8 sw
 | Output | One pick per slot: the part, the quantity, why it ranked first, the alternatives with the reason each lost, flags. The fix log: every swap tried, kept or not, and why. |
 | Slots | payload, attitude unit, wheels, magnetorquers, star tracker, sun sensors, GNSS, computer, power system, battery, solar panels, two radios, two antennas, propulsion, structure |
 | Ranking | Hard rules first (too big for the size, wrong band, short of the pixel size). Then listed price, mass, power, volume, performance and how much data the maker publishes. An unpublished value scores zero. |
+| Solar panels | The Builder sizes panels itself, so they are not swapped. If a chosen panel publishes no mass, V5 rules such panels out and lets the Builder size again; the change is kept only if every panel then has a mass and the power check is no worse. |
 | Fix loop | A part is swapped for the next-ranked one when it (a) does not fit the frame model, (b) has an incompatible supply voltage or data link, or (c) was left out by the packer. A swap is kept only if it removes the problem and adds no incompatible check. With no size stated and a part that cannot fit, the next size up is tried. |
 | Must pass | Every required slot has a part with published mass, and a published size if it is packed. |
 | For a box | Parts are chosen by the kinds the sentence names. A part must publish its mass, size and power and fit the box. |
@@ -117,9 +120,23 @@ A failed check in 5 or 6 sends the design back to 4 (the fix loop), at most 8 sw
 |---|---|
 | Code | `v5/server/t2s_v5/extra_checks.py` |
 | Battery cycles | cycles = orbits per day x 365.25 x years. Depth of discharge = eclipse energy / capacity, compared with a 30 % guide (ASSUMED rule of thumb). |
+| Battery through four orbits | A one-minute energy balance on the worst day, starting full at the start of a shadow. Reports the lowest charge and, if the panels do not replace what the loads use, how many orbits until flat. Uses the Builder's array energy, loads, eclipse time and its path efficiencies (0.85 and 0.65, ASSUMED). |
+| Everything on at once | Sum of every load's on-power against the battery capacity, as a discharge rate. Guide 1C (ASSUMED; the pack's own limit is not in the catalog). |
+| Thermal cold and hot cases | Each part's published range against the Builder's coldest and hottest orbit-average temperature, not only the nominal one. One temperature for the whole satellite. |
 | Radiation | dose = years x 1 to 10 krad per year (ASSUMED coarse band, not computed for the orbit). Compared part by part with the tolerance the maker publishes. |
 | Box designs | the battery's nominal voltage against each part's supply range; run time on one charge |
 | Status | Always `estimate`, `estimate_concern` or `unproven`. Never a verified pass. |
+
+## 8b. Vibration fields
+
+| | |
+|---|---|
+| Code | `v5/tools/structure_fields.py`; a hook `FIELD_SINK` at the end of `backend/src/t2s/gd/frame_eval.py::frame_check` (the one V5 change inside V3; it has no effect unless set) |
+| Why | The structure check stores its summary numbers only. The page needs the shapes behind them. |
+| Input | A saved design with a finished structure check |
+| Does | Builds the same layout snapshot and bracket shapes, runs the same solver, and keeps: every finite element's box, its stress in the three load cases, its motion in the first six modes and under the static load, and each part's rigid motion |
+| Must pass | The first natural frequency must match the saved check within 0.5 Hz, or nothing is written. On the first five satellites it matched to 0.1 Hz. |
+| Output | `v5/data/designs/<name>/fields.npz`, packed by `build_page_data.py` into `<name>.fields.json` (about 1 MB for a 3U, 2.6 MB for a 12U) |
 
 ## 9. Build package
 
@@ -135,7 +152,9 @@ A failed check in 5 or 6 sends the design back to 4 (the fix loop), at most 8 sw
 |---|---|
 | Code | `v5/tools/build_page_data.py`, `v5/site/index.html` |
 | Input | `v5/data/designs/<name>/design.json` |
-| Output | One file per design for the page. The placed meshes come from the Fusion package and are checked against the packer's own boxes (0.0 mm difference on every part in the eight test runs). |
+| Output | One file per design for the page: the stages and checks, the placed meshes with a convex hull each, the designed bracket meshes, and the numbers behind each chart. The placed meshes come from the Fusion package and are checked against the packer's own boxes (0.0 mm difference on every part so far). |
+| The page | The 3D model is the main view. Layout: cutaway frame, detailed shapes, hulls or boxes, explode, cut plane, show or hide a system, colour by system, mass, power or temperature room. Vibration: the solved model moving in modes 1 to 4. Stress: each element's stress as a share of yield in three load cases. Each stage opens into charts and then into its checks. |
+| Illustrative | Solar panels, antennas and sun sensors sit outside the frame and are not placed by the packer. The page draws them at their real size in a plausible position and says so when one is selected. |
 
 ## What nothing checks yet
 
