@@ -266,11 +266,32 @@ def what_would_work(saved):
     these are answers to "what if", each worked out by running the same Builder analysis again."""
     analysis = saved.get("analysis") or {}
     margin = power_margin(analysis)
-    if saved.get("kind") != "cubesat" or margin is None or power_status(analysis) != "incompatible":
+    if saved.get("kind") != "cubesat" or not analysis:
         return []
     statement = saved["statement"]
     size = analysis["size_u"]
     out = []
+    rounds = saved.get("layout_rounds") or []
+    crowded = [check for check in analysis.get("checks") or [] if check["rule"] in ("volume", "mass", "packing_model", "mechanical") and check["status"] == "incompatible"]
+    left_out = bool(rounds and rounds[-1]["unplaced"])
+    if crowded or left_out:
+        COULD_NOT_PLACE.clear()
+        bigger = NEXT_SIZE.get(size)
+        found_size = None
+        while bigger is not None and found_size is None:
+            trial = fix_loop(statement, bigger, {})[2]
+            still = [check for check in trial.get("checks") or [] if check["rule"] in ("volume", "mass", "packing_model", "mechanical") and check["status"] == "incompatible"]
+            if not still and not problems_to_fix(trial):
+                found_size = (bigger, ((trial.get("calcs") or {}).get("structure.volume") or {}).get("value"))
+            bigger = NEXT_SIZE.get(bigger)
+        if found_size is not None:
+            used = (" The parts then use about %.0f %% of the usable volume." % found_size[1]) if isinstance(found_size[1], (int, float)) else ""
+            out.append({"about": "layout", "title": "Use a %gU" % found_size[0], "text": "At %gU the parts the app picks pass the size, volume and mass checks.%s The layout itself has not been packed at that size." % (found_size[0], used)})
+        else:
+            out.append({"about": "layout", "title": "No size the Builder has fits this", "text": "Up to 12U, a size, volume or mass check still fails for this mission."})
+    if margin is None or power_status(analysis) != "incompatible":
+        COULD_NOT_PLACE.clear()
+        return out
     COULD_NOT_PLACE.clear()
     for layout_round in saved.get("layout_rounds") or []:
         COULD_NOT_PLACE.update(layout_round["unplaced"])

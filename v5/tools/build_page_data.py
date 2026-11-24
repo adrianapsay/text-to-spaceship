@@ -340,8 +340,13 @@ def tidy_fix_log(log):
         if entry.get("kept"):
             last_kept[entry["slot"]] = number
     out = []
+    seen = set()
     for number, entry in enumerate(log):
         entry = dict(entry)
+        fingerprint = json.dumps([entry.get("slot"), entry.get("replaced"), entry.get("with"), entry.get("tried"), entry.get("why")])
+        if fingerprint in seen:
+            continue
+        seen.add(fingerprint)
         if entry.get("kept") and last_kept[entry["slot"]] != number:
             entry["kept"] = False
             entry["tried"] = entry.get("with")

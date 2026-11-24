@@ -102,6 +102,237 @@
   }
  },
  {
+  "name": "n2-weather",
+  "statement": "Weather monitoring cubesat, 3U, sun-synchronous at 600 km.",
+  "kind": "cubesat",
+  "size": "3U",
+  "summary": {
+   "fail": 8,
+   "concern": 1,
+   "unproven": 15,
+   "not_checked": 14,
+   "pass": 65,
+   "estimate": 3,
+   "layout_certified": false,
+   "layout_checks": "5 of 7"
+  },
+  "thumb": {
+   "lo": [
+    -50.0,
+    -50.0,
+    -170.25
+   ],
+   "hi": [
+    50.0,
+    50.0,
+    170.25
+   ],
+   "boxes": [
+    [
+     -40.3,
+     36.0,
+     -167.0,
+     2.7,
+     45.0,
+     -92.0,
+     "radio"
+    ],
+    [
+     -40.3,
+     -45.0,
+     -167.0,
+     26.7,
+     -37.5,
+     -125.0,
+     "gnss"
+    ],
+    [
+     -45.0,
+     -35.3,
+     -167.0,
+     -38.5,
+     29.7,
+     -127.0,
+     "radio"
+    ],
+    [
+     -40.3,
+     -45.0,
+     -122.8,
+     3.2,
+     -21.0,
+     -79.3,
+     "reaction_wheel"
+    ],
+    [
+     -45.0,
+     -39.3,
+     -79.4,
+     -35.0,
+     30.7,
+     -69.5,
+     "magnetorquer"
+    ],
+    [
+     -31.0,
+     -46.8,
+     -77.1,
+     34.0,
+     43.2,
+     27.9,
+     "camera"
+    ],
+    [
+     -40.3,
+     -45.0,
+     30.1,
+     -30.3,
+     -35.0,
+     100.1,
+     "magnetorquer"
+    ],
+    [
+     -26.3,
+     -46.8,
+     30.1,
+     -11.0,
+     46.1,
+     119.4,
+     "eps"
+    ],
+    [
+     -11.1,
+     -45.0,
+     30.1,
+     32.4,
+     -21.0,
+     73.6,
+     "reaction_wheel"
+    ],
+    [
+     -40.3,
+     35.0,
+     -89.8,
+     29.7,
+     45.0,
+     -79.9,
+     "magnetorquer"
+    ],
+    [
+     -8.8,
+     21.0,
+     30.1,
+     34.7,
+     45.0,
+     73.6,
+     "reaction_wheel"
+    ]
+   ]
+  }
+ },
+ {
+  "name": "n3-laser",
+  "statement": "A 6U satellite with a 15 W laser communication payload, 3 kg, pointing 0.005 deg.",
+  "kind": "cubesat",
+  "size": "6U",
+  "summary": {
+   "fail": 1,
+   "concern": 0,
+   "unproven": 15,
+   "not_checked": 13,
+   "pass": 51,
+   "estimate": 4,
+   "layout_certified": false,
+   "layout_checks": "6 of 7"
+  },
+  "thumb": {
+   "lo": [
+    -113.15,
+    -50.0,
+    -183.0
+   ],
+   "hi": [
+    113.15,
+    50.0,
+    183.0
+   ],
+   "boxes": [
+    [
+     -108.1,
+     -40.3,
+     -114.1,
+     -100.6,
+     1.7,
+     -47.1,
+     "obc"
+    ],
+    [
+     -98.4,
+     -45.0,
+     -114.1,
+     -8.4,
+     33.0,
+     -20.1,
+     "propulsion"
+    ],
+    [
+     -6.2,
+     -45.0,
+     -114.1,
+     83.1,
+     -29.7,
+     -21.2,
+     "eps"
+    ],
+    [
+     -6.2,
+     4.0,
+     -114.1,
+     86.8,
+     45.0,
+     -28.1,
+     "battery"
+    ],
+    [
+     -103.4,
+     35.0,
+     -114.1,
+     -33.4,
+     45.0,
+     -104.1,
+     "magnetorquer"
+    ],
+    [
+     -103.4,
+     35.0,
+     -101.9,
+     -33.4,
+     45.0,
+     -91.9,
+     "magnetorquer"
+    ],
+    [
+     -103.4,
+     38.5,
+     -89.7,
+     -38.4,
+     45.0,
+     -49.7,
+     "radio"
+    ],
+    [
+     -103.4,
+     35.0,
+     -47.5,
+     -33.4,
+     45.0,
+     -37.6,
+     "magnetorquer"
+    ]
+   ]
+  }
+ },
+ {
   "name": "n6-rover-box",
   "statement": "Rover electronics box 250 x 200 x 100 mm with a battery, a radio and a camera.",
   "kind": "container",
