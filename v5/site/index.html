@@ -74,7 +74,7 @@ a { color: var(--accent); }
 .chip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); font-size: 12.5px; }
 .chip[aria-pressed="false"] { opacity: .45; }
 .chip i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.info { position: absolute; right: 12px; top: 8px; width: min(300px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; font-size: 13.5px; display: grid; gap: 8px; }
+.info { position: absolute; right: 12px; top: 8px; max-height: calc(100% - 70px); overflow: auto; width: min(320px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; font-size: 13.5px; display: grid; gap: 8px; }
 .info[hidden] { display: none; }
 .info b { font-weight: 600; }
 .info dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; } .info dt { color: var(--muted); } .info dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
@@ -391,7 +391,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var el = $('viewer'), sc = d.scene, T = window.THREE;
     if (!sc || !T) { el.innerHTML = '<div class="tools"><span class="cap">' + esc(d.layout_note || 'No layout was run for this design, so there is no model to show.') + '</span></div>'; return; }
     var partRow = {}; d.parts.forEach(function (p) { partRow[p.id] = p; });
-    var st = { mode: 'layout', shape: 'detailed', colour: 'system', hidden: {}, explode: 0, cut: 1, walls: 'cutaway', outside: true, balance: false, sel: null, modeIndex: 0, play: true, amp: 1, stressCase: 2 };
+    var st = { mode: 'layout', shape: 'detailed', colour: 'system', hidden: {}, explode: 0, cut: 1, walls: 'cutaway', outside: true, balance: false, spin: false, sel: null, modeIndex: 0, play: true, amp: 1, stressCase: 2 };
     var renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; var top = document.createElement('div'); top.className = 'tools'; el.appendChild(top); var box3 = document.createElement('div'); box3.className = 'view3d'; el.appendChild(box3); box3.appendChild(renderer.domElement);
     var scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 1, 30000);
     scene.add(new T.AmbientLight(0xffffff, 0.78)); var dl = new T.DirectionalLight(0xffffff, 0.55); scene.add(dl);
@@ -541,6 +541,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         else p.group.matrix.makeTranslation(tx, ty, tz);
         p.group.matrixWorldNeedsUpdate = true;
       });
+      if (st.spin && !drag) th += 0.004;
       cam.position.set(centre[0] + r * Math.cos(ph) * Math.sin(th), centre[1] + r * Math.cos(ph) * Math.cos(th), centre[2] + r * Math.sin(ph)); cam.up.set(0, 0, 1); cam.lookAt(centre[0], centre[1], centre[2]);
       dl.position.copy(cam.position).add(new T.Vector3(200, 100, 400));
       renderer.render(scene, cam);
@@ -581,6 +582,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         } else h += segHtml('stressCase', [['0', 'Static load'], ['1', 'Random, flight'], ['2', 'Random, test']], String(st.stressCase));
       }
       if (d.has_fields) h += segHtml('walls', [['cutaway', 'Cutaway'], ['solid', 'Solid walls'], ['hidden', 'No frame']], st.walls);
+      h += '<label class="tool"><input type="checkbox" data-check="spin"' + (st.spin ? ' checked' : '') + '> Spin</label>';
       h += '<label class="tool">Cut <input type="range" min="0.05" max="1" step="0.01" value="' + st.cut + '" data-range="cut"></label>';
       top.innerHTML = h;
       var b = '';
@@ -603,6 +605,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
           '<dt>Size</dt><dd>' + (p.m.dims ? p.m.dims.map(num).join(' × ') + ' mm' : '–') + '</dd><dt>Mass</dt><dd>' + (p.m.mass_kg != null ? num(p.m.mass_kg * 1000) + ' g' : 'not published') + '</dd><dt>Power</dt><dd>' + (pw || 'not published') + '</dd>' +
           '<dt>Supply</dt><dd>' + esc(row.supply_voltage || 'not published') + '</dd><dt>Works from</dt><dd>' + (tr && tr[0] != null ? tr[0] + ' to ' + tr[1] + ' °C' : 'not published') + '</dd><dt>Data links</dt><dd>' + esc((row.data_interfaces || []).join(', ') || 'not published') + '</dd></dl>' +
           (related.length ? '<div style="display:grid;gap:4px">' + related.slice(0, 6).map(function (i) { return '<span style="display:flex;gap:8px;align-items:center">' + mark(i.status) + '<span>' + esc(i.title.split(':').slice(1).join(':').trim()) + '</span></span>'; }).join('') + '</div>' : '') +
+          (row.why ? '<span class="small">' + esc(row.why) + '</span>' : '') + ((row.top_alternatives || []).length ? '<span class="small muted">Ranked ahead of ' + esc(row.top_alternatives.slice(0, 3).map(function (a) { return a.name; }).join(', ')) + (row.alternatives > 3 ? ' and ' + (row.alternatives - 3) + ' more' : '') + '.</span>' : '') +
           '<span class="small muted">' + (p.m.shape === 'outside' ? 'Mounted outside the frame. Its real size is drawn at an illustrative position: the packer does not place outside parts.' : p.m.shape === 'idealized_box' ? 'Shown as a box of its published size.' : 'Shape: a simplified model made from the maker\'s published sizes.') + (row.datasheet_url ? ' <a href="' + esc(row.datasheet_url) + '" target="_blank" rel="noopener">Datasheet</a>' : '') + '</span>';
       }
     }

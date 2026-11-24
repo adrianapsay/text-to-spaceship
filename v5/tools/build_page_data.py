@@ -371,6 +371,12 @@ def page_data(design):
         library.install()
         box = ((design.get("found_in_statement") or {}).get("container") or {}).get("inner_mm")
         design["extra_checks"] = extra_checks.run_container([row for row in design["parts"] if not row.get("missing")], box)
+    kept_swaps = dict((entry["slot"], entry) for entry in tidy_fix_log(design.get("fix_log") or []) if entry.get("kept"))
+    for part in design.get("parts") or []:
+        # V3 words every fixed selection as "Chosen by you."; here the fix loop made it, so say that and why
+        if (part.get("why") or "").strip() == "Chosen by you.":
+            swap = kept_swaps.get(part.get("slot"))
+            part["why"] = ("Swapped in by the app: " + swap["why"] + ".") if swap else "Kept by the app's fix loop."
     pipeline = design.get("pipeline")
     by_stage = dict((key, []) for key, _, _, _ in STAGES)
     group_titles = {}
