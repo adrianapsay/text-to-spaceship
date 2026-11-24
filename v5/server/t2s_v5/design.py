@@ -52,6 +52,8 @@ def builder_design(statement, size_u, preferences, selections=None):
             prefs[key] = min(1.0, max(0.0, float(merged[key])))
     if "lifetime_years" in merged:
         prefs["lifetime_years"] = float(merged["lifetime_years"])
+    if SOLAR_AVOID:
+        prefs["_v5_solar_avoid"] = sorted(SOLAR_AVOID)
     design["prefs"] = prefs
     size = size_u or stated["size_u"]
     if size:
@@ -64,6 +66,71 @@ def builder_design(statement, size_u, preferences, selections=None):
 
 # parts the packer left out in an earlier layout round of the design being made (cleared for each design)
 COULD_NOT_PLACE = set()
+# solar panels the fix loop has ruled out for the design being made (cleared for each design)
+SOLAR_AVOID = set()
+_solar_patch = {"done": False}
+
+
+def install_solar_avoid():
+    """The Builder sizes the solar panels itself (body panels, then wings), so a panel cannot be swapped like other
+    slots. Instead the fix loop rules a panel out and the Builder sizes again from the rest."""
+    from t2s.builder import recommend
+    if _solar_patch["done"]:
+        return
+    original = recommend.solar_options
+
+    def solar_options_without_avoided(size):
+        body, deployable = original(size)
+        body = [panel for panel in body if panel["id"] not in SOLAR_AVOID]
+        deployable = [panel for panel in deployable if panel["id"] not in SOLAR_AVOID]
+        return body, deployable
+    recommend.solar_options = solar_options_without_avoided
+    _solar_patch["done"] = True
+
+
+def solar_without_mass(analysis):
+    from t2s.builder import catalog
+    out = []
+    for item in ((analysis.get("picks") or {}).get("solar") or {}).get("items") or []:
+        entry = catalog.by_id(item["id"])
+        if entry is not None and (entry.get("mass_kg") or {}).get("value") is None:
+            out.append(entry)
+    return out
+
+
+def power_status(analysis):
+    for check in analysis.get("checks") or []:
+        if check["rule"] == "power":
+            return check["status"]
+    return None
+
+
+def fix_solar_mass(statement, size_u, preferences, selections, design, findings, analysis, log):
+    """A panel with no published mass makes the total mass unknowable. Rule such panels out and let the Builder size
+    the panels again. Kept only if every panel then has a mass and the power check is no worse."""
+    missing = solar_without_mass(analysis)
+    if not missing:
+        return design, findings, analysis, log
+    first_names = ", ".join(panel["manufacturer"] + " " + panel["product"] for panel in missing)
+    trial_analysis = analysis
+    for _ in range(4):
+        still_missing = solar_without_mass(trial_analysis)
+        if not still_missing:
+            break
+        for panel in still_missing:
+            SOLAR_AVOID.add(panel["id"])
+        trial_design, trial_findings, trial_analysis = builder_design(statement, size_u, preferences, selections)
+    new_items = ((trial_analysis.get("picks") or {}).get("solar") or {}).get("items") or []
+    new_names = ", ".join("%d x %s" % (int(item["qty"]), item["name"]) for item in new_items) or "no panels"
+    worse = count_bad(trial_analysis)[0] > count_bad(analysis)[0] or power_status(trial_analysis) != power_status(analysis)
+    if not new_items or solar_without_mass(trial_analysis) or worse:
+        SOLAR_AVOID.clear()
+        design, findings, analysis = builder_design(statement, size_u, preferences, selections)
+        log.append({"slot": "solar", "tried": new_names, "kept": False,
+                    "why": first_names + " does not publish its mass, but the panels that do give too little power for the design margin"})
+        return design, findings, analysis, log
+    log.append({"slot": "solar", "replaced": first_names, "with": new_names, "kept": True, "why": first_names + " does not publish its mass, so the total mass could not be checked"})
+    return trial_design, trial_findings, trial_analysis, log
 
 
 def slot_of_part(analysis, catalog_id):
@@ -116,6 +183,8 @@ def fix_loop(statement, size_u, preferences, max_rounds=8):
     """Design, then swap a part for the next-ranked one whenever a check says that part cannot work.
     A swap is kept only if it removes the problem without adding an incompatible check. Every swap is logged."""
     from t2s.builder import catalog
+    install_solar_avoid()
+    SOLAR_AVOID.clear()
     selections = {}
     log = []
     tried = {}
@@ -148,6 +217,7 @@ def fix_loop(statement, size_u, preferences, max_rounds=8):
             tried[slot].add(part_id)
             if all(p[0] in tried and p[1] in tried[p[0]] for p in problems_to_fix(analysis)):
                 break
+    design, findings, analysis, log = fix_solar_mass(statement, size_u, preferences, selections, design, findings, analysis, log)
     return design, findings, analysis, log
 
 
@@ -397,6 +467,7 @@ def refresh(name):
     if old_parts != new_parts:
         return "the parts differ from the saved layout; run the design again"
     out["analysis"] = analysis
+    out["fix_log"] = out["fix_log"] + [entry for entry in fix_log if entry not in out["fix_log"]]
     out["extra_checks"] = extra_checks.run(analysis)
     best = (out.get("variant") or {}).get("variant", {}).get("variant_id") or out["run"].get("best_variant_id") or out["compare"]["rows"][0]["variant_id"]
     out["pipeline"] = pipeline_of(out["run_id"], best, design_record, analysis)
