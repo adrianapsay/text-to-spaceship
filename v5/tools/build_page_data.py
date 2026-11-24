@@ -201,6 +201,32 @@ def bracket_meshes(design):
     return out
 
 
+def requirement_value(design, key):
+    return ((design.get("requirements") or {}).get(key) or {}).get("value")
+
+
+def propulsion_holds_orbit(design, by_stage):
+    """V3 reports the natural orbit life as a failed check even when it has chosen a thruster for exactly that reason
+    (its own failure list leaves it out then). Here the thruster's Δv is set against the Δv needed, and the item says so."""
+    calcs = (design.get("analysis") or {}).get("calcs") or {}
+    drag = (calcs.get("propulsion.dv_drag") or {}).get("value")
+    deorbit = (calcs.get("propulsion.dv_deorbit") or {}).get("value") or 0.0
+    have = (calcs.get("propulsion.dv") or {}).get("value")
+    for item in by_stage["environment"]:
+        if item["title"] != "The orbit lasts the mission" or item["status"] != "fail":
+            continue
+        if not isinstance(drag, (int, float)) or not isinstance(have, (int, float)):
+            continue
+        need = drag + deorbit
+        if have >= need:
+            item["status"] = "estimate"
+            item["sentence"] = ("Left alone the orbit decays in %s, before the mission ends. The chosen thruster carries %.0f m/s against the %.0f m/s needed to hold the altitude, so it can keep the orbit. "
+                                "An estimate: the propellant's own mass is neglected." % (("%.1f years" % item["value"]) if isinstance(item.get("value"), (int, float)) else "too short a time", have, need))
+            item["fix"] = None
+        else:
+            item["sentence"] = (item.get("sentence") or "") + " The chosen thruster carries %.0f m/s, short of the %.0f m/s needed to hold the altitude." % (have, need)
+
+
 def charts_of(design):
     """The numbers the page draws as charts, taken from the Builder's calculation records and the structure check."""
     analysis = design.get("analysis") or {}
@@ -229,8 +255,43 @@ def charts_of(design):
                              "parts": [{"name": row["name"].strip(), "id": row["id"], "range_c": row.get("temp_range_c")} for row in design.get("parts") or []]}
     if calcs.get("orbit.lifetime"):
         orbit = analysis.get("orbit") or {}
-        charts["orbit"] = {"lifetime_years": value_of("orbit.lifetime"), "mission_years": analysis.get("mission_years"), "altitude_km": orbit.get("altitude_km"),
-                           "inclination_deg": orbit.get("inclination_deg"), "period_min": value_of("orbit.period"), "eclipse_min": value_of("orbit.eclipse")}
+        charts["orbit"] = {"lifetime_years": value_of("orbit.lifetime"), "mission_years": analysis.get("mission_years"), "altitude_km": orbit.get("alt_km"),
+                           "inclination_deg": orbit.get("inc_deg"), "sun_synchronous": orbit.get("sso"), "period_min": value_of("orbit.period"), "eclipse_min": value_of("orbit.eclipse")}
+    pairs = {"parts": [], "power": [], "environment": []}
+
+    def pair(stage, title, sub, rows):
+        rows = [row for row in rows if row is not None]
+        if len(rows) >= 2:
+            pairs[stage].append({"title": title, "sub": sub, "rows": rows})
+
+    def row(name, key, scale=1.0, unit=None, need=False):
+        calc = calcs.get(key)
+        if calc is None:
+            return None
+        value = calc.get("value")
+        if not isinstance(value, (int, float)):
+            return {"name": name, "value": None, "text": "none chosen, or not published", "need": need}
+        shown = value * scale
+        return {"name": name, "value": shown, "text": "%.3g %s" % (shown, unit or calc.get("unit") or ""), "need": need}
+    pair("parts", "Sharpness: pixel size on the ground", "Smaller is sharper. The camera must be at or below what was asked.",
+         [({"name": "Asked for", "value": float(requirement_value(design, "imaging.gsd_m")), "text": "%g m" % float(requirement_value(design, "imaging.gsd_m")), "need": True} if requirement_value(design, "imaging.gsd_m") else None),
+          row("This camera, at this altitude", "imaging.camera_gsd")])
+    pair("parts", "Pointing accuracy", "Smaller is better. The attitude hardware must be at or below what the image needs.",
+         [row("The image needs", "imaging.pointing_req", need=True), row("Attitude hardware gives", "adcs.pointing")])
+    pair("parts", "Momentum the wheels store", "The wheels must hold at least what the disturbances build up.",
+         [row("Needed", "adcs.momentum_need", need=True), row("Selected wheels", "adcs.momentum")])
+    pair("parts", "Torque: disturbance against the magnetorquers", "The magnetorquers must out-push the worst disturbance to unload the wheels.",
+         [row("Worst disturbance", "adcs.disturbance", need=True), row("Magnetorquers give", "adcs.dumping")])
+    pair("power", "Data per day: made against sent down", "The radio must return at least what the payload makes.",
+         [row("Payload makes", "imaging.daily_volume", 8000.0, "Mbit", need=True), row("Payload radio returns", "comms.radio_data", 1.0, "Mbit"), row("Command radio returns", "comms.radio_ttc", 1.0, "Mbit")])
+    drag = (calcs.get("propulsion.dv_drag") or {}).get("value")
+    deorbit = (calcs.get("propulsion.dv_deorbit") or {}).get("value")
+    have = (calcs.get("propulsion.dv") or {}).get("value")
+    if isinstance(drag, (int, float)) and (drag > 0 or have):
+        pair("environment", "Velocity change (Δv): needed against carried", "The thruster must carry at least the Δv to hold the altitude and to come down in time.",
+             [{"name": "To hold the altitude", "value": drag, "text": "%.3g m/s" % drag, "need": True}, {"name": "To come down in time", "value": deorbit or 0.0, "text": "%.3g m/s" % (deorbit or 0.0), "need": True},
+              ({"name": "Thruster carries", "value": have, "text": "%.3g m/s" % have, "need": False} if isinstance(have, (int, float)) else {"name": "Thruster carries", "value": None, "text": "no thruster chosen", "need": False})])
+    charts["pairs"] = pairs
     whole = (design.get("structure") or {}).get("whole_satellite")
     if whole:
         from t2s.gd import environment
@@ -322,6 +383,7 @@ def page_data(design):
         replaced = {"battery_cycles": "power.cycles", "radiation_dose": "gap:radiation"}.get(check["key"])
         by_stage[key] = [old for old in by_stage[key] if old["key"] != replaced]
         by_stage[key].append(item)
+    propulsion_holds_orbit(design, by_stage)
     found = design.get("found_in_statement") or {}
     for unused in found.get("not_used") or []:
         by_stage["requirements"].append({"key": "unused:" + unused["what"], "title": "Stated but not used: " + unused["what"], "status": "not_checked", "value": None, "unit": None,
@@ -398,6 +460,12 @@ for path in sorted(glob.glob(os.path.join(DESIGNS_FOLDER, "*", "design.json"))):
         json.dump(fields, open(os.path.join(OUTPUT, design["name"] + ".fields.json"), "w", encoding="utf-8"), separators=(",", ":"))
     json.dump(data, open(os.path.join(OUTPUT, design["name"] + ".json"), "w", encoding="utf-8"), separators=(",", ":"), default=str)
     worst_box = max([mesh["box_error_mm"] for mesh in (data["scene"] or {}).get("meshes", [])] or [0.0])
-    index.append({"name": data["name"], "statement": data["statement"], "kind": data["kind"], "size": data["size"], "summary": data["summary"]})
+    thumb = None
+    if data["scene"]:
+        placements = ((design.get("variant") or {}).get("variant") or {}).get("placements") or []
+        category_of = dict((mesh["id"], mesh["category"]) for mesh in data["scene"]["meshes"])
+        thumb = {"lo": data["scene"]["lo"], "hi": data["scene"]["hi"],
+                 "boxes": [[round(value, 1) for value in placement["world_min_mm"] + placement["world_max_mm"]] + [category_of.get(placement["part_id"])] for placement in placements if placement["part_id"] in category_of]}
+    index.append({"name": data["name"], "statement": data["statement"], "kind": data["kind"], "size": data["size"], "summary": data["summary"], "thumb": thumb})
     print(data["name"], os.path.getsize(os.path.join(OUTPUT, design["name"] + ".json")), "bytes;", data["summary"], "; mesh box error", worst_box, "mm")
 json.dump(index, open(os.path.join(OUTPUT, "index.json"), "w", encoding="utf-8"), indent=1)
