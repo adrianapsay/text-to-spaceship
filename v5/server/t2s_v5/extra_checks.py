@@ -82,9 +82,144 @@ def radiation(analysis):
             "checked_by": "V5 estimate; a real analysis needs an orbit dose model such as SPENVIS or OLTARIS"}
 
 
+SUN_PATH_EFFICIENCY = 0.85
+SHADOW_PATH_EFFICIENCY = 0.65
+C_RATE_GUIDE = 1.0
+
+
+def battery_through_orbits(analysis):
+    """Battery state of charge minute by minute over four orbits on the worst day, starting full at the start of a shadow."""
+    calcs = analysis.get("calcs") or {}
+    energy = calcs.get("power.energy_need") or {}
+    capacity_wh = calc_value(analysis, "power.battery")
+    generation_wh = calc_value(analysis, "power.generation")
+    load_w = calc_value(analysis, "power.load_avg")
+    shadow_min = energy.get("T_e_min")
+    sun_min = energy.get("T_d_min")
+    shadow_load_w = ((energy.get("inputs") or {}).get("P_e") or {}).get("value")
+    if not capacity_wh or generation_wh is None or load_w is None or not shadow_min or not sun_min:
+        return None
+    if shadow_load_w is None:
+        shadow_load_w = load_w
+    array_w = generation_wh / (sun_min / 60.0)
+    charge_efficiency = SHADOW_PATH_EFFICIENCY / SUN_PATH_EFFICIENCY
+    stored_wh = capacity_wh
+    series = []
+    lowest = 1.0
+    end_of_orbit = []
+    for orbit in range(4):
+        for minute in range(int(round(shadow_min))):
+            stored_wh = max(0.0, stored_wh - shadow_load_w / 60.0)
+            series.append(round(stored_wh / capacity_wh * 100.0, 2))
+        for minute in range(int(round(sun_min))):
+            surplus_w = array_w - load_w / SUN_PATH_EFFICIENCY
+            if surplus_w >= 0:
+                stored_wh = min(capacity_wh, stored_wh + surplus_w * charge_efficiency / 60.0)
+            else:
+                stored_wh = max(0.0, stored_wh + surplus_w / 60.0)
+            series.append(round(stored_wh / capacity_wh * 100.0, 2))
+        end_of_orbit.append(stored_wh / capacity_wh)
+    lowest = min(series) / 100.0
+    used_wh = shadow_load_w * shadow_min / 60.0
+    surplus_w = array_w - load_w / SUN_PATH_EFFICIENCY
+    regained_wh = surplus_w * (charge_efficiency if surplus_w >= 0 else 1.0) * sun_min / 60.0
+    net_wh = regained_wh - used_wh
+    falling = net_wh < 0
+    empty = lowest <= 0.0
+    orbits_to_flat = capacity_wh / -net_wh if falling else None
+    concern = falling or lowest < 1.0 - DOD_GUIDE
+    if empty:
+        sentence = "The battery runs flat within four orbits on the worst day: the panels do not replace what the loads use."
+    elif falling:
+        sentence = "The battery loses %.2g Wh every orbit on the worst day, so it would run flat after about %.0f orbits (%.1f days). The panels do not replace what the loads use." % (-net_wh, orbits_to_flat, orbits_to_flat * (shadow_min + sun_min) / 1440.0)
+    else:
+        sentence = "The battery dips to %.0f %% in shadow and is full again before the next one." % (lowest * 100.0)
+        if concern:
+            sentence = sentence + " That is deeper than the %d %% guide." % round(DOD_GUIDE * 100)
+    return {"key": "battery_soc", "title": "Battery charge through four orbits, worst day", "status": "estimate_concern" if concern else "estimate_ok",
+            "value": round(lowest * 100.0, 1), "unit": "% lowest charge", "sentence": sentence, "series": series, "shadow_min": round(shadow_min, 1), "sun_min": round(sun_min, 1),
+            "equation": "each minute: in shadow, charge falls by P_shadow; in sun, it rises by (P_array - P_load / 0.85) x 0.76, up to full",
+            "inputs": [{"name": "array power in sun, worst day", "value": array_w, "unit": "W", "source": "the Builder's solar energy per orbit / sunlit time"},
+                       {"name": "average load", "value": load_w, "unit": "W", "source": "the Builder's power analysis"},
+                       {"name": "load in shadow", "value": shadow_load_w, "unit": "W", "source": "the Builder's power analysis"},
+                       {"name": "battery capacity", "value": capacity_wh, "unit": "Wh", "source": "catalog"},
+                       {"name": "shadow per orbit", "value": shadow_min, "unit": "min", "source": "longest eclipse of the year"}],
+            "assumptions": ["path efficiencies 0.85 (array to loads) and 0.65 (array to battery to loads), the Builder's ASSUMED values", "loads at their orbit average; no peaks", "battery starts full; capacity at beginning of life, no ageing or temperature effect",
+                            "guide: stay above %d %% charge (ASSUMED rule of thumb)" % round((1.0 - DOD_GUIDE) * 100)],
+            "checked_by": "V5 estimate, a one-minute time step energy balance"}
+
+
+def peak_power(analysis):
+    """Everything switched on at once, in shadow: what the battery must deliver, as a rate."""
+    calcs = analysis.get("calcs") or {}
+    items = (calcs.get("power.load_avg") or {}).get("items") or []
+    capacity_wh = calc_value(analysis, "power.battery")
+    if not items:
+        return None
+    all_on_w = sum(item.get("w_on") or 0.0 for item in items)
+    average_w = calc_value(analysis, "power.load_avg") or 0.0
+    table = {"head": ["Load", "When on", "Share of time"], "rows": [[item["name"], "%.3g W" % (item.get("w_on") or 0.0), "%.0f %%" % ((item.get("duty") or 0.0) * 100.0)] for item in sorted(items, key=lambda item: -(item.get("w_on") or 0.0))]}
+    out = {"key": "peak_power", "title": "Everything on at once, on the battery alone", "value": round(all_on_w, 2), "unit": "W", "table": table,
+           "equation": "rate = sum of every load when on / battery capacity",
+           "inputs": [{"name": "all loads on", "value": all_on_w, "unit": "W", "source": "sum of the published on-power of each part"},
+                      {"name": "average load", "value": average_w, "unit": "W", "source": "the Builder's power analysis"}],
+           "assumptions": ["parts with no published power are left out", "guide: a discharge rate at or below %gC (ASSUMED typical continuous limit for lithium-ion packs; the pack's own limit is not in the catalog)" % C_RATE_GUIDE],
+           "checked_by": "V5 estimate, closed-form"}
+    if not capacity_wh:
+        out["status"] = "no_data"
+        out["sentence"] = "With every load on at once the satellite draws %.3g W, against %.3g W on average. The battery capacity is not published, so the rate cannot be worked out." % (all_on_w, average_w)
+        return out
+    rate = all_on_w / capacity_wh
+    out["inputs"].append({"name": "battery capacity", "value": capacity_wh, "unit": "Wh", "source": "catalog"})
+    out["status"] = "estimate_ok" if rate <= C_RATE_GUIDE else "estimate_concern"
+    out["sentence"] = "With every load on at once the satellite draws %.3g W, against %.3g W on average. From the battery alone that is a rate of %.2gC (the battery would last %.2g hours)." % (all_on_w, average_w, rate, 1.0 / rate if rate > 0 else 0.0)
+    return out
+
+
+def thermal_cases(analysis):
+    """Each part's published range against the coldest and hottest orbit-average case, not only the nominal one."""
+    from t2s.builder import catalog
+    cold = calc_value(analysis, "thermal.cold")
+    hot = calc_value(analysis, "thermal.hot")
+    if cold is None or hot is None:
+        return None
+    rows = []
+    outside = 0
+    known = 0
+    seen = set()
+    for slot, pick in (analysis.get("picks") or {}).items():
+        for item in pick.get("items") or []:
+            entry = catalog.by_id(item["id"])
+            if entry is None or entry["id"] in seen:
+                continue
+            seen.add(entry["id"])
+            name = ((entry.get("manufacturer") or "") + " " + (entry.get("product") or "")).strip()
+            low, high = catalog.temp_range(entry) or (None, None)
+            if low is None or high is None:
+                rows.append([name, "not published", "no data"])
+                continue
+            known = known + 1
+            problems = []
+            if cold < low:
+                problems.append("%.1f °C too cold in the cold case" % (low - cold))
+            if hot > high:
+                problems.append("%.1f °C too hot in the hot case" % (hot - high))
+            if problems:
+                outside = outside + 1
+            rows.append([name, "%g to %g °C" % (low, high), "; ".join(problems) or "inside in both cases"])
+    status = "estimate_concern" if outside else ("estimate_ok" if known else "no_data")
+    sentence = "Cold case %.0f °C, hot case %.0f °C. %d of the %d parts with a published range fall outside it in one of the cases; %d parts publish no range." % (cold, hot, outside, known, len(rows) - known)
+    return {"key": "thermal_cases", "title": "Each part in the coldest and hottest case", "status": status, "value": [round(cold, 1), round(hot, 1)], "unit": "°C", "sentence": sentence,
+            "table": {"head": ["Part", "Works from", "Result"], "rows": rows}, "equation": "part minimum <= cold case and hot case <= part maximum",
+            "inputs": [{"name": "cold case", "value": cold, "unit": "°C", "source": "the Builder's thermal analysis, smallest Earth heat, longest eclipse, base load"},
+                       {"name": "hot case", "value": hot, "unit": "°C", "source": "the Builder's thermal analysis, largest Earth heat, shortest eclipse, average load"}],
+            "assumptions": ["the whole satellite is one temperature (a single-node model): no part is hotter or colder than the rest", "orbit averages, not the swing within an orbit", "published operating ranges; charging limits of batteries are usually narrower and are not in the catalog"],
+            "checked_by": "V5 estimate on the Builder's single-node temperatures"}
+
+
 def run(analysis):
     results = []
-    for check in (battery_cycles(analysis), radiation(analysis)):
+    for check in (battery_cycles(analysis), battery_through_orbits(analysis), peak_power(analysis), thermal_cases(analysis), radiation(analysis)):
         if check is not None:
             results.append(check)
     return results

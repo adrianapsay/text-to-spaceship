@@ -8,6 +8,53 @@ size, ground resolution, altitude, lifetime, payload mass and power, a box size,
 import re
 
 NUMBER = r"(\d+(?:\.\d+)?)"
+SIZES_BUILT = (1, 1.5, 2, 3, 6, 12)
+
+# Words that set one of the Builder's own requirement fields: (field, value, pattern, what the page says it read).
+# A field V3's intake already filled from the sentence is left alone. A list value adds to a multiple-choice field.
+KEYWORDS = (
+    ("mission.type", "tech_demo", r"technology demonstrat|tech demo|demonstrat(?:e|ion) (?:of|a|an|the)|laser comm|optical comm|lasercom", "a technology demonstration"),
+    ("mission.type", "communications", r"\bais\b|track(?:s|ing)? ships|ship track|internet of things|\biot\b|connectivity|repeater|beacon|relay", "communications words"),
+    ("mission.type", "astronomy", r"astronom|exoplanet|telescope that looks at stars|star brightness", "astronomy words"),
+    ("mission.type", "science", r"magnetometer|radiation (?:monitor|sensor|detector)|ionospher|space weather|biology experiment", "a science instrument"),
+    ("comms.service", "ais_adsb", r"\bais\b|ships?\b|aircraft|ads-b", "ships or aircraft"),
+    ("comms.service", "amateur", r"amateur|ham radio|beacon", "amateur radio"),
+    ("comms.service", "store_forward", r"internet of things|\biot\b|remote sensors|store and forward", "data from ground sensors"),
+    ("comms.licence", "amateur", r"amateur|ham radio|universit|student|educational", "an amateur or educational mission"),
+    ("science.instrument", "magnetometer", r"magnetometer|magnetic field", "a magnetometer"),
+    ("science.instrument", "radiation", r"radiation (?:monitor|sensor|detector)|particle detector|dosimeter", "a radiation instrument"),
+    ("science.instrument", "ionosphere", r"ionospher|space weather", "space weather"),
+    ("science.instrument", "atmosphere", r"upper atmosphere|spectrometer", "an atmosphere instrument"),
+    ("techdemo.item", "propulsion", r"propulsion|thruster", "a thruster"),
+    ("techdemo.item", "optical_comm", r"laser comm|optical comm|lasercom", "laser communication"),
+    ("techdemo.item", "processor", r"\bai processor|edge computing|on-?board ai", "a processor"),
+    ("imaging.bands", ["tir"], r"thermal infrared|thermal camera|\btir\b|thermal imag", "thermal infrared"),
+    ("imaging.bands", ["hyper"], r"hyperspectral", "hyperspectral"),
+    ("imaging.bands", ["nir"], r"near.infrared|\bnir\b", "near-infrared"),
+    ("imaging.bands", ["swir"], r"short.wave infrared|\bswir\b", "short-wave infrared"),
+    ("imaging.subject", ["land"], r"farm|agricultur|crop|forest", "land and agriculture"),
+    ("imaging.subject", ["urban"], r"\bcit(?:y|ies)\b|urban|infrastructure", "cities"),
+    ("imaging.subject", ["water"], r"coast|ocean|\blakes?\b|\bsea\b", "coasts and ocean"),
+    ("imaging.subject", ["weather"], r"weather|clouds?\b", "clouds and weather"),
+    ("orbit.choice", "iss", r"\biss\b|space station", "deployment from the space station"),
+    ("orbit.choice", "sso", r"sun.synchronous|\bsso\b", "a sun-synchronous orbit"),
+    ("launch.environment", "spacex", r"spacex|falcon|rideshare", "a SpaceX rideshare"),
+    ("launch.environment", "nanoracks", r"nanoracks|from the iss|space station", "an ISS deployer"),
+    ("comms.band", "x", r"x.band", "X-band"),
+    ("comms.band", "s", r"\bs.band", "S-band"),
+    ("comms.band", "uhf", r"\buhf\b", "UHF"),
+    ("propulsion.need", "maneuver", r"propulsion|thruster|change orbit|orbit raising", "propulsion"),
+    ("propulsion.need", "none", r"no propulsion|without propulsion|no thruster", "no propulsion"),
+    ("mission.reliability", "redundant", r"fully redundant|redundant throughout", "redundancy"),
+    ("data.onboard_processing", True, r"on-?board processing|process(?:es|ing)? (?:the )?(?:data|images) on board", "on-board processing"),
+)
+# Things the Builder cannot design for. Saying so beats quietly designing an Earth satellite.
+UNSUPPORTED = (
+    (r"\bmoon\b|lunar|\bmars\b|deep space|interplanetary|asteroid|venus|jupiter", "a destination beyond Earth orbit", "the Builder only designs for low Earth orbit (300 to 1200 km); the design below is for Earth orbit"),
+    (r"geostationary|\bgeo\b|\bmeo\b", "an orbit above low Earth orbit", "the Builder only designs for low Earth orbit (300 to 1200 km)"),
+    (r"\bcrew|astronaut|human.rated|passengers?", "people on board", "nothing here designs for crew"),
+    (r"rocket|launch vehicle|lander|rover\b(?! electronics)", "a vehicle that is not a satellite or a box of parts", "V5 designs CubeSats and packs parts into a box; it has no model of this vehicle"),
+)
 
 
 def read(text):
@@ -25,26 +72,32 @@ def read(text):
         size_u = float(match.group(1))
         if size_u == int(size_u):
             size_u = int(size_u)
+        if size_u not in SIZES_BUILT:
+            not_used.append({"what": "a %gU size" % size_u, "why": "the Builder has frames for 1U, 1.5U, 2U, 3U, 6U and 12U only, so it chose the size itself"})
+            size_u = None
+    for pattern, what, why in UNSUPPORTED:
+        if re.search(pattern, lower):
+            not_used.append({"what": what, "why": why, "serious": True})
 
     match = re.search(NUMBER + r"\s*m\s+(?:resolution|pixels?|gsd)", lower)
     if match:
         answers.append({"qid": "imaging.gsd_m", "value": float(match.group(1)), "why": "you asked for " + match.group(0).strip()})
 
-    match = re.search(NUMBER + r"\s*km\s+(?:orbit|altitude)", lower)
+    match = re.search(NUMBER + r"\s*km\s+(?:orbit|altitude|sun)|(?:at|altitude of)\s+" + NUMBER + r"\s*km", lower)
     if match:
         answers.append({"qid": "orbit.choice", "value": "sso", "why": "you gave an altitude (a sun-synchronous orbit is ASSUMED)"})
-        answers.append({"qid": "orbit.altitude_km", "value": float(match.group(1)), "why": "you asked for " + match.group(0).strip()})
+        answers.append({"qid": "orbit.altitude_km", "value": float(match.group(1) or match.group(2)), "why": "you asked for " + match.group(0).strip()})
 
     match = re.search(NUMBER + r"\s*(?:-| )?years?", lower)
     if match:
         answers.append({"qid": "mission.lifetime_years", "value": float(match.group(1)), "why": "you asked for " + match.group(0).strip()})
 
-    match = re.search(NUMBER + r"\s*w\b[^.]*?payload", lower)
+    match = re.search(NUMBER + r"\s*w\b[^.]{0,40}?payload|payload[^.]{0,30}?" + NUMBER + r"\s*w\b", lower)
     if match:
-        answers.append({"qid": "payload.power_w", "value": float(match.group(1)), "why": "you gave the payload power"})
-    match = re.search(NUMBER + r"\s*kg\s+payload", lower)
+        answers.append({"qid": "payload.power_w", "value": float(match.group(1) or match.group(2)), "why": "you gave the payload power"})
+    match = re.search(NUMBER + r"\s*kg\s+(?:[a-z-]+\s+){0,2}payload|payload(?: of| weighing|,)?\s+" + NUMBER + r"\s*kg", lower)
     if match:
-        answers.append({"qid": "payload.mass_kg", "value": float(match.group(1)), "why": "you gave the payload mass"})
+        answers.append({"qid": "payload.mass_kg", "value": float(match.group(1) or match.group(2)), "why": "you gave the payload mass"})
     if re.search(r"through (?:the )?eclipse|in eclipse|all the time|continuous", lower):
         answers.append({"qid": "payload.duty_pct", "value": 100.0, "why": "you said it runs through eclipse (always on)"})
 
@@ -57,9 +110,16 @@ def read(text):
     match = re.search(NUMBER + r"\s*[x×]\s*" + NUMBER + r"\s*[x×]\s*" + NUMBER + r"\s*mm", lower)
     if match:
         container = {"inner_mm": [float(match.group(1)), float(match.group(2)), float(match.group(3))]}
-        name = re.search(r"mm\s+([a-z ]{3,40}?)(?:,| with| under|\.|$)", lower[match.start():])
-        if name:
-            container["name"] = name.group(1).strip().capitalize()
+        after = re.search(r"mm\s+(?!with\b|under\b|and\b|that\b|for\b)([a-z ]{3,40}?)(?:,| with| under| and|\.|$)", lower[match.start():])
+        before = re.search(r"((?:[a-z]+ ){1,3})$", lower[:match.start()])
+        if after:
+            container["name"] = after.group(1).strip().capitalize()
+        elif before:
+            words = [word for word in before.group(1).split() if word not in ("a", "an", "the", "in", "into", "inside", "of")]
+            if words:
+                container["name"] = " ".join(words).capitalize()
+        if not container.get("name"):
+            container["name"] = "Box"
 
     match = re.search(r"under\s+" + NUMBER + r"\s*kg", lower)
     if match:
@@ -75,7 +135,12 @@ def read(text):
     if match:
         not_used.append({"what": "alerts within " + match.group(1) + " minutes", "why": "no requirement field takes a delivery time; the daily downlink volume is checked instead."})
 
-    if re.search(r"radar|instrument|payload", lower) and not re.search(r"picture|image|camera|photo|relay|radio", lower):
+    for qid, value, pattern, what in KEYWORDS:
+        found = re.search(pattern, lower)
+        if found:
+            answers.append({"qid": qid, "value": value, "why": "from the words: " + found.group(0).strip() + " (" + what + ")"})
+    typed = [answer for answer in answers if answer["qid"] == "mission.type"]
+    if re.search(r"radar|instrument|payload", lower) and not typed and not re.search(r"picture|image|imaging|camera|photo|relay|radio|communicat", lower):
         answers.insert(0, {"qid": "mission.type", "value": "science", "why": "you named your own payload (taken as a science mission: ASSUMED)"})
 
     wanted_kinds = []
@@ -91,18 +156,34 @@ def read(text):
 
 
 def apply(design, findings):
-    """Store the findings as answers (source "statement"). Returns the ones the Builder accepted."""
+    """Store the findings as answers (source "statement"). Returns the ones the Builder accepted. A field V3's intake
+    already read from the sentence keeps its value; a value the Builder refuses is added to findings["not_used"]."""
     from t2s.builder import questions
     accepted = []
+    set_here = set()
     for finding in findings["answers"]:
-        question = questions.BY_ID.get(finding["qid"])
-        if question is None or not question.when(design.get("requirements", {})):
+        qid = finding["qid"]
+        question = questions.BY_ID.get(qid)
+        if question is None:
+            continue
+        existing = (design.get("answers") or {}).get(qid) or {}
+        value = finding["value"]
+        if isinstance(value, list):
+            current = existing.get("value") if existing.get("source") == "statement" else None
+            value = sorted(set(list(current or []) + value))
+        elif qid in set_here or (existing.get("source") == "statement" and qid != "mission.type"):
+            continue
+        elif existing.get("source") == "statement":
+            continue
+        if not question.when(design.get("requirements", {})):
             continue
         try:
-            questions.answer(design, finding["qid"], finding["value"], source="statement")
+            questions.answer(design, qid, value, source="statement")
         except ValueError as error:
-            finding = dict(finding)
-            finding["rejected"] = str(error)
+            findings["not_used"].append({"what": "%s = %s" % (qid, finding["value"]), "why": "the Builder does not accept this value: " + str(error)})
             continue
+        set_here.add(qid)
+        finding = dict(finding)
+        finding["value"] = value
         accepted.append(finding)
     return accepted

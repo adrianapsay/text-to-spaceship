@@ -3,309 +3,551 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
-/* Layout: one calm screen per level. Home lists the saved designs; a design shows its stages beside the 3D model; a stage opens as its own view with every check. */
+/* Layout: the 3D model is the page. A design opens as one large viewer with a narrow panel of eight stages beside it.
+   A stage opens in place and steers the viewer (structure shows the vibration shape, thermal colours parts by room, and so on). */
 :root {
-  --bg: #fafafa; --surface: #ffffff; --sunk: #eef0f2; --fg: #1a1d21; --muted: #555d66; --line: #e3e6ea; --line-strong: #d5d9de; --accent: #2b55c4;
-  --pass: #1f7a4d; --pass-bg: #e2f2e9; --fail: #b3362f; --fail-bg: #fbe7e5; --warn: #8a5a00; --warn-bg: #fbefd6; --idle: #555d66; --idle-bg: #e9edf1;
-  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --font-body: "Inter", "Segoe UI", system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --bg: #f9f9f7; --surface: #ffffff; --sunk: #eeeeea; --fg: #0b0b0b; --muted: #52514e; --faint: #898781; --line: #e1e0d9; --line-strong: #c3c2b7; --accent: #2a78d6;
+  --good: #0ca30c; --good-bg: #e3f4e1; --crit: #d03b3b; --crit-bg: #fbe6e4; --warn: #8a5a00; --warn-fill: #fab219; --warn-bg: #fdf0d2; --idle-bg: #ebeae5;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s0: #9a9891;
+  --seq-lo: #cde2fb; --seq-hi: #0d366b; --view-bg: #eceae4;
+  --font-body: Inter, system-ui, sans-serif; --font-display: "Space Grotesk", Inter, system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #121519; --surface: #1a1e24; --sunk: #0e1114; --fg: #e5e8ec; --muted: #9aa3ad; --line: #2a3038; --line-strong: #363d47; --accent: #8fb0ff;
-  --pass: #6fcf9b; --pass-bg: #163327; --fail: #f08b84; --fail-bg: #3a1d1b; --warn: #e8bd63; --warn-bg: #33280f; --idle: #9aa3ad; --idle-bg: #242a32; color-scheme: dark; } }
+  --bg: #0d0d0d; --surface: #1a1a19; --sunk: #242422; --fg: #f0efec; --muted: #c3c2b7; --faint: #898781; --line: #2c2c2a; --line-strong: #44443f; --accent: #5598e7;
+  --good: #0ca30c; --good-bg: #12301a; --crit: #e66767; --crit-bg: #3a1a1a; --warn: #fab219; --warn-bg: #3a2e10; --idle-bg: #2a2a28;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s0: #77756f;
+  --seq-lo: #184f95; --seq-hi: #cde2fb; --view-bg: #151514;
+} }
 :root[data-theme="dark"] {
-  --bg: #121519; --surface: #1a1e24; --sunk: #0e1114; --fg: #e5e8ec; --muted: #9aa3ad; --line: #2a3038; --line-strong: #363d47; --accent: #8fb0ff;
-  --pass: #6fcf9b; --pass-bg: #163327; --fail: #f08b84; --fail-bg: #3a1d1b; --warn: #e8bd63; --warn-bg: #33280f; --idle: #9aa3ad; --idle-bg: #242a32; color-scheme: dark; }
+  --bg: #0d0d0d; --surface: #1a1a19; --sunk: #242422; --fg: #f0efec; --muted: #c3c2b7; --faint: #898781; --line: #2c2c2a; --line-strong: #44443f; --accent: #5598e7;
+  --good: #0ca30c; --good-bg: #12301a; --crit: #e66767; --crit-bg: #3a1a1a; --warn: #fab219; --warn-bg: #3a2e10; --idle-bg: #2a2a28;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s0: #77756f;
+  --seq-lo: #184f95; --seq-hi: #cde2fb; --view-bg: #151514;
+}
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font-body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
-a { color: var(--accent); }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
 button { font: inherit; color: inherit; }
+a { color: var(--accent); }
+.muted { color: var(--muted); } .small { font-size: 13px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; }
-p { margin: 0; }
-.wrap { max-width: 1280px; margin: 0 auto; }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 16px; border-bottom: 1px solid var(--line); }
-.brand { all: unset; cursor: pointer; font: 600 17px var(--font-display); }
-.crumb { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; min-width: 0; }
-.crumb button { all: unset; cursor: pointer; color: var(--accent); font-size: 14px; }
-.muted { color: var(--muted); }
-.small { font-size: 13.5px; }
-.pill { display: inline-block; font: 500 12.5px/1.2 var(--font-body); padding: 5px 11px; border-radius: 999px; background: var(--idle-bg); color: var(--idle); }
-.pill.pass { background: var(--pass-bg); color: var(--pass); } .pill.fail { background: var(--fail-bg); color: var(--fail); } .pill.warn { background: var(--warn-bg); color: var(--warn); }
-/* status marks: shape and colour both carry the state */
-.mark { width: 11px; height: 11px; flex: none; display: inline-block; box-sizing: border-box; }
-.mark.pass { border-radius: 50%; background: var(--pass); }
-.mark.fail { border-radius: 2px; background: var(--fail); }
-.mark.unproven { border: 2px solid var(--warn); border-radius: 2px; }
-.mark.estimate { border-radius: 50%; border: 2px solid var(--pass); }
-.mark.estimate_concern { border: 2px solid var(--fail); border-radius: 2px; }
-.mark.not_checked, .mark.not_applicable { height: 2px; background: var(--idle); align-self: center; }
-.mark.given { border-radius: 50%; background: var(--line-strong); }
+.top { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 52px; }
+.top .brand { all: unset; cursor: pointer; font: 600 15px var(--font-display); white-space: nowrap; }
+.top .say { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.pill { display: inline-block; font: 500 12.5px/1.2 var(--font-body); padding: 5px 11px; border-radius: 999px; background: var(--idle-bg); color: var(--muted); white-space: nowrap; }
+.pill.pass { background: var(--good-bg); color: var(--fg); } .pill.fail { background: var(--crit-bg); color: var(--fg); } .pill.warn { background: var(--warn-bg); color: var(--fg); }
+.pill i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--faint); }
+.pill.pass i { background: var(--good); } .pill.fail i { background: var(--crit); border-radius: 2px; } .pill.warn i { background: var(--warn-fill); border-radius: 0; transform: rotate(45deg); }
+.mark { width: 11px; height: 11px; display: inline-block; flex: none; border-radius: 50%; background: var(--faint); }
+.mark.pass { background: var(--good); } .mark.fail, .mark.estimate_concern { background: var(--crit); border-radius: 2px; }
+.mark.unproven { background: none; border: 2px solid var(--warn-fill); border-radius: 2px; } .mark.estimate { background: none; border: 2px solid var(--good); }
+.mark.not_checked, .mark.given, .mark.not_applicable { height: 2px; border-radius: 0; background: var(--faint); }
 /* home */
-.home { display: grid; gap: 24px; padding-block: 48px 24px; max-width: 820px; margin: 0 auto; }
-.home h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; text-align: center; }
-.promptbox { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; padding: 18px 20px; display: grid; gap: 8px; }
-.cards { display: grid; gap: 10px; }
-.card { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-.card:hover { border-color: var(--accent); }
-.card .t { font-weight: 500; }
+.home { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; display: grid; gap: 22px; }
+.home h1 { font-size: clamp(30px, 5vw, 44px); }
+.cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.card { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 8px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; align-content: start; }
+.card:hover { border-color: var(--line-strong); }
+.card .t { font-weight: 500; font-size: 15.5px; line-height: 1.35; }
+.card .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 /* design */
-.design { display: flex; flex-wrap: wrap; }
-.stages { flex: 1 1 420px; min-width: 0; padding: 22px 24px 28px 0; display: grid; gap: 7px; align-content: start; }
-.stage { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.stage:hover { border-color: var(--accent); }
-.stage b { font-weight: 600; }
-.stage .line { display: block; color: var(--muted); font-size: 13.5px; }
-.stage .mark { justify-self: center; }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); padding-top: 6px; }
-.legend span { display: inline-flex; gap: 6px; align-items: center; }
-.viewer { flex: 2 1 520px; min-width: 0; background: var(--sunk); position: relative; min-height: 560px; }
+.design { display: flex; flex-wrap: wrap; min-height: calc(100vh - 53px); }
+.viewer { flex: 3 1 560px; min-width: 0; position: relative; background: var(--view-bg); min-height: 520px; height: calc(100vh - 53px); position: sticky; top: 0; }
 .viewer canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; touch-action: none; cursor: grab; }
-.over { position: absolute; padding: 12px 14px; font-size: 13.5px; max-width: min(300px, 70%); pointer-events: none; }
-.over.tl { left: 12px; top: 10px; } .over.br { right: 12px; bottom: 12px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; }
-.over.bl { left: 12px; bottom: 10px; color: var(--muted); font-size: 12.5px; }
-/* stage view */
-.sview { display: grid; gap: 18px; padding-block: 24px; }
-.sview h1 { font-size: 28px; }
-.cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: start; }
-.list { flex: 1 1 360px; min-width: 0; display: grid; gap: 5px; }
-.list h3 { font: 500 12px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: 12px 0 3px; }
-.chk { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 9px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
-.chk[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
-.chk .v { color: var(--muted); font: 12.5px var(--font-mono); white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
-.detail { flex: 2 1 480px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 16px; position: sticky; top: 12px; }
-.detail h2 { font-size: 21px; }
-.label { font: 500 12px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
-.eq { font: 14px var(--font-mono); background: var(--sunk); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
-.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-tr:last-child td { border-bottom: 0; }
-th { font: 500 12px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.block { display: grid; gap: 8px; min-width: 0; }
-.fixlog { display: grid; gap: 6px; }
-.fixlog div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 14px; }
-.kv { display: flex; gap: 22px; flex-wrap: wrap; }
-.kv div { min-width: 0; } .kv b { display: block; font: 600 20px var(--font-display); font-variant-numeric: tabular-nums; }
-.note { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 8px; }
-@media (max-width: 640px) { .stages { padding-right: 0; } .viewer { min-height: 420px; } .detail { position: static; } }
+.panel { flex: 2 1 380px; min-width: 0; max-width: 100%; border-left: 1px solid var(--line); padding: 14px 16px 40px; display: grid; gap: 8px; align-content: start; }
+.hud { position: absolute; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.hud.tl { left: 12px; top: 12px; right: 12px; } .hud.bl { left: 12px; bottom: 12px; right: 12px; align-items: end; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 9px; padding: 2px; }
+.seg button { all: unset; cursor: pointer; padding: 5px 11px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.seg button:disabled { opacity: .4; cursor: default; }
+.tool { display: inline-flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 9px; padding: 5px 10px; font-size: 13px; color: var(--muted); }
+.tool select { font: inherit; color: var(--fg); background: none; border: 0; padding: 0; }
+.tool input[type=range] { width: 84px; accent-color: var(--fg); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 100%; }
+.chip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); font-size: 12.5px; }
+.chip[aria-pressed="false"] { opacity: .45; }
+.chip i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.info { position: absolute; right: 12px; top: 58px; width: min(300px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; font-size: 13.5px; display: grid; gap: 8px; }
+.info[hidden] { display: none; }
+.info b { font-weight: 600; }
+.info dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; } .info dt { color: var(--muted); } .info dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.info .x { all: unset; cursor: pointer; position: absolute; right: 10px; top: 8px; color: var(--muted); padding: 2px 6px; }
+.ramp { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 9px; padding: 6px 10px; font-size: 12.5px; color: var(--muted); }
+.ramp span.bar { width: 110px; height: 9px; border-radius: 5px; background: linear-gradient(90deg, var(--seq-lo), var(--seq-hi)); }
+.cap { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 9px; padding: 6px 10px; font-size: 12.5px; color: var(--muted); max-width: 420px; }
+/* stages */
+.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.stage > button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px 14px; }
+.stage > button b { font-weight: 600; } .stage > button .line { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage[open-now] > button .line { white-space: normal; }
+.stage .body { padding: 2px 14px 16px; display: grid; gap: 16px; }
+.fig { display: grid; gap: 6px; min-width: 0; }
+.fig h3 { font: 600 13.5px var(--font-body); } .fig .sub { font-size: 12.5px; color: var(--muted); }
+.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig svg text { font: 11.5px var(--font-body); fill: var(--muted); } .fig svg text.v { fill: var(--fg); font-variant-numeric: tabular-nums; }
+.kv { display: flex; gap: 18px; flex-wrap: wrap; } .kv div { min-width: 0; } .kv span { display: block; font-size: 12.5px; color: var(--muted); }
+.kv b { font: 600 20px var(--font-display); font-variant-numeric: tabular-nums; }
+.checks { display: grid; gap: 4px; }
+.checks h4 { margin: 8px 0 2px; font: 500 11.5px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.chk { border: 1px solid var(--line); border-radius: 8px; }
+.chk > button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 7px 10px; font-size: 13.5px; }
+.chk .v { color: var(--muted); font: 12px var(--font-mono); white-space: nowrap; }
+.chk .d { padding: 4px 10px 12px 33px; display: grid; gap: 10px; font-size: 13.5px; }
+.label { font: 500 11.5px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.eq { font: 13px var(--font-mono); background: var(--sunk); border-radius: 8px; padding: 8px 10px; overflow-x: auto; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--line); vertical-align: top; } tr:last-child td { border-bottom: 0; }
+th { font: 500 11px var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; padding: 4px 0; }
+.swap { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
+.note { font-size: 12.5px; color: var(--muted); padding-top: 8px; }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12.5px; padding: 6px 9px; border-radius: 7px; max-width: 260px; display: none; }
+@media (max-width: 960px) { .viewer { height: 62vh; position: relative; flex-basis: 100%; } .panel { border-left: 0; flex-basis: 100%; } .top .say { display: none; } }
 </style>
 
-<div class="wrap">
-  <div class="top"><div class="crumb" id="crumb"><button class="brand" id="home-link">Text to Spaceship · V5</button></div><span id="verdict"></span></div>
-  <main id="main"><p class="muted" style="padding-block:32px">Loading the saved designs…</p></main>
-  <p class="note" id="note">Every design here is a concept from published part data and simplified physics. None is flight-qualified. A check passes only when fixed code can decide it from published data; estimates and missing data are marked as such.</p>
-</div>
+<div class="top"><button class="brand" id="home-link">Text to Spaceship · V5</button><span class="say" id="say"></span><span id="verdict"></span></div>
+<main id="main"><p class="muted" style="padding:32px 16px">Loading the saved designs…</p></main>
+<div id="tip"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var index = [], cache = {}, current = null, viewer = null, selectedCheck = {};
+  var index = [], cache = {}, fieldCache = {}, current = null, V = null, openStage = null, openCheck = null;
   var STATUS_WORD = { pass: 'Passes', fail: 'Fails', unproven: 'No data to decide', not_checked: 'Not checked yet', given: 'Given', not_applicable: 'Does not apply', estimate: 'Estimate, inside its guide', estimate_concern: 'Estimate, outside its guide' };
-  var STATUS_PILL = { pass: 'pass', fail: 'fail', unproven: 'warn', estimate_concern: 'fail', estimate: 'pass' };
-  var CATEGORY_COLOR = { camera: 0x8fa8d6, payload: 0x8fa8d6, obc: 0x9cc48a, radio: 0xa9b4bf, eps: 0xd9a35f, battery: 0xd8c66a, adcs_unit: 0xc49ad0, reaction_wheel: 0xd08f7a, magnetorquer: 0x7fb7b0, star_tracker: 0xb39ddb, gnss: 0x86c5da, propulsion: 0xcf8f9f, user: 0x9aa3ad };
+  var ORDER = { fail: 0, estimate_concern: 1, unproven: 2, not_checked: 3, estimate: 4, pass: 5, given: 6, not_applicable: 7 };
+  var SYSTEMS = [['payload', 'Payload', '--s1'], ['power', 'Power', '--s2'], ['comms', 'Comms', '--s3'], ['attitude', 'Attitude and navigation', '--s4'], ['computer', 'Computer', '--s5'], ['propulsion', 'Propulsion', '--s6'], ['other', 'Other', '--s7']];
+  var SYSTEM_OF = { camera: 'payload', payload: 'payload', eps: 'power', battery: 'power', solar_panel: 'power', radio: 'comms', antenna: 'comms', adcs_unit: 'attitude', reaction_wheel: 'attitude', magnetorquer: 'attitude', star_tracker: 'attitude', sun_sensor: 'attitude', gnss: 'attitude', obc: 'computer', propulsion: 'propulsion' };
+  var STAGE_VIEW = { structure: ['vibration', null], thermal: ['layout', 'thermal'], power: ['layout', 'power'], layout: ['layout', 'system'], parts: ['layout', 'system'], requirements: ['layout', 'system'], environment: ['layout', 'system'], build: ['layout', 'mass'] };
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function num(v) { if (typeof v !== 'number') return v == null ? '' : String(v); var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : String(+v.toPrecision(3)); }
+  function num(v) { if (typeof v !== 'number') return v == null ? '' : String(v); var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : String(+v.toPrecision(2)); }
   function valueText(i) { if (i.value == null || typeof i.value === 'object') return ''; return num(i.value) + (i.unit ? ' ' + i.unit : ''); }
   function mark(s) { return '<span class="mark ' + s + '" title="' + STATUS_WORD[s] + '"></span>'; }
   function verdictText(d) {
     var s = d.summary, parts = [];
     if (s.fail) parts.push(s.fail + (s.fail === 1 ? ' check fails' : ' checks fail'));
-    if (s.concern) parts.push(s.concern + (s.concern === 1 ? ' estimate is outside its guide' : ' estimates are outside their guide'));
-    if (s.unproven) parts.push(s.unproven + ' have no data');
-    if (s.not_checked) parts.push(s.not_checked + ' not checked yet');
+    if (s.concern) parts.push(s.concern + ' estimate' + (s.concern === 1 ? '' : 's') + ' outside guide');
+    if (s.unproven) parts.push(s.unproven + ' without data');
     var bad = s.fail || s.concern;
-    return { cls: bad ? 'fail' : (s.unproven || s.not_checked ? 'warn' : 'pass'), text: (bad ? 'Not verified: ' : (s.unproven || s.not_checked ? 'Nothing fails; not verified: ' : 'Every check passes')) + parts.join(', ') };
+    return { cls: bad ? 'fail' : (s.unproven || s.not_checked ? 'warn' : 'pass'), text: (bad ? '' : 'Nothing fails · ') + parts.join(' · ') };
   }
+  function pill(cls, text) { return '<span class="pill ' + cls + '"><i></i>' + esc(text) + '</span>'; }
   function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
 
   /* ---------- home ---------- */
   function home() {
-    current = null; stopViewer();
-    $('crumb').innerHTML = '<button class="brand" id="home-link">Text to Spaceship · V5</button>'; $('verdict').innerHTML = '';
-    var html = '<div class="home"><h1>Describe what you want to build</h1>' +
-      '<div class="promptbox"><span class="small muted">How to run a new brief</span><span>This page shows saved runs. A new sentence is run from the repository: <code style="font-family:var(--font-mono);font-size:13px">python -m t2s_v5.design "your sentence"</code>. No AI model sits inside the app; fixed code reads the sentence, picks the parts and checks them.</span></div>' +
-      '<div class="small muted">The eight test prompts, each run end to end on real parts</div><div class="cards">';
+    current = null; stopViewer(); $('say').textContent = ''; $('verdict').innerHTML = '';
+    var html = '<div class="home"><h1>One sentence in. A checked design out.</h1>' +
+      '<p class="muted">Fixed code reads the sentence, picks real parts from a catalog of 529, packs them, and checks power, fit, vibration, temperature and lifetime. Open a design to turn it, take it apart and see each check.</p><div class="cards">';
     index.forEach(function (d) {
       var v = verdictText(d);
-      html += '<button class="card" data-go="' + d.name + '"><span class="t">' + esc(d.statement) + '</span><span class="pill ' + (d.summary.layout_certified ? 'pass' : d.summary.layout_checks ? 'fail' : '') + '">' + (d.summary.layout_certified ? 'Layout certified' : d.summary.layout_checks ? 'Layout ' + d.summary.layout_checks : 'No layout') + '</span>' +
-        '<span class="small muted" style="grid-column:1/-1">' + esc(d.size || '') + ' · ' + esc(v.text) + '</span></button>';
+      html += '<button class="card" data-go="' + d.name + '"><span class="t">' + esc(d.statement) + '</span><span class="row"><span class="pill">' + esc(d.size || '') + '</span>' +
+        pill(d.summary.layout_certified ? 'pass' : d.summary.layout_checks ? 'fail' : '', d.summary.layout_certified ? 'Layout certified' : d.summary.layout_checks ? 'Layout ' + d.summary.layout_checks : 'No layout') + pill(v.cls, v.text) + '</span></button>';
     });
-    $('main').innerHTML = html + '</div></div>';
+    $('main').innerHTML = html + '</div><p class="note">This page shows saved runs. A new sentence is run from the repository with <code style="font-family:var(--font-mono)">python -m t2s_v5.design "your sentence"</code>. Every design is a concept from published part data and simplified physics. None is flight-qualified.</p></div>';
   }
 
-  /* ---------- design overview ---------- */
-  function overview(d) {
-    current = d;
-    var v = verdictText(d);
-    $('crumb').innerHTML = '<button class="brand" id="home-link">Text to Spaceship · V5</button><span class="muted small">' + esc(d.size || '') + '</span>';
-    $('verdict').innerHTML = '<span class="pill ' + v.cls + '">' + esc(v.text) + '</span>';
-    var html = '<div class="design"><div class="stages"><p class="muted" style="margin-bottom:8px">“' + esc(d.statement) + '”</p>';
-    d.stages.forEach(function (s) {
-      var line = s.lead || s.counts || '';
-      if (line.length > 150) line = line.slice(0, 147) + '…';
-      html += '<button class="stage" data-go="' + d.name + '--' + s.key + '">' + mark(s.status) + '<span><b>' + s.title + '</b><span class="line">' + esc(line) + '</span></span><span class="muted">›</span></button>';
+  /* ---------- charts (inline SVG) ---------- */
+  function tipAttr(text) { return ' data-tip="' + esc(text) + '"'; }
+  function hbar(rows, opt) {
+    // rows: [{name, value, color, tip, text}] one horizontal bar each, direct value labels, one scale
+    var max = Math.max.apply(null, rows.map(function (r) { return r.value || 0; }).concat(opt.max || 0)) || 1, W = 520, L = opt.labelWidth || 170, R = 80, h = 22, y = 0, out = '';
+    rows.forEach(function (r) {
+      var w = Math.max(1, (W - L - R) * (r.value || 0) / max);
+      out += '<g' + tipAttr(r.tip || (r.name + ': ' + r.text)) + '><rect x="0" y="' + y + '" width="' + W + '" height="' + h + '" fill="transparent"/><text x="' + (L - 8) + '" y="' + (y + 14) + '" text-anchor="end">' + esc(r.name.length > (opt.chars || 27) ? r.name.slice(0, (opt.chars || 27) - 1) + '…' : r.name) + '</text>' +
+        (r.value == null ? '<text x="' + L + '" y="' + (y + 14) + '">not published</text>' : '<rect x="' + L + '" y="' + (y + 4) + '" width="' + w + '" height="12" rx="3" fill="' + (r.color || 'var(--s1)') + '"/><text class="v" x="' + (L + w + 6) + '" y="' + (y + 14) + '">' + esc(r.text) + '</text>') + '</g>';
+      y += h;
     });
-    html += '<div class="legend"><span>' + mark('pass') + 'passes</span><span>' + mark('fail') + 'fails</span><span>' + mark('unproven') + 'no data to decide</span><span>' + mark('estimate') + 'estimate</span><span>' + mark('not_checked') + 'not checked yet</span></div></div>';
-    html += '<div class="viewer" id="viewer"><div class="over tl" id="over-tl"></div><div class="over bl">Drag to turn. Scroll to zoom. Select a part.</div><div class="over br" id="over-br" hidden></div></div></div>';
-    $('main').innerHTML = html;
-    startViewer(d);
+    if (opt.limit != null) { var lx = L + (W - L - R) * opt.limit / max; out += '<line x1="' + lx + '" x2="' + lx + '" y1="0" y2="' + y + '" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="' + (lx + 4) + '" y="' + (y + 12) + '">' + esc(opt.limitText) + '</text>'; y += 14; }
+    return '<svg viewBox="0 0 ' + W + ' ' + y + '" role="img">' + out + '</svg>';
+  }
+  function fig(title, sub, svg) { return '<div class="fig"><h3>' + esc(title) + '</h3>' + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + svg + '</div>'; }
+  function powerCharts(c) {
+    var ok = c.margin_pct != null && c.margin_pct >= c.margin_target_pct;
+    var h = fig('Energy per orbit, worst day', (c.margin_pct == null ? '' : (c.margin_pct >= 0 ? '+' : '') + num(c.margin_pct) + ' % margin against a ' + c.margin_target_pct + ' % target'),
+      hbar([{ name: 'Solar panels make', value: c.generation_wh, text: num(c.generation_wh) + ' Wh', color: 'var(--s2)' }, { name: 'The loads need', value: c.need_wh, text: num(c.need_wh) + ' Wh', color: ok ? 'var(--s0)' : 'var(--crit)' }], { labelWidth: 120 }));
+    if (c.orbit_min && c.eclipse_min) {
+      var W = 520, sun = (c.orbit_min - c.eclipse_min) / c.orbit_min * W;
+      h += fig('One orbit', num(c.orbit_min) + ' minutes; the battery carries the last ' + num(c.eclipse_min) + ' in shadow',
+        '<svg viewBox="0 0 520 34"><rect x="0" y="2" width="' + (sun - 1) + '" height="14" rx="3" fill="var(--s4)"' + tipAttr('In sunlight: ' + num(c.orbit_min - c.eclipse_min) + ' min') + '/><rect x="' + (sun + 1) + '" y="2" width="' + (W - sun - 1) + '" height="14" rx="3" fill="var(--s7)"' + tipAttr('In shadow: ' + num(c.eclipse_min) + ' min') + '/><text x="0" y="30">sunlight</text><text x="' + (sun + 1) + '" y="30">shadow</text></svg>');
+    }
+    var loads = c.loads.slice().sort(function (a, b) { return b.w_avg - a.w_avg; }).slice(0, 9);
+    if (loads.length) h += fig('Average power by part', num(c.load_avg_w) + ' W in total' + (c.left_out.length ? '. Left out: ' + c.left_out[0].replace(/^no published power for: /, '').replace(' (left out)', '') + ' (power not published)' : ''),
+      hbar(loads.map(function (l) { return { name: l.name, value: l.w_avg, text: num(l.w_avg) + ' W', tip: l.name + ': ' + num(l.w_on) + ' W when on, on ' + num(l.duty * 100) + ' % of the time' }; }), { labelWidth: 250, chars: 40 }));
+    return h;
+  }
+  function massChart(c) {
+    var by = {}, rows = [];
+    c.rows.forEach(function (r) { var k = r.slot === 'structure' ? 'structure' : (SYSTEM_OF[slotCategory(r.slot)] || 'other'); by[k] = (by[k] || 0) + r.kg; });
+    SYSTEMS.concat([['structure', 'Structure', '--s0']]).forEach(function (s) { if (by[s[0]]) rows.push({ name: s[1], value: by[s[0]], text: num(by[s[0]]) + ' kg', color: 'var(' + s[2] + ')' }); });
+    rows.sort(function (a, b) { return b.value - a.value; });
+    return fig('Mass by system', num(c.total_kg) + ' kg with harness, against the ' + num(c.limit_kg) + ' kg limit for this size', hbar(rows, { labelWidth: 150 }));
+  }
+  function slotCategory(slot) { return { payload: 'payload', adcs: 'adcs_unit', wheels: 'reaction_wheel', magnetorquer: 'magnetorquer', star_tracker: 'star_tracker', sun_sensor: 'sun_sensor', gnss: 'gnss', obc: 'obc', eps: 'eps', battery: 'battery', solar: 'solar_panel', radio_ttc: 'radio', radio_payload: 'radio', antenna_ttc: 'antenna', antenna_payload: 'antenna', propulsion: 'propulsion' }[slot] || slot; }
+  function thermalChart(c) {
+    var lo = -60, hi = 100, W = 520, L = 190, x = function (t) { return L + (W - L - 8) * (Math.max(lo, Math.min(hi, t)) - lo) / (hi - lo); }, y = 14, out = '';
+    out += '<rect x="' + x(c.cold_c) + '" y="0" width="' + (x(c.hot_c) - x(c.cold_c)) + '" height="H" fill="var(--s2)" opacity=".16"/>';
+    var seen = {};
+    c.parts.forEach(function (p) {
+      if (seen[p.name]) return; seen[p.name] = 1;
+      var r = p.range_c, has = r && r[0] != null && r[1] != null, bad = has && (c.nominal_c < r[0] || c.nominal_c > r[1]);
+      out += '<g' + tipAttr(p.name + (has ? ': works from ' + r[0] + ' to ' + r[1] + ' °C' : ': range not published')) + '><rect x="0" y="' + (y - 11) + '" width="' + W + '" height="18" fill="transparent"/><text x="' + (L - 8) + '" y="' + (y + 3) + '" text-anchor="end">' + esc(p.name.length > 30 ? p.name.slice(0, 29) + '…' : p.name) + '</text>' +
+        (has ? '<rect x="' + x(r[0]) + '" y="' + (y - 5) + '" width="' + (x(r[1]) - x(r[0])) + '" height="10" rx="3" fill="' + (bad ? 'var(--crit)' : 'var(--s0)') + '"/>' : '<text x="' + L + '" y="' + (y + 3) + '">not published</text>') + '</g>';
+      y += 18;
+    });
+    var H = y - 6;
+    out += '<line x1="' + x(c.nominal_c) + '" x2="' + x(c.nominal_c) + '" y1="0" y2="' + H + '" stroke="var(--s2)" stroke-width="2"/>';
+    [-40, 0, 40, 80].forEach(function (t) { out += '<text x="' + x(t) + '" y="' + (H + 14) + '" text-anchor="middle">' + t + '°</text>'; });
+    return fig('Where each part can work, and where the satellite sits', 'Orange line: the average temperature, ' + num(c.nominal_c) + ' °C. Shaded: coldest to hottest case, ' + num(c.cold_c) + ' to ' + num(c.hot_c) + ' °C. One temperature for the whole satellite.',
+      '<svg viewBox="0 0 ' + W + ' ' + (H + 18) + '">' + out.replace('height="H"', 'height="' + H + '"') + '</svg>');
+  }
+  function vibrationCharts(c) {
+    var W = 520, H = 170, L = 40, lx = function (f) { return L + (W - L - 8) * (Math.log10(Math.max(20, Math.min(2000, f))) - Math.log10(20)) / 2; }, out = '';
+    var ymax = 0.2, ly = function (a) { return H - 18 - (H - 30) * (Math.log10(a) - Math.log10(0.01)) / (Math.log10(ymax) - Math.log10(0.01)); };
+    [20, 100, 1000].forEach(function (f) { out += '<line x1="' + lx(f) + '" x2="' + lx(f) + '" y1="8" y2="' + (H - 18) + '" stroke="var(--line)"/><text x="' + lx(f) + '" y="' + (H - 3) + '" text-anchor="' + (f === 20 ? 'start' : 'middle') + '">' + f + ' Hz</text>'; });
+    [0.1].forEach(function (a) { out += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + ly(a) + '" y2="' + ly(a) + '" stroke="var(--line)"/><text x="' + (L - 5) + '" y="' + (ly(a) + 4) + '" text-anchor="end">' + a + '</text>'; });
+    function path(points) { return points.map(function (p, i) { return (i ? 'L' : 'M') + lx(p[0]) + ' ' + ly(p[1]); }).join(' '); }
+    out += '<path d="' + path(c.spectrum_qual) + '" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="' + path(c.spectrum_limit) + '" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>';
+    out += '<text x="' + (lx(200)) + '" y="' + (ly(0.16) - 5) + '" text-anchor="middle">test level, ' + num(c.grms_qual) + ' g rms</text><text x="' + lx(200) + '" y="' + (ly(0.08) + 13) + '" text-anchor="middle">flight level, ' + num(c.grms_limit) + ' g rms</text>';
+    c.modes.forEach(function (m, i) { if (m.f_hz > 2000) return; var e = Math.max.apply(null, m.eff_mass_frac); out += '<g' + tipAttr('Mode ' + (i + 1) + ': ' + num(m.f_hz) + ' Hz, moves ' + num(e * 100) + ' % of the mass along ' + 'xyz'[m.eff_mass_frac.indexOf(e)]) + '><line x1="' + lx(m.f_hz) + '" x2="' + lx(m.f_hz) + '" y1="' + (H - 18) + '" y2="' + (H - 18 - Math.max(5, e * 95)) + '" stroke="var(--s2)" stroke-width="3" stroke-linecap="round"/><rect x="' + (lx(m.f_hz) - 5) + '" y="8" width="10" height="' + (H - 26) + '" fill="transparent"/></g>'; });
+    var h = fig('Shaking the launch applies, and where the satellite resonates', 'Blue: the random vibration input in g²/Hz. Orange ticks: the satellite\'s own modes; a taller tick moves more of the mass.', '<svg viewBox="0 0 ' + W + ' ' + H + '">' + out + '</svg>');
+    var margins = c.margins.filter(function (m) { return m.ms != null; });
+    if (margins.length) h += fig('Strength in reserve', 'Margin of safety: 0 means just strong enough, 1 means twice as strong as needed.',
+      hbar(margins.map(function (m) { return { name: m.name, value: Math.min(m.ms, 10), text: (m.ms > 10 ? 'over 10' : num(m.ms)), color: m.ms < 0 ? 'var(--crit)' : 'var(--s3)', tip: m.name + ': margin ' + num(m.ms) + ', set by ' + m['case'] }; }), { labelWidth: 120, max: 10 }));
+    return h;
+  }
+  function socChart(i) {
+    var W = 520, H = 120, L = 40, n = i.series.length, x = function (k) { return L + (W - L - 8) * k / (n - 1); }, y = function (v) { return 8 + (H - 30) * (100 - v) / 100; }, out = '', per = i.shadow_min + i.sun_min, k;
+    for (k = 0; k < 4; k++) out += '<rect x="' + x(k * per) + '" y="8" width="' + (x(i.shadow_min) - x(0)) + '" height="' + (H - 30) + '" fill="var(--s7)" opacity=".14"' + tipAttr('Shadow, orbit ' + (k + 1)) + '/>';
+    [0, 50, 100].forEach(function (v) { out += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + ' %</text>'; });
+    out += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + y(70) + '" y2="' + y(70) + '" stroke="var(--fg)" stroke-dasharray="3 3"/><text x="' + (W - 10) + '" y="' + (y(70) + 13) + '" text-anchor="end">70 % guide</text>';
+    out += '<path d="' + i.series.map(function (v, k) { return (k ? 'L' : 'M') + x(k).toFixed(1) + ' ' + y(v).toFixed(1); }).join(' ') + '" fill="none" stroke="var(--s2)" stroke-width="2"/>';
+    out += '<text x="' + L + '" y="' + (H - 4) + '">start</text><text x="' + (W - 8) + '" y="' + (H - 4) + '" text-anchor="end">four orbits, ' + num(per * 4 / 60) + ' hours</text>';
+    return fig('Battery charge through four orbits', i.sentence + ' Shaded: in shadow. An estimate.', '<svg viewBox="0 0 ' + W + ' ' + H + '">' + out + '</svg>');
+  }
+  function orbitChart(c) {
+    if (c.lifetime_years == null || c.mission_years == null) return '';
+    var short = c.lifetime_years < c.mission_years, late = c.lifetime_years > c.mission_years + 5, cap = (c.mission_years + 5) * 1.6;
+    return fig('Orbit life against the mission', (c.altitude_km ? num(c.altitude_km) + ' km altitude. ' : '') + 'The orbit must outlast the mission and decay within five years after it (FCC rule).',
+      hbar([{ name: 'Mission', value: c.mission_years, text: num(c.mission_years) + ' years', color: 'var(--s0)' }, { name: 'Orbit lasts', value: Math.min(c.lifetime_years, cap), text: (c.lifetime_years > cap ? 'over ' + num(cap) : num(c.lifetime_years)) + ' years', color: short || late ? 'var(--crit)' : 'var(--s3)' }], { labelWidth: 100, limit: c.mission_years + 5, limitText: 'must be down by here', max: cap }));
   }
 
-  /* ---------- stage view ---------- */
-  function extraBlocks(d, s) {
+  /* ---------- stage panel ---------- */
+  function detailHtml(i) {
     var h = '';
-    if (s.key === 'requirements' && d.found.length) {
-      h += '<div class="block"><div class="label">Read from your sentence</div><div class="tw"><table><thead><tr><th>Requirement</th><th>Value</th><th>From the words</th></tr></thead><tbody>' +
-        d.found.map(function (f) { return '<tr><td>' + esc(f.qid) + '</td><td>' + esc(Array.isArray(f.value) ? f.value.join(', ') : f.value) + '</td><td class="muted">' + esc(f.why) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-        (d.size_why ? '<p class="small muted">' + esc(d.size_why) + '</p>' : '') + (d.orbit_why ? '<p class="small muted">' + esc(d.orbit_why) + '</p>' : '') + '</div>';
+    if (i.sentence) h += '<p>' + esc(i.sentence) + '</p>';
+    if (i.limit) h += '<p class="small muted">Limit: ' + esc(i.limit) + '</p>';
+    if (i.inputs && i.inputs.length) h += '<div class="tw"><table><thead><tr><th>Input</th><th>Value</th><th>Source</th></tr></thead><tbody>' + i.inputs.map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + (x.value == null ? '<span class="muted">not published</span>' : esc(num(x.value)) + ' ' + esc(x.unit || '')) + '</td><td class="muted">' + esc(x.source || '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    if (i.rows) h += '<div class="tw"><table><thead><tr><th>Part</th><th>Published tolerance</th></tr></thead><tbody>' + i.rows.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + (r.tolerance_krad == null ? '<span class="muted">not published</span>' : r.tolerance_krad + ' krad') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    if (i.table) h += '<div class="tw"><table><thead><tr>' + i.table.head.map(function (t) { return '<th>' + esc(t) + '</th>'; }).join('') + '</tr></thead><tbody>' + i.table.rows.map(function (r) { return '<tr>' + r.map(function (t) { return '<td>' + esc(t) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    if (i.equation) h += '<div><div class="label">Rule</div><div class="eq">' + esc(i.equation) + '</div></div>';
+    if (i.assumptions && i.assumptions.length) h += '<div><div class="label">Assumptions</div><ul style="margin:0;padding-left:18px">' + i.assumptions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+    if (i.fix) h += '<div><div class="label">Way to fix it</div>' + esc(i.fix) + '</div>';
+    if (i.how && i.how.method) h += '<div><div class="label">How it was checked</div><span class="muted">' + esc(i.how.method) + (i.how.software ? ' Software: ' + esc(i.how.software) + '.' : '') + '</span></div>';
+    return h || '<p class="muted">No more detail for this item.</p>';
+  }
+  function checksHtml(s) {
+    if (!s.items.length) return '';
+    var groups = [], seen = {}, h = '';
+    s.items.forEach(function (i) { if (!seen[i.group]) { seen[i.group] = []; groups.push(i.group); } seen[i.group].push(i); });
+    groups.forEach(function (g) {
+      h += '<h4>' + esc(g) + '</h4>';
+      seen[g].slice().sort(function (a, b) { return ORDER[a.status] - ORDER[b.status]; }).forEach(function (i) {
+        var open = openCheck === i.key;
+        h += '<div class="chk"><button data-chk="' + esc(i.key) + '" aria-expanded="' + open + '">' + mark(i.status) + '<span>' + esc(i.title) + '</span><span class="v">' + esc(valueText(i)) + '</span></button>' + (open ? '<div class="d">' + detailHtml(i) + '</div>' : '') + '</div>';
+      });
+    });
+    var bad = s.items.filter(function (i) { return ORDER[i.status] <= 1; }).length;
+    return '<details class="more"' + (bad || openCheck ? ' open' : '') + '><summary>All ' + s.items.length + ' items in this stage</summary><div class="checks">' + h + '</div></details>';
+  }
+  function stageBody(d, s) {
+    var c = d.charts || {}, h = '';
+    if (s.key === 'requirements') {
+      if (d.found.length) h += '<div class="tw"><table><thead><tr><th>Read from your sentence</th><th>Value</th><th>From the words</th></tr></thead><tbody>' + d.found.map(function (f) { return '<tr><td>' + esc(f.qid) + '</td><td>' + esc(Array.isArray(f.value) ? f.value.join(', ') : f.value) + '</td><td class="muted">' + esc(f.why) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      if (d.size_why) h += '<p class="small muted">' + esc(d.size_why) + '</p>';
     }
     if (s.key === 'parts') {
       var kept = d.fix_log.filter(function (f) { return f.kept; }), tried = d.fix_log.length - kept.length;
-      if (d.fix_log.length) {
-        h += '<div class="block"><div class="label">What the app changed, and why</div><div class="fixlog">' + kept.map(function (f) { return '<div><b>' + esc(f.replaced) + '</b> → <b>' + esc(f['with']) + '</b><br><span class="muted small">' + esc(f.why) + '</span></div>'; }).join('') +
-          d.fix_log.filter(function (f) { return !f.kept && f.replaced; }).map(function (f) { return '<div><b>' + esc(f.replaced) + '</b> kept<br><span class="muted small">' + esc(f.why) + '</span></div>'; }).join('') + '</div>' +
-          (tried ? '<p class="small muted">' + tried + ' other swap' + (tried === 1 ? ' was' : 's were') + ' tried and rejected because the replacement failed a check too.</p>' : '') + '</div>';
-      }
-      h += '<div class="block"><div class="label">Chosen parts' + (d.library ? ' · from a catalog of ' + d.library.catalog_parts + ' parts (' + d.library.library_parts_added + ' from the team library)' : '') + '</div><div class="tw"><table><thead><tr><th>Job</th><th>Part</th><th>Why this one</th><th>Mass</th><th>Power</th><th>Price</th><th>Data behind it</th></tr></thead><tbody>' +
-        d.parts.map(function (p) {
-          if (p.missing) return '<tr><td>' + esc(p.slot_label) + '</td><td colspan="6" class="muted">' + esc(p.why) + '</td></tr>';
-          var price = p.price && p.price.value != null ? num(p.price.value) + ' ' + (p.price.currency || '') : 'Quote';
-          var data = (p.from_library ? 'Team library' : 'Builder catalog') + ' · ' + esc(p.source_kind) + (p.has_photo ? ' · photo' : '') + (p.has_datasheet_page ? ' · datasheet page' : '');
-          var pw = p.power_w.typical != null ? num(p.power_w.typical) + ' W' : p.power_w.peak != null ? num(p.power_w.peak) + ' W peak' : '<span class="muted">not published</span>';
-          return '<tr><td class="muted">' + esc(p.slot_label) + '</td><td><b style="font-weight:600">' + (p.qty > 1 ? p.qty + ' × ' : '') + (p.datasheet_url ? '<a href="' + esc(p.datasheet_url) + '" target="_blank" rel="noopener">' + esc(p.name.trim()) + '</a>' : esc(p.name.trim())) + '</b><br><span class="muted small">' + (p.dims_mm ? p.dims_mm.map(num).join(' × ') + ' mm' : 'size not published') + '</span></td>' +
-            '<td class="small">' + esc(p.why || '') + '<br><span class="muted">' + p.alternatives + ' others considered</span>' + (p.flags.length ? '<br><span style="color:var(--warn)">' + esc(p.flags.join(' ')) + '</span>' : '') + '</td>' +
-            '<td>' + (p.mass_kg != null ? num(p.mass_kg * 1000) + ' g' : '<span class="muted">not published</span>') + '</td><td>' + pw + '</td><td>' + esc(price) + '</td><td class="small muted">' + data + '</td></tr>';
-        }).join('') + '</tbody></table></div></div>';
+      kept.forEach(function (f) { h += '<div class="swap"><b>' + esc(f.replaced) + '</b> → <b>' + esc(f['with']) + '</b><br><span class="muted small">' + esc(f.why) + '</span></div>'; });
+      d.fix_log.filter(function (f) { return !f.kept && f.replaced; }).forEach(function (f) { h += '<div class="swap"><b>' + esc(f.replaced) + '</b> kept<br><span class="muted small">' + esc(f.why) + '</span></div>'; });
+      if (tried) h += '<p class="small muted">' + tried + ' swap' + (tried === 1 ? ' was' : 's were') + ' tried and rejected because the replacement failed a check too.</p>';
+      h += '<div class="tw"><table><thead><tr><th>Job</th><th>Part</th><th>Mass</th><th>Power</th><th>Price</th></tr></thead><tbody>' + d.parts.map(function (p) {
+        if (p.missing) return '<tr><td>' + esc(p.slot_label) + '</td><td colspan="4" class="muted">' + esc(p.why) + '</td></tr>';
+        var price = p.price && p.price.value != null ? num(p.price.value) + ' ' + (p.price.currency || '') : 'Quote';
+        var pw = p.power_w.typical != null ? num(p.power_w.typical) + ' W' : p.power_w.peak != null ? num(p.power_w.peak) + ' W peak' : '<span class="muted">–</span>';
+        return '<tr data-part="' + esc(p.id) + '" style="cursor:pointer"' + tipAttr(p.why || '') + '><td class="muted">' + esc(p.slot_label) + '</td><td>' + (p.qty > 1 ? p.qty + ' × ' : '') + (p.datasheet_url ? '<a href="' + esc(p.datasheet_url) + '" target="_blank" rel="noopener">' + esc(p.name.trim()) + '</a>' : esc(p.name.trim())) + '</td><td>' + (p.mass_kg != null ? num(p.mass_kg * 1000) + ' g' : '<span class="muted">–</span>') + '</td><td>' + pw + '</td><td>' + esc(price) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+      if (d.library) h += '<p class="small muted">Chosen from ' + d.library.catalog_parts + ' parts, ' + d.library.library_parts_added + ' of them from the team library. Select a row to find the part in the model.</p>';
     }
-    if (s.key === 'layout' && d.best) {
-      var mp = d.mass_properties;
-      h += '<div class="block"><div class="kv"><div><span class="small muted">Layout</span><b>' + (d.best.certified ? 'Certified' : d.best.checks_passed + ' of ' + d.best.checks_total + ' checks') + '</b></div><div><span class="small muted">Mass</span><b>' + num(d.best.mass_kg) + ' kg</b></div><div><span class="small muted">Volume used</span><b>' + num(d.best.fill_pct) + ' %</b></div>' +
-        (mp ? '<div><span class="small muted">Centre of mass from centre</span><b>' + num(mp.com_offset_mm) + ' mm</b></div>' : '') + '<div><span class="small muted">Layouts tried</span><b>' + d.variants.length + '</b></div></div>' +
-        (d.layout_rounds.length > 1 ? '<p class="small muted">' + d.layout_rounds.length + ' layout rounds: after a round left a part out, the app swapped that part and packed again.</p>' : '') + '</div>';
+    if (s.key === 'power' && c.power) h += powerCharts(c.power);
+    if (s.key === 'power') s.items.forEach(function (i) { if (i.series) h += socChart(i); });
+    if (s.key === 'layout') {
+      if (d.best) { var mp = d.mass_properties; h += '<div class="kv"><div><span>Layout checks</span><b>' + d.best.checks_passed + ' of ' + d.best.checks_total + '</b></div><div><span>Mass</span><b>' + num(d.best.mass_kg) + ' kg</b></div><div><span>Volume used</span><b>' + num(d.best.fill_pct) + ' %</b></div>' + (mp ? '<div><span>Balance off centre</span><b>' + num(mp.com_offset_mm) + ' mm</b></div>' : '') + '<div><span>Layouts tried</span><b>' + d.variants.length + '</b></div></div>'; }
+      if (d.layout_note) h += '<p>' + esc(d.layout_note) + '</p>';
+      if (c.mass) h += massChart(c.mass);
+      if (d.layout_rounds.length > 1) h += '<p class="small muted">' + d.layout_rounds.length + ' layout rounds: a round left a part out, so the app swapped that part and packed again.</p>';
     }
-    if (s.key === 'layout' && d.layout_note) h += '<p>' + esc(d.layout_note) + '</p>';
     if (s.key === 'structure') {
       var w = d.whole_satellite;
-      if (w) h += '<div class="block"><div class="kv"><div><span class="small muted">First natural frequency</span><b>' + num(w.f1_hz) + ' Hz</b></div><div><span class="small muted">Guide minimum</span><b>' + num(w.f1_guidance_hz) + ' Hz</b></div><div><span class="small muted">Largest deflection</span><b>' + num(w.max_deflection_mm) + ' mm</b></div><div><span class="small muted">Static load</span><b>' + num(w.static_g) + ' g</b></div></div><p class="small muted">' + esc(d.structure_environment || '') + '. ' + esc(w.guidance_source || '') + '</p></div>';
-      else if (d.structure_problem) h += '<p>' + esc(d.structure_problem) + '</p>';
-      else if (d.kind === 'container') h += '<p class="muted">A plain box is not checked for launch loads: its walls and how parts are fixed are not modelled.</p>';
+      if (w) {
+        h += '<div class="kv"><div><span>First natural frequency</span><b>' + num(w.f1_hz) + ' Hz</b></div><div><span>Guide minimum</span><b>' + num(w.f1_guidance_hz) + ' Hz</b></div><div><span>Largest deflection</span><b>' + num(w.max_deflection_mm) + ' mm</b></div><div><span>Static load</span><b>' + num(w.static_g) + ' g</b></div></div>';
+        h += '<p class="small muted">' + (d.has_fields ? 'The model on the left is the solved finite element model. Use Vibration to watch each mode and Stress to see where the frame works hardest.' : 'The solved shapes were not saved for this design, so only the numbers are shown.') + '</p>';
+        if (c.vibration) h += vibrationCharts(c.vibration);
+      } else h += '<p class="muted">' + esc(d.structure_problem || (d.kind === 'container' ? 'A plain box is not checked for launch loads: its walls and how parts are fixed are not modelled.' : 'No structure check ran for this design.')) + '</p>';
+      if (d.made.length) h += '<details class="more"><summary>How each part is held</summary><div class="tw"><table><thead><tr><th>Part</th><th>Mount</th><th>Check</th></tr></thead><tbody>' + d.made.map(function (m) { return '<tr><td>' + esc(m.part) + '</td><td>' + esc(m.how) + (m.mass_g != null ? ', ' + num(m.mass_g) + ' g' : '') + '</td><td>' + (m.designed ? (m.passed ? 'passes' : esc(m.reason || 'fails')) : '<span class="muted">' + (m.kind === 'direct' ? 'bolts only' : 'shape not designed yet') + '</span>') + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
     }
-    if ((s.key === 'structure' || s.key === 'build') && d.made.length) {
-      h += '<div class="block"><div class="label">How each part is held' + (s.key === 'build' ? ', and what has to be made' : '') + '</div><div class="tw"><table><thead><tr><th>Part</th><th>Mount</th><th>Made how</th><th>Mass</th><th>Screws</th><th>Check</th></tr></thead><tbody>' +
-        d.made.map(function (m) { return '<tr><td>' + esc(m.part) + '</td><td>' + esc(m.how) + '</td><td class="small">' + (m.label ? esc(m.label) : m.kind === 'direct' ? '<span class="muted">bought fasteners and spacers; nothing to make</span>' : 'to be made; shape not designed or analysed yet') + '</td><td>' + (m.mass_g != null ? num(m.mass_g) + ' g' : '') + '</td><td>' + (m.fasteners || '') + '</td><td>' + (m.designed ? (m.passed ? mark('pass') + ' passes' : mark('fail') + ' ' + esc(m.reason || 'fails')) : '<span class="muted">' + (m.kind === 'direct' ? 'bolt check only' : 'not checked yet') + '</span>') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
-    }
-    if (s.key === 'build' && d.package) h += '<p class="small muted">Package for Autodesk Fusion: ' + d.package.files + ' files, ' + num(d.package.bytes / 1000) + ' kB, written with the run. It holds the placed meshes, their transforms and the fit proof. Nothing has been run in Fusion.</p>';
-    return h;
+    if (s.key === 'thermal' && c.thermal) h += thermalChart(c.thermal);
+    if (s.key === 'environment' && c.orbit) h += orbitChart(c.orbit);
+    if (s.key === 'build' && d.package) h += '<p class="small muted">Package for Autodesk Fusion: ' + d.package.files + ' files with the placed meshes, their transforms and the fit proof. Nothing has been run in Fusion.</p>';
+    return h + checksHtml(s);
   }
-  function detailHtml(i) {
-    if (!i) return '<p class="muted">Select a check to see its numbers, the rule and how it was checked.</p>';
-    var h = '<div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap"><h2>' + esc(i.title) + '</h2><span class="pill ' + (STATUS_PILL[i.status] || '') + '">' + STATUS_WORD[i.status] + '</span></div>';
-    if (i.sentence) h += '<p>' + esc(i.sentence) + '</p>';
-    var vt = valueText(i);
-    if (vt || i.limit) h += '<div class="kv">' + (vt ? '<div><span class="small muted">Value</span><b>' + esc(vt) + '</b></div>' : '') + (i.limit ? '<div><span class="small muted">Limit</span><b>' + esc(i.limit) + '</b></div>' : '') + '</div>';
-    if (i.inputs && i.inputs.length) h += '<div><div class="label">Inputs</div><div class="tw"><table><thead><tr><th>Input</th><th>Value</th><th>Source</th></tr></thead><tbody>' + i.inputs.map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + (x.value == null ? '<span class="muted">not published</span>' : esc(num(x.value)) + ' ' + esc(x.unit || '')) + '</td><td class="muted small">' + esc(x.source || '') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
-    if (i.rows) h += '<div><div class="label">Part by part</div><div class="tw"><table><thead><tr><th>Part</th><th>Published tolerance</th><th></th></tr></thead><tbody>' + i.rows.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + (r.tolerance_krad == null ? '<span class="muted">not published</span>' : r.tolerance_krad + ' krad') + '</td><td class="small muted">' + esc(r.note || '') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
-    if (i.equation) h += '<div><div class="label">Rule</div><div class="eq">' + esc(i.equation) + '</div></div>';
-    if (i.assumptions && i.assumptions.length) h += '<div><div class="label">Assumptions</div><ul style="margin:0;padding-left:20px" class="small">' + i.assumptions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
-    if (i.fix) h += '<div><div class="label">Way to fix it</div><p>' + esc(i.fix) + '</p></div>';
-    if (i.how && i.how.method) h += '<div><div class="label">How it was checked</div><p class="small">' + esc(i.how.method) + '</p>' + (i.how.software ? '<p class="small muted">Software: ' + esc(i.how.software) + '</p>' : '') + (i.how.reference ? '<p class="small muted">Reference: ' + esc(i.how.reference) + '</p>' : '') + '</div>';
-    if (i.source) h += '<p class="small muted">Source: ' + esc(i.source) + '</p>';
-    return h;
-  }
-  function stageView(d, key) {
-    current = d; stopViewer();
-    var s = d.stages.filter(function (x) { return x.key === key; })[0];
-    if (!s) return overview(d);
-    var v = verdictText(d);
-    $('crumb').innerHTML = '<button class="brand" id="home-link">Text to Spaceship · V5</button><button data-go="' + d.name + '">‹ ' + esc(d.statement.length > 60 ? d.statement.slice(0, 57) + '…' : d.statement) + '</button>';
-    $('verdict').innerHTML = '<span class="pill ' + v.cls + '">' + esc(v.text) + '</span>';
-    var order = { fail: 0, estimate_concern: 1, unproven: 2, not_checked: 3, estimate: 4, pass: 5, given: 6, not_applicable: 7 };
-    var groups = [], seen = {};
-    s.items.forEach(function (i) { if (!seen[i.group]) { seen[i.group] = []; groups.push(i.group); } seen[i.group].push(i); });
-    var first = s.items.slice().sort(function (a, b) { return order[a.status] - order[b.status]; })[0];
-    var sel = selectedCheck[d.name + key] || (first && first.key);
-    var list = '';
-    groups.forEach(function (g) {
-      list += '<h3>' + esc(g) + '</h3>';
-      seen[g].slice().sort(function (a, b) { return order[a.status] - order[b.status]; }).forEach(function (i) {
-        list += '<button class="chk" aria-pressed="' + (i.key === sel) + '" data-chk="' + esc(i.key) + '">' + mark(i.status) + '<span>' + esc(i.title) + '</span><span class="v">' + esc(valueText(i)) + '</span></button>';
-      });
+  function panelHtml(d) {
+    var h = (d.warnings || []).map(function (w) { return '<div class="swap" style="border-color:var(--crit)"><b>Not supported: ' + esc(w.what) + '</b><br><span class="muted small">' + esc(w.why.charAt(0).toUpperCase() + w.why.slice(1)) + '.</span></div>'; }).join('');
+    d.stages.forEach(function (s) {
+      var open = openStage === s.key, line = s.lead || s.counts || '';
+      h += '<div class="stage"' + (open ? ' open-now' : '') + '><button data-stage="' + s.key + '" aria-expanded="' + open + '">' + mark(s.status) + '<span><b>' + s.title + '</b><span class="line">' + esc(line) + '</span></span><span class="muted">' + (open ? '–' : '+') + '</span></button>' + (open ? '<div class="body">' + stageBody(d, s) + '</div>' : '') + '</div>';
     });
-    var chosen = s.items.filter(function (i) { return i.key === sel; })[0];
-    $('main').innerHTML = '<div class="sview"><div class="block"><h1>' + s.title + '</h1><p class="muted">' + esc(s.question) + ' ' + esc(s.counts ? s.counts.charAt(0).toUpperCase() + s.counts.slice(1) + '.' : '') + '</p></div>' + extraBlocks(d, s) +
-      (s.items.length ? '<div class="cols"><div class="list">' + list + '</div><div class="detail" id="detail">' + detailHtml(chosen) + '</div></div>' : '') + '</div>';
-    $('main').dataset.stage = key;
+    return h + '<p class="note">' + mark('pass') + ' passes &nbsp; ' + mark('fail') + ' fails &nbsp; ' + mark('unproven') + ' no data to decide &nbsp; ' + mark('estimate') + ' estimate &nbsp; ' + mark('not_checked') + ' not checked yet<br>A concept from published part data and simplified physics. Not flight-qualified.</p>';
+  }
+  function design(d, stage) {
+    var fresh = current !== d;
+    current = d; openStage = stage || null;
+    var v = verdictText(d);
+    $('say').textContent = d.statement; $('verdict').innerHTML = pill(v.cls, v.text);
+    if (fresh || !$('panel')) {
+      stopViewer();
+      $('main').innerHTML = '<div class="design"><div class="viewer" id="viewer"></div><div class="panel" id="panel"></div></div>';
+      startViewer(d);
+    }
+    $('panel').innerHTML = panelHtml(d);
+    if (stage && V && STAGE_VIEW[stage]) { var want = STAGE_VIEW[stage]; V.setMode(want[0] === 'vibration' && !d.has_fields ? 'layout' : want[0]); if (want[1]) V.setColour(want[1]); }
   }
 
   /* ---------- 3D ---------- */
-  function stopViewer() { if (viewer) { cancelAnimationFrame(viewer.raf); viewer.ro.disconnect(); viewer.renderer.dispose(); viewer = null; } }
+  function stopViewer() { if (V) { cancelAnimationFrame(V.raf); V.ro.disconnect(); V.renderer.dispose(); V = null; } }
+  function b64(text, Type) { var raw = atob(text), bytes = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i); return new Type(bytes.buffer); }
   function startViewer(d) {
-    var el = $('viewer'), sc = d.scene;
-    var tl = d.best ? '<b style="font-weight:600">' + esc(d.size || '') + '</b> · ' + (d.best.certified ? 'layout certified' : 'layout: ' + d.best.checks_passed + ' of ' + d.best.checks_total + ' checks') + '<br><span class="muted">' + num(d.best.mass_kg) + ' kg · ' + (sc ? sc.meshes.length : 0) + ' parts placed' + (sc && sc.unplaced.length ? ' · ' + sc.unplaced.length + ' left out' : '') + '</span>' : '<span class="muted">' + esc(d.layout_note || 'No layout was run for this design.') + '</span>';
-    $('over-tl').innerHTML = tl;
-    if (!sc || !window.THREE) return;
-    var T = window.THREE, renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); el.insertBefore(renderer.domElement, el.firstChild);
-    var scene = new T.Scene(), cam = new T.PerspectiveCamera(35, 1, 1, 20000);
-    scene.add(new T.AmbientLight(0xffffff, 0.75)); var dl = new T.DirectionalLight(0xffffff, 0.6); dl.position.set(300, 500, 400); scene.add(dl);
-    var size = [sc.hi[0] - sc.lo[0], sc.hi[1] - sc.lo[1], sc.hi[2] - sc.lo[2]], centre = [(sc.hi[0] + sc.lo[0]) / 2, (sc.hi[1] + sc.lo[1]) / 2, (sc.hi[2] + sc.lo[2]) / 2];
-    var ink = getComputedStyle(document.documentElement).getPropertyValue('--fg').trim() || '#1a1d21';
-    var box = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(size[0], size[1], size[2])), new T.LineBasicMaterial({ color: new T.Color(ink) }));
+    var el = $('viewer'), sc = d.scene, T = window.THREE;
+    if (!sc || !T) { el.innerHTML = '<div class="hud tl"><span class="cap">' + esc(d.layout_note || 'No layout was run for this design, so there is no model to show.') + '</span></div>'; return; }
+    var partRow = {}; d.parts.forEach(function (p) { partRow[p.id] = p; });
+    var st = { mode: 'layout', shape: 'detailed', colour: 'system', hidden: {}, explode: 0, cut: 1, walls: 'cutaway', sel: null, modeIndex: 0, play: true, amp: 1, stressCase: 2 };
+    var renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; el.appendChild(renderer.domElement);
+    var scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 1, 30000);
+    scene.add(new T.AmbientLight(0xffffff, 0.78)); var dl = new T.DirectionalLight(0xffffff, 0.55); scene.add(dl);
+    var size = [0, 1, 2].map(function (k) { return sc.hi[k] - sc.lo[k]; }), centre = [0, 1, 2].map(function (k) { return (sc.hi[k] + sc.lo[k]) / 2; });
+    var longAxis = size.indexOf(Math.max.apply(null, size)), longest = size[longAxis];
+    var ink = new T.Color(css('--fg')), clip = new T.Plane(new T.Vector3(0, 0, 0), 0);
+    var box = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(size[0], size[1], size[2])), new T.LineBasicMaterial({ color: ink, transparent: true, opacity: 0.35 }));
     box.position.set(centre[0], centre[1], centre[2]); scene.add(box);
-    var meshes = [];
-    sc.meshes.forEach(function (m) {
-      var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(m.v, 3)); g.setIndex(m.f); g.computeVertexNormals();
-      var mat = new T.MeshLambertMaterial({ color: CATEGORY_COLOR[m.category] || 0x9aa3ad, flatShading: true });
-      var mesh = new T.Mesh(g, mat); mesh.userData = m; scene.add(mesh); meshes.push(mesh);
-      scene.add(new T.LineSegments(new T.EdgesGeometry(g, 25), new T.LineBasicMaterial({ color: new T.Color(ink), transparent: true, opacity: 0.45 })));
+    function geometry(v, f) { var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setIndex(f); g.computeVertexNormals(); g.computeBoundingBox(); return g; }
+    var parts = sc.meshes.map(function (m) {
+      var row = partRow[m.id.replace(/\.\d+$/, '')] || {}, group = new T.Group(); group.matrixAutoUpdate = false;
+      var mat = new T.MeshLambertMaterial({ flatShading: true, transparent: true, clippingPlanes: [clip] }), detailed = geometry(m.v, m.f), bb = detailed.boundingBox;
+      var boxGeo = new T.BoxGeometry(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z); boxGeo.translate((bb.max.x + bb.min.x) / 2, (bb.max.y + bb.min.y) / 2, (bb.max.z + bb.min.z) / 2);
+      var shapes = { detailed: detailed, boxes: boxGeo, hulls: m.hv ? geometry(m.hv, m.hf) : detailed }, meshes = {}, edges = {};
+      Object.keys(shapes).forEach(function (k) {
+        meshes[k] = new T.Mesh(shapes[k], mat); meshes[k].userData.part = null; group.add(meshes[k]);
+        edges[k] = new T.LineSegments(new T.EdgesGeometry(shapes[k], 25), new T.LineBasicMaterial({ color: ink, transparent: true, opacity: 0.4, clippingPlanes: [clip] })); group.add(edges[k]);
+      });
+      var c = new T.Vector3(); bb.getCenter(c); scene.add(group);
+      var p = { m: m, row: row, group: group, mat: mat, meshes: meshes, edges: edges, centre: c, system: SYSTEM_OF[m.category] || 'other', motion: null };
+      Object.keys(meshes).forEach(function (k) { meshes[k].userData.part = p; });
+      return p;
     });
-    var r = Math.max(size[0], size[1], size[2]) * 2.2, th = 0.7, ph = 0.35, drag = null, moved = false;
-    function place() { cam.position.set(centre[0] + r * Math.cos(ph) * Math.sin(th), centre[1] + r * Math.cos(ph) * Math.cos(th), centre[2] + r * Math.sin(ph)); cam.up.set(0, 0, 1); cam.lookAt(centre[0], centre[1], centre[2]); }
-    function draw() { place(); renderer.render(scene, cam); }
-    function resize() { var w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); draw(); }
-    var c = renderer.domElement;
-    c.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; moved = false; c.setPointerCapture(e.pointerId); });
-    c.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; th -= dx * 0.008; ph = Math.max(-1.4, Math.min(1.4, ph + dy * 0.008)); drag = [e.clientX, e.clientY]; draw(); });
-    c.addEventListener('pointerup', function (e) {
+    var bracketMeshes = (d.brackets || []).map(function (b) { var mesh = new T.Mesh(geometry(b.v, b.f), new T.MeshLambertMaterial({ color: 0x8d8b84, flatShading: true, clippingPlanes: [clip] })); scene.add(mesh); return mesh; });
+    // centre of mass marker
+    if (sc.com) { var dot = new T.Mesh(new T.SphereGeometry(Math.max(2.5, longest / 110), 16, 12), new T.MeshBasicMaterial({ color: ink, depthTest: false })); dot.position.set(sc.com[0], sc.com[1], sc.com[2]); dot.renderOrder = 5; scene.add(dot); }
+
+    /* the solved finite element model: one brick per element, moved and coloured on the graphics card */
+    var fe = null;
+    function buildFields(F) {
+      var n = F.elements, lo16 = b64(F.lo, Uint16Array), hi16 = b64(F.hi, Uint16Array), lo = new Float32Array(n * 3), sz = new Float32Array(n * 3);
+      for (var i = 0; i < n * 3; i++) { var k = i % 3, span = F.box_hi[k] - F.box_lo[k]; lo[i] = F.box_lo[k] + lo16[i] / 65535 * span; sz[i] = (hi16[i] - lo16[i]) / 65535 * span; }
+      var g = new T.InstancedBufferGeometry(), unit = new T.BoxGeometry(1, 1, 1); g.index = unit.index; g.setAttribute('position', unit.attributes.position); g.setAttribute('normal', unit.attributes.normal);
+      g.setAttribute('aLo', new T.InstancedBufferAttribute(lo, 3)); g.setAttribute('aSize', new T.InstancedBufferAttribute(sz, 3));
+      var disp = new T.InstancedBufferAttribute(new Float32Array(n * 3), 3), tone = new T.InstancedBufferAttribute(new Float32Array(n), 1), grp = new T.InstancedBufferAttribute(new Float32Array(b64(F.group, Uint8Array)), 1);
+      g.setAttribute('aDisp', disp); g.setAttribute('aTone', tone); g.setAttribute('aGroup', grp); g.instanceCount = n;
+      var mat = new T.ShaderMaterial({ transparent: true, uniforms: { uAmp: { value: 0 }, uLo: { value: new T.Color(css('--seq-lo')) }, uHi: { value: new T.Color(css('--seq-hi')) }, uFlat: { value: new T.Color(0x9a9891) }, uUseTone: { value: 0 }, uAlpha: { value: 1 }, uCut: { value: 1e9 }, uAxis: { value: new T.Vector3(longAxis === 0 ? 1 : 0, longAxis === 1 ? 1 : 0, longAxis === 2 ? 1 : 0) }, uMounts: { value: 1 }, uDoll: { value: 1 }, uCentre: { value: new T.Vector3((F.box_lo[0] + F.box_hi[0]) / 2, (F.box_lo[1] + F.box_hi[1]) / 2, (F.box_lo[2] + F.box_hi[2]) / 2) }, uHalf: { value: new T.Vector3((F.box_hi[0] - F.box_lo[0]) / 2, (F.box_hi[1] - F.box_lo[1]) / 2, (F.box_hi[2] - F.box_lo[2]) / 2) }, uCamDir: { value: new T.Vector3(0, 0, 1) } },
+        vertexShader: 'attribute vec3 aLo; attribute vec3 aSize; attribute vec3 aDisp; attribute float aTone; attribute float aGroup; uniform float uAmp; uniform vec3 uCentre; uniform vec3 uHalf; uniform vec3 uCamDir; varying vec3 vN; varying float vTone; varying vec3 vP; varying float vG; varying float vFace; void main(){ vec3 q = (aLo + 0.5 * aSize - uCentre) / uHalf; vec3 a = abs(q); vFace = -1.0; if (a.x > 0.86) vFace = max(vFace, sign(q.x) * uCamDir.x); if (a.y > 0.86) vFace = max(vFace, sign(q.y) * uCamDir.y); if (a.z > 0.86) vFace = max(vFace, sign(q.z) * uCamDir.z); vec3 p = aLo + (position + 0.5) * aSize + aDisp * uAmp; vP = p; vN = normal; vTone = aTone; vG = aGroup; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }',
+        fragmentShader: 'uniform vec3 uLo; uniform vec3 uHi; uniform vec3 uFlat; uniform float uUseTone; uniform float uAlpha; uniform float uCut; uniform vec3 uAxis; uniform float uMounts; uniform float uDoll; varying vec3 vN; varying float vTone; varying vec3 vP; varying float vG; varying float vFace; void main(){ if (dot(vP, uAxis) > uCut) discard; if (uDoll > 0.5 && vFace > 0.1) discard; if (uMounts < 0.5 && vG > 1.5) discard; float l = 0.62 + 0.38 * abs(dot(normalize(vN), normalize(vec3(0.45, 0.35, 0.82)))); vec3 c = mix(uFlat, mix(uLo, uHi, clamp(vTone, 0.0, 1.0)), uUseTone); gl_FragColor = vec4(c * l, uAlpha); }' });
+      var mesh = new T.Mesh(g, mat); mesh.frustumCulled = false; mesh.visible = false; scene.add(mesh);
+      fe = { F: F, n: n, mesh: mesh, mat: mat, disp: disp, tone: tone, mode: b64(F.mode, Int8Array), stat: b64(F.static, Int8Array), use: b64(F.use, Uint8Array), partMotion: {} };
+      F.parts.forEach(function (p) { fe.partMotion[p.id] = p; });
+      loadShape();
+    }
+    function loadShape() {
+      if (!fe) return;
+      var n = fe.n, K = fe.F.modes_kept, m = st.modeIndex, d3 = fe.disp.array, tone = fe.tone.array, i, a, b, c;
+      if (st.mode === 'vibration') { for (i = 0; i < n; i++) { a = fe.mode[(i * 3 + 0) * K + m] / 127; b = fe.mode[(i * 3 + 1) * K + m] / 127; c = fe.mode[(i * 3 + 2) * K + m] / 127; d3[i * 3] = a; d3[i * 3 + 1] = b; d3[i * 3 + 2] = c; tone[i] = Math.sqrt(a * a + b * b + c * c); } }
+      else if (st.mode === 'stress') { var cs = st.stressCase, top = 0; for (i = 0; i < n; i++) top = Math.max(top, fe.use[i * 3 + cs]); for (i = 0; i < n; i++) { d3[i * 3] = d3[i * 3 + 1] = d3[i * 3 + 2] = 0; tone[i] = Math.sqrt(fe.use[i * 3 + cs] / (top || 1)); } fe.top = top / 255 * fe.F.use_max; }
+      fe.disp.needsUpdate = true; fe.tone.needsUpdate = true;
+    }
+    var waiting = null;
+    function needFields(then) {
+      if (fe) return then();
+      if (!d.has_fields) return;
+      if (fieldCache[d.name]) { buildFields(fieldCache[d.name]); return then(); }
+      if (waiting) { waiting.push(then); return; }
+      waiting = [then]; hudNote('Loading the solved model…');
+      fetch('designs/' + d.name + '.fields.json').then(function (r) { return r.json(); }).then(function (F) { fieldCache[d.name] = F; if (V && V.renderer === renderer) { buildFields(F); note = ''; waiting.forEach(function (f) { f(); }); } }).catch(function () { hudNote('The solved model did not load.'); });
+    }
+
+    /* colours */
+    function seq(t) { return new T.Color(css('--seq-lo')).lerp(new T.Color(css('--seq-hi')), Math.max(0, Math.min(1, t))); }
+    function partValue(p) {
+      if (st.colour === 'mass') return p.m.mass_kg;
+      if (st.colour === 'power') return p.row.power_w ? (p.row.power_w.typical != null ? p.row.power_w.typical : p.row.power_w.peak) : null;
+      if (st.colour === 'thermal') { var r = p.row.temp_range_c, t = d.charts && d.charts.thermal ? d.charts.thermal.nominal_c : null; return r && r[0] != null && r[1] != null && t != null ? Math.min(t - r[0], r[1] - t) : null; }
+      return null;
+    }
+    function recolour() {
+      var values = parts.map(partValue).filter(function (v) { return v != null; }), max = Math.max.apply(null, values.concat([1e-9]));
+      parts.forEach(function (p) {
+        var c;
+        if (st.colour === 'system') c = new T.Color(css(SYSTEMS.filter(function (s) { return s[0] === p.system; })[0][2]));
+        else { var v = partValue(p); c = v == null ? new T.Color(css('--s0')) : (st.colour === 'thermal' && v < 0) ? new T.Color(css('--crit')) : seq(Math.sqrt(Math.max(0, v) / max)); }
+        p.mat.color.copy(c);
+        var ghost = !!st.hidden[p.system], dim = st.mode !== 'layout';
+        p.mat.opacity = ghost ? 0.05 : 1; p.mat.depthWrite = !ghost; p.mat.emissive.setHex(st.sel === p ? 0x2a2a2a : 0x000000);
+        Object.keys(p.meshes).forEach(function (k) { p.meshes[k].visible = k === st.shape; p.edges[k].visible = k === st.shape && !ghost; });
+      });
+      if (fe) {
+        fe.mesh.visible = st.walls !== 'hidden'; fe.mat.uniforms.uDoll.value = st.walls === 'cutaway' ? 1 : 0;
+        fe.mat.uniforms.uUseTone.value = st.mode === 'layout' ? 0 : 1; fe.mat.uniforms.uAlpha.value = 1;
+        fe.mat.uniforms.uMounts.value = st.mode === 'layout' ? 0 : 1;
+      }
+      bracketMeshes.forEach(function (b) { b.visible = st.mode === 'layout'; });
+      box.visible = !(fe && fe.mesh.visible);
+      hud();
+    }
+
+    /* camera and frame loop */
+    var r = longest * 2.6, th = 0.75, ph = 0.3, drag = null, moved = false, t0 = performance.now(), m4 = new T.Matrix4(), ma = new T.Matrix4(), mb = new T.Matrix4(), eul = new T.Euler();
+    function frame(now) {
+      V.raf = requestAnimationFrame(frame);
+      var phase = st.mode === 'vibration' && st.play ? Math.sin((now - t0) / 1000 * 2 * Math.PI * 0.6) : st.mode === 'vibration' ? 1 : 0, amp = st.mode === 'vibration' ? phase * st.amp * longest * 0.045 : 0;
+      if (fe) { fe.mat.uniforms.uCamDir.value.set(Math.cos(ph) * Math.sin(th), Math.cos(ph) * Math.cos(th), Math.sin(ph)); fe.mat.uniforms.uAmp.value = amp; fe.mat.uniforms.uCut.value = st.cut >= 1 ? 1e9 : sc.lo[longAxis] + size[longAxis] * st.cut; }
+      clip.normal.set(longAxis === 0 ? -1 : 0, longAxis === 1 ? -1 : 0, longAxis === 2 ? -1 : 0); clip.constant = st.cut >= 1 ? 1e9 : sc.lo[longAxis] + size[longAxis] * st.cut;
+      parts.forEach(function (p) {
+        var ex = st.mode === 'layout' ? st.explode * 0.9 : 0, mo = fe && st.mode === 'vibration' ? fe.partMotion[p.m.id] : null;
+        var tx = (p.centre.x - centre[0]) * ex, ty = (p.centre.y - centre[1]) * ex, tz = (p.centre.z - centre[2]) * ex;
+        if (mo) { var q = mo.mode[st.modeIndex]; ma.makeTranslation(mo.com[0] + q[0] * amp + tx, mo.com[1] + q[1] * amp + ty, mo.com[2] + q[2] * amp + tz); eul.set(q[3] * amp, q[4] * amp, q[5] * amp); m4.makeRotationFromEuler(eul); mb.makeTranslation(-mo.com[0], -mo.com[1], -mo.com[2]); p.group.matrix.copy(ma).multiply(m4).multiply(mb); }
+        else p.group.matrix.makeTranslation(tx, ty, tz);
+        p.group.matrixWorldNeedsUpdate = true;
+      });
+      cam.position.set(centre[0] + r * Math.cos(ph) * Math.sin(th), centre[1] + r * Math.cos(ph) * Math.cos(th), centre[2] + r * Math.sin(ph)); cam.up.set(0, 0, 1); cam.lookAt(centre[0], centre[1], centre[2]);
+      dl.position.copy(cam.position).add(new T.Vector3(200, 100, 400));
+      renderer.render(scene, cam);
+    }
+    function resize() { var w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    var cv = renderer.domElement;
+    cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; moved = false; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; th -= dx * 0.008; ph = Math.max(-1.45, Math.min(1.45, ph + dy * 0.008)); drag = [e.clientX, e.clientY]; });
+    cv.addEventListener('pointerup', function (e) {
       drag = null; if (moved) return;
-      var b = c.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam);
-      var hit = ray.intersectObjects(meshes)[0], card = $('over-br');
-      meshes.forEach(function (m) { m.material.emissive.setHex(0x000000); });
-      if (!hit) { card.hidden = true; draw(); return; }
-      hit.object.material.emissive.setHex(0x333333); var u = hit.object.userData;
-      card.hidden = false; card.innerHTML = '<b style="font-weight:600">' + esc(u.name) + '</b><br><span class="muted">' + (u.dims ? u.dims.map(num).join(' × ') + ' mm · ' : '') + (u.mass_kg != null ? num(u.mass_kg * 1000) + ' g' : '') + '<br>' + (u.shape === 'idealized_box' ? 'Shown as a box of its published size (no model).' : 'Shape from the team library model.') + '</span>';
-      draw();
+      var b = cv.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam);
+      var targets = parts.filter(function (p) { return !st.hidden[p.system]; }).map(function (p) { return p.meshes[st.shape]; });
+      var hit = ray.intersectObjects(targets).filter(function (h) { return st.cut >= 1 || h.point.getComponent(longAxis) <= sc.lo[longAxis] + size[longAxis] * st.cut; })[0];
+      st.sel = hit ? hit.object.userData.part : null; recolour();
     });
-    c.addEventListener('wheel', function (e) { e.preventDefault(); r = Math.max(120, Math.min(6000, r * (e.deltaY > 0 ? 1.1 : 0.9))); draw(); }, { passive: false });
+    cv.addEventListener('wheel', function (e) { e.preventDefault(); r = Math.max(longest * 0.5, Math.min(longest * 12, r * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
+
+    /* controls drawn over the model */
+    var top = document.createElement('div'); top.className = 'hud tl'; el.appendChild(top);
+    var bottom = document.createElement('div'); bottom.className = 'hud bl'; el.appendChild(bottom);
+    var info = document.createElement('div'); info.className = 'info'; info.hidden = true; el.appendChild(info);
+    var note = '';
+    function hudNote(text) { note = text; hud(); }
+    function segHtml(name, options, value) { return '<span class="seg" role="group">' + options.map(function (o) { return '<button data-set="' + name + '" data-value="' + o[0] + '" aria-pressed="' + (o[0] === value) + '"' + (o[2] ? ' disabled' + tipAttr(o[2]) : '') + '>' + o[1] + '</button>'; }).join('') + '</span>'; }
+    function hud() {
+      var noF = d.has_fields ? null : 'No structure check was saved for this design';
+      var h = segHtml('mode', [['layout', 'Layout'], ['vibration', 'Vibration', noF], ['stress', 'Stress', noF]], st.mode);
+      if (st.mode === 'layout') {
+        h += segHtml('shape', [['detailed', 'Detailed'], ['hulls', 'Hulls'], ['boxes', 'Boxes']], st.shape);
+        h += '<label class="tool">Colour <select data-select="colour">' + [['system', 'System'], ['mass', 'Mass'], ['power', 'Power draw'], ['thermal', 'Temperature room']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st.colour ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
+        h += '<label class="tool">Explode <input type="range" min="0" max="1" step="0.01" value="' + st.explode + '" data-range="explode"></label>';
+        } else if (fe) {
+        if (st.mode === 'vibration') {
+          h += segHtml('modeIndex', fe.F.modes_hz.map(function (f, i) { return [String(i), 'Mode ' + (i + 1) + ' · ' + num(f) + ' Hz']; }), String(st.modeIndex));
+          h += '<span class="seg"><button data-set="play" data-value="' + (st.play ? '0' : '1') + '" aria-pressed="false">' + (st.play ? 'Pause' : 'Play') + '</button></span><label class="tool">Size <input type="range" min="0.2" max="3" step="0.05" value="' + st.amp + '" data-range="amp"></label>';
+        } else h += segHtml('stressCase', [['0', 'Static load'], ['1', 'Random, flight'], ['2', 'Random, test']], String(st.stressCase));
+      }
+      if (d.has_fields) h += segHtml('walls', [['cutaway', 'Cutaway'], ['solid', 'Solid walls'], ['hidden', 'No frame']], st.walls);
+      h += '<label class="tool">Cut <input type="range" min="0.05" max="1" step="0.01" value="' + st.cut + '" data-range="cut"></label>';
+      top.innerHTML = h;
+      var b = '';
+      if (st.mode === 'layout' && st.colour === 'system') {
+        var present = {}; parts.forEach(function (p) { present[p.system] = 1; });
+        b += '<span class="chips">' + SYSTEMS.filter(function (s) { return present[s[0]]; }).map(function (s) { return '<button class="chip" data-system="' + s[0] + '" aria-pressed="' + !st.hidden[s[0]] + '"><i style="background:var(' + s[2] + ')"></i>' + s[1] + '</button>'; }).join('') + '</span>';
+      } else if (st.mode === 'layout') {
+        var vals = parts.map(partValue).filter(function (v) { return v != null; }), mx = vals.length ? Math.max.apply(null, vals) : 0, unit = { mass: ' kg', power: ' W', thermal: ' °C of room' }[st.colour];
+        b += '<span class="ramp">0<span class="bar"></span>' + num(mx) + unit + '</span><span class="cap">Grey: not published.' + (st.colour === 'thermal' ? ' Red: outside its range.' : '') + '</span>';
+      } else if (fe && st.mode === 'vibration') b += '<span class="ramp">still<span class="bar"></span>moves most</span><span class="cap">Mode ' + (st.modeIndex + 1) + ' at ' + num(fe.F.modes_hz[st.modeIndex]) + ' Hz. The shape is real; its size is enlarged many times so it can be seen. Largest real deflection under the static load: ' + num(d.whole_satellite.max_deflection_mm) + ' mm.</span>';
+      else if (fe && st.mode === 'stress') b += '<span class="ramp">0<span class="bar"></span>' + num((fe.top || 0) * 100) + ' % of yield</span><span class="cap">Stress in each element of the frame and mounts as a share of the material\'s yield strength, ' + fe.F.use_cases[st.stressCase] + '. Parts are rigid masses in this model.</span>';
+      if (note) b += '<span class="cap">' + esc(note) + '</span>';
+      bottom.innerHTML = b;
+      var p = st.sel;
+      info.hidden = !p;
+      if (p) {
+        var row = p.row, pw = row.power_w ? (row.power_w.typical != null ? num(row.power_w.typical) + ' W' : row.power_w.peak != null ? num(row.power_w.peak) + ' W peak' : null) : null, tr = row.temp_range_c;
+        var related = []; d.stages.forEach(function (s) { s.items.forEach(function (i) { var short = (p.m.name || '').split(' ').slice(-2).join(' '); if (i.title.indexOf(':') > 0 && (p.m.name || '').indexOf(i.title.split(':')[0]) >= 0) related.push(i); }); });
+        info.innerHTML = '<button class="x" data-close aria-label="Close">×</button><b>' + esc(p.m.name) + '</b><span class="muted">' + esc(row.slot_label || SYSTEMS.filter(function (s) { return s[0] === p.system; })[0][1]) + '</span><dl>' +
+          '<dt>Size</dt><dd>' + (p.m.dims ? p.m.dims.map(num).join(' × ') + ' mm' : '–') + '</dd><dt>Mass</dt><dd>' + (p.m.mass_kg != null ? num(p.m.mass_kg * 1000) + ' g' : 'not published') + '</dd><dt>Power</dt><dd>' + (pw || 'not published') + '</dd>' +
+          '<dt>Supply</dt><dd>' + esc(row.supply_voltage || 'not published') + '</dd><dt>Works from</dt><dd>' + (tr && tr[0] != null ? tr[0] + ' to ' + tr[1] + ' °C' : 'not published') + '</dd><dt>Data links</dt><dd>' + esc((row.data_interfaces || []).join(', ') || 'not published') + '</dd></dl>' +
+          (related.length ? '<div style="display:grid;gap:4px">' + related.slice(0, 6).map(function (i) { return '<span style="display:flex;gap:8px;align-items:center">' + mark(i.status) + '<span>' + esc(i.title.split(':').slice(1).join(':').trim()) + '</span></span>'; }).join('') + '</div>' : '') +
+          '<span class="small muted">' + (p.m.shape === 'idealized_box' ? 'Shown as a box of its published size.' : 'Shape: a simplified model made from the maker\'s published sizes.') + (row.datasheet_url ? ' <a href="' + esc(row.datasheet_url) + '" target="_blank" rel="noopener">Datasheet</a>' : '') + '</span>';
+      }
+    }
+    function setMode(mode) {
+      if (mode !== 'layout' && !d.has_fields) return;
+      st.mode = mode; note = '';
+      if (mode !== 'layout') needFields(function () { loadShape(); recolour(); }); recolour();
+    }
+    el.addEventListener('click', function (e) {
+      var s = e.target.closest('[data-set]'); if (s && !s.disabled) { var k = s.dataset.set, v = s.dataset.value; if (k === 'mode') return setMode(v); if (k === 'shape') st.shape = v; if (k === 'walls') st.walls = v; if (k === 'modeIndex') { st.modeIndex = +v; loadShape(); } if (k === 'stressCase') { st.stressCase = +v; loadShape(); } if (k === 'play') { st.play = v === '1'; } recolour(); return; }
+      var c = e.target.closest('[data-system]'); if (c) { st.hidden[c.dataset.system] = !st.hidden[c.dataset.system]; recolour(); return; }
+      if (e.target.closest('[data-close]')) { st.sel = null; recolour(); }
+    });
+    el.addEventListener('input', function (e) { var t = e.target; if (t.dataset.range) st[t.dataset.range] = +t.value; });
+    el.addEventListener('change', function (e) { var t = e.target; if (t.dataset.select) { st[t.dataset.select] = t.value; recolour(); } });
     var ro = new ResizeObserver(resize); ro.observe(el);
-    viewer = { renderer: renderer, ro: ro, raf: 0 }; resize();
+    V = { renderer: renderer, ro: ro, raf: 0, name: d.name, setMode: setMode, setColour: function (c) { st.colour = c; st.hidden = {}; recolour(); },
+      select: function (id) { var hit = parts.filter(function (p) { return p.m.id.replace(/\.\d+$/, '') === id; })[0]; if (hit) { st.sel = hit; if (st.mode !== 'layout') setMode('layout'); recolour(); } } };
+    resize(); recolour(); V.raf = requestAnimationFrame(frame); if (d.has_fields) needFields(function () { note = ''; loadShape(); recolour(); });
   }
 
-  /* ---------- routing ---------- */
+  /* ---------- routing and events ---------- */
   function load(name, then) {
     if (cache[name]) return then(cache[name]);
-    fetch('designs/' + name + '.json').then(function (r) { return r.json(); }).then(function (d) { cache[name] = d; then(d); }).catch(function () { $('main').innerHTML = '<p style="padding-block:32px">That design did not load. Go back and pick another.</p>'; });
+    fetch('designs/' + name + '.json').then(function (r) { return r.json(); }).then(function (d) { cache[name] = d; then(d); }).catch(function () { $('main').innerHTML = '<p style="padding:32px 16px">That design did not load. Go back and pick another.</p>'; });
   }
   function route() {
     var h = (location.hash || '').replace(/^#/, ''), parts = h.split('--');
     var known = index.filter(function (d) { return d.name === parts[0]; })[0];
     if (!known) return home();
-    load(parts[0], function (d) { if (parts[1]) stageView(d, parts[1]); else overview(d); window.scrollTo(0, 0); });
+    load(parts[0], function (d) { openCheck = null; design(d, parts[1]); });
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go]'); if (t) { go(t.dataset.go); return; }
     if (e.target.closest('#home-link')) { go('home'); return; }
-    var c = e.target.closest('[data-chk]');
-    if (c && current) {
-      var key = $('main').dataset.stage, s = current.stages.filter(function (x) { return x.key === key; })[0];
-      selectedCheck[current.name + key] = c.dataset.chk;
-      Array.prototype.forEach.call(document.querySelectorAll('.chk'), function (b) { b.setAttribute('aria-pressed', b === c); });
-      $('detail').innerHTML = detailHtml(s.items.filter(function (i) { return i.key === c.dataset.chk; })[0]);
-    }
+    var s = e.target.closest('[data-stage]'); if (s && current) { go(current.name + (openStage === s.dataset.stage ? '' : '--' + s.dataset.stage)); return; }
+    var c = e.target.closest('[data-chk]'); if (c && current) { openCheck = openCheck === c.dataset.chk ? null : c.dataset.chk; $('panel').innerHTML = panelHtml(current); return; }
+    var p = e.target.closest('[data-part]'); if (p && V && !e.target.closest('a')) V.select(p.dataset.part);
+  });
+  document.addEventListener('pointermove', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-tip]') : null, tip = $('tip');
+    if (!t || !t.dataset.tip) { tip.style.display = 'none'; return; }
+    tip.textContent = t.dataset.tip; tip.style.display = 'block';
+    tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
   });
   window.addEventListener('hashchange', route);
-  fetch('designs/index.json').then(function (r) { return r.json(); }).then(function (d) { index = d; route(); }).catch(function () { $('main').innerHTML = '<p style="padding-block:32px">The saved designs did not load. Reload the page to try again.</p>'; });
+  fetch('designs/index.json').then(function (r) { return r.json(); }).then(function (d) { index = d; route(); }).catch(function () { $('main').innerHTML = '<p style="padding:32px 16px">The saved designs did not load. Reload the page to try again.</p>'; });
 })();
 </script>

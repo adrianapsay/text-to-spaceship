@@ -40,6 +40,7 @@ from .frame import FRAME_MATERIAL, LOCAL, centre_strain_matrix, elasticity, fram
 from .materials import fea_material
 from .vibration import modal_covariance, vm_rms, von_mises_voigt
 
+FIELD_SINK = None       # V5 sets this to a function to receive the solved fields (see the end of frame_check)
 N_MODES = 12            # modes computed first; doubled until they pass F_COVER × the spectra's upper band edge
 MAX_MODES = 96
 F_COVER = 1.2
@@ -372,6 +373,13 @@ def frame_check(origin, h, shape, solids: list, parts: list, env: str | None = N
     disp = np.linalg.norm(U.reshape(p.nn, 3, 3), axis=1)           # (nn, 3 cases)
     kmax = np.unravel_index(int(np.argmax(disp)), disp.shape)
     part_disp = {pt.pid: float(max(np.linalg.norm((W @ U[dofs, j])[:3]) for j in range(3))) for pt, dofs, W, _ in rig}
+    if FIELD_SINK is not None:      # V5: the fields behind the numbers, for the page's pictures (no effect on the result)
+        corners = X[p.enodes]
+        FIELD_SINK({"element_lo": corners.min(axis=1), "element_hi": corners.max(axis=1), "element_nodes": p.enodes, "group": g_el,
+                    "vm_static": vm_static, "vm_random_limit": sig_rl, "vm_random_qual": sig_rq, "allow_yield": a_y,
+                    "node_xyz": X, "modes_hz": f_hz, "mode_shapes": phi, "eff_mass_frac": eff, "static_disp": U, "static_g": float(g_s),
+                    "parts": [{"pid": pt.pid, "com": np.asarray(pt.com, float), "mode_motion": W @ phi[dofs], "static_motion": W @ U[dofs]}
+                              for pt, dofs, W, _ in rig]})
     return {"environment": E.id, "static_g": float(g_s), "f1_hz": float(f_hz[0]) if len(f_hz) else None,
             "modes": [{"f_hz": float(f_hz[i]), "eff_mass_frac": eff[i].round(4).tolist()}
                       for i in range(min(len(f_hz), 24))],

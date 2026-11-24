@@ -3,6 +3,7 @@
 Writes <output>/index.json and <output>/<name>.json. Run from backend/ with the V5 environment (needs numpy, trimesh, t2s).
 """
 import os
+import base64
 import sys
 import glob
 import json
@@ -34,7 +35,7 @@ RULE_STAGE = {"voltage": "power", "data_interface": "power", "power": "power", "
               "adcs_knowledge": "parts", "adcs_pointing": "parts", "adcs_momentum": "parts"}
 BUILDER_STATUS = {"compatible": "pass", "incompatible": "fail", "unknown": "unproven", "assumptions": "pass"}
 EXTRA_STATUS = {"estimate_ok": "estimate", "estimate_concern": "estimate_concern", "no_data": "unproven"}
-EXTRA_STAGE = {"battery_cycles": "power", "radiation_dose": "environment", "runtime": "power"}
+EXTRA_STAGE = {"battery_cycles": "power", "battery_soc": "power", "peak_power": "power", "thermal_cases": "thermal", "radiation_dose": "environment", "runtime": "power"}
 RANK = {"fail": 6, "estimate_concern": 5, "unproven": 4, "not_checked": 3, "estimate": 2, "pass": 1, "given": 0, "not_applicable": 0}
 
 
@@ -60,6 +61,9 @@ def extra_item(check):
                        "checked_by": check.get("checked_by"), "source": "V5 estimate"})
     if check.get("parts"):
         item["rows"] = check["parts"]
+    for extra in ("table", "series", "shadow_min", "sun_min"):
+        if check.get(extra) is not None:
+            item[extra] = check[extra]
     return item
 
 
@@ -108,6 +112,9 @@ def scene_of(design):
         loaded = trimesh.load(io.BytesIO(archive.read(member)), file_type="stl", force="mesh")
         vertices = numpy.asarray(loaded.vertices)
         mesh = {"v": numpy.round(vertices, 1).ravel().tolist(), "f": numpy.asarray(loaded.faces).ravel().tolist()}
+        hull = loaded.convex_hull
+        mesh["hv"] = numpy.round(numpy.asarray(hull.vertices), 1).ravel().tolist()
+        mesh["hf"] = numpy.asarray(hull.faces).ravel().tolist()
         mesh["box_error_mm"] = round(float(max(numpy.abs(vertices.min(axis=0) - numpy.asarray(placement["world_min_mm"])).max(), numpy.abs(vertices.max(axis=0) - numpy.asarray(placement["world_max_mm"])).max())), 2)
         mesh["id"] = placement["part_id"]
         mesh["name"] = part.get("name")
@@ -121,6 +128,125 @@ def scene_of(design):
     return {"lo": envelope["lo_mm"], "hi": envelope["hi_mm"], "form_factor": envelope["form_factor"], "container_name": container.get("name"),
             "com_box": envelope.get("com_box_mm"), "meshes": meshes, "unplaced": variant["variant"].get("unplaced") or [],
             "com": ((variant["variant"].get("metrics") or {}).get("com_mm"))}
+
+
+def packed(array):
+    return base64.b64encode(numpy.ascontiguousarray(array).tobytes()).decode("ascii")
+
+
+def fields_of(design_folder):
+    """The solved vibration fields (tools/structure_fields.py), packed small for the page: one brick per finite
+    element with its stress and how it moves in the first modes, and how each part moves with it."""
+    path = os.path.join(design_folder, "fields.npz")
+    if not os.path.exists(path):
+        return None
+    fields = numpy.load(path)
+    lo = fields["element_lo"]
+    hi = fields["element_hi"]
+    box_lo = lo.min(axis=0)
+    box_hi = hi.max(axis=0)
+    span = box_hi - box_lo
+    kept = min(4, fields["element_mode"].shape[2])
+    cases = numpy.stack([fields["vm_static"], fields["vm_random_limit"], fields["vm_random_qual"]], axis=1) / fields["allow_yield"][:, None]
+    worst_use = float(cases.max())
+    mode = fields["element_mode"][:, :, :kept]
+    mode_max = numpy.linalg.norm(mode, axis=1).max(axis=0)
+    static = fields["element_static"]
+    static_max = numpy.linalg.norm(static, axis=1).max(axis=0)
+    part_mode = fields["part_mode_motion"][:, :, :kept] / mode_max[None, None, :]
+    part_static = fields["part_static_motion"]
+    return {
+        "elements": int(len(lo)), "box_lo": box_lo.tolist(), "box_hi": box_hi.tolist(),
+        "lo": packed(numpy.round((lo - box_lo) / span * 65535).astype("<u2")), "hi": packed(numpy.round((hi - box_lo) / span * 65535).astype("<u2")),
+        "group": packed(fields["group"].astype("u1")),
+        "use": packed(numpy.round(cases / worst_use * 255).astype("u1")), "use_max": worst_use,
+        "use_cases": ["static load", "random vibration, limit level", "random vibration, qualification level"],
+        "mode": packed(numpy.round(mode / mode_max[None, None, :] * 127).astype("i1")), "modes_kept": kept,
+        "modes_hz": [float(value) for value in fields["modes_hz"][:kept]],
+        "static": packed(numpy.round(static / static_max[None, None, :] * 127).astype("i1")), "static_max_mm": static_max.tolist(), "static_g": float(fields["static_g"]),
+        "parts": [{"id": str(part_id), "com": fields["part_com"][number].round(2).tolist(), "mode": part_mode[number].T.round(6).tolist(),
+                   "static": part_static[number].T.round(6).tolist()} for number, part_id in enumerate(fields["part_ids"])],
+    }
+
+
+def bracket_meshes(design):
+    """The designed brackets as meshes with the stress the solver found on them."""
+    structure = design.get("structure") or {}
+    if not structure.get("run_id"):
+        return []
+    folder = os.path.join(sys.argv[1], "runs", structure["run_id"], "variants", structure["variant_id"], "structure-" + structure["environment"])
+    progress_path = os.path.join(folder, "progress.json")
+    if not os.path.exists(progress_path):
+        return []
+    out = []
+    designed = json.load(open(progress_path, encoding="utf-8")).get("designs") or {}
+    for part_id, bracket in designed.items():
+        mesh_file = bracket.get("mesh_file")
+        if not mesh_file or not os.path.exists(os.path.join(folder, mesh_file)):
+            continue
+        raw = open(os.path.join(folder, mesh_file), "rb").read()
+        vertex_count, face_count = numpy.frombuffer(raw[:8], "<u4")
+        vertices = numpy.frombuffer(raw[8:8 + 12 * vertex_count], "<f4").reshape(-1, 3)
+        faces = numpy.frombuffer(raw[8 + 12 * vertex_count:8 + 12 * vertex_count + 12 * face_count], "<u4").reshape(-1, 3)
+        row = {"part_id": part_id, "label": bracket.get("label"), "v": numpy.round(vertices, 2).ravel().tolist(), "f": faces.ravel().tolist(),
+               "f1_hz": bracket.get("f1_hz"), "mass_g": (bracket.get("mass_kg") or 0.0) * 1000.0, "sigma_mpa": bracket.get("sigma_mpa")}
+        stress_path = os.path.join(folder, mesh_file.replace(".bin", ".fea.npz"))
+        if os.path.exists(stress_path):
+            stress = numpy.load(stress_path)
+            names = [name for name in stress.files if name.startswith("vm_")]
+            worst = numpy.max(numpy.stack([stress[name] for name in names]), axis=0)
+            if len(worst) == len(vertices):
+                row["vm_mpa"] = numpy.round(worst, 3).tolist()
+        out.append(row)
+    return out
+
+
+def charts_of(design):
+    """The numbers the page draws as charts, taken from the Builder's calculation records and the structure check."""
+    analysis = design.get("analysis") or {}
+    calcs = analysis.get("calcs") or {}
+    charts = {}
+
+    def value_of(key):
+        return (calcs.get(key) or {}).get("value")
+    if calcs.get("power.load_avg"):
+        energy = calcs.get("power.energy_need") or {}
+        charts["power"] = {
+            "loads": [{"name": item["name"], "w_on": item.get("w_on"), "duty": item.get("duty"), "w_avg": item.get("w_avg")} for item in calcs["power.load_avg"].get("items") or []],
+            "left_out": [text for text in calcs["power.load_avg"].get("assumptions") or [] if "no published power" in text],
+            "load_avg_w": value_of("power.load_avg"), "need_wh": value_of("power.energy_need"), "generation_wh": value_of("power.generation"),
+            "panel_w": (calcs.get("power.generation") or {}).get("panel_w"), "margin_pct": value_of("power.margin"), "margin_target_pct": 20.0,
+            "battery_wh": value_of("power.battery"), "battery_need_wh": value_of("power.battery_need"),
+            "orbit_min": value_of("orbit.period"), "eclipse_min": energy.get("T_e_min"), "sun_min": energy.get("T_d_min"),
+        }
+    if calcs.get("budget.mass"):
+        mass = calcs["budget.mass"]
+        charts["mass"] = {"rows": [{"slot": row["slot"], "name": row["name"], "qty": row["qty"], "kg": row["kg"], "place": row.get("place")} for row in mass.get("rows") or []],
+                          "total_kg": mass.get("value"), "harness_kg": ((mass.get("inputs") or {}).get("harness") or {}).get("value"),
+                          "limit_kg": ((mass.get("inputs") or {}).get("limit") or {}).get("value"), "margin_pct": ((mass.get("inputs") or {}).get("margin") or {}).get("value")}
+    if calcs.get("thermal.nominal"):
+        charts["thermal"] = {"nominal_c": value_of("thermal.nominal"), "hot_c": value_of("thermal.hot"), "cold_c": value_of("thermal.cold"),
+                             "parts": [{"name": row["name"].strip(), "id": row["id"], "range_c": row.get("temp_range_c")} for row in design.get("parts") or []]}
+    if calcs.get("orbit.lifetime"):
+        orbit = analysis.get("orbit") or {}
+        charts["orbit"] = {"lifetime_years": value_of("orbit.lifetime"), "mission_years": analysis.get("mission_years"), "altitude_km": orbit.get("altitude_km"),
+                           "inclination_deg": orbit.get("inclination_deg"), "period_min": value_of("orbit.period"), "eclipse_min": value_of("orbit.eclipse")}
+    whole = (design.get("structure") or {}).get("whole_satellite")
+    if whole:
+        from t2s.gd import environment
+        spectrum = environment.get((design.get("structure") or {}).get("environment")).summary()
+        charts["vibration"] = {
+            "modes": whole.get("modes") or [], "f1_hz": whole.get("f1_hz"), "guide_hz": whole.get("f1_guidance_hz"),
+            "spectrum_limit": spectrum["random_limit"]["points"], "spectrum_qual": spectrum["random_qual"]["points"],
+            "grms_limit": spectrum["random_limit"]["grms"], "grms_qual": spectrum["random_qual"]["grms"],
+            "margins": [{"name": "Frame, yield", "ms": (whole.get("frame") or {}).get("ms_yield"), "case": (whole.get("frame") or {}).get("governing")},
+                        {"name": "Frame, ultimate", "ms": (whole.get("frame") or {}).get("ms_ult"), "case": (whole.get("frame") or {}).get("governing")},
+                        {"name": "Mounts, yield", "ms": (whole.get("mounts") or {}).get("ms_yield"), "case": (whole.get("mounts") or {}).get("governing")},
+                        {"name": "Mounts, ultimate", "ms": (whole.get("mounts") or {}).get("ms_ult"), "case": (whole.get("mounts") or {}).get("governing")}],
+            "bolts": [{"part": bolt["part"], "ms": bolt.get("ms"), "load_g": bolt.get("load_g"), "governing": bolt.get("governing")} for bolt in (design.get("structure") or {}).get("bolts") or []],
+            "max_deflection_mm": whole.get("max_deflection_mm"), "static_g": whole.get("static_g"),
+        }
+    return charts
 
 
 def made_rows(design):
@@ -155,6 +281,11 @@ def tidy_fix_log(log):
 
 
 def page_data(design):
+    if design["kind"] == "cubesat" and design.get("analysis"):
+        # the estimates are closed-form on the saved analysis, so they are always worked out with the current code
+        from t2s_v5 import library, extra_checks
+        library.install()
+        design["extra_checks"] = extra_checks.run(design["analysis"])
     pipeline = design.get("pipeline")
     by_stage = dict((key, []) for key, _, _, _ in STAGES)
     group_titles = {}
@@ -249,6 +380,8 @@ def page_data(design):
         "package": {"files": len(package.get("files") or []), "bytes": package.get("bytes")} if package.get("files") else None,
         "layout_note": (design.get("layout") or {}).get("why"), "layout_rounds": design.get("layout_rounds") or [],
         "disclaimer": (pipeline or {}).get("disclaimer") or analysis.get("disclaimer"),
+        "charts": charts_of(design), "brackets": bracket_meshes(design),
+        "warnings": [unused for unused in found.get("not_used") or [] if unused.get("serious")],
     }
 
 
@@ -256,9 +389,13 @@ os.makedirs(OUTPUT, exist_ok=True)
 index = []
 for path in sorted(glob.glob(os.path.join(DESIGNS_FOLDER, "*", "design.json"))):
     design = json.load(open(path, encoding="utf-8"))
-    if not design["name"].startswith("t"):
+    if design["name"][0] not in "tn":
         continue
     data = page_data(design)
+    fields = fields_of(os.path.dirname(path))
+    data["has_fields"] = fields is not None
+    if fields is not None:
+        json.dump(fields, open(os.path.join(OUTPUT, design["name"] + ".fields.json"), "w", encoding="utf-8"), separators=(",", ":"))
     json.dump(data, open(os.path.join(OUTPUT, design["name"] + ".json"), "w", encoding="utf-8"), separators=(",", ":"), default=str)
     worst_box = max([mesh["box_error_mm"] for mesh in (data["scene"] or {}).get("meshes", [])] or [0.0])
     index.append({"name": data["name"], "statement": data["statement"], "kind": data["kind"], "size": data["size"], "summary": data["summary"]})

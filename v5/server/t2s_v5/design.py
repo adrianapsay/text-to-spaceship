@@ -42,7 +42,18 @@ def builder_design(statement, size_u, preferences, selections=None):
     if mission_first:
         questions.answer(design, "mission.type", mission_first[0]["value"], source="statement")
     design, found = apply_statement(design, statement)
-    found = list(found) + prompt.apply(design, stated)
+    found = list(found)
+    if mission_first:
+        # V5's reading of the mission type stands over V3's when they differ (a laser communication payload is a
+        # technology demonstration with its own payload, not a radio relay)
+        current_type = ((design.get("answers") or {}).get("mission.type") or {}).get("value")
+        if current_type != mission_first[0]["value"]:
+            questions.answer(design, "mission.type", mission_first[0]["value"], source="statement")
+        found = [finding for finding in found if finding.get("qid") != "mission.type"] + [mission_first[0]]
+    found = found + [finding for finding in prompt.apply(design, stated) if finding["qid"] != "mission.type"]
+    if not found and not stated["size_u"]:
+        stated["not_used"].append({"what": "the whole sentence", "serious": True,
+                                   "why": "no word in it set a requirement, so every value below is a default. Say what the satellite should do, its size, orbit or payload."})
     questions.accept_defaults(design, False)
     prefs = dict(design.get("prefs") or {})
     merged = dict(stated["prefs"])
@@ -467,6 +478,9 @@ def refresh(name):
     if old_parts != new_parts:
         return "the parts differ from the saved layout; run the design again"
     out["analysis"] = analysis
+    out["found_in_statement"] = found
+    out["requirements"] = design_record.get("requirements")
+    out["answers"] = design_record.get("answers")
     out["fix_log"] = out["fix_log"] + [entry for entry in fix_log if entry not in out["fix_log"]]
     out["extra_checks"] = extra_checks.run(analysis)
     best = (out.get("variant") or {}).get("variant", {}).get("variant_id") or out["run"].get("best_variant_id") or out["compare"]["rows"][0]["variant_id"]
