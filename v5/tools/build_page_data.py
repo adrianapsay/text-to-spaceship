@@ -35,7 +35,7 @@ RULE_STAGE = {"voltage": "power", "data_interface": "power", "power": "power", "
               "adcs_knowledge": "parts", "adcs_pointing": "parts", "adcs_momentum": "parts"}
 BUILDER_STATUS = {"compatible": "pass", "incompatible": "fail", "unknown": "unproven", "assumptions": "pass"}
 EXTRA_STATUS = {"estimate_ok": "estimate", "estimate_concern": "estimate_concern", "no_data": "unproven"}
-EXTRA_STAGE = {"battery_cycles": "power", "battery_soc": "power", "peak_power": "power", "thermal_cases": "thermal", "radiation_dose": "environment", "runtime": "power"}
+EXTRA_STAGE = {"battery_cycles": "power", "battery_soc": "power", "peak_power": "power", "thermal_cases": "thermal", "box_heat": "thermal", "radiation_dose": "environment", "runtime": "power"}
 RANK = {"fail": 6, "estimate_concern": 5, "unproven": 4, "not_checked": 3, "estimate": 2, "pass": 1, "given": 0, "not_applicable": 0}
 
 
@@ -257,6 +257,16 @@ def charts_of(design):
         orbit = analysis.get("orbit") or {}
         charts["orbit"] = {"lifetime_years": value_of("orbit.lifetime"), "mission_years": analysis.get("mission_years"), "altitude_km": orbit.get("alt_km"),
                            "inclination_deg": orbit.get("inc_deg"), "sun_synchronous": orbit.get("sso"), "period_min": value_of("orbit.period"), "eclipse_min": value_of("orbit.eclipse")}
+    if design["kind"] == "container":
+        rows = [part for part in design.get("parts") or [] if not part.get("missing")]
+        limits = (design.get("found_in_statement") or {}).get("limits") or {}
+        masses = [part for part in rows if part.get("mass_kg") is not None]
+        if masses:
+            charts["mass"] = {"rows": [{"slot": part["category"], "name": part["name"].strip(), "qty": part["qty"], "kg": part["mass_kg"] * part["qty"]} for part in masses],
+                              "total_kg": sum(part["mass_kg"] * part["qty"] for part in masses), "limit_kg": limits.get("max_mass_kg"), "by_part": True}
+        loads = [part for part in rows if part["category"] != "battery" and (part["power_w"].get("typical") or part["power_w"].get("peak")) is not None]
+        if loads:
+            charts["box_power"] = [{"name": part["name"].strip(), "w": (part["power_w"].get("typical") or part["power_w"].get("peak")) * part["qty"]} for part in loads]
     pairs = {"parts": [], "power": [], "environment": []}
 
     def pair(stage, title, sub, rows):
@@ -347,6 +357,11 @@ def page_data(design):
         from t2s_v5 import library, extra_checks
         library.install()
         design["extra_checks"] = extra_checks.run(design["analysis"])
+    if design["kind"] == "container" and design.get("parts"):
+        from t2s_v5 import library, extra_checks
+        library.install()
+        box = ((design.get("found_in_statement") or {}).get("container") or {}).get("inner_mm")
+        design["extra_checks"] = extra_checks.run_container([row for row in design["parts"] if not row.get("missing")], box)
     pipeline = design.get("pipeline")
     by_stage = dict((key, []) for key, _, _, _ in STAGES)
     group_titles = {}

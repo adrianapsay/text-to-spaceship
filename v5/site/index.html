@@ -55,12 +55,14 @@ a { color: var(--accent); }
 .card .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .card .row .pill { white-space: normal; } .card > span { min-width: 0; }
 /* design */
 .design { display: flex; flex-wrap: wrap; min-height: calc(100vh - 53px); }
-.viewer { flex: 3 1 560px; min-width: 0; position: relative; background: var(--view-bg); min-height: 520px; height: calc(100vh - 53px); position: sticky; top: 0; }
+.viewer { flex: 3 1 560px; min-width: 0; background: var(--view-bg); min-height: 520px; height: calc(100vh - 53px); position: sticky; top: 0; display: flex; flex-direction: column; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 12px 4px; }
+.view3d { flex: 1; min-height: 0; position: relative; }
 .viewer canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; touch-action: none; cursor: grab; }
 .panel { flex: 2 1 380px; min-width: 0; max-width: 100%; border-left: 1px solid var(--line); padding: 14px 16px 40px; display: grid; gap: 8px; align-content: start; }
 .hud { position: absolute; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; pointer-events: none; }
 .hud > * { pointer-events: auto; }
-.hud.tl { left: 12px; top: 12px; right: 12px; } .hud.bl { left: 12px; bottom: 12px; right: 12px; align-items: end; }
+.hud.bl { left: 12px; bottom: 12px; right: 12px; align-items: end; }
 .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 9px; padding: 2px; }
 .seg button { all: unset; cursor: pointer; padding: 5px 11px; border-radius: 7px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
@@ -72,7 +74,7 @@ a { color: var(--accent); }
 .chip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); font-size: 12.5px; }
 .chip[aria-pressed="false"] { opacity: .45; }
 .chip i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.info { position: absolute; right: 12px; top: 58px; width: min(300px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; font-size: 13.5px; display: grid; gap: 8px; }
+.info { position: absolute; right: 12px; top: 8px; width: min(300px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; font-size: 13.5px; display: grid; gap: 8px; }
 .info[hidden] { display: none; }
 .info b { font-weight: 600; }
 .info dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; } .info dt { color: var(--muted); } .info dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
@@ -108,7 +110,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
 .swap { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
 .note { font-size: 12.5px; color: var(--muted); padding-top: 8px; }
 #tip { position: fixed; z-index: 9; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12.5px; padding: 6px 9px; border-radius: 7px; max-width: 260px; display: none; }
-@media (max-width: 960px) { .viewer { height: 62vh; position: relative; flex-basis: 100%; } .panel { border-left: 0; flex-basis: 100%; } .top .say { display: none; } }
+@media (max-width: 960px) { .top { flex-wrap: wrap; } #verdict { min-width: 0; } #verdict .pill { white-space: normal; } .viewer { height: 78vh; position: relative; flex-basis: 100%; } .panel { border-left: 0; flex-basis: 100%; } .top .say { display: none; } }
 </style>
 
 <div class="top"><button class="brand" id="home-link">Text to Spaceship · V5</button><span class="say" id="say"></span><span id="verdict"></span></div>
@@ -208,6 +210,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     return h;
   }
   function massChart(c) {
+    if (c.by_part) return fig('Mass by part', num(c.total_kg) + ' kg in total' + (c.limit_kg ? ', against the ' + num(c.limit_kg) + ' kg you allowed' : ''), hbar(c.rows.map(function (r) { return { name: (r.qty > 1 ? r.qty + ' × ' : '') + r.name, value: r.kg, text: num(r.kg * 1000) + ' g', color: 'var(' + SYSTEMS.filter(function (s) { return s[0] === (SYSTEM_OF[r.slot] || 'other'); })[0][2] + ')' }; }), { labelWidth: 230, chars: 38 }));
     var by = {}, rows = [];
     c.rows.forEach(function (r) { var k = r.slot === 'structure' ? 'structure' : (SYSTEM_OF[slotCategory(r.slot)] || 'other'); by[k] = (by[k] || 0) + r.kg; });
     SYSTEMS.concat([['structure', 'Structure', '--s0']]).forEach(function (s) { if (by[s[0]]) rows.push({ name: s[1], value: by[s[0]], text: num(by[s[0]]) + ' kg', color: 'var(' + s[2] + ')' }); });
@@ -335,6 +338,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     }
     if (s.key === 'power' && c.power) h += powerCharts(c.power);
     if (s.key === 'power' || s.key === 'environment') h += pairCharts(d, s.key);
+    if (s.key === 'power' && c.box_power) h += fig('Power by part', 'Published typical power of each part when on.', hbar(c.box_power.map(function (r) { return { name: r.name, value: r.w, text: num(r.w) + ' W' }; }), { labelWidth: 230, chars: 38 }));
     if (s.key === 'power') s.items.forEach(function (i) { if (i.series) h += socChart(i); });
     if (s.key === 'layout') {
       if (d.best) { var mp = d.mass_properties; h += '<div class="kv"><div><span>Layout checks</span><b>' + d.best.checks_passed + ' of ' + d.best.checks_total + '</b></div><div><span>Mass</span><b>' + num(d.best.mass_kg) + ' kg</b></div><div><span>Volume used</span><b>' + num(d.best.fill_pct) + ' %</b></div>' + (mp ? '<div><span>Balance off centre</span><b>' + num(mp.com_offset_mm) + ' mm</b></div>' : '') + '<div><span>Layouts tried</span><b>' + d.variants.length + '</b></div></div>'; }
@@ -384,10 +388,10 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   function b64(text, Type) { var raw = atob(text), bytes = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i); return new Type(bytes.buffer); }
   function startViewer(d) {
     var el = $('viewer'), sc = d.scene, T = window.THREE;
-    if (!sc || !T) { el.innerHTML = '<div class="hud tl"><span class="cap">' + esc(d.layout_note || 'No layout was run for this design, so there is no model to show.') + '</span></div>'; return; }
+    if (!sc || !T) { el.innerHTML = '<div class="tools"><span class="cap">' + esc(d.layout_note || 'No layout was run for this design, so there is no model to show.') + '</span></div>'; return; }
     var partRow = {}; d.parts.forEach(function (p) { partRow[p.id] = p; });
     var st = { mode: 'layout', shape: 'detailed', colour: 'system', hidden: {}, explode: 0, cut: 1, walls: 'cutaway', outside: true, balance: false, sel: null, modeIndex: 0, play: true, amp: 1, stressCase: 2 };
-    var renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; el.appendChild(renderer.domElement);
+    var renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; var top = document.createElement('div'); top.className = 'tools'; el.appendChild(top); var box3 = document.createElement('div'); box3.className = 'view3d'; el.appendChild(box3); box3.appendChild(renderer.domElement);
     var scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 1, 30000);
     scene.add(new T.AmbientLight(0xffffff, 0.78)); var dl = new T.DirectionalLight(0xffffff, 0.55); scene.add(dl);
     var size = [0, 1, 2].map(function (k) { return sc.hi[k] - sc.lo[k]; }), centre = [0, 1, 2].map(function (k) { return (sc.hi[k] + sc.lo[k]) / 2; });
@@ -540,7 +544,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       dl.position.copy(cam.position).add(new T.Vector3(200, 100, 400));
       renderer.render(scene, cam);
     }
-    function resize() { var w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    function resize() { var w = box3.clientWidth, h = box3.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
     var cv = renderer.domElement;
     cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; moved = false; cv.setPointerCapture(e.pointerId); });
     cv.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; th -= dx * 0.008; ph = Math.max(-1.45, Math.min(1.45, ph + dy * 0.008)); drag = [e.clientX, e.clientY]; });
@@ -554,9 +558,8 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     cv.addEventListener('wheel', function (e) { e.preventDefault(); r = Math.max(longest * 0.5, Math.min(longest * 16, r * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
 
     /* controls drawn over the model */
-    var top = document.createElement('div'); top.className = 'hud tl'; el.appendChild(top);
-    var bottom = document.createElement('div'); bottom.className = 'hud bl'; el.appendChild(bottom);
-    var info = document.createElement('div'); info.className = 'info'; info.hidden = true; el.appendChild(info);
+    var bottom = document.createElement('div'); bottom.className = 'hud bl'; box3.appendChild(bottom);
+    var info = document.createElement('div'); info.className = 'info'; info.hidden = true; box3.appendChild(info);
     var note = '';
     function hudNote(text) { note = text; hud(); }
     function segHtml(name, options, value) { return '<span class="seg" role="group">' + options.map(function (o) { return '<button data-set="' + name + '" data-value="' + o[0] + '" aria-pressed="' + (o[0] === value) + '"' + (o[2] ? ' disabled' + tipAttr(o[2]) : '') + '>' + o[1] + '</button>'; }).join('') + '</span>'; }
@@ -614,7 +617,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     });
     el.addEventListener('input', function (e) { var t = e.target; if (t.dataset.range) st[t.dataset.range] = +t.value; });
     el.addEventListener('change', function (e) { var t = e.target; if (t.dataset.select) { st[t.dataset.select] = t.value; recolour(); } if (t.dataset.check) { st[t.dataset.check] = t.checked; recolour(); } });
-    var ro = new ResizeObserver(resize); ro.observe(el);
+    var ro = new ResizeObserver(resize); ro.observe(box3);
     V = { renderer: renderer, ro: ro, raf: 0, name: d.name, setMode: setMode, setColour: function (c) { st.colour = c; st.hidden = {}; recolour(); },
       select: function (id) { var hit = parts.filter(function (p) { return p.m.id.replace(/\.\d+$/, '') === id; })[0]; if (hit) { st.sel = hit; if (st.mode !== 'layout') setMode('layout'); recolour(); } } };
     resize(); recolour(); V.raf = requestAnimationFrame(frame); if (d.has_fields) needFields(function () { note = ''; loadShape(); recolour(); });

@@ -225,12 +225,63 @@ def run(analysis):
     return results
 
 
-def run_container(rows):
+AMBIENT_C = 25.0
+STILL_AIR_LOW = 5.0
+STILL_AIR_HIGH = 10.0
+
+
+def box_heat(rows, inner_mm):
+    """A closed box in still air: how much warmer than the room it settles, from its power and its outer surface."""
+    from t2s.builder import catalog
+    if not inner_mm:
+        return None
+    loads = [row for row in rows if row.get("category") not in ("battery", None) and not row.get("missing")]
+    powers = [(row["power_w"].get("typical") or row["power_w"].get("peak")) for row in loads]
+    known = [power * row["qty"] for power, row in zip(powers, loads) if power is not None]
+    if not known:
+        return None
+    total_w = sum(known)
+    x, y, z = [side / 1000.0 for side in inner_mm]
+    area_m2 = 2.0 * (x * y + y * z + x * z)
+    rise_low = total_w / (STILL_AIR_HIGH * area_m2)
+    rise_high = total_w / (STILL_AIR_LOW * area_m2)
+    hottest = AMBIENT_C + rise_high
+    limits = []
+    for row in rows:
+        entry = catalog.by_id(row["id"]) if row.get("id") else None
+        low, high = (catalog.temp_range(entry) or (None, None)) if entry else (None, None)
+        if high is not None:
+            limits.append((high, row["name"].strip()))
+    table = {"head": ["Part", "Power"], "rows": [[row["name"].strip(), ("%.3g W" % (power * row["qty"])) if power is not None else "not published"] for power, row in zip(powers, loads)]}
+    out = {"key": "box_heat", "title": "Heat: how warm the closed box gets in still air", "value": [round(AMBIENT_C + rise_low, 1), round(hottest, 1)], "unit": "°C", "table": table,
+           "equation": "temperature rise = power / (h x outer surface), h = 5 to 10 W/m²K",
+           "inputs": [{"name": "power turned to heat", "value": total_w, "unit": "W", "source": "sum of the parts' published typical power"},
+                      {"name": "outer surface", "value": area_m2, "unit": "m²", "source": "the box's six faces"},
+                      {"name": "room temperature", "value": AMBIENT_C, "unit": "°C", "source": "ASSUMED"}],
+           "assumptions": ["a sealed box in still room air, all faces free: natural convection and radiation together 5 to 10 W/m²K (ASSUMED textbook range)", "every part on all the time; all electrical power becomes heat",
+                           "the air inside is one temperature; a part's own hot spots are warmer", "not valid under water, in vacuum or in moving air"],
+           "checked_by": "V5 estimate, closed-form"}
+    if len(known) < len(loads):
+        out["assumptions"].append("%d part(s) publish no power and are left out, so the real figure is higher" % (len(loads) - len(known)))
+    if not limits:
+        out["status"] = "no_data"
+        out["sentence"] = "The box settles %.1f to %.1f °C above the room (%.0f to %.0f °C in a %.0f °C room) at %.3g W. No part publishes a top temperature to compare with." % (rise_low, rise_high, AMBIENT_C + rise_low, hottest, AMBIENT_C, total_w)
+        return out
+    lowest_limit, limit_name = min(limits)
+    out["status"] = "estimate_ok" if hottest <= lowest_limit else "estimate_concern"
+    out["sentence"] = "The box settles %.1f to %.1f °C above the room (%.0f to %.0f °C in a %.0f °C room) at %.3g W. The part with the lowest top temperature is %s, at %g °C." % (rise_low, rise_high, AMBIENT_C + rise_low, hottest, AMBIENT_C, total_w, limit_name, lowest_limit)
+    return out
+
+
+def run_container(rows, inner_mm=None):
     """For a box design: is the battery's voltage inside each part's supply range, and how long it runs the parts."""
     from t2s.builder import catalog
     from t2s.builder.catalog import parse
     from t2s.builder.compat import volt_values
     results = []
+    heat = box_heat(rows, inner_mm)
+    if heat is not None:
+        results.append(heat)
     batteries = [row for row in rows if row.get("category") == "battery"]
     loads = [row for row in rows if row.get("category") not in ("battery", None)]
     if not batteries:

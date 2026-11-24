@@ -299,7 +299,7 @@ def container_design(statement, name, preferences, budget_evals, wall_limit_s, p
            "found_in_statement": {"found": [], "not_used": stated["not_used"], "container": container, "limits": stated["limits"], "wanted_kinds": stated["wanted_kinds"]},
            "fix_log": [], "parts": rows, "brief": brief,
            "library": {"catalog_parts": len(catalog.components()), "library_parts_added": len(library._installed["entries"]), "left_out": library.skipped()}}
-    out["extra_checks"] = extra_checks.run_container(rows)
+    out["extra_checks"] = extra_checks.run_container(rows, container["inner_mm"])
     out["cad"] = library.register_cad([part["catalog_id"] for part in required_parts])
     run_id, run, compare = run_layout(brief, budget_evals, wall_limit_s, packers)
     if run_id is None:
