@@ -1,5 +1,7 @@
 # V6 against satellites that flew
 
+Nine CubeSats with public data: seven used to find and fix faults, and two added afterwards and scored without any further change (the held-out pair).
+
 Seven CubeSats with public data. For each, a plain sentence a person asking for that mission could write is given to V6,
 and V6's design is compared with what flew. Nothing is packed: this scores the reader, the part picker and the budgets.
 Data and sources: `v6/reference/flown.json`. Run: `python v6/tools/score_flown.py v6/docs`, then `python v6/tools/flown_report.py`.
@@ -31,6 +33,25 @@ A ratio is V6 divided by flown. 1.00 is a match. A value the source does not sta
 | [Dove (Flock-1)](https://www.eoportal.org/satellite-missions/planet) | 3U | 5, 3.83 kg | not stated, 43 Wh | not stated, 1.7 W | three-axis, wheels, three-axis, star tracker | 4 |
 | [IceCube](https://www.eoportal.org/satellite-missions/icecube) | 3U | 4, 3.79 kg | 40, 43 Wh | 24, 4.62 W | three-axis, star tracker, three-axis, wheels | 0 |
 | [HaloSat](https://eoportal.org/satellite-missions/halosat) | 6U | 12, 2.87 kg | not stated, 30 Wh | not stated, 3.02 W | three-axis, star tracker, three-axis, star tracker | 1 |
+| [GOMX-4B](https://directory.eoportal.org/satellite-missions/gomx-4) | 6U | 8, 3.11 kg | not stated, 100 Wh | not stated, 1.25 W | three-axis, star tracker, magnetorquers only | 2 |
+| [OPS-SAT](https://www.eoportal.org/satellite-missions/ops-sat) | 3U | 5.4, 2.45 kg | not stated, 43 Wh | not stated, 1.64 W | three-axis, star tracker, three-axis, wheels | 0 |
+
+## The held-out pair
+
+GOMX-4B and OPS-SAT were added after the fixes. Their sentences were written before V6 was run on them, and nothing was changed afterwards to suit them.
+
+| Measure | Result |
+|---|---|
+| Thruster as flown | 1 of 1 scored |
+| Orbit inclination within 5 degrees | 2 of 2 |
+| Attitude control of the same class | 0 of 2 |
+| Mass: median ratio | 0.42 |
+| V6 says it fails, although it flew | 1 of 2 |
+| Flown orbit life inside V6's quiet-to-active range | 1 of 1 scored |
+
+The reader fixes held (orbit and thruster right on both). Mass and attitude control did not: V6 came out at 0.3 to 0.45 of the flown mass,
+and gave neither the star tracker both flew. That matches what the first seven show.
+
 
 ## Orbit life
 
@@ -38,13 +59,16 @@ The Builder's own estimate uses one fixed atmosphere and comes out at 0.06 of th
 V6 now repeats the sum with the ECSS-E-ST-10-04C densities for a quiet, a moderate and an active Sun.
 The flown life falls inside V6's quiet-to-active range for 0 of 5.
 
-| Satellite | Flown, years | V6 quiet Sun | V6 moderate | V6 active | V6 mass over flown |
-|---|---|---|---|---|---|
-| MinXSS-1 | 0.97 | 0.93 | 0.13 | 0.06 | 0.69 x |
-| ASTERIA | 2.00 | 0.44 | 0.06 | 0.03 | 0.28 x |
-| RainCube | 2.45 | 0.82 | 0.11 | 0.05 | 0.66 x |
-| IceCube | 1.30 | 0.90 | 0.12 | 0.05 | 0.95 x |
-| HaloSat | 2.48 | 0.44 | 0.06 | 0.03 | 0.24 x |
+Allowing the mass to be anywhere from what V6 counted up to the size's limit, the flown life is inside the range for 2 of 5.
+
+| Satellite | Flown, years | V6 quiet Sun | V6 moderate | V6 active | V6 quiet Sun at the mass limit | V6 mass over flown |
+|---|---|---|---|---|---|---|
+| MinXSS-1 | 0.97 | 0.93 | 0.13 | 0.06 | 2.00 | 0.69 x |
+| ASTERIA | 2.00 | 0.44 | 0.06 | 0.03 | 1.86 | 0.28 x |
+| RainCube | 2.45 | 0.82 | 0.11 | 0.05 | 1.24 | 0.66 x |
+| IceCube | 1.30 | 0.90 | 0.12 | 0.05 | 1.42 | 0.95 x |
+| HaloSat | 2.48 | 0.44 | 0.06 | 0.03 | 1.86 | 0.24 x |
+| OPS-SAT | 4.40 | 11.79 | 0.91 | 0.30 | 28.78 | 0.45 x |
 
 These five flew between 2015 and 2021, mostly with a quiet Sun, so the quiet column is the fair one to compare. It is still
 short by up to five times. The satellites where V6's mass is closest (MinXSS-1, IceCube) are also closest on life, which points at mass
@@ -61,6 +85,8 @@ and the drag area of the deployed panels as the remaining causes.
 - **Dove (Flock-1)**: Caiman Imager: temperature range: the nominal 0.9 °C is outside its 10 to 30 °C
 - **Dove (Flock-1)**: Volume: the parts fit with room to integrate: 112 % of the usable volume (> 70%)
 - **HaloSat**: The orbit lasts the mission: about 0.1 years < 0.1: needs a higher orbit or propulsion
+- **GOMX-4B**: The orbit lasts the mission: about 1.0 years < 3: needs a higher orbit or propulsion
+- **GOMX-4B**: Mantis: temperature range: the nominal -1.8 °C is outside its 10 to 30 °C
 
 ## What this shows
 
@@ -83,6 +109,6 @@ Still wrong, in order of size:
 5. **Battery is 1.4 times flown at the median,** and 2.9 times for the two satellites that flew a 14.8 Wh pack. The catalog's smallest ranked packs are larger.
 6. **CSSWE fails the five-year re-entry rule.** That one is right for today: it flew in 2012 under the older 25-year rule.
 
-Limits of this score: seven satellites, one source each (eoPortal), all 3U or 6U, all United States missions, all launched 2012 to 2018.
-The sentences were written by the same person who then fixed the reader, so the reader fixes are not an independent test.
-The next step is more satellites, written up by someone else.
+Limits of this score: nine satellites, one source each (eoPortal), all 3U or 6U, seven of them United States missions, all launched 2012 to 2019.
+For the first seven, the sentences were written by the same person who then fixed the reader, so those reader results are not an independent test.
+The held-out pair is small. The next step is more satellites, written up by someone else.

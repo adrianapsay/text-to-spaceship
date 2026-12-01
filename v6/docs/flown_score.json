@@ -14,14 +14,48 @@
   "solar_median_ratio": 0.46499999999999997,
   "solar_within_30_pct": 0,
   "attitude_same": 3,
+  "attitude_same_scored": 7,
   "propulsion_same": 7,
+  "propulsion_same_scored": 7,
   "deployable_same": 6,
+  "deployable_same_scored": 7,
   "size_same": 7,
+  "size_same_scored": 7,
   "life_scored": 5,
   "life_in_range": 0,
+  "life_in_range_to_mass_limit": 2,
   "life_builder_median_ratio": 0.06,
   "fails_though_it_flew": 5,
   "inclination_within_5_deg": 7
+ },
+ "held_out": {
+  "satellites": 2,
+  "mass_scored": 2,
+  "mass_median_ratio": 0.42000000000000004,
+  "mass_within_30_pct": 0,
+  "battery_scored": 0,
+  "battery_median_ratio": null,
+  "battery_within_30_pct": 0,
+  "load_scored": 0,
+  "load_median_ratio": null,
+  "load_within_30_pct": 0,
+  "solar_scored": 1,
+  "solar_median_ratio": 0.64,
+  "solar_within_30_pct": 0,
+  "attitude_same": 0,
+  "attitude_same_scored": 2,
+  "propulsion_same": 1,
+  "propulsion_same_scored": 1,
+  "deployable_same": 1,
+  "deployable_same_scored": 1,
+  "size_same": 2,
+  "size_same_scored": 2,
+  "life_scored": 1,
+  "life_in_range": 1,
+  "life_in_range_to_mass_limit": 1,
+  "life_builder_median_ratio": 0.25,
+  "fails_though_it_flew": 1,
+  "inclination_within_5_deg": 2
  },
  "results": [
   {
@@ -59,7 +93,8 @@
     "worked": true,
     "source": "https://www.eoportal.org/satellite-missions/minxss",
     "life_years": 0.97,
-    "life_years_note": "354 days from deployment to re-entry"
+    "life_years_note": "354 days from deployment to re-entry",
+    "group": "first_seven"
    },
    "v6": {
     "size_u": 3,
@@ -69,6 +104,11 @@
      0.05541841787081495
     ],
     "life_years_builder": 0.166422,
+    "life_years_at_mass_limit": [
+     2.002410097771618,
+     0.2748527649837525,
+     0.11984001673198129
+    ],
     "mass_kg": 2.77462,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -107,6 +147,7 @@
     "deployable_same": true,
     "size_same": true,
     "life_in_range": false,
+    "life_in_range_to_mass_limit": true,
     "life_builder": 0.17,
     "fails_though_it_flew": true
    },
@@ -189,7 +230,8 @@
     "worked": true,
     "source": "https://directory.eoportal.org/satellite-missions/asteria",
     "life_years": 2.0,
-    "life_years_note": "deployed 21 Nov 2017, last contact 5 Dec 2019; it was still in orbit then, so this is a minimum"
+    "life_years_note": "deployed 21 Nov 2017, last contact 5 Dec 2019; it was still in orbit then, so this is a minimum",
+    "group": "first_seven"
    },
    "v6": {
     "size_u": 6,
@@ -199,6 +241,11 @@
      0.02652053963263519
     ],
     "life_years_builder": 0.0796413,
+    "life_years_at_mass_limit": [
+     1.855288970610134,
+     0.254686171923319,
+     0.11104707317206373
+    ],
     "mass_kg": 2.86587,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -237,6 +284,7 @@
     "deployable_same": true,
     "size_same": true,
     "life_in_range": false,
+    "life_in_range_to_mass_limit": false,
     "life_builder": 0.04,
     "fails_though_it_flew": true
    },
@@ -315,7 +363,8 @@
     "worked": true,
     "source": "https://www.eoportal.org/satellite-missions/raincube",
     "life_years": 2.45,
-    "life_years_note": "deployed July 2018, re-entered 24 Dec 2020"
+    "life_years_note": "deployed July 2018, re-entered 24 Dec 2020",
+    "group": "first_seven"
    },
    "v6": {
     "size_u": 6,
@@ -325,6 +374,11 @@
      0.04911118980768326
     ],
     "life_years_builder": 0.147481,
+    "life_years_at_mass_limit": [
+     1.2358824972165579,
+     0.16961224958924276,
+     0.07395353956117336
+    ],
     "mass_kg": 7.96898,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -364,6 +418,7 @@
     "deployable_same": true,
     "size_same": true,
     "life_in_range": false,
+    "life_in_range_to_mass_limit": false,
     "life_builder": 0.06,
     "fails_though_it_flew": false
    },
@@ -452,7 +507,8 @@
     "worked": true,
     "source": "https://eoportal.org/satellite-missions/csswe",
     "life_years": null,
-    "life_years_note": "higher orbit; still up when contact ended"
+    "life_years_note": "higher orbit; still up when contact ended",
+    "group": "first_seven"
    },
    "v6": {
     "size_u": 3,
@@ -462,6 +518,11 @@
      1.6552933700348442
     ],
     "life_years_builder": 9.81827,
+    "life_years_at_mass_limit": [
+     null,
+     14.51568589252965,
+     3.373458985872555
+    ],
     "mass_kg": 2.94368,
     "altitude_km": null,
     "inclination_deg": 65.0,
@@ -501,6 +562,7 @@
     "deployable_same": false,
     "size_same": true,
     "life_in_range": null,
+    "life_in_range_to_mass_limit": null,
     "life_builder": null,
     "fails_though_it_flew": true
    },
@@ -585,7 +647,8 @@
     "worked": true,
     "source": "https://www.eoportal.org/satellite-missions/planet",
     "life_years": null,
-    "life_years_note": "not stated"
+    "life_years_note": "not stated",
+    "group": "first_seven"
    },
    "v6": {
     "size_u": 3,
@@ -595,6 +658,11 @@
      0.07653722481940832
     ],
     "life_years_builder": 0.229841,
+    "life_years_at_mass_limit": [
+     2.002410097771618,
+     0.2748527649837525,
+     0.11984001673198129
+    ],
     "mass_kg": 3.83197,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -642,6 +710,7 @@
     "deployable_same": true,
     "size_same": true,
     "life_in_range": null,
+    "life_in_range_to_mass_limit": null,
     "life_builder": null,
     "fails_though_it_flew": true
    },
@@ -715,7 +784,8 @@
     "worked": true,
     "source": "https://www.eoportal.org/satellite-missions/icecube",
     "life_years": 1.3,
-    "life_years_note": "deployed 16 May 2017; the source gives re-entry between July and October 2018"
+    "life_years_note": "deployed 16 May 2017; the source gives re-entry between July and October 2018",
+    "group": "first_seven"
    },
    "v6": {
     "size_u": 3,
@@ -725,6 +795,11 @@
      0.05374175493514336
     ],
     "life_years_builder": 0.161387,
+    "life_years_at_mass_limit": [
+     1.421796111193829,
+     0.19513068610808887,
+     0.08507996886805441
+    ],
     "mass_kg": 3.78997,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -764,6 +839,7 @@
     "deployable_same": true,
     "size_same": true,
     "life_in_range": false,
+    "life_in_range_to_mass_limit": true,
     "life_builder": 0.12,
     "fails_though_it_flew": false
    },
@@ -844,7 +920,8 @@
     "worked": true,
     "source": "https://eoportal.org/satellite-missions/halosat",
     "life_years": 2.48,
-    "life_years_note": "deployed July 2018, re-entered 4 Jan 2021"
+    "life_years_note": "deployed July 2018, re-entered 4 Jan 2021",
+    "group": "first_seven"
    },
    "v6": {
     "size_u": 6,
@@ -854,6 +931,11 @@
      0.02652053963263519
     ],
     "life_years_builder": 0.0796413,
+    "life_years_at_mass_limit": [
+     1.855288970610134,
+     0.254686171923319,
+     0.11104707317206373
+    ],
     "mass_kg": 2.86587,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -892,6 +974,7 @@
     "deployable_same": true,
     "size_same": true,
     "life_in_range": false,
+    "life_in_range_to_mass_limit": false,
     "life_builder": 0.03,
     "fails_though_it_flew": true
    },
@@ -919,6 +1002,275 @@
     {
      "qid": "mission.lifetime_years",
      "value": 0.1,
+     "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
+    }
+   ],
+   "not_used": []
+  },
+  {
+   "id": "gomx-4b",
+   "name": "GOMX-4B",
+   "sentence": "A 6U technology demonstration with a hyperspectral camera, an inter-satellite radio link and a cold-gas thruster for orbit changes, in a 500 km sun-synchronous orbit for 3 years.",
+   "source": "https://directory.eoportal.org/satellite-missions/gomx-4",
+   "flown": {
+    "id": "gomx-4b",
+    "name": "GOMX-4B",
+    "who": "GomSpace and ESA",
+    "launched": "2018-02-02",
+    "group": "held_out",
+    "sentence": "A 6U technology demonstration with a hyperspectral camera, an inter-satellite radio link and a cold-gas thruster for orbit changes, in a 500 km sun-synchronous orbit for 3 years.",
+    "size_u": 6,
+    "mass_kg": 8.0,
+    "mass_note": "approximately 8 kg",
+    "altitude_km": 500,
+    "inclination_deg": 97.32,
+    "deployed_from": "rocket",
+    "solar_deployable": null,
+    "solar_sun_w": null,
+    "solar_note": "not stated",
+    "load_avg_w": null,
+    "load_peak_w": null,
+    "battery_wh": null,
+    "attitude": "three_axis_star_tracker",
+    "attitude_note": "reaction wheels, magnetorquers, sun sensors and a star tracker",
+    "propulsion": true,
+    "payload_mass_kg": null,
+    "payload_power_w": 11.0,
+    "radio_bands": [
+     "uhf",
+     "s"
+    ],
+    "life_note": "operated from 2018 to 31 March 2023",
+    "life_years": null,
+    "life_years_note": "still in orbit at end of operations",
+    "worked": true,
+    "source": "https://directory.eoportal.org/satellite-missions/gomx-4"
+   },
+   "v6": {
+    "size_u": 6,
+    "life_years_quiet_moderate_active": [
+     10.151103718929194,
+     0.8416853461184071,
+     0.28380772845327285
+    ],
+    "life_years_builder": 1.0284,
+    "life_years_at_mass_limit": [
+     39.03158427847728,
+     3.2410106919216366,
+     1.094156286806379
+    ],
+    "mass_kg": 3.11262,
+    "altitude_km": null,
+    "inclination_deg": 97.4014,
+    "solar_deployable": false,
+    "solar_sun_w": 2.3333529612662374,
+    "solar_orbit_avg_w": 1.4658404524378992,
+    "load_avg_w": 1.25,
+    "load_published_only_w": 0.64775,
+    "battery_wh": 100.0,
+    "attitude": "magnetic_only",
+    "propulsion": true,
+    "failing_checks": [
+     "The orbit lasts the mission: about 1.0 years < 3: needs a higher orbit or propulsion",
+     "Mantis: temperature range: the nominal -1.8 \u00b0C is outside its 10 to 30 \u00b0C"
+    ],
+    "payload": [
+     "Dragonfly Aerospace Mantis"
+    ],
+    "parts": [
+     "1 x AAC Clyde Space ZAPHOD 6U Structure",
+     "1 x Dragonfly Aerospace Mantis",
+     "3 x NewSpace Systems NCTR-M002",
+     "5 x Needronix Eagle",
+     "1 x GomSpace NanoCom AX100",
+     "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
+     "1 x AAC Clyde Space Kryten-M3",
+     "1 x ENPULSION IFM Nano Thruster",
+     "1 x GomSpace NanoPower P31u",
+     "3 x GomSpace NanoPower MSP A-1-1",
+     "1 x GomSpace NanoPower BPX 100 Wh"
+    ]
+   },
+   "compare": {
+    "mass": 0.39,
+    "battery": null,
+    "load": null,
+    "solar": null,
+    "inclination_off_deg": 0.1,
+    "attitude_same": false,
+    "propulsion_same": true,
+    "deployable_same": null,
+    "size_same": true,
+    "life_in_range": null,
+    "life_in_range_to_mass_limit": null,
+    "life_builder": null,
+    "fails_though_it_flew": true
+   },
+   "read": [
+    {
+     "qid": "mission.type",
+     "value": "tech_demo",
+     "why": "from the words: technology demonstrat (a technology demonstration)"
+    },
+    {
+     "qid": "orbit.choice",
+     "value": "sso",
+     "why": "you gave an altitude (a sun-synchronous orbit is ASSUMED)"
+    },
+    {
+     "qid": "orbit.altitude_km",
+     "value": 500.0,
+     "why": "you asked for 500 km sun"
+    },
+    {
+     "qid": "mission.lifetime_years",
+     "value": 3.0,
+     "why": "you asked for 3 years"
+    },
+    {
+     "qid": "techdemo.item",
+     "value": "propulsion",
+     "why": "from the words: thruster (a thruster)"
+    },
+    {
+     "qid": "propulsion.need",
+     "value": "maneuver",
+     "why": "from the words: thruster (propulsion)"
+    }
+   ],
+   "not_used": []
+  },
+  {
+   "id": "ops-sat",
+   "name": "OPS-SAT",
+   "sentence": "A 3U technology demonstration that flies a powerful on-board computer, a camera and an X-band downlink, in a 515 km sun-synchronous orbit.",
+   "source": "https://www.eoportal.org/satellite-missions/ops-sat",
+   "flown": {
+    "id": "ops-sat",
+    "name": "OPS-SAT",
+    "who": "ESA and TU Graz",
+    "launched": "2019-12-18",
+    "group": "held_out",
+    "sentence": "A 3U technology demonstration that flies a powerful on-board computer, a camera and an X-band downlink, in a 515 km sun-synchronous orbit.",
+    "size_u": 3,
+    "mass_kg": 5.4,
+    "mass_note": "",
+    "altitude_km": 515,
+    "inclination_deg": 97.5,
+    "inclination_note": "the source says sun-synchronous at 515 km and gives no angle; 97.5 degrees is the sun-synchronous angle for that height",
+    "deployed_from": "rocket",
+    "solar_deployable": true,
+    "solar_sun_w": 30.0,
+    "solar_note": "30 W peak; two double-folded deployable panels plus body panels",
+    "load_avg_w": null,
+    "load_peak_w": null,
+    "battery_wh": null,
+    "battery_note": "GomSpace BP-X pack; watt-hours not stated",
+    "attitude": "three_axis_star_tracker",
+    "attitude_note": "iADCS-100 with an ST-200 star tracker and reaction wheels",
+    "propulsion": null,
+    "payload_mass_kg": null,
+    "payload_power_w": null,
+    "radio_bands": [
+     "uhf",
+     "s",
+     "x"
+    ],
+    "life_note": "about 4.5 years in orbit, ended by re-entry in May 2024",
+    "life_years": 4.4,
+    "life_years_note": "launched 18 Dec 2019, mission ended with re-entry 22 May 2024",
+    "worked": true,
+    "source": "https://www.eoportal.org/satellite-missions/ops-sat"
+   },
+   "v6": {
+    "size_u": 3,
+    "life_years_quiet_moderate_active": [
+     11.78654568961589,
+     0.91361376707423,
+     0.2958198710268469
+    ],
+    "life_years_builder": 1.12163,
+    "life_years_at_mass_limit": [
+     28.782056421429356,
+     2.235217214941382,
+     0.7236298214942428
+    ],
+    "mass_kg": 2.4528,
+    "altitude_km": null,
+    "inclination_deg": 97.4584,
+    "solar_deployable": true,
+    "solar_sun_w": 19.199265583770604,
+    "solar_orbit_avg_w": 12.095379558814233,
+    "load_avg_w": 1.64,
+    "load_published_only_w": 1.03616,
+    "battery_wh": 43.0,
+    "attitude": "three_axis_wheels",
+    "propulsion": false,
+    "failing_checks": [],
+    "payload": [
+     "Crystalspace Micro Camera System"
+    ],
+    "parts": [
+     "1 x ISISPACE 3-Unit CubeSat structure",
+     "1 x Crystalspace Micro Camera System",
+     "3 x NanoAvionics (Kongsberg NanoAvionics) RW0",
+     "3 x NewSpace Systems NCTR-M002",
+     "5 x Needronix Eagle",
+     "1 x GomSpace NanoCom AX100",
+     "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
+     "1 x Satlab SRX-8 X-band Transmitter",
+     "1 x Printech Circuit Laboratories Ltd X-Band 2x2 Patch Antenna Array",
+     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x GomSpace NanoPower P31u",
+     "4 x GomSpace NanoPower MSP A-1-1",
+     "2 x AAC Clyde Space PHOTON-SD 3U",
+     "1 x GomSpace NanoPower BP4"
+    ]
+   },
+   "compare": {
+    "mass": 0.45,
+    "battery": null,
+    "load": null,
+    "solar": 0.64,
+    "inclination_off_deg": 0.0,
+    "attitude_same": false,
+    "propulsion_same": null,
+    "deployable_same": true,
+    "size_same": true,
+    "life_in_range": true,
+    "life_in_range_to_mass_limit": true,
+    "life_builder": 0.25,
+    "fails_though_it_flew": false
+   },
+   "read": [
+    {
+     "qid": "mission.type",
+     "value": "tech_demo",
+     "why": "from the words: technology demonstrat (a technology demonstration)"
+    },
+    {
+     "qid": "orbit.choice",
+     "value": "sso",
+     "why": "you gave an altitude (a sun-synchronous orbit is ASSUMED)"
+    },
+    {
+     "qid": "orbit.altitude_km",
+     "value": 515.0,
+     "why": "you asked for 515 km sun"
+    },
+    {
+     "qid": "comms.band",
+     "value": "x",
+     "why": "from the words: x-band (X-band)"
+    },
+    {
+     "qid": "propulsion.need",
+     "value": "none",
+     "why": "you asked for no thruster and gave no mission length, so none is added"
+    },
+    {
+     "qid": "mission.lifetime_years",
+     "value": 1.12,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],

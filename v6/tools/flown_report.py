@@ -27,7 +27,9 @@ def main():
     now = json.load(open(os.path.join(V6, "docs", "flown_score.json"), encoding="utf-8"))
     before = json.load(open(os.path.join(V6, "docs", "flown_score_before.json"), encoding="utf-8"))
     count = now["summary"]["satellites"]
+    held = now["held_out"]
     lines = ["# V6 against satellites that flew", "",
+             "Nine CubeSats with public data: seven used to find and fix faults, and two added afterwards and scored without any further change (the held-out pair).", "",
              "Seven CubeSats with public data. For each, a plain sentence a person asking for that mission could write is given to V6,",
              "and V6's design is compared with what flew. Nothing is packed: this scores the reader, the part picker and the budgets.",
              "Data and sources: `v6/reference/flown.json`. Run: `python v6/tools/score_flown.py v6/docs`, then `python v6/tools/flown_report.py`.", "",
@@ -61,23 +63,37 @@ def main():
         lines.append("| [%s](%s) | %gU | %s | %s | %s | %s, %s | %d |" % (flown["name"], flown["source"], flown["size_u"], pair(flown["mass_kg"], ours["mass_kg"], "kg"),
                      pair(flown.get("battery_wh"), ours["battery_wh"], "Wh"), pair(flown.get("load_avg_w"), ours["load_avg_w"], "W"),
                      ATTITUDE_WORDS[flown["attitude"]], ATTITUDE_WORDS[ours["attitude"]], len(ours["failing_checks"])))
-        site_rows.append({"name": flown["name"], "who": flown["who"], "launched": flown["launched"], "source": flown["source"], "sentence": flown["sentence"], "size_u": flown["size_u"],
+        site_rows.append({"group": flown.get("group"), "name": flown["name"], "who": flown["who"], "launched": flown["launched"], "source": flown["source"], "sentence": flown["sentence"], "size_u": flown["size_u"],
                           "flown": {"mass_kg": flown["mass_kg"], "battery_wh": flown.get("battery_wh"), "load_avg_w": flown.get("load_avg_w"), "attitude": ATTITUDE_WORDS[flown["attitude"]], "propulsion": flown["propulsion"]},
                           "v6": {"mass_kg": ours["mass_kg"], "battery_wh": ours["battery_wh"], "load_avg_w": ours["load_avg_w"], "attitude": ATTITUDE_WORDS[ours["attitude"]], "propulsion": ours["propulsion"],
                                  "failing_checks": ours["failing_checks"]},
                           "compare": result["compare"]})
+    lines += ["", "## The held-out pair", "",
+              "GOMX-4B and OPS-SAT were added after the fixes. Their sentences were written before V6 was run on them, and nothing was changed afterwards to suit them.", "",
+              "| Measure | Result |", "|---|---|",
+              "| Thruster as flown | %d of %d scored |" % (held["propulsion_same"], held["propulsion_same_scored"]),
+              "| Orbit inclination within 5 degrees | %d of %d |" % (held["inclination_within_5_deg"], held["satellites"]),
+              "| Attitude control of the same class | %d of %d |" % (held["attitude_same"], held["attitude_same_scored"]),
+              "| Mass: median ratio | %.2f |" % held["mass_median_ratio"],
+              "| V6 says it fails, although it flew | %d of %d |" % (held["fails_though_it_flew"], held["satellites"]),
+              "| Flown orbit life inside V6's quiet-to-active range | %d of %d scored |" % (held["life_in_range"], held["life_scored"]), "",
+              "The reader fixes held (orbit and thruster right on both). Mass and attitude control did not: V6 came out at 0.3 to 0.45 of the flown mass,",
+              "and gave neither the star tracker both flew. That matches what the first seven show.", ""]
     lines += ["", "## Orbit life", "",
               "The Builder's own estimate uses one fixed atmosphere and comes out at %.2f of the flown life at the median (%d scored)." % (now["summary"]["life_builder_median_ratio"], now["summary"]["life_scored"]),
               "V6 now repeats the sum with the ECSS-E-ST-10-04C densities for a quiet, a moderate and an active Sun.",
               "The flown life falls inside V6's quiet-to-active range for %d of %d." % (now["summary"]["life_in_range"], now["summary"]["life_scored"]), "",
-              "| Satellite | Flown, years | V6 quiet Sun | V6 moderate | V6 active | V6 mass over flown |", "|---|---|---|---|---|---|"]
+              "Allowing the mass to be anywhere from what V6 counted up to the size's limit, the flown life is inside the range for %d of %d." % (now["summary"]["life_in_range_to_mass_limit"], now["summary"]["life_scored"]), "",
+              "| Satellite | Flown, years | V6 quiet Sun | V6 moderate | V6 active | V6 quiet Sun at the mass limit | V6 mass over flown |", "|---|---|---|---|---|---|---|"]
     for result in now["results"]:
         flown = result["flown"]
         years = result["v6"].get("life_years_quiet_moderate_active")
         if flown.get("life_years") is None or not years:
             continue
         cells = ["over 100" if value is None else "%.2f" % value for value in years]
-        lines.append("| %s | %.2f | %s | %s | %s | %s |" % (flown["name"], flown["life_years"], cells[0], cells[1], cells[2], times(result["compare"]["mass"])))
+        heavy = result["v6"].get("life_years_at_mass_limit")
+        heavy_cell = "%.2f" % heavy[0] if heavy and heavy[0] is not None else "not worked out"
+        lines.append("| %s | %.2f | %s | %s | %s | %s | %s |" % (flown["name"], flown["life_years"], cells[0], cells[1], cells[2], heavy_cell, times(result["compare"]["mass"])))
     lines += ["", "These five flew between 2015 and 2021, mostly with a quiet Sun, so the quiet column is the fair one to compare. It is still",
               "short by up to five times. The satellites where V6's mass is closest (MinXSS-1, IceCube) are also closest on life, which points at mass",
               "and the drag area of the deployed panels as the remaining causes.", ""]
@@ -101,11 +117,11 @@ def main():
               "4. **The packer cannot place a part as wide as the frame.** Integrated attitude units (Blue Canyon XACT, MAI-400) are 100 mm wide by design and four of the seven flew one. V6 reports them as not fitting.",
               "5. **Battery is 1.4 times flown at the median,** and 2.9 times for the two satellites that flew a 14.8 Wh pack. The catalog's smallest ranked packs are larger.",
               "6. **CSSWE fails the five-year re-entry rule.** That one is right for today: it flew in 2012 under the older 25-year rule.", "",
-              "Limits of this score: seven satellites, one source each (eoPortal), all 3U or 6U, all United States missions, all launched 2012 to 2018.",
-              "The sentences were written by the same person who then fixed the reader, so the reader fixes are not an independent test.",
-              "The next step is more satellites, written up by someone else.", ""]
+              "Limits of this score: nine satellites, one source each (eoPortal), all 3U or 6U, seven of them United States missions, all launched 2012 to 2019.",
+              "For the first seven, the sentences were written by the same person who then fixed the reader, so those reader results are not an independent test.",
+              "The held-out pair is small. The next step is more satellites, written up by someone else.", ""]
     open(os.path.join(V6, "docs", "FLOWN.md"), "w", encoding="utf-8").write("\n".join(lines))
-    json.dump({"summary": now["summary"], "before": before["summary"], "rows": site_rows}, open(os.path.join(V6, "site", "designs", "flown.json"), "w", encoding="utf-8"))
+    json.dump({"summary": now["summary"], "held_out": held, "before": before["summary"], "rows": site_rows}, open(os.path.join(V6, "site", "designs", "flown.json"), "w", encoding="utf-8"))
     print("wrote FLOWN.md and flown.json")
 
 

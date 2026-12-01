@@ -278,14 +278,21 @@ def orbit_life_range(analysis):
 
     def words(value):
         return "over %g years" % LIFE_CAP_YEARS if value is None else ("%.2g years" % value)
-    table = {"head": ["Solar activity", "Orbit life"], "rows": [[label, words(value)] for (label, column), value in zip(ACTIVITY, years)]}
+    limit_kg = (((analysis.get("calcs") or {}).get("budget.mass") or {}).get("inputs") or {}).get("limit", {}).get("value")
+    years_at_limit = None
+    if limit_kg and limit_kg > mass_kg:
+        years_at_limit = [decay_years(altitude_km, float(limit_kg), area_m2, drag_coefficient, column) for label, column in ACTIVITY]
+        table = {"head": ["Solar activity", "At the %.3g kg counted here" % mass_kg, "If built up to the %.3g kg limit" % limit_kg],
+                 "rows": [[label, words(value), words(heavy)] for (label, column), value, heavy in zip(ACTIVITY, years, years_at_limit)]}
+    else:
+        table = {"head": ["Solar activity", "Orbit life"], "rows": [[label, words(value)] for (label, column), value in zip(ACTIVITY, years)]}
     out = {"key": "orbit_life_range", "title": "Orbit life across the solar cycle", "value": years[1], "unit": "years", "table": table,
-           "range_years": years, "equation": "da/dt = -density(h) x (C_D x A / m) x sqrt(mu x a), down to 300 km",
+           "range_years": years, "range_years_at_mass_limit": years_at_limit, "equation": "da/dt = -density(h) x (C_D x A / m) x sqrt(mu x a), down to 300 km",
            "inputs": [{"name": "altitude", "value": altitude_km, "unit": "km", "source": "orbit"}, {"name": "mass", "value": mass_kg, "unit": "kg", "source": "mass budget"},
                       {"name": "mean cross-section", "value": area_m2, "unit": "m2", "source": "the Builder's lifetime analysis"},
                       {"name": "drag coefficient", "value": drag_coefficient, "unit": "", "source": "ASSUMED"}],
            "assumptions": ["density: " + ECSS_SOURCE, "the Sun stays at one activity level for the whole decay; a real mission crosses levels",
-                           "the decay stops at 300 km, where the table starts; the rest takes days to weeks", "a mass that is too low makes every life here too short"],
+                           "the decay stops at 300 km, where the table starts; the rest takes days to weeks", "a mass that is too low makes every life here too short: flown satellites weighed more than V6 designs do (v6/docs/FLOWN.md), so the second column is the likelier one"],
            "checked_by": "V6 estimate, numerical integration"}
     shortest = years[2]
     longest = years[0]

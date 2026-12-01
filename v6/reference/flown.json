@@ -29,7 +29,8 @@
   "worked": true,
   "source": "https://www.eoportal.org/satellite-missions/minxss",
   "life_years": 0.97,
-  "life_years_note": "354 days from deployment to re-entry"
+  "life_years_note": "354 days from deployment to re-entry",
+  "group": "first_seven"
  },
  {
   "id": "asteria",
@@ -61,7 +62,8 @@
   "worked": true,
   "source": "https://directory.eoportal.org/satellite-missions/asteria",
   "life_years": 2.0,
-  "life_years_note": "deployed 21 Nov 2017, last contact 5 Dec 2019; it was still in orbit then, so this is a minimum"
+  "life_years_note": "deployed 21 Nov 2017, last contact 5 Dec 2019; it was still in orbit then, so this is a minimum",
+  "group": "first_seven"
  },
  {
   "id": "raincube",
@@ -94,7 +96,8 @@
   "worked": true,
   "source": "https://www.eoportal.org/satellite-missions/raincube",
   "life_years": 2.45,
-  "life_years_note": "deployed July 2018, re-entered 24 Dec 2020"
+  "life_years_note": "deployed July 2018, re-entered 24 Dec 2020",
+  "group": "first_seven"
  },
  {
   "id": "csswe",
@@ -127,7 +130,8 @@
   "worked": true,
   "source": "https://eoportal.org/satellite-missions/csswe",
   "life_years": null,
-  "life_years_note": "higher orbit; still up when contact ended"
+  "life_years_note": "higher orbit; still up when contact ended",
+  "group": "first_seven"
  },
  {
   "id": "dove-flock-1",
@@ -161,7 +165,8 @@
   "worked": true,
   "source": "https://www.eoportal.org/satellite-missions/planet",
   "life_years": null,
-  "life_years_note": "not stated"
+  "life_years_note": "not stated",
+  "group": "first_seven"
  },
  {
   "id": "icecube",
@@ -194,7 +199,8 @@
   "worked": true,
   "source": "https://www.eoportal.org/satellite-missions/icecube",
   "life_years": 1.3,
-  "life_years_note": "deployed 16 May 2017; the source gives re-entry between July and October 2018"
+  "life_years_note": "deployed 16 May 2017; the source gives re-entry between July and October 2018",
+  "group": "first_seven"
  },
  {
   "id": "halosat",
@@ -224,6 +230,78 @@
   "worked": true,
   "source": "https://eoportal.org/satellite-missions/halosat",
   "life_years": 2.48,
-  "life_years_note": "deployed July 2018, re-entered 4 Jan 2021"
+  "life_years_note": "deployed July 2018, re-entered 4 Jan 2021",
+  "group": "first_seven"
+ },
+ {
+  "id": "gomx-4b",
+  "name": "GOMX-4B",
+  "who": "GomSpace and ESA",
+  "launched": "2018-02-02",
+  "group": "held_out",
+  "sentence": "A 6U technology demonstration with a hyperspectral camera, an inter-satellite radio link and a cold-gas thruster for orbit changes, in a 500 km sun-synchronous orbit for 3 years.",
+  "size_u": 6,
+  "mass_kg": 8.0,
+  "mass_note": "approximately 8 kg",
+  "altitude_km": 500,
+  "inclination_deg": 97.32,
+  "deployed_from": "rocket",
+  "solar_deployable": null,
+  "solar_sun_w": null,
+  "solar_note": "not stated",
+  "load_avg_w": null,
+  "load_peak_w": null,
+  "battery_wh": null,
+  "attitude": "three_axis_star_tracker",
+  "attitude_note": "reaction wheels, magnetorquers, sun sensors and a star tracker",
+  "propulsion": true,
+  "payload_mass_kg": null,
+  "payload_power_w": 11.0,
+  "radio_bands": [
+   "uhf",
+   "s"
+  ],
+  "life_note": "operated from 2018 to 31 March 2023",
+  "life_years": null,
+  "life_years_note": "still in orbit at end of operations",
+  "worked": true,
+  "source": "https://directory.eoportal.org/satellite-missions/gomx-4"
+ },
+ {
+  "id": "ops-sat",
+  "name": "OPS-SAT",
+  "who": "ESA and TU Graz",
+  "launched": "2019-12-18",
+  "group": "held_out",
+  "sentence": "A 3U technology demonstration that flies a powerful on-board computer, a camera and an X-band downlink, in a 515 km sun-synchronous orbit.",
+  "size_u": 3,
+  "mass_kg": 5.4,
+  "mass_note": "",
+  "altitude_km": 515,
+  "inclination_deg": 97.5,
+  "inclination_note": "the source says sun-synchronous at 515 km and gives no angle; 97.5 degrees is the sun-synchronous angle for that height",
+  "deployed_from": "rocket",
+  "solar_deployable": true,
+  "solar_sun_w": 30.0,
+  "solar_note": "30 W peak; two double-folded deployable panels plus body panels",
+  "load_avg_w": null,
+  "load_peak_w": null,
+  "battery_wh": null,
+  "battery_note": "GomSpace BP-X pack; watt-hours not stated",
+  "attitude": "three_axis_star_tracker",
+  "attitude_note": "iADCS-100 with an ST-200 star tracker and reaction wheels",
+  "propulsion": null,
+  "payload_mass_kg": null,
+  "payload_power_w": null,
+  "radio_bands": [
+   "uhf",
+   "s",
+   "x"
+  ],
+  "life_note": "about 4.5 years in orbit, ended by re-entry in May 2024",
+  "life_years": 4.4,
+  "life_years_note": "launched 18 Dec 2019, mission ended with re-entry 22 May 2024",
+  "worked": true,
+  "source": "https://www.eoportal.org/satellite-missions/ops-sat"
  }
 ]

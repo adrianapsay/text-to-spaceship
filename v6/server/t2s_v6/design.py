@@ -192,6 +192,11 @@ def count_bad(analysis):
 NAMED_KIND_SLOT = {"camera": "payload", "gnss": "gnss", "reaction_wheel": "wheels", "star_tracker": "star_tracker"}
 
 
+# a word that describes the camera asked for, and the pattern looked for in the sentence and in a catalog entry's own text
+NAMED_PART_WORDS = (("hyperspectral", r"hyperspectral|hyper-spectral"), ("multispectral", r"multispectral|multi-spectral"),
+                    ("thermal infrared", r"thermal infrared|thermal camera|\btir\b|lwir|long.wave infrared"), ("short-wave infrared", r"short.wave infrared|\bswir\b"))
+
+
 def named_parts(statement, design, analysis):
     """Parts the sentence names that the Builder left out ("flies a small GPS receiver", "with a star tracker").
     The Builder sizes from the mission type alone, so a technology demonstration gets no camera even when the sentence
@@ -215,6 +220,17 @@ def named_parts(statement, design, analysis):
         if kind in ("reaction_wheel", "star_tracker") and "adcs_unit" in kinds_picked:
             continue
         fits, rejected = recommend._split_fit(catalog.by_category(kind), analysis["size_u"])
+        described = ""
+        for word, pattern in NAMED_PART_WORDS:
+            if kind == "camera" and re.search(pattern, statement.lower()):
+                matching = [entry for entry in fits if re.search(pattern, json.dumps(entry).lower())]
+                if matching:
+                    fits = matching
+                    described = word + " "
+                else:
+                    log.append({"slot": slot, "tried": "a " + word + " camera", "kept": False,
+                                "why": "no catalog camera described as " + word + " fits a %gU, so the best-ranked camera of any kind is used" % analysis["size_u"]})
+                break
         ranked = recommend.rank(fits, recommend.weights(recommend.prefs_of(design)))
         if not ranked:
             log.append({"slot": slot, "tried": "a " + catalog.CATEGORIES[kind].lower(), "kept": False,
@@ -223,7 +239,7 @@ def named_parts(statement, design, analysis):
         entry = ranked[0][1]
         selections[slot] = (entry["id"], wanted["qty"])
         log.append({"slot": slot, "replaced": "nothing in this slot", "with": "%d x %s" % (wanted["qty"], recommend.name(entry)), "kept": True,
-                    "why": "you named a " + catalog.CATEGORIES[kind].lower() + ", and the mission type alone would have left it out"})
+                    "why": "you named a " + described + catalog.CATEGORIES[kind].lower() + ", and the mission type alone would have left it out"})
     return selections, log
 
 
