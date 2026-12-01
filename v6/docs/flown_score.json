@@ -17,6 +17,9 @@
   "propulsion_same": 7,
   "deployable_same": 6,
   "size_same": 7,
+  "life_scored": 5,
+  "life_in_range": 0,
+  "life_builder_median_ratio": 0.06,
   "fails_though_it_flew": 5,
   "inclination_within_5_deg": 7
  },
@@ -54,10 +57,18 @@
     ],
     "life_note": "about one year in orbit before re-entry",
     "worked": true,
-    "source": "https://www.eoportal.org/satellite-missions/minxss"
+    "source": "https://www.eoportal.org/satellite-missions/minxss",
+    "life_years": 0.97,
+    "life_years_note": "354 days from deployment to re-entry"
    },
    "v6": {
     "size_u": 3,
+    "life_years_quiet_moderate_active": [
+     0.9263431340534356,
+     0.12710199646320322,
+     0.05541841787081495
+    ],
+    "life_years_builder": 0.166422,
     "mass_kg": 2.77462,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -95,6 +106,8 @@
     "propulsion_same": true,
     "deployable_same": true,
     "size_same": true,
+    "life_in_range": false,
+    "life_builder": 0.17,
     "fails_though_it_flew": true
    },
    "read": [
@@ -174,10 +187,18 @@
     ],
     "life_note": "90-day prime mission, operated about two years",
     "worked": true,
-    "source": "https://directory.eoportal.org/satellite-missions/asteria"
+    "source": "https://directory.eoportal.org/satellite-missions/asteria",
+    "life_years": 2.0,
+    "life_years_note": "deployed 21 Nov 2017, last contact 5 Dec 2019; it was still in orbit then, so this is a minimum"
    },
    "v6": {
     "size_u": 6,
+    "life_years_quiet_moderate_active": [
+     0.44330243886340615,
+     0.060824788294156856,
+     0.02652053963263519
+    ],
+    "life_years_builder": 0.0796413,
     "mass_kg": 2.86587,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -215,6 +236,8 @@
     "propulsion_same": true,
     "deployable_same": true,
     "size_same": true,
+    "life_in_range": false,
+    "life_builder": 0.04,
     "fails_though_it_flew": true
    },
    "read": [
@@ -290,18 +313,26 @@
     ],
     "life_note": "nearly 2.5 years in orbit",
     "worked": true,
-    "source": "https://www.eoportal.org/satellite-missions/raincube"
+    "source": "https://www.eoportal.org/satellite-missions/raincube",
+    "life_years": 2.45,
+    "life_years_note": "deployed July 2018, re-entered 24 Dec 2020"
    },
    "v6": {
     "size_u": 6,
-    "mass_kg": 7.91543,
+    "life_years_quiet_moderate_active": [
+     0.820915053720812,
+     0.11263638539430691,
+     0.04911118980768326
+    ],
+    "life_years_builder": 0.147481,
+    "mass_kg": 7.96898,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 26.53695312527678,
     "solar_orbit_avg_w": 16.184891162959538,
-    "load_avg_w": 7.0,
-    "load_published_only_w": 6.39628,
+    "load_avg_w": 7.12,
+    "load_published_only_w": 6.51628,
     "battery_wh": 100.0,
     "attitude": "three_axis_wheels",
     "propulsion": false,
@@ -309,7 +340,7 @@
     "payload": [],
     "parts": [
      "1 x AAC Clyde Space ZAPHOD 6U Structure",
-     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
+     "3 x NanoAvionics (Kongsberg NanoAvionics) RW0",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
      "1 x Spacemanic Celeste",
@@ -332,6 +363,8 @@
     "propulsion_same": true,
     "deployable_same": true,
     "size_same": true,
+    "life_in_range": false,
+    "life_builder": 0.06,
     "fails_though_it_flew": false
    },
    "read": [
@@ -417,10 +450,18 @@
     ],
     "life_note": "about two years of data",
     "worked": true,
-    "source": "https://eoportal.org/satellite-missions/csswe"
+    "source": "https://eoportal.org/satellite-missions/csswe",
+    "life_years": null,
+    "life_years_note": "higher orbit; still up when contact ended"
    },
    "v6": {
     "size_u": 3,
+    "life_years_quiet_moderate_active": [
+     null,
+     7.132937792657668,
+     1.6552933700348442
+    ],
+    "life_years_builder": 9.81827,
     "mass_kg": 2.94368,
     "altitude_km": null,
     "inclination_deg": 65.0,
@@ -459,6 +500,8 @@
     "propulsion_same": true,
     "deployable_same": false,
     "size_same": true,
+    "life_in_range": null,
+    "life_builder": null,
     "fails_though_it_flew": true
    },
    "read": [
@@ -540,10 +583,18 @@
     ],
     "life_note": "about one year expected from the ISS orbit",
     "worked": true,
-    "source": "https://www.eoportal.org/satellite-missions/planet"
+    "source": "https://www.eoportal.org/satellite-missions/planet",
+    "life_years": null,
+    "life_years_note": "not stated"
    },
    "v6": {
     "size_u": 3,
+    "life_years_quiet_moderate_active": [
+     1.2807410330929119,
+     0.17553792497246484,
+     0.07653722481940832
+    ],
+    "life_years_builder": 0.229841,
     "mass_kg": 3.83197,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -590,6 +641,8 @@
     "propulsion_same": true,
     "deployable_same": true,
     "size_same": true,
+    "life_in_range": null,
+    "life_builder": null,
     "fails_though_it_flew": true
    },
    "read": [
@@ -660,18 +713,26 @@
     ],
     "life_note": "planned 28 days, operated over a year",
     "worked": true,
-    "source": "https://www.eoportal.org/satellite-missions/icecube"
+    "source": "https://www.eoportal.org/satellite-missions/icecube",
+    "life_years": 1.3,
+    "life_years_note": "deployed 16 May 2017; the source gives re-entry between July and October 2018"
    },
    "v6": {
     "size_u": 3,
-    "mass_kg": 3.73642,
+    "life_years_quiet_moderate_active": [
+     0.8983169785215,
+     0.12325657440484547,
+     0.05374175493514336
+    ],
+    "life_years_builder": 0.161387,
+    "mass_kg": 3.78997,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 14.49562996212752,
     "solar_orbit_avg_w": 8.840886599452897,
-    "load_avg_w": 4.5,
-    "load_published_only_w": 3.89628,
+    "load_avg_w": 4.62,
+    "load_published_only_w": 4.01628,
     "battery_wh": 43.0,
     "attitude": "three_axis_wheels",
     "propulsion": false,
@@ -679,7 +740,7 @@
     "payload": [],
     "parts": [
      "1 x ISISPACE 3-Unit CubeSat structure",
-     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
+     "3 x NanoAvionics (Kongsberg NanoAvionics) RW0",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
      "1 x Spacemanic Celeste",
@@ -693,7 +754,7 @@
     ]
    },
    "compare": {
-    "mass": 0.93,
+    "mass": 0.95,
     "battery": 1.07,
     "load": 0.19,
     "solar": 0.48,
@@ -702,6 +763,8 @@
     "propulsion_same": true,
     "deployable_same": true,
     "size_same": true,
+    "life_in_range": false,
+    "life_builder": 0.12,
     "fails_though_it_flew": false
    },
    "read": [
@@ -742,7 +805,7 @@
     },
     {
      "qid": "mission.lifetime_years",
-     "value": 0.15,
+     "value": 0.16,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],
@@ -779,10 +842,18 @@
     "radio_bands": [],
     "life_note": "about 2.5 years in orbit",
     "worked": true,
-    "source": "https://eoportal.org/satellite-missions/halosat"
+    "source": "https://eoportal.org/satellite-missions/halosat",
+    "life_years": 2.48,
+    "life_years_note": "deployed July 2018, re-entered 4 Jan 2021"
    },
    "v6": {
     "size_u": 6,
+    "life_years_quiet_moderate_active": [
+     0.44330243886340615,
+     0.060824788294156856,
+     0.02652053963263519
+    ],
+    "life_years_builder": 0.0796413,
     "mass_kg": 2.86587,
     "altitude_km": null,
     "inclination_deg": 51.6,
@@ -820,6 +891,8 @@
     "propulsion_same": true,
     "deployable_same": true,
     "size_same": true,
+    "life_in_range": false,
+    "life_builder": 0.03,
     "fails_though_it_flew": true
    },
    "read": [

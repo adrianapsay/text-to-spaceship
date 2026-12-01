@@ -26,11 +26,30 @@ A ratio is V6 divided by flown. 1.00 is a match. A value the source does not sta
 |---|---|---|---|---|---|---|
 | [MinXSS-1](https://www.eoportal.org/satellite-missions/minxss) | 3U | 4, 2.77 kg | 14.8, 43 Wh | 7.3, 2.63 W | three-axis, star tracker, three-axis, star tracker | 1 |
 | [ASTERIA](https://directory.eoportal.org/satellite-missions/asteria) | 6U | 10.2, 2.87 kg | 52.7, 30 Wh | not stated, 3.02 W | three-axis, star tracker, three-axis, star tracker | 1 |
-| [RainCube](https://www.eoportal.org/satellite-missions/raincube) | 6U | 12, 7.92 kg | 70, 100 Wh | not stated, 7 W | three-axis, star tracker, three-axis, wheels | 0 |
+| [RainCube](https://www.eoportal.org/satellite-missions/raincube) | 6U | 12, 7.97 kg | 70, 100 Wh | not stated, 7.12 W | three-axis, star tracker, three-axis, wheels | 0 |
 | [CSSWE](https://eoportal.org/satellite-missions/csswe) | 3U | 3.5, 2.94 kg | 14.8, 43 Wh | not stated, 1.93 W | passive magnets, magnetorquers only | 1 |
 | [Dove (Flock-1)](https://www.eoportal.org/satellite-missions/planet) | 3U | 5, 3.83 kg | not stated, 43 Wh | not stated, 1.7 W | three-axis, wheels, three-axis, star tracker | 4 |
-| [IceCube](https://www.eoportal.org/satellite-missions/icecube) | 3U | 4, 3.74 kg | 40, 43 Wh | 24, 4.5 W | three-axis, star tracker, three-axis, wheels | 0 |
+| [IceCube](https://www.eoportal.org/satellite-missions/icecube) | 3U | 4, 3.79 kg | 40, 43 Wh | 24, 4.62 W | three-axis, star tracker, three-axis, wheels | 0 |
 | [HaloSat](https://eoportal.org/satellite-missions/halosat) | 6U | 12, 2.87 kg | not stated, 30 Wh | not stated, 3.02 W | three-axis, star tracker, three-axis, star tracker | 1 |
+
+## Orbit life
+
+The Builder's own estimate uses one fixed atmosphere and comes out at 0.06 of the flown life at the median (5 scored).
+V6 now repeats the sum with the ECSS-E-ST-10-04C densities for a quiet, a moderate and an active Sun.
+The flown life falls inside V6's quiet-to-active range for 0 of 5.
+
+| Satellite | Flown, years | V6 quiet Sun | V6 moderate | V6 active | V6 mass over flown |
+|---|---|---|---|---|---|
+| MinXSS-1 | 0.97 | 0.93 | 0.13 | 0.06 | 0.69 x |
+| ASTERIA | 2.00 | 0.44 | 0.06 | 0.03 | 0.28 x |
+| RainCube | 2.45 | 0.82 | 0.11 | 0.05 | 0.66 x |
+| IceCube | 1.30 | 0.90 | 0.12 | 0.05 | 0.95 x |
+| HaloSat | 2.48 | 0.44 | 0.06 | 0.03 | 0.24 x |
+
+These five flew between 2015 and 2021, mostly with a quiet Sun, so the quiet column is the fair one to compare. It is still
+short by up to five times. The satellites where V6's mass is closest (MinXSS-1, IceCube) are also closest on life, which points at mass
+and the drag area of the deployed panels as the remaining causes.
+
 
 ## What V6 says fails, for satellites that worked
 
@@ -53,12 +72,13 @@ Fixed on 2026-12-01, found by this score:
 - Arcsecond pointing was ignored. It now selects star-tracker class attitude control.
 - A part with no published power was left out of the power budget without a visible flag. A new estimate adds it back at the catalog median.
 - A crash in the fix loop when a slot had no ranked alternative.
+- Orbit life is now also worked out for a quiet, a moderate and an active Sun, from the ECSS density table.
 
 Still wrong, in order of size:
 
 1. **Power use is about a quarter of what flew.** V6 adds up published typical power of the parts it picks. Flown satellites report 7 to 24 W on average. Heaters, transmit time, payloads that stay on and bus overhead are not in V6's sum. Solar panels are sized from that sum, so they come out at about half. Before the fixes the solar ratio looked better (0.91) only because the thruster nobody asked for added load.
 2. **Mass is about 0.7 of flown for 3U and 0.25 to 0.3 for the 6U telescopes.** An unstated payload is a 0.5 kg placeholder. Harness, fasteners and bus structure beyond the frame are light in V6.
-3. **Orbit life is far shorter than flown.** At 400 km V6 estimates 0.1 to 0.2 years. These satellites stayed up 1 to 2.5 years. Two causes: the mass is too low (see 2), and the drag model uses one fixed atmosphere, while most of these flew when the Sun was quiet.
+3. **Orbit life is shorter than flown.** The Builder's fixed-atmosphere estimate is 0.1 to 0.2 years at 400 km against 1 to 2.5 flown. With quiet-Sun densities V6 gets 0.4 to 0.9 years: closer, not there. See the orbit life table above.
 4. **The packer cannot place a part as wide as the frame.** Integrated attitude units (Blue Canyon XACT, MAI-400) are 100 mm wide by design and four of the seven flew one. V6 reports them as not fitting.
 5. **Battery is 1.4 times flown at the median,** and 2.9 times for the two satellites that flew a 14.8 Wh pack. The catalog's smallest ranked packs are larger.
 6. **CSSWE fails the five-year re-entry rule.** That one is right for today: it flew in 2012 under the older 25-year rule.

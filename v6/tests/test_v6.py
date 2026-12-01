@@ -160,3 +160,47 @@ def test_the_pipeline_shows_an_analysis_it_is_given(tmp_path, monkeypatch):
     assert design_record == {"size_u": 3}
     assert analysis == {"checks": []}
     assert notes == []
+
+
+def test_reader_takes_an_iss_orbit_and_a_stated_inclination():
+    station = prompt.read("A 3U CubeSat that takes pictures of Earth, deployed from the ISS at 400 km.")
+    assert answer_of(station, "orbit.choice") == "iss"
+    inclined = prompt.read("A 3U student CubeSat with a 1.25 kg particle detector, in a 490 by 790 km orbit at 65 degrees.")
+    assert answer_of(inclined, "orbit.choice") == "custom"
+    assert answer_of(inclined, "orbit.inclination_deg") == 65.0
+    assert answer_of(inclined, "orbit.altitude_km") == 640.0
+    assert answer_of(inclined, "payload.mass_kg") == 1.25
+
+
+def test_reader_takes_payload_power_from_the_instrument_and_its_duty():
+    findings = prompt.read("A 6U satellite with a 22 W Ka-band rain radar payload of 5.5 kg that runs 25 % of the time.")
+    assert answer_of(findings, "payload.power_w") == 22.0
+    assert answer_of(findings, "payload.mass_kg") == 5.5
+    assert answer_of(findings, "payload.duty_pct") == 25.0
+    assert answer_of(prompt.read("A 3U CubeSat with a 2.5 W spectrometer.")["answers"] and prompt.read("A 3U CubeSat with a 2.5 W spectrometer."), "payload.power_w") == 2.5
+
+
+def test_arcsecond_pointing_asks_for_fine_attitude_control():
+    findings = prompt.read("A 3U CubeSat pointing at the Sun to within a few arcseconds.")
+    assert answer_of(findings, "payload.pointing") == "inertial"
+
+
+def test_no_thruster_unless_asked_and_the_mission_lasts_as_long_as_the_orbit():
+    from t2s_v6 import design
+    library.install()
+    record, found, analysis, log = design.fix_loop_with_size("A 3U CubeSat that takes pictures of Earth, deployed from the ISS at 400 km.", None, {})
+    slots = [row["slot"] for row in design.part_rows(analysis) if not row.get("missing")]
+    assert "propulsion" not in slots
+    assert any(finding["qid"] == "mission.lifetime_years" and "ASSUMED" in finding["why"] for finding in found["found"])
+    record, found, analysis, log = design.fix_loop_with_size("A 3U CubeSat with a thruster to hold its orbit at 400 km for 3 years.", None, {})
+    assert not any(finding["qid"] == "propulsion.need" and finding["value"] == "none" for finding in found["found"])
+
+
+def test_parts_with_no_published_power_are_added_back_as_an_estimate():
+    from t2s_v6 import design
+    library.install()
+    record, found, analysis, log = design.fix_loop_with_size("A 6U space telescope that measures the brightness of stars to find exoplanets, with pointing stable to 0.5 arcsecond, deployed from the ISS at 400 km.", None, {})
+    check = extra_checks.unpublished_power(analysis)
+    assert check is not None
+    assert check["status"] in ("estimate_ok", "estimate_concern")
+    assert check["value"] > analysis["calcs"]["power.load_avg"]["value"]

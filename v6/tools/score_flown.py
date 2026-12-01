@@ -60,7 +60,9 @@ def score_one(flown):
     load_w = calc(analysis, "power.load_avg")
     if added_back is not None:
         load_w = added_back["value"]
-    ours = {"size_u": analysis["size_u"], "mass_kg": calc(analysis, "budget.mass"), "altitude_km": orbit.get("altitude_km"),
+    life_range = extra_checks.orbit_life_range(analysis)
+    life_years = life_range["range_years"] if life_range else None
+    ours = {"size_u": analysis["size_u"], "life_years_quiet_moderate_active": life_years, "life_years_builder": calc(analysis, "orbit.lifetime"), "mass_kg": calc(analysis, "budget.mass"), "altitude_km": orbit.get("altitude_km"),
             "inclination_deg": calc(analysis, "orbit.inclination"), "solar_deployable": deployable, "solar_sun_w": sun_w, "solar_orbit_avg_w": orbit_avg_w,
             "load_avg_w": load_w, "load_published_only_w": calc(analysis, "power.load_avg"), "battery_wh": calc(analysis, "power.battery"),
             "attitude": attitude_of(kinds), "propulsion": "propulsion" in kinds, "failing_checks": failing,
@@ -72,6 +74,8 @@ def score_one(flown):
                "inclination_off_deg": None if ours["inclination_deg"] is None else round(abs(ours["inclination_deg"] - flown["inclination_deg"]), 1),
                "attitude_same": ours["attitude"] == flown["attitude"], "propulsion_same": ours["propulsion"] == flown["propulsion"],
                "deployable_same": ours["solar_deployable"] == flown["solar_deployable"], "size_same": ours["size_u"] == flown["size_u"],
+               "life_in_range": None if not life_years or flown.get("life_years") is None else bool((life_years[2] or 0) <= flown["life_years"] <= (life_years[0] or 1e9)),
+               "life_builder": ratio(calc(analysis, "orbit.lifetime"), flown.get("life_years")),
                "fails_though_it_flew": bool(failing) and bool(flown.get("worked"))}
     return {"id": flown["id"], "name": flown["name"], "sentence": flown["sentence"], "source": flown["source"], "flown": flown, "v6": ours, "compare": compare,
             "read": found["found"], "not_used": found["not_used"]}
@@ -96,6 +100,11 @@ def summary_of(results):
         out[key + "_within_30_pct"] = sum(1 for value in ratios if 0.7 <= value <= 1.3)
     for key in ("attitude_same", "propulsion_same", "deployable_same", "size_same"):
         out[key] = sum(1 for result in results if result["compare"][key])
+    scored = [result["compare"]["life_in_range"] for result in results if result["compare"]["life_in_range"] is not None]
+    out["life_scored"] = len(scored)
+    out["life_in_range"] = sum(1 for value in scored if value)
+    builder = [result["compare"]["life_builder"] for result in results if result["compare"]["life_builder"] is not None]
+    out["life_builder_median_ratio"] = median(builder)
     out["fails_though_it_flew"] = sum(1 for result in results if result["compare"]["fails_though_it_flew"])
     off = [result["compare"]["inclination_off_deg"] for result in results if result["compare"]["inclination_off_deg"] is not None]
     out["inclination_within_5_deg"] = sum(1 for value in off if value <= 5)

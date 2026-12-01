@@ -6,6 +6,7 @@ These are first estimates. Each one states its method and its assumptions, and i
     "no_data"           a published value needed to decide is missing
 They never count as a verified pass on the page.
 """
+import math
 
 DOD_GUIDE = 0.30
 # Yearly total ionising dose in low Earth orbit behind 1 to 2 mm of aluminium. A coarse band, not computed for this orbit.
@@ -217,6 +218,93 @@ def thermal_cases(analysis):
             "checked_by": "V6 estimate on the Builder's single-node temperatures"}
 
 
+# Total atmospheric density, kg/m3, by altitude (km) for low, moderate and high (long term) solar activity.
+# ECSS-E-ST-10-04C (15 November 2008), Annex G, Table G-4 (JB-2006 model). Low: F10.7 65, Ap 0. Moderate: F10.7 140, Ap 15.
+# High, long term: F10.7 250, Ap 45.
+ECSS_DENSITY = ((300.0, 5.86e-12, 2.69e-11, 5.00e-11), (400.0, 4.63e-13, 4.22e-12, 1.09e-11), (500.0, 5.44e-14, 8.60e-13, 3.04e-12),
+                (600.0, 1.14e-14, 2.06e-13, 9.82e-13), (700.0, 4.50e-15, 5.60e-14, 3.47e-13), (800.0, 2.53e-15, 1.85e-14, 1.32e-13))
+ECSS_SOURCE = "ECSS-E-ST-10-04C Annex G Table G-4 (JB-2006)"
+ACTIVITY = (("quiet Sun", 1), ("moderate Sun", 2), ("active Sun", 3))
+EARTH_RADIUS_M = 6378137.0
+EARTH_MU = 3.986004418e14
+LIFE_CAP_YEARS = 100.0
+
+
+def ecss_density(altitude_km, column):
+    """Density from the ECSS table: straight lines between rows in log(density). Outside 300 to 800 km the end rows' slope is kept."""
+    rows = ECSS_DENSITY
+    lower = rows[0]
+    upper = rows[1]
+    for index in range(len(rows) - 1):
+        if altitude_km >= rows[index][0]:
+            lower = rows[index]
+            upper = rows[index + 1]
+    share = (altitude_km - lower[0]) / (upper[0] - lower[0])
+    return math.exp(math.log(lower[column]) + share * (math.log(upper[column]) - math.log(lower[column])))
+
+
+def decay_years(altitude_km, mass_kg, area_m2, drag_coefficient, column, end_km=300.0):
+    """Years for a circular orbit to decay to end_km: da/dt = -density x (C_D A / m) x sqrt(mu a), in steps of at most 1 km or 10 days."""
+    semi_major = EARTH_RADIUS_M + altitude_km * 1000.0
+    limit = EARTH_RADIUS_M + end_km * 1000.0
+    ballistic = drag_coefficient * area_m2 / mass_kg
+    seconds = 0.0
+    while semi_major > limit:
+        rate = ecss_density((semi_major - EARTH_RADIUS_M) / 1000.0, column) * ballistic * math.sqrt(EARTH_MU * semi_major)
+        step = min(10.0 * 86400.0, 1000.0 / max(rate, 1e-30))
+        semi_major -= rate * step
+        seconds += step
+        if seconds > LIFE_CAP_YEARS * 365.25 * 86400.0:
+            return None
+    return seconds / (365.25 * 86400.0)
+
+
+def orbit_life_range(analysis):
+    """The Builder's orbit life uses one fixed atmosphere. The real one thins about ninefold at 400 km when the Sun is
+    quiet. This repeats the same decay sum with the ECSS densities for a quiet, a moderate and an active Sun."""
+    life = (analysis.get("calcs") or {}).get("orbit.lifetime") or {}
+    inputs = life.get("inputs") or {}
+    try:
+        altitude_km = float(inputs["h"]["value"])
+        mass_kg = float(inputs["m"]["value"])
+        area_m2 = float(inputs["A"]["value"])
+        drag_coefficient = float(inputs["C_D"]["value"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if altitude_km <= 300.0:
+        return None
+    years = [decay_years(altitude_km, mass_kg, area_m2, drag_coefficient, column) for label, column in ACTIVITY]
+    mission_years = analysis.get("mission_years")
+
+    def words(value):
+        return "over %g years" % LIFE_CAP_YEARS if value is None else ("%.2g years" % value)
+    table = {"head": ["Solar activity", "Orbit life"], "rows": [[label, words(value)] for (label, column), value in zip(ACTIVITY, years)]}
+    out = {"key": "orbit_life_range", "title": "Orbit life across the solar cycle", "value": years[1], "unit": "years", "table": table,
+           "range_years": years, "equation": "da/dt = -density(h) x (C_D x A / m) x sqrt(mu x a), down to 300 km",
+           "inputs": [{"name": "altitude", "value": altitude_km, "unit": "km", "source": "orbit"}, {"name": "mass", "value": mass_kg, "unit": "kg", "source": "mass budget"},
+                      {"name": "mean cross-section", "value": area_m2, "unit": "m2", "source": "the Builder's lifetime analysis"},
+                      {"name": "drag coefficient", "value": drag_coefficient, "unit": "", "source": "ASSUMED"}],
+           "assumptions": ["density: " + ECSS_SOURCE, "the Sun stays at one activity level for the whole decay; a real mission crosses levels",
+                           "the decay stops at 300 km, where the table starts; the rest takes days to weeks", "a mass that is too low makes every life here too short"],
+           "checked_by": "V6 estimate, numerical integration"}
+    shortest = years[2]
+    longest = years[0]
+    out["sentence"] = "The orbit lasts about %s with a quiet Sun, %s with a moderate Sun and %s with an active Sun." % (words(longest), words(years[1]), words(shortest))
+    if mission_years is None:
+        out["status"] = "no_data"
+        return out
+    if shortest is None or shortest >= mission_years:
+        out["status"] = "estimate_ok"
+        out["sentence"] += " It outlasts the %.2g-year mission at every level." % mission_years
+    elif longest is not None and longest < mission_years:
+        out["status"] = "estimate_concern"
+        out["sentence"] += " It is shorter than the %.2g-year mission at every level." % mission_years
+    else:
+        out["status"] = "estimate_ok"
+        out["sentence"] += " Whether it outlasts the %.2g-year mission depends on the solar cycle at launch." % mission_years
+    return out
+
+
 POWERED_KINDS = ("adcs_unit", "reaction_wheel", "magnetorquer", "star_tracker", "obc", "gnss", "sun_sensor")
 MARGIN_TARGET_PCT = 20.0
 
@@ -286,7 +374,7 @@ def unpublished_power(analysis):
 
 def run(analysis):
     results = []
-    for check in (battery_cycles(analysis), battery_through_orbits(analysis), peak_power(analysis), unpublished_power(analysis), thermal_cases(analysis), radiation(analysis)):
+    for check in (battery_cycles(analysis), battery_through_orbits(analysis), peak_power(analysis), unpublished_power(analysis), thermal_cases(analysis), radiation(analysis), orbit_life_range(analysis)):
         if check is not None:
             results.append(check)
     return results

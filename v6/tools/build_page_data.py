@@ -35,7 +35,7 @@ RULE_STAGE = {"voltage": "power", "data_interface": "power", "power": "power", "
               "adcs_knowledge": "parts", "adcs_pointing": "parts", "adcs_momentum": "parts"}
 BUILDER_STATUS = {"compatible": "pass", "incompatible": "fail", "unknown": "unproven", "assumptions": "pass"}
 EXTRA_STATUS = {"estimate_ok": "estimate", "estimate_concern": "estimate_concern", "no_data": "unproven"}
-EXTRA_STAGE = {"battery_cycles": "power", "battery_soc": "power", "peak_power": "power", "unpublished_power": "power", "thermal_cases": "thermal", "box_heat": "thermal", "radiation_dose": "environment", "runtime": "power"}
+EXTRA_STAGE = {"battery_cycles": "power", "battery_soc": "power", "peak_power": "power", "unpublished_power": "power", "thermal_cases": "thermal", "box_heat": "thermal", "radiation_dose": "environment", "orbit_life_range": "environment", "runtime": "power"}
 RANK = {"fail": 6, "estimate_concern": 5, "unproven": 4, "not_checked": 3, "estimate": 2, "pass": 1, "given": 0, "not_applicable": 0}
 
 

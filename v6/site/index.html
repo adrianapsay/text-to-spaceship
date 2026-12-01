@@ -145,6 +145,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var FEATURED = 't2-amateur-relay';
+  var FLOWN = null;
   var index = [], cache = {}, fieldCache = {}, current = null, V = null, openStage = null, openCheck = null;
   var STATUS_WORD = { pass: 'Passes', fail: 'Fails', unproven: 'No data to decide', not_checked: 'Not checked yet', given: 'Given', not_applicable: 'Does not apply', estimate: 'Estimate, inside its guide', estimate_concern: 'Estimate, outside its guide' };
   var ORDER = { fail: 0, estimate_concern: 1, unproven: 2, not_checked: 3, estimate: 4, pass: 5, given: 6, not_applicable: 7 };
@@ -221,8 +222,16 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         return '<tr><td><a href="' + esc(r.source) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a><br><span class="muted small">' + r.size_u + 'U, ' + esc(r.who) + ', ' + esc(r.launched.slice(0, 4)) + '</span></td>' + cell(r.flown.mass_kg, r.v6.mass_kg, 'kg', r.compare.mass) + cell(r.flown.battery_wh, r.v6.battery_wh, 'Wh', r.compare.battery) + cell(r.flown.load_avg_w, r.v6.load_avg_w, 'W', r.compare.load) +
           '<td>' + esc(r.flown.attitude) + ' <span class="muted">→</span> ' + esc(r.v6.attitude) + '</td><td' + (bad ? tipAttr(r.v6.failing_checks.join(' | ')) : '') + '>' + (bad ? mark('fail') + ' ' + bad + ' check' + (bad === 1 ? '' : 's') + ' fail' : mark('pass') + ' nothing fails') + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
-      '<p class="small muted">Before today\'s fixes V6 gave all ' + n + ' a thruster (none flew one) and the wrong orbit. Still wrong: power use is about a quarter of flown and mass is low, so V6 is not yet a sizing tool. Sources are linked on each name. Details: docs/FLOWN.md in the repository.</p>';
+      '<p class="small muted">Before the 1 December fixes V6 gave all ' + n + ' a thruster (none flew one) and the wrong orbit. Still wrong: power use is about a quarter of flown and mass is low, so V6 is not yet a sizing tool. Sources are linked on each name. Details: docs/FLOWN.md in the repository.</p>';
     return h;
+  }
+
+  function flownMass(d) {
+    if (!FLOWN || d.kind !== 'cubesat' || !d.best) return '';
+    var same = FLOWN.rows.filter(function (r) { return r.size_u + 'U' === d.size; });
+    if (!same.length) return '';
+    var rows = [{ name: 'This design', value: d.best.mass_kg, text: num(d.best.mass_kg) + ' kg', color: 'var(--s1)' }].concat(same.map(function (r) { return { name: r.name + ' (flew ' + r.launched.slice(0, 4) + ')', value: r.flown.mass_kg, text: num(r.flown.mass_kg) + ' kg', color: 'var(--s0)' }; }));
+    return fig('Mass against ' + d.size + ' satellites that flew', 'Flown satellites of this size were heavier than V6 designs tend to be: their payloads, harness and bus hardware weigh more than the parts counted here.', hbar(rows, { labelWidth: 170 }));
   }
 
   /* ---------- charts (inline SVG) ---------- */
@@ -390,6 +399,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       if (d.best) { var mp = d.mass_properties; h += '<div class="kv"><div><span>Layout checks</span><b>' + d.best.checks_passed + ' of ' + d.best.checks_total + '</b></div><div><span>Mass</span><b>' + num(d.best.mass_kg) + ' kg</b></div><div><span>Volume used</span><b>' + num(d.best.fill_pct) + ' %</b></div>' + (mp ? '<div><span>Balance off centre</span><b>' + num(mp.com_offset_mm) + ' mm</b></div>' : '') + '<div><span>Layouts tried</span><b>' + d.variants.length + '</b></div></div>'; }
       if (d.layout_note) h += '<p>' + esc(d.layout_note) + '</p>';
       if (c.mass) h += massChart(c.mass);
+      h += flownMass(d);
       if (d.layout_rounds.length > 1) h += '<p class="small muted">' + d.layout_rounds.length + ' layout rounds: a round left a part out, so the app swapped that part and packed again.</p>';
     }
     if (s.key === 'structure') {
@@ -735,6 +745,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     tip.textContent = t.dataset.tip; tip.style.display = 'block';
     tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
   });
+  fetch('designs/flown.json').then(function (r) { return r.json(); }).then(function (F) { FLOWN = F; if (current && openStage === 'layout') $('panel').innerHTML = panelHtml(current); }).catch(function () {});
   window.addEventListener('hashchange', route);
   fetch('designs/index.json').then(function (r) { return r.json(); }).then(function (d) { index = d; route(); }).catch(function () { $('main').innerHTML = '<p style="padding:32px 16px">The saved designs did not load. Reload the page to try again.</p>'; });
 })();
