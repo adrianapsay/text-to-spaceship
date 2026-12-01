@@ -170,6 +170,45 @@ def count_bad(analysis):
     return statuses.count("incompatible"), statuses.count("unknown")
 
 
+# a kind of part the sentence can name, and the Builder slot that holds it
+NAMED_KIND_SLOT = {"camera": "payload", "gnss": "gnss", "reaction_wheel": "wheels", "star_tracker": "star_tracker"}
+
+
+def named_parts(statement, design, analysis):
+    """Parts the sentence names that the Builder left out ("flies a small GPS receiver", "with a star tracker").
+    The Builder sizes from the mission type alone, so a technology demonstration gets no camera even when the sentence
+    asks for one. Returns ({slot: (catalog id, qty)}, log entries) for the best-ranked part of each such kind."""
+    from t2s.builder import catalog, recommend
+    from t2s_v6 import prompt
+    picks = analysis.get("picks") or {}
+    kinds_picked = set()
+    for pick in picks.values():
+        for item in pick.get("items") or []:
+            entry = catalog.by_id(item["id"])
+            if entry:
+                kinds_picked.add(entry["category"])
+    selections = {}
+    log = []
+    for wanted in prompt.read(statement)["wanted_kinds"]:
+        kind = wanted["kind"]
+        slot = NAMED_KIND_SLOT.get(kind)
+        if slot is None or kind in kinds_picked:
+            continue
+        if kind in ("reaction_wheel", "star_tracker") and "adcs_unit" in kinds_picked:
+            continue
+        fits, rejected = recommend._split_fit(catalog.by_category(kind), analysis["size_u"])
+        ranked = recommend.rank(fits, recommend.weights(recommend.prefs_of(design)))
+        if not ranked:
+            log.append({"slot": slot, "tried": "a " + catalog.CATEGORIES[kind].lower(), "kept": False,
+                        "why": "you named one, but no catalog part of this kind fits a %gU" % analysis["size_u"]})
+            continue
+        entry = ranked[0][1]
+        selections[slot] = (entry["id"], wanted["qty"])
+        log.append({"slot": slot, "replaced": "nothing in this slot", "with": "%d x %s" % (wanted["qty"], recommend.name(entry)), "kept": True,
+                    "why": "you named a " + catalog.CATEGORIES[kind].lower() + ", and the mission type alone would have left it out"})
+    return selections, log
+
+
 def fix_loop(statement, size_u, preferences, max_rounds=8):
     """Design, then swap a part for the next-ranked one whenever a check says that part cannot work.
     A swap is kept only if it removes the problem without adding an incompatible check. Every swap is logged."""
@@ -180,6 +219,10 @@ def fix_loop(statement, size_u, preferences, max_rounds=8):
     log = []
     tried = {}
     design, findings, analysis = builder_design(statement, size_u, preferences, selections)
+    selections, named_log = named_parts(statement, design, analysis)
+    if selections:
+        design, findings, analysis = builder_design(statement, size_u, preferences, selections)
+        log = log + named_log
     first_alternatives = dict((slot, list(pick.get("alternatives") or [])) for slot, pick in (analysis.get("picks") or {}).items())
     for _ in range(max_rounds):
         problems = problems_to_fix(analysis)
@@ -445,8 +488,8 @@ def run_layout(brief, budget_evals, wall_limit_s, packers):
     return started["run_id"], run, compare
 
 
-def design(statement, name=None, size_u=None, preferences=None, budget_evals=2000, wall_limit_s=300, packers=None, structure=True):
-    from t2s_v6 import library, extra_checks
+def design(statement, name=None, size_u=None, preferences=None, budget_evals=2000, wall_limit_s=300, packers=None, structure=True, launch=None):
+    from t2s_v6 import library, extra_checks, prompt
     from t2s.builder import catalog
     preferences = preferences or {}
     name = name or slug_of(statement)
@@ -525,20 +568,52 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         best = compare["rows"][0]["variant_id"]
     if best:
         out["variant"] = call("get_variant", {"run_id": run_id, "variant_id": best})
+        out["launch"] = prompt.launch_of(statement)
+        if launch:
+            out["launch"] = {"environment": launch, "stated": True, "why": "set by you"}
         if structure:
-            try:
-                for _ in range(6):
-                    out["structure"] = call("check_structure", {"run_id": run_id, "variant_id": best, "wait_s": 300.0})
-                    if out["structure"].get("status") in ("done", "failed"):
-                        break
-            except RuntimeError as error:
-                out["structure"] = {"status": "error", "why": str(error)}
+            out["structure"] = structure_check(run_id, best, out["launch"]["environment"])
         try:
             out["package"] = call("export_package", {"run_id": run_id, "variant_id": best})
         except RuntimeError as error:
             out["package"] = {"status": "error", "why": str(error)}
     out["pipeline"] = pipeline_of(run_id, best, design_record, analysis)
     return save(out, started_at)
+
+
+def structure_check(run_id, variant_id, environment):
+    """V4's whole-satellite structure check under one of its launch levels (gevs, spacex, nanoracks)."""
+    result = {"status": "error", "why": "not run"}
+    try:
+        for _ in range(6):
+            result = call("check_structure", {"run_id": run_id, "variant_id": variant_id, "environment": environment, "wait_s": 300.0})
+            if result.get("status") in ("done", "failed"):
+                break
+    except RuntimeError as error:
+        result = {"status": "error", "why": str(error)}
+    return result
+
+
+def other_launches(name, environments):
+    """Check a saved design's structure under more launch levels. Stored beside the first one as out["structures"]."""
+    from t2s_v6 import library, prompt
+    path = os.path.join(DESIGNS_FOLDER, name, "design.json")
+    out = json.load(open(path, encoding="utf-8"))
+    if out["kind"] != "cubesat" or not out.get("run_id") or not out.get("structure"):
+        return "no structure check to repeat"
+    library.install()
+    library.register_cad([row["id"] for row in out["parts"]])
+    variant_id = out["structure"]["variant_id"]
+    structures = out.get("structures") or {}
+    structures[out["structure"]["environment"]] = out["structure"]
+    for environment in environments:
+        if environment not in structures:
+            structures[environment] = structure_check(out["run_id"], variant_id, environment)
+    out["structures"] = structures
+    if "launch" not in out:
+        out["launch"] = prompt.launch_of(out["statement"])
+    json.dump(out, open(path, "w", encoding="utf-8"), indent=1, default=str)
+    return ", ".join("%s: %s" % (key, value.get("status")) for key, value in structures.items())
 
 
 def pipeline_of(run_id, variant_id, design_record, analysis):
@@ -632,8 +707,13 @@ def main():
     parser.add_argument("--wall", type=float, default=300)
     parser.add_argument("--packers")
     parser.add_argument("--no-structure", action="store_true")
+    parser.add_argument("--launch", choices=["gevs", "spacex", "nanoracks"], help="launch levels for the structure check (default: read from the sentence)")
+    parser.add_argument("--also-launch", help="with a saved design's name: repeat its structure check under these launch levels, e.g. spacex,nanoracks")
     parser.add_argument("--pref", action="append", default=[], help="slider=value, e.g. cost_performance=0")
     arguments = parser.parse_args()
+    if arguments.also_launch:
+        print(arguments.statement + ": " + other_launches(arguments.statement, arguments.also_launch.split(",")))
+        return
     if arguments.refresh:
         print(arguments.statement + ": " + refresh(arguments.statement))
         return
@@ -645,7 +725,7 @@ def main():
     if size_u is not None and size_u == int(size_u):
         size_u = int(size_u)
     packers = arguments.packers.split(",") if arguments.packers else None
-    out = design(arguments.statement, arguments.name, size_u, preferences, arguments.budget, arguments.wall, packers, not arguments.no_structure)
+    out = design(arguments.statement, arguments.name, size_u, preferences, arguments.budget, arguments.wall, packers, not arguments.no_structure, arguments.launch)
     print("saved " + out["_path"] + " in " + str(out["seconds"]) + " s")
     summary = (out.get("compare") or {}).get("summary") or (out.get("layout") or {}).get("why")
     print(summary)

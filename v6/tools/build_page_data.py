@@ -229,6 +229,30 @@ def propulsion_holds_orbit(design, by_stage):
             item["sentence"] = (item.get("sentence") or "") + " The chosen thruster carries %.0f m/s, short of the %.0f m/s needed to hold the altitude." % (have, need)
 
 
+def launches_of(design):
+    """One row per launch level the structure was checked under (the first check, and any repeated with --also-launch)."""
+    structures = dict(design.get("structures") or {})
+    first = design.get("structure") or {}
+    if first.get("environment") and first["environment"] not in structures:
+        structures[first["environment"]] = first
+    rows = []
+    for environment in ("gevs", "spacex", "nanoracks"):
+        result = structures.get(environment)
+        if not result:
+            continue
+        whole = result.get("whole_satellite") or {}
+        margins = []
+        for group in ("frame", "mounts"):
+            for key in ("ms_yield", "ms_ult"):
+                value = (whole.get(group) or {}).get(key)
+                if value is not None:
+                    margins.append(value)
+        rows.append({"environment": environment, "name": result.get("environment_name"), "status": result.get("status"), "used": environment == first.get("environment"),
+                     "f1_hz": whole.get("f1_hz"), "f1_guidance_hz": whole.get("f1_guidance_hz"), "static_g": whole.get("static_g"),
+                     "smallest_margin": min(margins) if margins else None, "passed": whole.get("passed"), "problem": result.get("problem")})
+    return rows
+
+
 def charts_of(design):
     """The numbers the page draws as charts, taken from the Builder's calculation records and the structure check."""
     analysis = design.get("analysis") or {}
@@ -492,6 +516,7 @@ def page_data(design):
         "mass_properties": (pipeline or {}).get("mass_properties"), "scene": scene_of(design), "made": made_rows(design),
         "whole_satellite": structure.get("whole_satellite"), "structure_status": structure.get("status"), "structure_problem": structure.get("problem"),
         "structure_environment": structure.get("environment_name"), "bolts": structure.get("bolts") or [],
+        "launch": design.get("launch"), "launches": launches_of(design),
         "package": {"files": len(package.get("files") or []), "bytes": package.get("bytes")} if package.get("files") else None,
         "layout_note": (design.get("layout") or {}).get("why"), "layout_rounds": design.get("layout_rounds") or [],
         "disclaimer": (pipeline or {}).get("disclaimer") or analysis.get("disclaimer"),

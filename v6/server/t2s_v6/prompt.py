@@ -58,6 +58,26 @@ UNSUPPORTED = (
 )
 
 
+# words that name the launch, and the launch levels V4's structure check has for it
+LAUNCHES = (
+    (r"falcon|spacex|transporter|rideshare|ride share", "spacex"),
+    (r"\biss\b|space station|nanoracks|airlock", "nanoracks"),
+    (r"\bgevs\b|nasa launch|launch not (?:yet )?(?:chosen|known)", "gevs"),
+)
+LAUNCH_DEFAULT = "gevs"
+
+
+def launch_of(text):
+    """{"environment", "stated", "why"}: the launch levels to check the structure against."""
+    lower = " " + re.sub(r"\s+", " ", text.lower()) + " "
+    for pattern, environment in LAUNCHES:
+        found = re.search(pattern, lower)
+        if found:
+            return {"environment": environment, "stated": True, "why": "from the words: " + found.group(0).strip()}
+    return {"environment": LAUNCH_DEFAULT, "stated": False,
+            "why": "no launch was named, so the general NASA levels (GEVS) are used: they cover most launchers. ASSUMED."}
+
+
 def read(text):
     """{"answers": [...], "size_u", "prefs", "container", "limits", "not_used": [...], "wanted_kinds": [...]}"""
     lower = " " + re.sub(r"\s+", " ", text.lower()) + " "
@@ -153,7 +173,7 @@ def read(text):
             count_word = found.group(1)
             count = {"two": 2, "three": 3, "four": 4}.get(count_word, int(count_word) if count_word and count_word.isdigit() else 1)
             wanted_kinds.append({"kind": kind, "qty": count})
-    return {"answers": answers, "size_u": size_u, "prefs": prefs, "container": container, "limits": limits, "not_used": not_used, "wanted_kinds": wanted_kinds}
+    return {"answers": answers, "size_u": size_u, "prefs": prefs, "container": container, "limits": limits, "not_used": not_used, "wanted_kinds": wanted_kinds, "launch": launch_of(text)}
 
 
 def apply(design, findings):

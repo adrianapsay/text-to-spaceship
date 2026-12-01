@@ -1,10 +1,11 @@
 <meta charset="utf-8">
-<title>T2S V5</title>
+<title>Text to Spaceship</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
-/* Layout: the 3D model is the page. A design opens as one large viewer with a narrow panel of eight stages beside it.
-   A stage opens in place and steers the viewer (structure shows the vibration shape, thermal colours parts by room, and so on). */
+/* Layout: the 3D model is the page. A design opens as the model, the sentence above it and one rail of eight stages below it,
+   each with its status and one number. A stage opens as a drawer beside the model and steers the viewer (structure shows the
+   vibration shape, thermal colours parts by room, and so on). View options sit behind one button. */
 :root {
   --bg: #f9f9f7; --surface: #ffffff; --sunk: #eeeeea; --fg: #0b0b0b; --muted: #52514e; --faint: #898781; --line: #e1e0d9; --line-strong: #c3c2b7; --accent: #2a78d6;
   --good: #0ca30c; --good-bg: #e3f4e1; --crit: #d03b3b; --crit-bg: #fbe6e4; --warn: #8a5a00; --warn-fill: #fab219; --warn-bg: #fdf0d2; --idle-bg: #ebeae5;
@@ -35,7 +36,11 @@ a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .top { display: flex; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 52px; }
 .top .brand { all: unset; cursor: pointer; font: 600 15px var(--font-display); white-space: nowrap; }
-.top .say { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.top .brand small { font: 500 11px var(--font-mono); color: var(--faint); margin-left: 6px; letter-spacing: .04em; }
+.top .say { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 500 16px var(--font-display); }
+.top .say:empty { visibility: hidden; }
+.top .say::after { content: "Change"; font: 500 12px var(--font-body); color: var(--muted); margin-left: 10px; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 999px; }
+.top .say:hover::after { color: var(--fg); border-color: var(--fg); }
 .pill { display: inline-block; font: 500 12.5px/1.2 var(--font-body); padding: 5px 11px; border-radius: 999px; background: var(--idle-bg); color: var(--muted); white-space: nowrap; }
 .pill.pass { background: var(--good-bg); color: var(--fg); } .pill.fail { background: var(--crit-bg); color: var(--fg); } .pill.warn { background: var(--warn-bg); color: var(--fg); }
 .pill i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--faint); }
@@ -54,12 +59,34 @@ a { color: var(--accent); }
 .card .t { font-weight: 500; font-size: 15.5px; line-height: 1.35; }
 .card .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .card .row .pill { white-space: normal; } .card > span { min-width: 0; }
 /* design */
-.design { display: flex; flex-wrap: wrap; min-height: calc(100vh - 53px); }
-.viewer { flex: 3 1 560px; min-width: 0; background: var(--view-bg); min-height: 520px; height: calc(100vh - 53px); position: sticky; top: 0; display: flex; flex-direction: column; }
-.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 12px 4px; }
+.design { display: flex; height: calc(100vh - 53px); min-height: 560px; }
+.viewer { flex: 1 1 0; min-width: 0; background: var(--view-bg); height: 100%; display: flex; flex-direction: column; position: relative; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 12px 4px; position: relative; z-index: 2; }
+.options { position: absolute; left: 12px; top: 52px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; }
+.options[hidden] { display: none; }
+.tool.btn { cursor: pointer; font-weight: 500; } .tool.btn[aria-expanded="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.banner { margin: 6px 12px 0; padding: 8px 12px; border: 1px solid var(--crit); border-radius: 9px; background: var(--surface); font-size: 13px; position: relative; z-index: 1; }
+.work { padding: 0 14px 8px; font: 12px var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+.work b { font-weight: 500; color: var(--fg); }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(112px, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); overflow-x: auto; position: relative; }
+.tile { all: unset; box-sizing: border-box; cursor: pointer; background: var(--surface); padding: 10px 12px 12px; display: grid; gap: 4px; min-width: 0; align-content: start; }
+.tile:hover { background: var(--sunk); } .tile[aria-current="true"] { background: var(--fg); color: var(--bg); }
+.tile .name { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile[aria-current="true"] .name { color: inherit; opacity: .8; }
+.tile .num { font: 600 21px/1.15 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; display: block; }
+.tile .num.none { color: var(--faint); font-weight: 500; }
+@keyframes tile-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rail.fresh .tile { animation: tile-in .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--n) * 90ms + 250ms); }
+@media (prefers-reduced-motion: reduce) { .rail.fresh .tile { animation: none; } }
 .view3d { flex: 1; min-height: 0; position: relative; }
 .viewer canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; touch-action: none; cursor: grab; }
-.panel { flex: 2 1 380px; min-width: 0; max-width: 100%; border-left: 1px solid var(--line); padding: 14px 16px 40px; display: grid; gap: 8px; align-content: start; }
+.panel { flex: 0 0 min(460px, 42vw); min-width: 0; border-left: 1px solid var(--line); padding: 16px 18px 40px; display: grid; gap: 14px; align-content: start; overflow-y: auto; height: 100%; }
+.panel[hidden] { display: none; }
+.panel .head { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.panel .head h2 { font-size: 20px; } .panel .head .line { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+.panel .head .mark { margin-top: 7px; }
+.panel .x { all: unset; cursor: pointer; padding: 2px 8px; color: var(--muted); font-size: 20px; line-height: 1; border-radius: 6px; } .panel .x:hover { color: var(--fg); background: var(--sunk); }
+.panel .body { display: grid; gap: 16px; }
 .hud { position: absolute; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; pointer-events: none; }
 .hud > * { pointer-events: auto; }
 .hud.bl { left: 12px; bottom: 12px; right: 12px; align-items: end; }
@@ -74,7 +101,7 @@ a { color: var(--accent); }
 .chip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); font-size: 12.5px; }
 .chip[aria-pressed="false"] { opacity: .45; }
 .chip i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-.info { position: absolute; right: 12px; top: 8px; max-height: calc(100% - 70px); overflow: auto; width: min(320px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; font-size: 13.5px; display: grid; gap: 8px; }
+.info { position: absolute; z-index: 2; right: 12px; top: 8px; max-height: calc(100% - 70px); overflow: auto; width: min(320px, calc(100% - 24px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; font-size: 13.5px; display: grid; gap: 8px; }
 .info[hidden] { display: none; }
 .info b { font-weight: 600; }
 .info dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; } .info dt { color: var(--muted); } .info dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
@@ -83,11 +110,6 @@ a { color: var(--accent); }
 .ramp span.bar { width: 110px; height: 9px; border-radius: 5px; background: linear-gradient(90deg, var(--seq-lo), var(--seq-hi)); }
 .cap { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 9px; padding: 6px 10px; font-size: 12.5px; color: var(--muted); max-width: 420px; }
 /* stages */
-.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.stage > button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px 14px; }
-.stage > button b { font-weight: 600; } .stage > button .line { display: block; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stage[open-now] > button .line { white-space: normal; }
-.stage .body { padding: 2px 14px 16px; display: grid; gap: 16px; }
 .fig { display: grid; gap: 6px; min-width: 0; }
 .fig h3 { font: 600 13.5px var(--font-body); } .fig .sub { font-size: 12.5px; color: var(--muted); }
 .fig svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -110,10 +132,10 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
 .swap { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
 .note { font-size: 12.5px; color: var(--muted); padding-top: 8px; }
 #tip { position: fixed; z-index: 9; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12.5px; padding: 6px 9px; border-radius: 7px; max-width: 260px; display: none; }
-@media (max-width: 960px) { .top { flex-wrap: wrap; } #verdict { min-width: 0; } #verdict .pill { white-space: normal; } .viewer { height: 78vh; position: relative; flex-basis: 100%; } .panel { border-left: 0; flex-basis: 100%; } .top .say { display: none; } }
+@media (max-width: 960px) { .top { flex-wrap: wrap; } #verdict { min-width: 0; } #verdict .pill { white-space: normal; } .design { flex-direction: column; height: auto; } .viewer { height: 82vh; flex: none; } .panel { border-left: 0; border-top: 1px solid var(--line); flex: none; height: auto; overflow: visible; } .top .say { flex-basis: 100%; order: 3; white-space: normal; } .work { display: none; } }
 </style>
 
-<div class="top"><button class="brand" id="home-link">Text to Spaceship · V5</button><span class="say" id="say"></span><span id="verdict"></span></div>
+<div class="top"><button class="brand" id="home-link">Text to Spaceship<small>V6</small></button><button class="say" id="say" data-tip="Pick another sentence"></button><span id="verdict"></span></div>
 <main id="main"><p class="muted" style="padding:32px 16px">Loading the saved designs…</p></main>
 <div id="tip"></div>
 
@@ -122,6 +144,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  var FEATURED = 't2-amateur-relay';
   var index = [], cache = {}, fieldCache = {}, current = null, V = null, openStage = null, openCheck = null;
   var STATUS_WORD = { pass: 'Passes', fail: 'Fails', unproven: 'No data to decide', not_checked: 'Not checked yet', given: 'Given', not_applicable: 'Does not apply', estimate: 'Estimate, inside its guide', estimate_concern: 'Estimate, outside its guide' };
   var ORDER = { fail: 0, estimate_concern: 1, unproven: 2, not_checked: 3, estimate: 4, pass: 5, given: 6, not_applicable: 7 };
@@ -177,7 +200,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var tests = index.filter(function (d) { return d.name.charAt(0) === 't'; }), fresh = index.filter(function (d) { return d.name.charAt(0) !== 't'; });
     html += '<h2 style="font-size:17px">The eight planned test sentences</h2>' + cards(tests);
     if (fresh.length) html += '<h2 style="font-size:17px">New sentences, run without any tuning</h2>' + cards(fresh);
-    $('main').innerHTML = html + '<p class="note">This page shows saved runs. A new sentence is run from the repository with <code style="font-family:var(--font-mono)">python -m t2s_v5.design "your sentence"</code>. Every design is a concept from published part data and simplified physics. None is flight-qualified.</p></div>';
+    $('main').innerHTML = html + '<p class="note">This page shows saved runs. A new sentence is run from the repository with <code style="font-family:var(--font-mono)">python -m t2s_v6.design "your sentence"</code>. Every design is a concept from published part data and simplified physics. None is flight-qualified.</p></div>';
   }
 
   /* ---------- charts (inline SVG) ---------- */
@@ -353,6 +376,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         h += '<div class="kv"><div><span>First natural frequency</span><b>' + num(w.f1_hz) + ' Hz</b></div><div><span>Guide minimum</span><b>' + num(w.f1_guidance_hz) + ' Hz</b></div><div><span>Largest deflection</span><b>' + num(w.max_deflection_mm) + ' mm</b></div><div><span>Static load</span><b>' + num(w.static_g) + ' g</b></div></div>';
         h += '<p class="small muted">' + (d.has_fields ? 'The model on the left is the solved finite element model. Use Vibration to watch each mode and Stress to see where the frame works hardest.' : 'The solved shapes were not saved for this design, so only the numbers are shown.') + '</p>';
         if (c.vibration) h += vibrationCharts(c.vibration);
+        if ((d.launches || []).length > 1) h += '<div class="fig"><h3>The same layout under each launch\'s levels</h3><div class="sub">' + esc(d.launch && d.launch.why ? 'The checks above use ' + d.launches.filter(function (l) { return l.used; })[0].name + ': ' + d.launch.why : '') + '</div><div class="tw"><table><thead><tr><th>Launch levels</th><th>Steady load</th><th>First frequency</th><th>Smallest margin</th><th></th></tr></thead><tbody>' + d.launches.map(function (l) { return '<tr><td>' + esc(l.name) + '</td><td>' + (l.static_g != null ? num(l.static_g) + ' g' : '–') + '</td><td>' + (l.f1_hz != null ? Math.round(l.f1_hz) + ' Hz, needs ' + num(l.f1_guidance_hz) : '–') + '</td><td>' + (l.smallest_margin != null ? num(l.smallest_margin) : '–') + '</td><td>' + (l.status !== 'done' ? esc(l.problem || 'did not finish') : mark(l.passed ? 'pass' : 'fail')) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
       } else h += '<p class="muted">' + esc(d.structure_problem || (d.kind === 'container' ? 'A plain box is not checked for launch loads: its walls and how parts are fixed are not modelled.' : 'No structure check ran for this design.')) + '</p>';
       if (d.made.length) h += '<details class="more"><summary>How each part is held</summary><div class="tw"><table><thead><tr><th>Part</th><th>Mount</th><th>Check</th></tr></thead><tbody>' + d.made.map(function (m) { return '<tr><td>' + esc(m.part) + '</td><td>' + esc(m.how) + (m.mass_g != null ? ', ' + num(m.mass_g) + ' g' : '') + '</td><td>' + (m.designed ? (m.passed ? 'passes' : esc(m.reason || 'fails')) : '<span class="muted">' + (m.kind === 'direct' ? 'bolts only' : 'shape not designed yet') + '</span>') + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
     }
@@ -362,13 +386,39 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     if (s.key === 'build' && d.package) h += '<p class="small muted">Package for Autodesk Fusion: ' + d.package.files + ' files with the placed meshes, their transforms and the fit proof. Nothing has been run in Fusion.</p>';
     return h + checksHtml(s);
   }
+  function stageFigure(d, s) {
+    var c = d.charts || {};
+    if (s.key === 'requirements') return d.size || (d.kind === 'container' ? 'Box' : '');
+    if (s.key === 'parts') { var n = 0; d.parts.forEach(function (p) { if (!p.missing) n += p.qty || 1; }); return n + ' parts'; }
+    if (s.key === 'power') return c.power && c.power.margin_pct != null ? (c.power.margin_pct >= 0 ? '+' : '−') + Math.round(Math.abs(c.power.margin_pct)) + ' %' : '';
+    if (s.key === 'layout') return d.best ? d.best.checks_passed + ' of ' + d.best.checks_total : '';
+    if (s.key === 'structure') return d.whole_satellite ? Math.round(d.whole_satellite.f1_hz) + ' Hz' : '';
+    if (s.key === 'thermal') return c.thermal && c.thermal.nominal_c != null ? String(Math.round(c.thermal.nominal_c)).replace('-', '−') + ' °C' : '';
+    if (s.key === 'environment') return c.orbit && c.orbit.lifetime_years != null ? (c.orbit.lifetime_years > 99 ? 'over 99' : c.orbit.lifetime_years.toFixed(1)) + ' yr' : '';
+    if (s.key === 'build') return d.best ? d.best.mass_kg.toFixed(2) + ' kg' : '';
+    return '';
+  }
+  var SHORT = { requirements: 'Requirements', parts: 'Parts', power: 'Power', layout: 'Layout', structure: 'Structure', thermal: 'Thermal', environment: 'Orbit life', build: 'Mass' };
+  function railHtml(d) {
+    return d.stages.map(function (s, n) {
+      var f = stageFigure(d, s);
+      return '<button class="tile" style="--n:' + n + '" data-stage="' + s.key + '" aria-current="' + (openStage === s.key) + '"' + tipAttr(s.title + ': ' + (s.lead || s.counts || STATUS_WORD[s.status])) + '><span class="name">' + mark(s.status) + esc(SHORT[s.key] || s.title) + '</span><span class="fig' + (f ? '' : ' none') + '">' + esc(f || '–') + '</span></button>';
+    }).join('');
+  }
+  function workHtml(d) {
+    var checks = 0, bits = []; d.stages.forEach(function (s) { checks += s.items.length; });
+    if (d.library) bits.push('<b>' + d.library.catalog_parts + '</b> parts considered');
+    bits.push('<b>' + checks + '</b> checks run');
+    if (d.variants && d.variants.length) bits.push('<b>' + d.variants.length + '</b> layout' + (d.variants.length === 1 ? '' : 's') + ' compared');
+    if (d.whole_satellite) bits.push('<b>' + d.whole_satellite.n_modes + '</b> vibration modes solved');
+    if (d.seconds) bits.push('computed in <b>' + (d.seconds >= 90 ? (d.seconds / 60).toFixed(1) + ' min' : Math.round(d.seconds) + ' s') + '</b>');
+    return bits.join(' &nbsp;·&nbsp; ');
+  }
   function panelHtml(d) {
-    var h = (d.warnings || []).map(function (w) { return '<div class="swap" style="border-color:var(--crit)"><b>Not supported: ' + esc(w.what) + '</b><br><span class="muted small">' + esc(w.why.charAt(0).toUpperCase() + w.why.slice(1)) + '.</span></div>'; }).join('');
-    d.stages.forEach(function (s) {
-      var open = openStage === s.key, line = s.lead || s.counts || '';
-      h += '<div class="stage"' + (open ? ' open-now' : '') + '><button data-stage="' + s.key + '" aria-expanded="' + open + '">' + mark(s.status) + '<span><b>' + s.title + '</b><span class="line">' + esc(line) + '</span></span><span class="muted">' + (open ? '–' : '+') + '</span></button>' + (open ? '<div class="body">' + stageBody(d, s) + '</div>' : '') + '</div>';
-    });
-    return h + '<p class="note">' + mark('pass') + ' passes &nbsp; ' + mark('fail') + ' fails &nbsp; ' + mark('unproven') + ' no data to decide &nbsp; ' + mark('estimate') + ' estimate &nbsp; ' + mark('not_checked') + ' not checked yet<br>A concept from published part data and simplified physics. Not flight-qualified.</p>';
+    var s = d.stages.filter(function (x) { return x.key === openStage; })[0];
+    if (!s) return '';
+    return '<div class="head">' + mark(s.status) + '<div><h2>' + esc(s.title) + '</h2><div class="line">' + esc(s.lead || s.counts || '') + '</div></div><button class="x" data-stage="' + s.key + '" aria-label="Close">×</button></div><div class="body">' + stageBody(d, s) + '</div>' +
+      '<p class="note">' + mark('pass') + ' passes &nbsp; ' + mark('fail') + ' fails &nbsp; ' + mark('unproven') + ' no data to decide &nbsp; ' + mark('estimate') + ' estimate &nbsp; ' + mark('not_checked') + ' not checked yet<br>A concept from published part data and simplified physics. Not flight-qualified.</p>';
   }
   function design(d, stage) {
     var fresh = current !== d;
@@ -377,11 +427,18 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     $('say').textContent = d.statement; $('verdict').innerHTML = pill(v.cls, v.text);
     if (fresh || !$('panel')) {
       stopViewer();
-      $('main').innerHTML = '<div class="design"><div class="viewer" id="viewer"></div><div class="panel" id="panel"></div></div>';
+      $('main').innerHTML = '<div class="design"><div class="viewer" id="viewer"></div><div class="panel" id="panel" hidden></div></div>';
       startViewer(d);
+      var banner = (d.warnings || []).map(function (w) { return '<div class="banner"><b>Not supported: ' + esc(w.what) + '.</b> <span class="muted">' + esc(w.why.charAt(0).toUpperCase() + w.why.slice(1)) + '.</span></div>'; }).join('');
+      $('viewer').insertAdjacentHTML('beforeend', banner ? '<div id="banners" style="order:-1">' + banner + '</div>' : '');
+      $('viewer').insertAdjacentHTML('beforeend', '<div class="work" id="work">' + workHtml(d) + '</div><div class="rail fresh" id="rail"></div>');
+    } else $('rail').classList.remove('fresh');
+    $('rail').innerHTML = railHtml(d);
+    $('panel').hidden = !openStage; $('panel').innerHTML = panelHtml(d); $('panel').scrollTop = 0;
+    if (V && V.setMode) {
+      var want = stage && STAGE_VIEW[stage] ? STAGE_VIEW[stage] : ['layout', 'system'];
+      V.setMode(want[0] === 'vibration' && !d.has_fields ? 'layout' : want[0]); if (want[1]) V.setColour(d.kind === 'container' ? 'system' : want[1]); V.setBalance(stage === 'layout');
     }
-    $('panel').innerHTML = panelHtml(d);
-    if (stage && V && STAGE_VIEW[stage]) { var want = STAGE_VIEW[stage]; V.setMode(want[0] === 'vibration' && !d.has_fields ? 'layout' : want[0]); if (want[1]) V.setColour(d.kind === 'container' ? 'system' : want[1]); V.setBalance(stage === 'layout'); }
   }
 
   /* ---------- 3D ---------- */
@@ -389,9 +446,10 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   function b64(text, Type) { var raw = atob(text), bytes = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i); return new Type(bytes.buffer); }
   function startViewer(d) {
     var el = $('viewer'), sc = d.scene, T = window.THREE;
-    if (!sc || !T) { el.innerHTML = '<div class="tools"><span class="cap">' + esc(d.layout_note || 'No layout was run for this design, so there is no model to show.') + '</span></div>'; return; }
+    if (!sc || !T) { el.innerHTML = '<div class="view3d" style="display:grid;place-items:center;padding:24px"><p class="muted" style="max-width:46ch;text-align:center">' + esc(d.layout_note || 'No layout was run for this design, so there is no model to show.') + '</p></div>'; return; }
     var partRow = {}; d.parts.forEach(function (p) { partRow[p.id] = p; });
-    var st = { mode: 'layout', shape: 'detailed', colour: 'system', hidden: {}, explode: 0, cut: 1, walls: 'cutaway', outside: true, balance: false, spin: false, sel: null, modeIndex: 0, play: true, amp: 1, stressCase: 2 };
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, intro = calm ? 0 : performance.now();
+    var st = { mode: 'layout', shape: 'detailed', colour: 'system', hidden: {}, options: false, explode: calm ? 0 : 1, cut: 1, walls: 'cutaway', outside: true, balance: false, spin: false, sel: null, modeIndex: 0, play: true, amp: 1, stressCase: 2 };
     var renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; var top = document.createElement('div'); top.className = 'tools'; el.appendChild(top); var box3 = document.createElement('div'); box3.className = 'view3d'; el.appendChild(box3); box3.appendChild(renderer.domElement);
     var scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 1, 30000);
     scene.add(new T.AmbientLight(0xffffff, 0.78)); var dl = new T.DirectionalLight(0xffffff, 0.55); scene.add(dl);
@@ -529,6 +587,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var r = Math.max(longest * 2.9, reach * 4.4), th = 0.75, ph = 0.3, drag = null, moved = false, t0 = performance.now(), m4 = new T.Matrix4(), ma = new T.Matrix4(), mb = new T.Matrix4(), eul = new T.Euler();
     function frame(now) {
       V.raf = requestAnimationFrame(frame);
+      if (intro) { var k0 = (now - intro - 200) / 1500; st.explode = k0 >= 1 ? 0 : k0 <= 0 ? 1 : Math.pow(1 - k0, 3); if (!drag) th += 0.012 * (1 - Math.max(0, Math.min(1, k0))); if (k0 >= 1) { intro = 0; hud(); } }
       var isStatic = fe && st.modeIndex >= fe.F.modes_kept, swing = Math.sin((now - t0) / 1000 * 2 * Math.PI * 0.6), phase = st.mode !== 'vibration' ? 0 : !st.play ? 1 : isStatic ? (1 - Math.cos((now - t0) / 1000 * 2 * Math.PI * 0.35)) / 2 : swing, amp = st.mode === 'vibration' ? phase * st.amp * longest * 0.045 : 0;
       if (fe) { fe.mat.uniforms.uCamDir.value.set(Math.cos(ph) * Math.sin(th), Math.cos(ph) * Math.cos(th), Math.sin(ph)); fe.mat.uniforms.uAmp.value = amp; fe.mat.uniforms.uCut.value = st.cut >= 1 ? 1e9 : sc.lo[longAxis] + size[longAxis] * st.cut; }
       clip.normal.set(longAxis === 0 ? -1 : 0, longAxis === 1 ? -1 : 0, longAxis === 2 ? -1 : 0); clip.constant = st.cut >= 1 ? 1e9 : sc.lo[longAxis] + size[longAxis] * st.cut;
@@ -567,23 +626,24 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     function segHtml(name, options, value) { return '<span class="seg" role="group">' + options.map(function (o) { return '<button data-set="' + name + '" data-value="' + o[0] + '" aria-pressed="' + (o[0] === value) + '"' + (o[2] ? ' disabled' + tipAttr(o[2]) : '') + '>' + o[1] + '</button>'; }).join('') + '</span>'; }
     function hud() {
       var noF = d.has_fields ? null : 'No structure check was saved for this design';
-      var h = segHtml('mode', [['layout', 'Layout'], ['vibration', 'Vibration', noF], ['stress', 'Stress', noF]], st.mode);
+      var h = segHtml('mode', [['layout', 'Layout'], ['vibration', 'Vibration', noF], ['stress', 'Stress', noF]], st.mode), o = '';
       if (st.mode === 'layout') {
-        h += segHtml('shape', [['detailed', 'Detailed'], ['hulls', 'Hulls'], ['boxes', 'Boxes']], st.shape);
-        h += '<label class="tool">Colour <select data-select="colour">' + [['system', 'System'], ['mass', 'Mass'], ['power', 'Power draw'], ['thermal', 'Temperature room']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st.colour ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
-        if (parts.some(function (p) { return p.ext; })) h += '<label class="tool"><input type="checkbox" data-check="outside"' + (st.outside ? ' checked' : '') + '> Outside parts</label>';
-        if (sc.com_box) h += '<label class="tool"' + tipAttr('The black dot is the centre of mass. The blue box is where the CubeSat standard allows it to be.') + '><input type="checkbox" data-check="balance"' + (st.balance ? ' checked' : '') + '> Balance</label>';
-        h += '<label class="tool">Explode <input type="range" min="0" max="1" step="0.01" value="' + st.explode + '" data-range="explode"></label>';
-        } else if (fe) {
+        o += segHtml('shape', [['detailed', 'Detailed'], ['hulls', 'Hulls'], ['boxes', 'Boxes']], st.shape);
+        o += '<label class="tool">Colour <select data-select="colour">' + [['system', 'System'], ['mass', 'Mass'], ['power', 'Power draw'], ['thermal', 'Temperature room']].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === st.colour ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>';
+        o += '<label class="tool">Explode <input type="range" min="0" max="1" step="0.01" value="' + st.explode + '" data-range="explode"></label>';
+        if (parts.some(function (p) { return p.ext; })) o += '<label class="tool"><input type="checkbox" data-check="outside"' + (st.outside ? ' checked' : '') + '> Outside parts</label>';
+        if (sc.com_box) o += '<label class="tool"' + tipAttr('The black dot is the centre of mass. The blue box is where the CubeSat standard allows it to be.') + '><input type="checkbox" data-check="balance"' + (st.balance ? ' checked' : '') + '> Balance</label>';
+      } else if (fe) {
         if (st.mode === 'vibration') {
-          h += segHtml('modeIndex', fe.F.modes_hz.map(function (f, i) { return [String(i), 'Mode ' + (i + 1) + ' · ' + num(f) + ' Hz']; }), String(st.modeIndex));
-          h += segHtml('modeIndex', ['x', 'y', 'z'].map(function (ax, i) { return [String(fe.F.modes_kept + i), 'Launch load ' + ax]; }), String(st.modeIndex));
-          h += '<span class="seg"><button data-set="play" data-value="' + (st.play ? '0' : '1') + '" aria-pressed="false">' + (st.play ? 'Pause' : 'Play') + '</button></span><label class="tool">Size <input type="range" min="0.2" max="3" step="0.05" value="' + st.amp + '" data-range="amp"></label>';
+          h += segHtml('modeIndex', fe.F.modes_hz.map(function (f, i) { return [String(i), num(f) + ' Hz']; }), String(st.modeIndex));
+          h += segHtml('modeIndex', ['x', 'y', 'z'].map(function (ax, i) { return [String(fe.F.modes_kept + i), 'Load ' + ax]; }), String(st.modeIndex));
+          o += '<span class="seg"><button data-set="play" data-value="' + (st.play ? '0' : '1') + '" aria-pressed="false">' + (st.play ? 'Pause' : 'Play') + '</button></span><label class="tool">Size <input type="range" min="0.2" max="3" step="0.05" value="' + st.amp + '" data-range="amp"></label>';
         } else h += segHtml('stressCase', [['0', 'Static load'], ['1', 'Random, flight'], ['2', 'Random, test']], String(st.stressCase));
       }
-      if (d.has_fields) h += segHtml('walls', [['cutaway', 'Cutaway'], ['solid', 'Solid walls'], ['hidden', 'No frame']], st.walls);
-      h += '<label class="tool"><input type="checkbox" data-check="spin"' + (st.spin ? ' checked' : '') + '> Spin</label>';
-      h += '<label class="tool">Cut <input type="range" min="0.05" max="1" step="0.01" value="' + st.cut + '" data-range="cut"></label>';
+      if (d.has_fields) o += segHtml('walls', [['cutaway', 'Cutaway'], ['solid', 'Solid walls'], ['hidden', 'No frame']], st.walls);
+      o += '<label class="tool">Cut <input type="range" min="0.05" max="1" step="0.01" value="' + st.cut + '" data-range="cut"></label>';
+      o += '<label class="tool"><input type="checkbox" data-check="spin"' + (st.spin ? ' checked' : '') + '> Spin</label>';
+      h += '<button class="tool btn" data-options aria-expanded="' + st.options + '">View options</button><div class="options"' + (st.options ? '' : ' hidden') + '>' + o + '</div>';
       top.innerHTML = h;
       var b = '';
       if (st.mode === 'layout' && st.colour === 'system') {
@@ -616,10 +676,11 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     }
     el.addEventListener('click', function (e) {
       var s = e.target.closest('[data-set]'); if (s && !s.disabled) { var k = s.dataset.set, v = s.dataset.value; if (k === 'mode') return setMode(v); if (k === 'shape') st.shape = v; if (k === 'walls') st.walls = v; if (k === 'modeIndex') { st.modeIndex = +v; loadShape(); } if (k === 'stressCase') { st.stressCase = +v; loadShape(); } if (k === 'play') { st.play = v === '1'; } recolour(); return; }
+      if (e.target.closest('[data-options]')) { st.options = !st.options; hud(); return; }
       var c = e.target.closest('[data-system]'); if (c) { st.hidden[c.dataset.system] = !st.hidden[c.dataset.system]; recolour(); return; }
       if (e.target.closest('[data-close]')) { st.sel = null; recolour(); }
     });
-    el.addEventListener('input', function (e) { var t = e.target; if (t.dataset.range) st[t.dataset.range] = +t.value; });
+    el.addEventListener('input', function (e) { var t = e.target; if (t.dataset.range) { st[t.dataset.range] = +t.value; if (t.dataset.range === 'explode') intro = 0; } });
     el.addEventListener('change', function (e) { var t = e.target; if (t.dataset.select) { st[t.dataset.select] = t.value; recolour(); } if (t.dataset.check) { st[t.dataset.check] = t.checked; recolour(); } });
     var ro = new ResizeObserver(resize); ro.observe(box3);
     V = { renderer: renderer, ro: ro, raf: 0, name: d.name, setMode: setMode, setColour: function (c) { st.colour = c; st.hidden = {}; recolour(); }, setBalance: function (on) { st.balance = on; recolour(); },
@@ -635,14 +696,15 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   function route() {
     var h = (location.hash || '').replace(/^#/, ''), parts = h.split('--');
     var known = index.filter(function (d) { return d.name === parts[0]; })[0];
+    if (!known && h !== 'all' && index.length) { var first = index.filter(function (d) { return d.name === FEATURED; })[0] || index[0]; return load(first.name, function (d) { openCheck = null; design(d, null); }); }
     if (!known) return home();
     load(parts[0], function (d) { openCheck = null; design(d, parts[1]); });
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go]'); if (t) { go(t.dataset.go); return; }
-    if (e.target.closest('#home-link')) { go('home'); return; }
+    if (e.target.closest('#home-link') || e.target.closest('#say')) { go('all'); return; }
     var s = e.target.closest('[data-stage]'); if (s && current) { go(current.name + (openStage === s.dataset.stage ? '' : '--' + s.dataset.stage)); return; }
-    var c = e.target.closest('[data-chk]'); if (c && current) { openCheck = openCheck === c.dataset.chk ? null : c.dataset.chk; $('panel').innerHTML = panelHtml(current); return; }
+    var c = e.target.closest('[data-chk]'); if (c && current) { openCheck = openCheck === c.dataset.chk ? null : c.dataset.chk; var keep = $('panel').scrollTop; $('panel').innerHTML = panelHtml(current); $('panel').scrollTop = keep; return; }
     var p = e.target.closest('[data-part]'); if (p && V && !e.target.closest('a')) V.select(p.dataset.part);
   });
   document.addEventListener('pointermove', function (e) {

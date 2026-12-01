@@ -1,0 +1,612 @@
+[
+ {
+  "id": "custom-container-flatsat-lab-case",
+  "sentence": "Pack the units of a 6U flatsat into one foam-lined lab case for carrying between the clean room and the test bench: attitude control unit, star tracker, three reaction wheels, battery, power board, radio, flight computer and the imaging payload, with 10 mm of foam between units and the weight centred over the handle so the case carries level.",
+  "brief_size": "choose",
+  "expected_feasible": true,
+  "skipped": "a box brief: the box is given as numbers, not in the sentence"
+ },
+ {
+  "id": "custom-container-uav-avionics-bay",
+  "sentence": "Arrange the avionics bay of a small fixed-wing survey UAV: a GNSS receiver, a telemetry radio, a flight computer, an image-processing computer, a battery and a downward camera, balanced fore and aft so the plane stays trimmed.",
+  "brief_size": "choose",
+  "expected_feasible": true,
+  "skipped": "a box brief: the box is given as numbers, not in the sentence"
+ },
+ {
+  "id": "custom-part-3u-payload-adapter-plate",
+  "sentence": "A 3U Earth-imaging demonstration with a Gecko camera. We machine our own adapter plate in 6061 aluminium, at the PC/104 board size with a central aperture and lightening pockets, to tie a small payload to the stack rods.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "camera",
+   "obc"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "camera",
+   "obc"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 3,
+  "brief_custom_parts": 1,
+  "v6_parts": 13,
+  "v6_failing_checks": 4,
+  "v6_swaps": 0
+ },
+ {
+  "id": "custom-part-3u-pc104-standoffs",
+  "sentence": "A small 3U demonstration mission with a flight computer and a GNSS receiver. We machine our own PC/104 stack standoffs (15.24 mm, M3 clearance) in 6061 aluminium and want four spares packed with the boards.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "gnss",
+   "obc"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "gnss",
+   "obc"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 1,
+  "brief_parts": 3,
+  "brief_custom_parts": 1,
+  "v6_parts": 11,
+  "v6_failing_checks": 0,
+  "v6_swaps": 1
+ },
+ {
+  "id": "custom-part-3u-printed-l-brackets",
+  "sentence": "A 3U technology demonstration that flies a small flight computer and a GNSS receiver from low Earth orbit. Two L-brackets we designed and print in AlSi10Mg hold the GNSS board square to a side panel, and they must fit in the stack with the catalog parts.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "gnss",
+   "obc"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "gnss",
+   "obc"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 1,
+  "brief_parts": 3,
+  "brief_custom_parts": 1,
+  "v6_parts": 11,
+  "v6_failing_checks": 0,
+  "v6_swaps": 1
+ },
+ {
+  "id": "deployables-12u-eo-xband-wings",
+  "sentence": "A 12U CubeSat that photographs coastlines and ports from low Earth orbit and sends the pictures down quickly over an X-band radio. Commands come over a deployable UHF antenna. It carries two fold-out solar wings and a small thruster to keep its orbit.",
+  "brief_size": "12U",
+  "expected_feasible": true,
+  "v6_size": "12U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "battery",
+   "camera",
+   "eps",
+   "obc",
+   "propulsion",
+   "radio",
+   "solar_panel",
+   "structure"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "battery",
+   "camera",
+   "eps",
+   "obc",
+   "propulsion",
+   "radio",
+   "solar_panel",
+   "structure"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 3,
+  "brief_parts": 11,
+  "brief_custom_parts": 0,
+  "v6_parts": 13,
+  "v6_failing_checks": 2,
+  "v6_swaps": 1
+ },
+ {
+  "id": "deployables-6u-eo-fold-out-array",
+  "sentence": "A 6U CubeSat technology demonstration that flies a multispectral camera in low Earth orbit and sends test pictures down over an S-band radio. The camera draws a lot of power, so I want a fold-out solar array on the side.",
+  "brief_size": "6U",
+  "expected_feasible": true,
+  "v6_size": "6U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "camera",
+   "magnetorquer",
+   "obc",
+   "radio",
+   "solar_panel"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "camera",
+   "magnetorquer",
+   "obc",
+   "radio",
+   "solar_panel"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 6,
+  "brief_custom_parts": 0,
+  "v6_parts": 13,
+  "v6_failing_checks": 0,
+  "v6_swaps": 1
+ },
+ {
+  "id": "deployables-6u-iot-two-wings-uhf",
+  "sentence": "A 6U CubeSat that collects readings from remote sensors such as weather stations and water tanks and relays the messages to the ground over UHF. It needs a deployable UHF antenna, two fold-out solar wings for a lot of power, and a small thruster so it can hold its orbit.",
+  "brief_size": "6U",
+  "expected_feasible": true,
+  "v6_size": "6U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "battery",
+   "magnetorquer",
+   "obc",
+   "propulsion",
+   "radio",
+   "solar_panel"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "battery",
+   "magnetorquer",
+   "obc",
+   "propulsion",
+   "radio",
+   "solar_panel"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 7,
+  "brief_custom_parts": 0,
+  "v6_parts": 10,
+  "v6_failing_checks": 0,
+  "v6_swaps": 1
+ },
+ {
+  "id": "infeasible-3u-mass-cap-1kg",
+  "sentence": "A 3U CubeSat that carries a Simera MultiScape100 multispectral camera to map crops, and the whole satellite must weigh no more than 1 kg.",
+  "brief_size": "3U",
+  "expected_feasible": false,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "camera"
+  ],
+  "kinds_also_in_v6": [
+   "camera"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 1,
+  "brief_custom_parts": 0,
+  "v6_parts": 13,
+  "v6_failing_checks": 4,
+  "v6_swaps": 0
+ },
+ {
+  "id": "infeasible-3u-multiscape200",
+  "sentence": "A 3U CubeSat that carries a Simera MultiScape200 telescope to image farmland at 5 m resolution from a sun-synchronous orbit.",
+  "brief_size": "3U",
+  "expected_feasible": false,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "camera"
+  ],
+  "kinds_also_in_v6": [],
+  "kinds_missing_in_v6": [
+   "camera"
+  ],
+  "same_parts": 0,
+  "brief_parts": 1,
+  "brief_custom_parts": 0,
+  "v6_parts": 10,
+  "v6_failing_checks": 1,
+  "v6_swaps": 0
+ },
+ {
+  "id": "infeasible-3u-two-multiscape100",
+  "sentence": "A 3U CubeSat with two Simera MultiScape100 cameras side by side in the payload bay to double the imaging coverage of coastlines.",
+  "brief_size": "3U",
+  "expected_feasible": false,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "camera"
+  ],
+  "kinds_also_in_v6": [
+   "camera"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 1,
+  "brief_custom_parts": 0,
+  "v6_parts": 13,
+  "v6_failing_checks": 2,
+  "v6_swaps": 1
+ },
+ {
+  "id": "simple-1u-camera-demo",
+  "sentence": "A tiny 1U CubeSat for a student team that takes a few wide-angle photos of Earth and sends them down by radio.",
+  "brief_size": "1U",
+  "expected_feasible": true,
+  "v6_size": "1U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "battery",
+   "camera",
+   "eps",
+   "obc",
+   "radio"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "battery",
+   "camera",
+   "eps",
+   "obc",
+   "radio"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 6,
+  "brief_custom_parts": 0,
+  "v6_parts": 11,
+  "v6_failing_checks": 4,
+  "v6_swaps": 2
+ },
+ {
+  "id": "simple-2u-gnss-demo",
+  "sentence": "A 2U CubeSat that flies a small GPS receiver in orbit to test how well it tracks satellites, with three reaction wheels so it can point steadily and a radio to report the results.",
+  "brief_size": "2U",
+  "expected_feasible": true,
+  "v6_size": "2U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "battery",
+   "eps",
+   "gnss",
+   "obc",
+   "radio",
+   "reaction_wheel",
+   "sun_sensor"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "battery",
+   "eps",
+   "gnss",
+   "obc",
+   "radio",
+   "reaction_wheel",
+   "sun_sensor"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 1,
+  "brief_parts": 8,
+  "brief_custom_parts": 0,
+  "v6_parts": 10,
+  "v6_failing_checks": 0,
+  "v6_swaps": 2
+ },
+ {
+  "id": "simple-3u-amateur-relay",
+  "sentence": "A 3U CubeSat that relays amateur radio messages for ham operators around the world from low Earth orbit.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "battery",
+   "obc",
+   "radio"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "battery",
+   "obc",
+   "radio"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 4,
+  "brief_custom_parts": 0,
+  "v6_parts": 9,
+  "v6_failing_checks": 0,
+  "v6_swaps": 0
+ },
+ {
+  "id": "simple-3u-camera-tech-demo",
+  "sentence": "A 3U CubeSat technology demonstration that flies a small wide-angle camera in low Earth orbit to test it, takes a few test pictures and sends them down to a ground station over S-band.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "camera",
+   "eps",
+   "obc",
+   "radio"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "camera",
+   "eps",
+   "obc",
+   "radio"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 5,
+  "brief_custom_parts": 0,
+  "v6_parts": 13,
+  "v6_failing_checks": 0,
+  "v6_swaps": 1
+ },
+ {
+  "id": "simple-3u-iot-relay",
+  "sentence": "A 3U CubeSat that collects readings from remote sensors on the ground, such as weather stations and animal trackers, stores them and forwards them to a ground station when it passes overhead.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "battery",
+   "eps",
+   "obc",
+   "radio"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "battery",
+   "eps",
+   "obc",
+   "radio"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 1,
+  "brief_parts": 7,
+  "brief_custom_parts": 0,
+  "v6_parts": 10,
+  "v6_failing_checks": 0,
+  "v6_swaps": 0
+ },
+ {
+  "id": "simple-6u-multispectral-demo",
+  "sentence": "A 6U CubeSat technology demonstration that flies a multispectral camera in low Earth orbit to test it, with an integrated attitude unit and a star tracker, and sends test pictures down to a ground station.",
+  "brief_size": "6U",
+  "expected_feasible": true,
+  "v6_size": "6U",
+  "size_matches": true,
+  "brief_kinds": [
+   "adcs_unit",
+   "antenna",
+   "battery",
+   "camera",
+   "eps",
+   "magnetorquer",
+   "obc",
+   "radio",
+   "star_tracker"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "battery",
+   "camera",
+   "eps",
+   "magnetorquer",
+   "obc",
+   "radio",
+   "star_tracker"
+  ],
+  "kinds_missing_in_v6": [
+   "adcs_unit"
+  ],
+  "same_parts": 0,
+  "brief_parts": 9,
+  "brief_custom_parts": 0,
+  "v6_parts": 11,
+  "v6_failing_checks": 0,
+  "v6_swaps": 2
+ },
+ {
+  "id": "tight-fit-3u-battery-bank-relay",
+  "sentence": "A 3U CubeSat that relays messages for remote sensors and keeps working through long eclipses and busy passes, so I want four big batteries and three radios packed inside.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "battery",
+   "radio"
+  ],
+  "kinds_also_in_v6": [
+   "battery",
+   "radio"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 4,
+  "brief_custom_parts": 0,
+  "v6_parts": 9,
+  "v6_failing_checks": 0,
+  "v6_swaps": 0
+ },
+ {
+  "id": "tight-fit-3u-wide-swath-imager",
+  "sentence": "A 3U CubeSat technology demonstration that flies a wide-angle camera to take test pictures of large areas of Earth, with an X-band transmitter to send them down quickly and a large battery bank for long imaging passes.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "battery",
+   "camera",
+   "radio"
+  ],
+  "kinds_also_in_v6": [
+   "battery",
+   "camera",
+   "radio"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 1,
+  "brief_parts": 3,
+  "brief_custom_parts": 0,
+  "v6_parts": 13,
+  "v6_failing_checks": 0,
+  "v6_swaps": 1
+ },
+ {
+  "id": "tight-fit-6u-thruster-relay",
+  "sentence": "A 6U CubeSat that relays store-and-forward messages for remote sensor networks for many years, with a small cold-gas thruster to hold its orbit and a large battery bank so it keeps working through eclipse and busy passes.",
+  "brief_size": "6U",
+  "expected_feasible": true,
+  "v6_size": "6U",
+  "size_matches": true,
+  "brief_kinds": [
+   "battery",
+   "magnetorquer",
+   "obc",
+   "propulsion",
+   "radio"
+  ],
+  "kinds_also_in_v6": [
+   "battery",
+   "magnetorquer",
+   "obc",
+   "propulsion",
+   "radio"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 7,
+  "brief_custom_parts": 0,
+  "v6_parts": 10,
+  "v6_failing_checks": 0,
+  "v6_swaps": 1
+ },
+ {
+  "id": "user-parts-3u-adcs-library-rods-science-module",
+  "sentence": "A 3U CubeSat with three-axis attitude control from reaction wheels plus magnetorquer rods from the parts library, carrying our own ellipsoid-shaped science module and a small radio link.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "battery",
+   "eps",
+   "obc",
+   "radio",
+   "reaction_wheel",
+   "sun_sensor"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "battery",
+   "eps",
+   "obc",
+   "radio",
+   "reaction_wheel",
+   "sun_sensor"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 2,
+  "brief_parts": 7,
+  "brief_custom_parts": 2,
+  "v6_parts": 11,
+  "v6_failing_checks": 0,
+  "v6_swaps": 1
+ },
+ {
+  "id": "user-parts-3u-custom-obc-board",
+  "sentence": "Our student team built its own flight computer board and we want to fly it in a 3U CubeSat that sends a radio beacon and housekeeping data from low Earth orbit.",
+  "brief_size": "3U",
+  "expected_feasible": true,
+  "v6_size": "3U",
+  "size_matches": true,
+  "brief_kinds": [
+   "antenna",
+   "battery",
+   "eps",
+   "radio"
+  ],
+  "kinds_also_in_v6": [
+   "antenna",
+   "battery",
+   "eps",
+   "radio"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 4,
+  "brief_custom_parts": 1,
+  "v6_parts": 9,
+  "v6_failing_checks": 0,
+  "v6_swaps": 0
+ },
+ {
+  "id": "user-parts-6u-hex-sensor-imager",
+  "sentence": "We want a 6U CubeSat that carries a catalog camera for imaging plus our own hexagonal sensor housing as a second instrument, with good pointing and a downlink for the pictures.",
+  "brief_size": "6U",
+  "expected_feasible": true,
+  "v6_size": "6U",
+  "size_matches": true,
+  "brief_kinds": [
+   "adcs_unit",
+   "battery",
+   "camera",
+   "eps",
+   "obc",
+   "radio"
+  ],
+  "kinds_also_in_v6": [
+   "adcs_unit",
+   "battery",
+   "camera",
+   "eps",
+   "obc",
+   "radio"
+  ],
+  "kinds_missing_in_v6": [],
+  "same_parts": 0,
+  "brief_parts": 6,
+  "brief_custom_parts": 1,
+  "v6_parts": 13,
+  "v6_failing_checks": 0,
+  "v6_swaps": 0
+ }
+]
