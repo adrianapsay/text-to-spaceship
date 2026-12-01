@@ -29,8 +29,8 @@ def main():
     count = now["summary"]["satellites"]
     held = now["held_out"]
     lines = ["# V6 against satellites that flew", "",
-             "Nine CubeSats with public data: seven used to find and fix faults, and two added afterwards and scored without any further change (the held-out pair).", "",
-             "Seven CubeSats with public data. For each, a plain sentence a person asking for that mission could write is given to V6,",
+             "Nine CubeSats with public data: seven used to find and fix faults, and two added afterwards as a check on those fixes (the held-out pair).", "",
+             "For each, a plain sentence a person asking for that mission could write is given to V6,",
              "and V6's design is compared with what flew. Nothing is packed: this scores the reader, the part picker and the budgets.",
              "Data and sources: `v6/reference/flown.json`. Run: `python v6/tools/score_flown.py v6/docs`, then `python v6/tools/flown_report.py`.", "",
              "A ratio is V6 divided by flown. 1.00 is a match. A value the source does not state is not scored.", "",
@@ -69,7 +69,9 @@ def main():
                                  "failing_checks": ours["failing_checks"]},
                           "compare": result["compare"]})
     lines += ["", "## The held-out pair", "",
-              "GOMX-4B and OPS-SAT were added after the fixes. Their sentences were written before V6 was run on them, and nothing was changed afterwards to suit them.", "",
+              "GOMX-4B and OPS-SAT were added after the fixes. Their sentences were written before V6 was run on them.",
+              "One change was made after seeing their first result: a named camera now has to match the kind asked for (GOMX-4B asked for a hyperspectral camera and got a plain one).",
+              "The numbers below are after that change. It moved GOMX-4B's mass ratio from 0.32 to 0.39 and added one failing check; nothing else in the table moved.", "",
               "| Measure | Result |", "|---|---|",
               "| Thruster as flown | %d of %d scored |" % (held["propulsion_same"], held["propulsion_same_scored"]),
               "| Orbit inclination within 5 degrees | %d of %d |" % (held["inclination_within_5_deg"], held["satellites"]),

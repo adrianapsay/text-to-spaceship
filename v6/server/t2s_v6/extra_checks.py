@@ -359,12 +359,13 @@ def unpublished_power(analysis):
     need_wh = calc_value(analysis, "power.energy_need")
     generation_wh = calc_value(analysis, "power.generation")
     average_w = calc_value(analysis, "power.load_avg") or 0.0
-    out = {"key": "unpublished_power", "title": "Power budget with the parts that publish no power added back", "value": round(average_w + added_w, 2), "unit": "W",
+    out = {"key": "unpublished_power", "title": "Power budget, worst case: parts that publish no power added back as always on", "value": round(average_w + added_w, 2), "unit": "W",
            "table": {"head": ["Part", "Count", "Taken as, each", "From"], "rows": rows},
            "equation": "margin = generation / (need + added load x orbit period) - 1",
            "inputs": [{"name": "average load, published parts only", "value": average_w, "unit": "W", "source": "the Builder's power analysis"},
                       {"name": "added for parts with no published power", "value": added_w, "unit": "W", "source": "catalog medians, always on (ASSUMED)"}],
-           "assumptions": ["each added part is on all the time", "a part's own published peak is used when it is below the median"] +
+           "assumptions": ["each added part is on all the time: a worst case, since magnetorquers and sensors run part of the time", "a part's own published peak is used when it is below the median",
+                           "a concern only when the worst case uses more energy than the panels make"] +
                           (["still left out, too few published parts of the kind: " + ", ".join(still_unknown)] if still_unknown else []),
            "checked_by": "V6 estimate, closed-form"}
     if not need_wh or generation_wh is None or not period_h:
@@ -373,8 +374,8 @@ def unpublished_power(analysis):
         return out
     margin_pct = (generation_wh / (need_wh + added_w * period_h) - 1.0) * 100.0
     out["margin_pct"] = round(margin_pct, 1)
-    out["status"] = "estimate_ok" if margin_pct >= MARGIN_TARGET_PCT else "estimate_concern"
-    out["sentence"] = ("The power budget leaves out %d part kind(s) that publish no power. Added back at the catalog median, the average load is %.3g W instead of %.3g W, and the energy margin is %+.0f %% against a %g %% target."
+    out["status"] = "estimate_ok" if margin_pct >= 0.0 else "estimate_concern"
+    out["sentence"] = ("The power budget leaves out %d part kind(s) that publish no typical power. Added back as if always on (a worst case), at the catalog median or the part's own peak, the average load is %.3g W instead of %.3g W, and the energy margin is %+.0f %% against a %g %% target."
                        % (len(rows), average_w + added_w, average_w, margin_pct, MARGIN_TARGET_PCT))
     return out
 

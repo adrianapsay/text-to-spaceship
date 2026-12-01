@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <title>Text to Spaceship</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="artifact-thumbnail" href="thumb.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
 /* Layout: the 3D model is the page. A design opens as the model, the sentence above it and one rail of eight stages below it,
@@ -46,7 +47,7 @@ a { color: var(--accent); }
 .pill i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--faint); }
 .pill.pass i { background: var(--good); } .pill.fail i { background: var(--crit); border-radius: 2px; } .pill.warn i { background: var(--warn-fill); border-radius: 0; transform: rotate(45deg); }
 .mark { width: 11px; height: 11px; display: inline-block; flex: none; border-radius: 50%; background: var(--faint); }
-.mark.pass { background: var(--good); } .mark.fail, .mark.estimate_concern { background: var(--crit); border-radius: 2px; }
+.mark.pass { background: var(--good); } .mark.fail { background: var(--crit); border-radius: 2px; } .mark.estimate_concern { background: none; border: 2px solid var(--crit); border-radius: 2px; }
 .mark.unproven { background: none; border: 2px solid var(--warn-fill); border-radius: 2px; } .mark.estimate { background: none; border: 2px solid var(--good); }
 .mark.not_checked, .mark.given, .mark.not_applicable { height: 2px; border-radius: 0; background: var(--faint); }
 /* home */
@@ -66,8 +67,11 @@ a { color: var(--accent); }
 .options[hidden] { display: none; }
 .tool.btn { cursor: pointer; font-weight: 500; } .tool.btn[aria-expanded="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .banner { margin: 6px 12px 0; padding: 8px 12px; border: 1px solid var(--crit); border-radius: 9px; background: var(--surface); font-size: 13px; position: relative; z-index: 1; }
-.work { padding: 0 14px 8px; font: 12px var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
-.work b { font-weight: 500; color: var(--fg); }
+.work { padding: 0 14px 8px; font: 12px var(--font-mono); color: var(--muted); position: relative; display: flex; gap: 6px 22px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.work b { font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
+.work .readline { font-family: var(--font-body); font-size: 12.5px; display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.work .readline i { font-style: normal; color: var(--fg); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 8px; }
+.work .counts { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(112px, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); overflow-x: auto; position: relative; }
 .tile { all: unset; box-sizing: border-box; cursor: pointer; background: var(--surface); padding: 10px 12px 12px; display: grid; gap: 4px; min-width: 0; align-content: start; }
 .tile:hover { background: var(--sunk); } .tile[aria-current="true"] { background: var(--fg); color: var(--bg); }
@@ -215,7 +219,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       return '<td' + tipAttr('Flown ' + num(flown) + ' ' + unit + ', V6 ' + num(ours) + ' ' + unit) + '>' + num(flown) + ' <span class="muted">→</span> ' + num(ours) + ' ' + unit + (off ? ' <span class="mark fail" title="More than 30 % off"></span>' : ' <span class="mark pass" title="Within 30 %"></span>') + '</td>';
     }
     var h = '<h2 style="font-size:17px;margin-top:8px">Checked against ' + F.rows.length + ' satellites that flew</h2>' +
-      '<p class="muted">Each real mission is given to V6 as one plain sentence. The table shows what flew, then what V6 designed. Green is within 30 %. The numbers above the table are for the first ' + n + ', which were used to find faults; the last ' + (F.rows.length - n) + ' were added afterwards and scored with no further change.</p>' +
+      '<p class="muted">Each real mission is given to V6 as one plain sentence. The table shows what flew, then what V6 designed. Green is within 30 %. The numbers above the table are for the first ' + n + ', which were used to find faults; the last ' + (F.rows.length - n) + ' were added afterwards as a check on the fixes.</p>' +
       '<div class="kv" style="margin:6px 0 2px"><div><span>Thruster as flown</span><b>' + s.propulsion_same + ' of ' + n + '</b></div><div><span>Orbit as flown</span><b>' + s.inclination_within_5_deg + ' of ' + n + '</b></div><div><span>Attitude control as flown</span><b>' + s.attitude_same + ' of ' + n + '</b></div><div><span>Mass, V6 over flown</span><b>' + num(s.mass_median_ratio) + '</b></div><div><span>Power use, V6 over flown</span><b>' + num(s.load_median_ratio) + '</b></div><div><span>Fails in V6 though it flew</span><b>' + s.fails_though_it_flew + ' of ' + n + '</b></div></div>' +
       '<div class="tw"><table><thead><tr><th>Satellite</th><th>Mass</th><th>Battery</th><th>Power use</th><th>Attitude control</th><th>V6 says</th></tr></thead><tbody>' + F.rows.map(function (r) {
         var bad = r.v6.failing_checks.length;
@@ -437,20 +441,41 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       return '<button class="tile" style="--n:' + n + '" data-stage="' + s.key + '" aria-current="' + (openStage === s.key) + '"' + tipAttr(s.title + ': ' + (s.lead || s.counts || STATUS_WORD[s.status])) + '><span class="name">' + mark(s.status) + esc(SHORT[s.key] || s.title) + '</span><span class="fig' + (f ? '' : ' none') + '">' + esc(f || '–') + '</span></button>';
     }).join('');
   }
+  var READ_WORDS = { 'orbit.altitude_km': function (v) { return num(v) + ' km'; }, 'orbit.inclination_deg': function (v) { return num(v) + '° orbit'; }, 'payload.power_w': function (v) { return num(v) + ' W payload'; }, 'payload.mass_kg': function (v) { return num(v) + ' kg payload'; },
+    'payload.duty_pct': function (v) { return 'on ' + num(v) + ' % of the time'; }, 'imaging.gsd_m': function (v) { return num(v) + ' m pixels'; }, 'mission.lifetime_years': function (v) { return num(v) + ' years'; }, 'astro.stability_arcsec': function (v) { return num(v) + ' arcsec pointing'; },
+    'orbit.choice': function (v) { return { sso: 'sun-synchronous', iss: 'from the ISS', custom: null }[v]; }, 'propulsion.need': function (v) { return v === 'none' ? 'no thruster' : 'thruster'; }, 'launch.environment': function (v) { return { spacex: 'SpaceX rideshare', nanoracks: 'ISS deployer' }[v] || null; },
+    'comms.band': function (v) { return String(v).toUpperCase() + '-band'; }, 'comms.licence': function () { return null; }, 'payload.pointing': function (v) { return { sun: 'points at the Sun', nadir: 'points at the Earth', inertial: 'fine pointing' }[v] || null; } };
+  function readChips(d) {
+    var seen = {}, out = [];
+    if (d.size) out.push(d.size);
+    (d.found || []).forEach(function (f) {
+      var fn = READ_WORDS[f.qid], word = fn ? fn(f.value) : (Array.isArray(f.value) ? f.value.join(', ') : typeof f.value === 'string' ? f.value.replace(/_/g, ' ') : null);
+      if (!word || seen[word] || /assumed/i.test(f.why || '') && f.qid !== 'mission.lifetime_years') return;
+      seen[word] = 1; out.push(word);
+    });
+    return out.slice(0, 7);
+  }
   function workHtml(d) {
     var checks = 0, bits = []; d.stages.forEach(function (s) { checks += s.items.length; });
-    if (d.library) bits.push('<b>' + d.library.catalog_parts + '</b> parts considered');
-    bits.push('<b>' + checks + '</b> checks run');
-    if (d.variants && d.variants.length) bits.push('<b>' + d.variants.length + '</b> layout' + (d.variants.length === 1 ? '' : 's') + ' compared');
-    if (d.whole_satellite) bits.push('<b>' + d.whole_satellite.n_modes + '</b> vibration modes solved');
+    if (d.library) bits.push('<b data-count="' + d.library.catalog_parts + '">' + d.library.catalog_parts + '</b> parts considered');
+    bits.push('<b data-count="' + checks + '">' + checks + '</b> checks run');
+    if (d.variants && d.variants.length) bits.push('<b data-count="' + d.variants.length + '">' + d.variants.length + '</b> layout' + (d.variants.length === 1 ? '' : 's') + ' compared');
+    if (d.whole_satellite) bits.push('<b data-count="' + d.whole_satellite.n_modes + '">' + d.whole_satellite.n_modes + '</b> vibration modes solved');
     if (d.seconds) bits.push('computed in <b>' + (d.seconds >= 90 ? (d.seconds / 60).toFixed(1) + ' min' : Math.round(d.seconds) + ' s') + '</b>');
-    return bits.join(' &nbsp;·&nbsp; ');
+    var chips = readChips(d);
+    return (chips.length ? '<span class="readline">Read from your words: ' + chips.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join('') + '</span>' : '') + '<span class="counts">' + bits.join(' &nbsp;·&nbsp; ') + '</span>';
+  }
+  function countUp(root) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = root.querySelectorAll('[data-count]'), t0 = performance.now();
+    function step(now) { var k = Math.min(1, (now - t0 - 300) / 1100), e = k <= 0 ? 0 : 1 - Math.pow(1 - k, 3); els.forEach(function (el) { el.textContent = Math.round(+el.dataset.count * e); }); if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
   }
   function panelHtml(d) {
     var s = d.stages.filter(function (x) { return x.key === openStage; })[0];
     if (!s) return '';
     return '<div class="head">' + mark(s.status) + '<div><h2>' + esc(s.title) + '</h2><div class="line">' + esc(s.lead || s.counts || '') + '</div></div><button class="x" data-stage="' + s.key + '" aria-label="Close">×</button></div><div class="body">' + stageBody(d, s) + '</div>' +
-      '<p class="note">' + mark('pass') + ' passes &nbsp; ' + mark('fail') + ' fails &nbsp; ' + mark('unproven') + ' no data to decide &nbsp; ' + mark('estimate') + ' estimate &nbsp; ' + mark('not_checked') + ' not checked yet<br>A concept from published part data and simplified physics. Not flight-qualified.</p>';
+      '<p class="note">' + mark('pass') + ' passes &nbsp; ' + mark('fail') + ' fails &nbsp; ' + mark('unproven') + ' no data to decide &nbsp; ' + mark('estimate') + ' estimate &nbsp; ' + mark('estimate_concern') + ' estimate outside its guide &nbsp; ' + mark('not_checked') + ' not checked yet<br>A concept from published part data and simplified physics. Not flight-qualified.</p>';
   }
   function design(d, stage) {
     var fresh = current !== d;
@@ -464,6 +489,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       var banner = (d.warnings || []).map(function (w) { return '<div class="banner"><b>Not supported: ' + esc(w.what) + '.</b> <span class="muted">' + esc(w.why.charAt(0).toUpperCase() + w.why.slice(1)) + '.</span></div>'; }).join('');
       $('viewer').insertAdjacentHTML('beforeend', banner ? '<div id="banners" style="order:-1">' + banner + '</div>' : '');
       $('viewer').insertAdjacentHTML('beforeend', '<div class="work" id="work">' + workHtml(d) + '</div><div class="rail fresh" id="rail"></div>');
+      countUp($('work'));
     } else $('rail').classList.remove('fresh');
     $('rail').innerHTML = railHtml(d);
     $('panel').hidden = !openStage; $('panel').innerHTML = panelHtml(d); $('panel').scrollTop = 0;
@@ -746,6 +772,13 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
   });
   fetch('designs/flown.json').then(function (r) { return r.json(); }).then(function (F) { FLOWN = F; if (current && openStage === 'layout') $('panel').innerHTML = panelHtml(current); }).catch(function () {});
+  document.addEventListener('keydown', function (e) {
+    if (!current || /INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ''))) return;
+    if (e.key === 'Escape' && openStage) { go(current.name); return; }
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var keys = current.stages.map(function (s) { return s.key; }), at = keys.indexOf(openStage), next = at < 0 ? (e.key === 'ArrowRight' ? 0 : keys.length - 1) : (at + (e.key === 'ArrowRight' ? 1 : -1) + keys.length) % keys.length;
+    go(current.name + '--' + keys[next]);
+  });
   window.addEventListener('hashchange', route);
   fetch('designs/index.json').then(function (r) { return r.json(); }).then(function (d) { index = d; route(); }).catch(function () { $('main').innerHTML = '<p style="padding:32px 16px">The saved designs did not load. Reload the page to try again.</p>'; });
 })();

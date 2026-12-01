@@ -148,7 +148,7 @@ def read(text):
         answers.append({"qid": "payload.pointing", "value": "inertial", "why": "arcsecond pointing needs star-tracker class attitude control (ASSUMED)"})
     elif re.search(r"point(?:s|ing|ed)? at the sun|sun.pointing|looks at the sun", lower):
         answers.append({"qid": "payload.pointing", "value": "sun", "why": "you said it points at the Sun"})
-    elif re.search(r"radar|radiometer|point(?:s|ing|ed)? at the (?:earth|ground)|nadir|looks down", lower):
+    elif re.search(r"radar|radiometer|camera|imager|hyperspectral|multispectral|point(?:s|ing|ed)? at the (?:earth|ground)|nadir|looks down", lower):
         answers.append({"qid": "payload.pointing", "value": "nadir", "why": "the instrument looks at the Earth (ASSUMED from the words)"})
     if re.search(r"through (?:the )?eclipse|in eclipse|all the time|continuous", lower):
         answers.append({"qid": "payload.duty_pct", "value": 100.0, "why": "you said it runs through eclipse (always on)"})

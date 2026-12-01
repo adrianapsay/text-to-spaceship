@@ -20,6 +20,10 @@ What is new in V6:
 - **Launch levels.** The sentence can name the launch (SpaceX rideshare, ISS deployer). The structure check then uses V4's levels for it. With no launch named it uses GEVS and says that is assumed. A saved design can be checked under the other levels with `--also-launch`.
 - **Named parts are kept.** "A technology demonstration that flies a camera" now gets a camera. Before, the mission type alone decided.
 - **One score for the team's briefs.** `tools/score_briefs.py` runs the sentence of each of the 23 benchmark briefs through the reader and compares with the parts the brief's writer chose. Results in `docs/TESTS.md`.
+- **Scored against satellites that flew.** `reference/flown.json` holds nine flown CubeSats with sources. `tools/score_flown.py` gives each mission to V6 as one sentence and compares the design with what flew. Results and what is still wrong: `docs/FLOWN.md`. Read that before trusting a mass, a power figure or an orbit life from V6.
+- **No thruster unless asked.** With no mission length and no request for a thruster, none is added and the mission is taken to last as long as the orbit. All seven first reference satellites flew without one; V6 had given every one a thruster.
+- **More is read.** "Deployed from the ISS", a stated inclination, payload power and mass on the instrument ("a 2.5 W spectrometer"), a duty cycle, arcsecond pointing.
+- **Two new estimates.** Orbit life for a quiet, a moderate and an active Sun (ECSS-E-ST-10-04C densities), at the counted mass and at the size's mass limit. The power budget in the worst case, with parts that publish no power added back.
 - **A quieter page.** The model, the sentence, one verdict, and a rail of eight stages with one number each. A stage opens as a drawer. View options sit behind one button.
 
 No language model runs inside. Missing data never counts as a pass. The module spec is in `docs/MODULES.md`.
@@ -34,6 +38,7 @@ python -m t2s_v6.design "A 3U amateur radio relay satellite for a 500 km orbit, 
 python -m t2s_v6.design relay --also-launch spacex,nanoracks     # optional: the same layout under other launch levels
 python ../v6/tools/structure_fields.py $T2S_V4_DATA relay        # optional: the vibration shapes for the page (3 to 8 minutes)
 python ../v6/tools/build_page_data.py $T2S_V4_DATA ../v6/site/designs
+python ../v6/tools/score_flown.py ../v6/docs && python ../v6/tools/flown_report.py   # the comparison with flown satellites
 cd ../v6/site && python -m http.server 8932
 ```
 
@@ -51,7 +56,8 @@ Each extra launch level takes about 4 minutes. The structure check needs `ngsolv
 - Parts outside the frame (panels, antennas, sun sensors) are drawn at illustrative positions. The packer does not place them.
 - Library shapes are simplified models made from published sizes, not maker CAD.
 - The fix loop does not yet repair a failed power budget.
-- Nothing here has been compared with a flown satellite yet. The brief score compares with the team's own hand-written briefs.
+- Against nine flown satellites V6's mass is about 0.7 of flown for 3U and 0.3 to 0.45 for 6U, and its power use about a quarter. It is not a sizing tool yet. See `docs/FLOWN.md`.
+- The saved test designs were made on 2026-11-24; five were rerun on 2026-12-01 under the new thruster rule (`docs/TESTS.md`).
 
 ## Tests
 
