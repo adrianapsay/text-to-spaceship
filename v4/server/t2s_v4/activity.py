@@ -37,14 +37,14 @@ VIAS = ("mcp", "cli", "browser", "rest")
 # Read-only operations the browser polls for its own screens: never logged when the browser asks.
 BROWSER_QUIET = frozenset({"get_run", "get_variant", "get_steps", "compare_variants", "list_catalog", "explain_check",
                            "get_outputs", "list_packers", "recommend_packers", "get_pipeline", "check_design", "check_structure",
-                           "attribute_constraints"})
+                           "attribute_constraints", "read_sentence"})
 # Operations whose MCP tool (and CLI command) take the optional `reason`.
 # Every operation takes the optional reason (2026-11-16: an agent gave one on list_catalog and the call was refused;
 # agents give a reason on every call, and the live view shows each one).
 REASON_OPS = ("validate_brief", "start_run", "generate_variants", "propose_layout", "certify_layout",
               "generate_build_log", "generate_part", "compare_variants", "explain_check", "get_run", "get_variant",
               "get_steps", "get_outputs", "list_catalog", "list_packers", "recommend_packers", "get_pipeline", "check_design", "check_structure",
-              "attribute_constraints", "export_package")
+              "attribute_constraints", "export_package", "read_sentence")
 REASON_DESC = ("Optional. One short sentence, in your own words, on why you are making this call; it is shown to the "
                "person watching the session in the browser. It does not change the result.")
 BEGIN_AFTER_S = 1.0

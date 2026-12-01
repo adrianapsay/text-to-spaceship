@@ -75,7 +75,7 @@ def launch_of(text):
         if found:
             return {"environment": environment, "stated": True, "why": "from the words: " + found.group(0).strip()}
     return {"environment": LAUNCH_DEFAULT, "stated": False,
-            "why": "no launch was named, so the general NASA levels (GEVS) are used: they cover most launchers. ASSUMED."}
+            "why": "no launch was named, so the general NASA levels (GEVS) are used, the usual choice before a launch is picked. ASSUMED."}
 
 
 def read(text):

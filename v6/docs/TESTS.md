@@ -1,7 +1,8 @@
-# V5 test sentences and results
+# V6 test sentences and results
 
-Run on 2026-11-24 with `python -m t2s_v6.design "<sentence>"`, default settings, on a 2-core machine.
-Every result is on the page (`v5/site`). No design is fully verified: each has checks with no published data to
+The sentences below were run on 2026-11-24 by V5, whose code V6 keeps; on 2026-12-01 V6 picked the same parts for every one of them.
+Run with `python -m t2s_v6.design "<sentence>"`, default settings, on a 2-core machine.
+Every result is on the page (`v6/site`). No design is fully verified: each has checks with no published data to
 decide them and items nothing checks yet. "Certified" refers to the layout gate only.
 
 ## The eight planned sentences
@@ -43,6 +44,57 @@ Sentences the reader refuses or flags, checked without a layout:
 
 Run time: 6 to 12 minutes for a satellite (packing, then the structure check), 5 to 15 seconds for a box. The vibration
 shapes for the page take another 3 to 8 minutes per satellite.
+
+## The team's 23 benchmark briefs, sentence only (V6)
+
+Run on 2026-12-01 with `python v6/tools/score_briefs.py v6/docs`. Each brief in `benchmarks/briefs` has a mission sentence and a
+parts list its writer chose by hand. This gives V6 only the sentence and compares what it picks. Nothing is packed.
+
+| Measure | Result |
+|---|---|
+| Briefs scored | 21 of 23 (2 are box briefs: the box is given as numbers, not in the sentence) |
+| Same size as the brief | 21 of 21 (every sentence states its size, so this only shows the reader finds it) |
+| Kinds of part the writer chose that V6 also chose | 96 of 98 |
+| Same exact part | 10 of 106 |
+| Agrees with the writer on whether it can work | 18 of 21 |
+
+Before named parts were kept, the kinds matched 86 of 98: five sentences named a camera and got none, because the mission
+type was a technology demonstration. That gap was found by this score.
+
+The exact-part number is low for a plain reason: the writers chose from the Builder's 70 parts and V6 chooses from 529.
+It says the two pick differently. It does not say which pick is better.
+
+| Brief | Writer says it works | V6 failing checks | Kinds V6 left out | Same parts |
+|---|---|---|---|---|
+| custom-part-3u-payload-adapter-plate | yes | 4 | none | 0 of 3 |
+| custom-part-3u-pc104-standoffs | yes | 0 | none | 1 of 3 |
+| custom-part-3u-printed-l-brackets | yes | 0 | none | 1 of 3 |
+| deployables-12u-eo-xband-wings | yes | 2 | none | 3 of 11 |
+| deployables-6u-eo-fold-out-array | yes | 0 | none | 0 of 6 |
+| deployables-6u-iot-two-wings-uhf | yes | 0 | none | 0 of 7 |
+| infeasible-3u-mass-cap-1kg | no | 4 | none | 0 of 1 |
+| infeasible-3u-multiscape200 | no | 1 | camera | 0 of 1 |
+| infeasible-3u-two-multiscape100 | no | 2 | none | 0 of 1 |
+| simple-1u-camera-demo | yes | 4 | none | 0 of 6 |
+| simple-2u-gnss-demo | yes | 0 | none | 1 of 8 |
+| simple-3u-amateur-relay | yes | 0 | none | 0 of 4 |
+| simple-3u-camera-tech-demo | yes | 0 | none | 0 of 5 |
+| simple-3u-iot-relay | yes | 0 | none | 1 of 7 |
+| simple-6u-multispectral-demo | yes | 0 | adcs unit | 0 of 9 |
+| tight-fit-3u-battery-bank-relay | yes | 0 | none | 0 of 4 |
+| tight-fit-3u-wide-swath-imager | yes | 0 | none | 1 of 3 |
+| tight-fit-6u-thruster-relay | yes | 0 | none | 0 of 7 |
+| user-parts-3u-adcs-library-rods-science-module | yes | 0 | none | 2 of 7 |
+| user-parts-3u-custom-obc-board | yes | 0 | none | 0 of 4 |
+| user-parts-6u-hex-sensor-imager | yes | 0 | none | 0 of 6 |
+
+Where V6 and the writer disagree on whether it works:
+
+- `custom-part-3u-payload-adapter-plate`: the writer says it works, V6 has 4 failing checks.
+- `deployables-12u-eo-xband-wings`: the writer says it works, V6 has 2 failing checks.
+- `simple-1u-camera-demo`: the writer says it works, V6 has 4 failing checks.
+
+These three have not been looked into yet.
 
 ## What the tests show
 

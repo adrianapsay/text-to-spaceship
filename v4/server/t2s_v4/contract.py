@@ -1927,6 +1927,46 @@ class CheckStructureOut(_Model):
 OPERATIONS["check_structure"] = (CheckStructureIn, CheckStructureOut)
 
 
+# ============================================================================== a sentence to a brief (V6)
+# read_sentence is V6's front end as one operation: fixed code reads a mission sentence, picks one real part per job
+# from the catalog with the parts library added, swaps parts a check rules out, and returns a brief for start_run.
+# Nothing is packed and nothing is saved. Appended as one block.
+class ReadSentenceIn(_Model):
+    """read_sentence: a mission sentence to requirements, parts and a brief."""
+    sentence: str = Field(..., min_length=3, max_length=2000, description="What the satellite should do, in plain "
+                                                                          "words; a size, orbit, payload power or "
+                                                                          "launch named in it is used.")
+    size_u: float | None = Field(None, description="The CubeSat size in U; read from the sentence when left out.")
+
+
+class SentencePart(_Model):
+    slot: str
+    catalog_id: str
+    name: str
+    qty: int
+    why: str | None = None
+
+
+class ReadSentenceOut(_Model):
+    sentence: str
+    size: str = Field(..., description="The size the design uses, e.g. 3U.")
+    launch: LaunchEnvironment = Field(..., description="The launch levels for check_structure.")
+    launch_why: str
+    found: list[dict] = Field(..., description="What was read from the sentence: {qid, value, why}.")
+    not_used: list[dict] = Field(..., description="Words that set nothing, or ask for something not supported.")
+    parts: list[SentencePart]
+    missing: list[str] = Field(..., description="Jobs the catalog has no part for.")
+    changes: list[dict] = Field(..., description="Every part swap tried, kept or not, with the reason.")
+    failing_checks: list[str]
+    checks_without_data: int = Field(..., description="Checks no published data can decide.")
+    brief: dict | None = Field(None, description="A t2s-brief/1 for validate_brief and start_run; none when the "
+                                                 "packer has no frame of this size.")
+    disclaimer: str
+
+
+OPERATIONS["read_sentence"] = (ReadSentenceIn, ReadSentenceOut)
+
+
 # ================================================================================= what limits the layout
 ATTRIBUTION_FORMAT = "t2s-attribution/1"
 

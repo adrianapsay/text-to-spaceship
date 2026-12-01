@@ -161,6 +161,7 @@ TIME_LIMIT_S["check_design"] = 60.0
 TIME_LIMIT_S["check_structure"] = 330.0     # its own wait_s is at most 300 s
 TIME_LIMIT_S["attribute_constraints"] = 630.0
 TIME_LIMIT_S["export_package"] = 120.0
+TIME_LIMIT_S["read_sentence"] = 120.0
 if os.environ.get("T2S_V4_MCP_TIME_SCALE"):
     TIME_LIMIT_S = {k: v * float(os.environ["T2S_V4_MCP_TIME_SCALE"]) for k, v in TIME_LIMIT_S.items()}
 
@@ -534,6 +535,19 @@ async def export_package(
     """Use for the build package: one ZIP for Autodesk Fusion with the placed meshes, transforms, the app's results,
     the fit proof and a draft import script. Prepared only: nothing is run in Fusion; say so."""
     return await _do("export_package", {"run_id": run_id, "variant_id": variant_id}, reason=reason)
+
+
+@mcp.tool(annotations=READ)
+async def read_sentence(
+    sentence: Annotated[str, Field(min_length=3, max_length=2000, description="What the satellite should do, in "
+                                                                              "plain words.")],
+    size_u: Annotated[float | None, Field(description="The CubeSat size in U; read from the sentence when left "
+                                                      "out.")] = None,
+    reason: Reason = None,
+) -> C.ReadSentenceOut:
+    """Use first, on a mission sentence: fixed code reads it, picks real catalog parts, swaps parts a check rules
+    out and returns a brief for start_run, with what it read, what it could not use and the checks that fail."""
+    return await _do("read_sentence", {"sentence": sentence, "size_u": size_u}, reason=reason)
 
 
 TOOLS = tuple(service.FUNCTIONS)

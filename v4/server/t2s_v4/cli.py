@@ -463,6 +463,52 @@ def cmd_limits(a) -> int:
     return 0
 
 
+def cmd_sentence(a) -> int:
+    args = {"sentence": a.sentence}
+    if a.size is not None:
+        args["size_u"] = a.size
+    out = _call("read_sentence", args)
+    if a.json:
+        _print_json(out)
+        return 1 if "error" in out else 0
+    if _err(out):
+        return 1
+    print(f"{out['size']} design, launch levels {out['launch']} ({out['launch_why']})")
+    for f in out["found"]:
+        print(f"  read: {f['qid']} = {f['value']} ({f['why']})")
+    for n in out["not_used"]:
+        print(f"  not used: {n['what']}: {n['why']}")
+    for p in out["parts"]:
+        print(f"  {p['slot']}: {p['qty']} x {p['name']}")
+    for m in out["missing"]:
+        print(f"  no part for: {m}")
+    kept = [c for c in out["changes"] if c.get("kept")]
+    print(f"{len(kept)} part change(s) kept of {len(out['changes'])} tried; {len(out['failing_checks'])} check(s) fail; "
+          f"{out['checks_without_data']} have no data to decide them.")
+    for c in out["failing_checks"]:
+        print(f"  fails: {c}")
+    if a.brief_out and out.get("brief"):
+        Path(a.brief_out).write_text(json.dumps(out["brief"], indent=1), encoding="utf-8")
+        print(f"brief written to {a.brief_out}; run it with: t2s4 run {a.brief_out}")
+    print(out["disclaimer"])
+    return 0
+
+
+def cmd_design(a) -> int:
+    """The whole V6 flow for a sentence: read, pick, pack, structure check, build package (minutes)."""
+    v6_server = str(Path(__file__).resolve().parents[3] / "v6" / "server")
+    if v6_server not in sys.path:
+        sys.path.insert(0, v6_server)
+    from t2s_v6 import design as v6_design
+    out = v6_design.design(a.sentence, a.name, a.size, {}, a.budget, a.wall_limit, None, not a.no_structure, a.launch)
+    if a.json:
+        _print_json({k: out.get(k) for k in ("name", "kind", "run_id", "seconds", "_path", "launch", "layout_rounds")})
+        return 0
+    print(f"saved {out['_path']} in {out['seconds']} s")
+    print((out.get("compare") or {}).get("summary") or (out.get("layout") or {}).get("why"))
+    return 0
+
+
 def cmd_export(a) -> int:
     out = _call("export_package", {k: v for k, v in {"run_id": a.run_id, "variant_id": a.variant}.items()
                                    if v is not None})
@@ -797,6 +843,19 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--wait", type=float, default=600.0, help="seconds to wait for the result (default 600)")
     p.add_argument("--rerun", action="store_true", default=None, help="measure again even if a result exists")
     add("verifiers", cmd_verifiers, help="how each check is computed: method, software, licence (Markdown)")
+    p = add("sentence", cmd_sentence, "sentence", help="read a mission sentence: requirements, real parts and a "
+                                                       "brief (V6's reader and part picker; seconds, packs nothing)")
+    p.add_argument("--size", type=float, default=None, help="the CubeSat size in U (default: from the sentence)")
+    p.add_argument("--brief-out", default=None, help="write the brief to this file, ready for `t2s4 run`")
+    p = add("design", cmd_design, "sentence", help="the whole V6 flow for a sentence: parts, layout, structure "
+                                                   "check and build package (minutes)")
+    p.add_argument("--name", default=None, help="the saved design's name (default: from the sentence)")
+    p.add_argument("--size", type=float, default=None, help="the CubeSat size in U (default: from the sentence)")
+    p.add_argument("--launch", choices=["gevs", "spacex", "nanoracks"], default=None,
+                   help="launch levels (default: from the sentence, else gevs)")
+    p.add_argument("--budget", type=int, default=2000)
+    p.add_argument("--wall-limit", type=float, default=300.0)
+    p.add_argument("--no-structure", action="store_true", help="skip the structure check")
     p = add("export", cmd_export, "run_id", help="the Fusion export package of a layout (prepared only)")
     p.add_argument("--variant", default=None, help="the layout (default: the run's best)")
     p = add("generate", cmd_generate, "run_id", help="more variants")

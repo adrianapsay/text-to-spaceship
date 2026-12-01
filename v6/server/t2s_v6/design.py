@@ -506,7 +506,7 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
     out["parts"] = part_rows(analysis)
     out["extra_checks"] = extra_checks.run(analysis)
     if analysis["size_u"] not in FORM_FACTOR:
-        out["layout"] = {"status": "not_run", "why": "V4's packer handles 3U, 6U and 12U frames; this design is %gU." % analysis["size_u"]}
+        out["layout"] = {"status": "not_run", "why": "The packer has 3U, 6U and 12U frames; this design is %gU." % analysis["size_u"]}
         return save(out, started_at)
     layout_rounds = []
     round_states = []

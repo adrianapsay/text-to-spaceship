@@ -52,6 +52,7 @@ from .pipeline import check_design, get_pipeline
 from .structure import check_structure
 from .attribution import attribute_constraints
 from .export import export_package
+from .sentence import read_sentence
 
 read_activity = activity.read      # GET /api/v4/activity (t2s-activity/1)
 
@@ -70,6 +71,7 @@ FUNCTIONS["check_design"] = check_design
 FUNCTIONS["check_structure"] = check_structure
 FUNCTIONS["attribute_constraints"] = attribute_constraints
 FUNCTIONS["export_package"] = export_package
+FUNCTIONS["read_sentence"] = read_sentence
 assert set(FUNCTIONS) == set(OPERATIONS)
 
 

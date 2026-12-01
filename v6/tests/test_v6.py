@@ -118,3 +118,45 @@ def test_peak_power_rate():
     assert abs(check["value"] - 20.0) < 1e-9
     check = extra_checks.peak_power(analysis_with_power(40.0, 60.0))
     assert check["status"] == "estimate_concern"
+
+
+def test_launch_is_read_from_the_sentence_or_assumed():
+    assert prompt.launch_of("A 3U imager on a SpaceX Transporter rideshare")["environment"] == "spacex"
+    assert prompt.launch_of("A 3U mission deployed from the ISS")["environment"] == "nanoracks"
+    unnamed = prompt.launch_of("A 6U mission that maps farms")
+    assert unnamed["environment"] == "gevs"
+    assert unnamed["stated"] is False
+    assert "ASSUMED" in unnamed["why"]
+    assert prompt.launch_of("A mission to watch storms")["stated"] is False
+
+
+def test_catalog_takes_added_entries_once():
+    from t2s.builder import catalog
+    library.install()
+    before = len(catalog.components())
+    again = catalog.add_entries([dict(catalog.components()[0])], "copy.json")
+    assert again == []
+    assert len(catalog.components()) == before
+
+
+def test_a_named_part_is_kept_when_the_mission_type_would_drop_it():
+    from t2s.builder import catalog
+    from t2s_v6 import design
+    library.install()
+    record, found, analysis, log = design.fix_loop_with_size("A 3U technology demonstration that flies a small wide-angle camera and a star tracker.", None, {})
+    kinds = set(catalog.by_id(row["id"])["category"] for row in design.part_rows(analysis) if not row.get("missing"))
+    assert "camera" in kinds
+    assert "star_tracker" in kinds or "adcs_unit" in kinds
+    assert any(entry.get("kept") and "you named" in entry["why"] for entry in log)
+
+
+def test_the_pipeline_shows_an_analysis_it_is_given(tmp_path, monkeypatch):
+    monkeypatch.setenv("T2S_V4_DATA", str(tmp_path))
+    from t2s_v4 import pipeline
+    (tmp_path / "runs" / "run-x").mkdir(parents=True)
+    assert pipeline.given_analysis("run-x") is None
+    pipeline.give_analysis("run-x", {"size_u": 3}, {"checks": []})
+    design_record, analysis, notes = pipeline.given_analysis("run-x")
+    assert design_record == {"size_u": 3}
+    assert analysis == {"checks": []}
+    assert notes == []

@@ -86,6 +86,7 @@ claude -p "<your prompt>" --mcp-config v4/mcp.json --strict-mcp-config \
 | `get_pipeline` | Where the design stands, stage by stage (prompt, requirements, subsystems, layout, verification, build package): what passes, what fails and why, what has no published data and what nothing checks yet, each with its source |
 | `check_design` | The same stages for a brief before anything is packed: whether the chosen parts meet the mission and work together, and the power, link, thermal and orbit checks, so a part is changed before packing time is spent |
 | `list_packers` | The packers in brief (plain name, what each does, its benchmark rank with the spread) and why the Builder and the Search run by default; `packer` gives one in full |
+| `read_sentence` | Reads a mission sentence with fixed code, picks real parts from the catalog with the team's parts library added, swaps parts a check rules out, and returns a brief for `start_run` with what it read and what fails (V6) |
 
 The resources `t2s-v4://brief-schema`, `t2s-v4://catalog`, `t2s-v4://checks`, `t2s-v4://form-factors` and
 `t2s-v4://packers` hold the brief format, the parts, the check rules, the sizes and the packers. [docs/MCP.md](MCP.md) has every argument.
