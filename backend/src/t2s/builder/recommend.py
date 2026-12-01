@@ -593,11 +593,14 @@ def body_faces(size) -> int:
     return sum(2 if d > 200 else 1 for d in (a, a, b, b))
 
 
+SOLAR_AVOID: set = set()     # ids of solar panels a caller has ruled out (V6's fix loop: a panel with no published mass)
+
+
 def solar_options(size) -> tuple[list, list]:
-    """(body panels, deployable panels) of the catalog for this size, with a published power."""
+    """(body panels, deployable panels) of the catalog for this size, with a published power, without SOLAR_AVOID."""
     body, dep = [], []
     for c in K.by_category("solar_panel"):
-        if K.perf(c, "power_w") is None:
+        if K.perf(c, "power_w") is None or c["id"] in SOLAR_AVOID:
             continue
         deployable = str(K.perf(c, "deployable") or "").lower().startswith("y")
         if deployable and size_ok(c, size):

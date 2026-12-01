@@ -31,7 +31,7 @@ def battery_cycles(analysis):
            "inputs": [{"name": "orbit period", "value": period_min, "unit": "min", "source": "the Builder's orbit"},
                       {"name": "mission", "value": years, "unit": "years", "source": "requirement"}],
            "assumptions": ["one charge and discharge per orbit", "guide: depth of discharge at or below %d %% for a multi-year low Earth orbit mission (ASSUMED rule of thumb, not from the battery's datasheet)" % round(DOD_GUIDE * 100)],
-           "checked_by": "V5 estimate, closed-form"}
+           "checked_by": "V6 estimate, closed-form"}
     if not need_wh or not capacity_wh:
         out["status"] = "no_data"
         out["sentence"] = "About %s charge cycles in %g years. The depth of each discharge cannot be worked out because the eclipse energy or the battery capacity is not published." % (format(cycles, ","), years)
@@ -79,7 +79,7 @@ def radiation(analysis):
             "equation": "dose = years x (1 to 10 krad per year)", "sentence": sentence, "parts": parts,
             "inputs": [{"name": "mission", "value": years, "unit": "years", "source": "requirement"}],
             "assumptions": ["1 to 10 krad(Si) per year behind 1 to 2 mm of aluminium in low Earth orbit (ASSUMED coarse band; not computed for this orbit, inclination or shielding)", "tolerances are the makers' published total-dose figures in the library"],
-            "checked_by": "V5 estimate; a real analysis needs an orbit dose model such as SPENVIS or OLTARIS"}
+            "checked_by": "V6 estimate; a real analysis needs an orbit dose model such as SPENVIS or OLTARIS"}
 
 
 SUN_PATH_EFFICIENCY = 0.85
@@ -146,7 +146,7 @@ def battery_through_orbits(analysis):
                        {"name": "shadow per orbit", "value": shadow_min, "unit": "min", "source": "longest eclipse of the year"}],
             "assumptions": ["path efficiencies 0.85 (array to loads) and 0.65 (array to battery to loads), the Builder's ASSUMED values", "loads at their orbit average; no peaks", "battery starts full; capacity at beginning of life, no ageing or temperature effect",
                             "guide: stay above %d %% charge (ASSUMED rule of thumb)" % round((1.0 - DOD_GUIDE) * 100)],
-            "checked_by": "V5 estimate, a one-minute time step energy balance"}
+            "checked_by": "V6 estimate, a one-minute time step energy balance"}
 
 
 def peak_power(analysis):
@@ -164,7 +164,7 @@ def peak_power(analysis):
            "inputs": [{"name": "all loads on", "value": all_on_w, "unit": "W", "source": "sum of the published on-power of each part"},
                       {"name": "average load", "value": average_w, "unit": "W", "source": "the Builder's power analysis"}],
            "assumptions": ["parts with no published power are left out", "guide: a discharge rate at or below %gC (ASSUMED typical continuous limit for lithium-ion packs; the pack's own limit is not in the catalog)" % C_RATE_GUIDE],
-           "checked_by": "V5 estimate, closed-form"}
+           "checked_by": "V6 estimate, closed-form"}
     if not capacity_wh:
         out["status"] = "no_data"
         out["sentence"] = "With every load on at once the satellite draws %.3g W, against %.3g W on average. The battery capacity is not published, so the rate cannot be worked out." % (all_on_w, average_w)
@@ -214,7 +214,7 @@ def thermal_cases(analysis):
             "inputs": [{"name": "cold case", "value": cold, "unit": "°C", "source": "the Builder's thermal analysis, smallest Earth heat, longest eclipse, base load"},
                        {"name": "hot case", "value": hot, "unit": "°C", "source": "the Builder's thermal analysis, largest Earth heat, shortest eclipse, average load"}],
             "assumptions": ["the whole satellite is one temperature (a single-node model): no part is hotter or colder than the rest", "orbit averages, not the swing within an orbit", "published operating ranges; charging limits of batteries are usually narrower and are not in the catalog"],
-            "checked_by": "V5 estimate on the Builder's single-node temperatures"}
+            "checked_by": "V6 estimate on the Builder's single-node temperatures"}
 
 
 def run(analysis):
@@ -260,7 +260,7 @@ def box_heat(rows, inner_mm):
                       {"name": "room temperature", "value": AMBIENT_C, "unit": "°C", "source": "ASSUMED"}],
            "assumptions": ["a sealed box in still room air, all faces free: natural convection and radiation together 5 to 10 W/m²K (ASSUMED textbook range)", "every part on all the time; all electrical power becomes heat",
                            "the air inside is one temperature; a part's own hot spots are warmer", "not valid under water, in vacuum or in moving air"],
-           "checked_by": "V5 estimate, closed-form"}
+           "checked_by": "V6 estimate, closed-form"}
     if len(known) < len(loads):
         out["assumptions"].append("%d part(s) publish no power and are left out, so the real figure is higher" % (len(loads) - len(known)))
     if not limits:
@@ -294,13 +294,13 @@ def run_container(rows, inner_mm=None):
         singles, ranges = volt_values(row.get("supply_voltage"))
         if battery_voltage is None or (not singles and not ranges):
             missing = "the battery's nominal voltage" if battery_voltage is None else "this part's supply voltage"
-            results.append({"key": "supply:" + row["id"], "title": title, "status": "no_data", "sentence": missing.capitalize() + " is not published.", "checked_by": "V5 rule on published data"})
+            results.append({"key": "supply:" + row["id"], "title": title, "status": "no_data", "sentence": missing.capitalize() + " is not published.", "checked_by": "V6 rule on published data"})
             continue
         direct = any(abs(v - battery_voltage) <= 0.05 * v for v in singles) or any(lo <= battery_voltage <= hi for lo, hi in ranges)
         needs = ", ".join(["%g V" % v for v in singles] + ["%g-%g V" % r for r in ranges])
         results.append({"key": "supply:" + row["id"], "title": title, "status": "estimate_ok" if direct else "estimate_concern", "value": battery_voltage, "unit": "V",
                         "sentence": "Needs %s; the battery gives %g V nominal. %s" % (needs, battery_voltage, "It can run directly." if direct else "A converter is needed between them."),
-                        "equation": "battery nominal voltage inside the part's supply range", "assumptions": ["nominal voltage only; the battery's voltage falls as it discharges"], "checked_by": "V5 rule on published data"})
+                        "equation": "battery nominal voltage inside the part's supply range", "assumptions": ["nominal voltage only; the battery's voltage falls as it discharges"], "checked_by": "V6 rule on published data"})
     powers = [(row["power_w"].get("typical") or row["power_w"].get("peak")) for row in loads]
     known = [p * row["qty"] for p, row in zip(powers, loads) if p is not None]
     if capacity_wh and known:
@@ -310,5 +310,5 @@ def run_container(rows, inner_mm=None):
         if unknown:
             sentence = sentence + " %d part(s) publish no power draw and are not counted, so the real time is shorter." % unknown
         results.append({"key": "runtime", "title": "Run time on one battery charge", "status": "no_data" if unknown else "estimate_ok", "value": round(hours, 1), "unit": "h",
-                        "sentence": sentence, "equation": "hours = battery energy / sum of typical power", "assumptions": ["every part on all the time", "no converter losses"], "checked_by": "V5 estimate, closed-form"})
+                        "sentence": sentence, "equation": "hours = battery energy / sum of typical power", "assumptions": ["every part on all the time", "no converter losses"], "checked_by": "V6 estimate, closed-form"})
     return results

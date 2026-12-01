@@ -1,7 +1,7 @@
-"""Quick checks of V5's own code: the prompt reader, the library conversion and the estimates."""
-from t2s_v5 import extra_checks
-from t2s_v5 import library
-from t2s_v5 import prompt
+"""Quick checks of V6's own code: the prompt reader, the library conversion and the estimates."""
+from t2s_v6 import extra_checks
+from t2s_v6 import library
+from t2s_v6 import prompt
 
 
 def answer_of(findings, qid):

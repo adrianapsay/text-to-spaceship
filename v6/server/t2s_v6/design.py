@@ -1,14 +1,14 @@
-"""One V5 design from a sentence: requirements, real parts, checks, layout, structure and the build package.
+"""One V6 design from a sentence: requirements, real parts, checks, layout, structure and the build package.
 
-    python -m t2s_v5.design "Design a CubeSat that takes pictures of Earth" --size 6 --name earth-imager
+    python -m t2s_v6.design "Design a CubeSat that takes pictures of Earth" --size 6 --name earth-imager
 
 What runs, in order (all of it existing V3/V4 code, now working on the library's parts):
-1. The library is added to the Builder catalog (t2s_v5.library).
+1. The library is added to the Builder catalog (t2s_v6.library).
 2. The Builder reads the sentence (keyword rules), fills what it does not say with documented defaults (marked ASSUMED),
    picks one part per slot from the catalog and runs its engineering checks.
 3. The picks become a V4 brief. The library STL of each packed part is registered so the packer uses its shape.
 4. V4 packs the parts and its gate checks the layout. The structure check and the Fusion package follow.
-5. Everything is written to v5/data/designs/<name>/design.json for the V5 page.
+5. Everything is written to v6/data/designs/<name>/design.json for the V6 page.
 
 No language model runs in here. Every result is a concept from published data, not flight-qualified.
 """
@@ -36,8 +36,8 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     from t2s.builder import recommend
     from t2s.builder.intake import apply_statement
     from t2s.builder.model import new_design
-    from t2s_v5 import prompt
-    design = new_design("v5", "")
+    from t2s_v6 import prompt
+    design = new_design("v6", "")
     stated = prompt.read(statement)
     mission_first = [finding for finding in stated["answers"] if finding["qid"] == "mission.type"]
     if mission_first:
@@ -45,7 +45,7 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     design, found = apply_statement(design, statement)
     found = list(found)
     if mission_first:
-        # V5's reading of the mission type stands over V3's when they differ (a laser communication payload is a
+        # V6's reading of the mission type stands over V3's when they differ (a laser communication payload is a
         # technology demonstration with its own payload, not a radio relay)
         current_type = ((design.get("answers") or {}).get("mission.type") or {}).get("value")
         if current_type != mission_first[0]["value"]:
@@ -66,8 +66,6 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
             prefs[key] = min(1.0, max(0.0, float(merged[key])))
     if "lifetime_years" in merged:
         prefs["lifetime_years"] = float(merged["lifetime_years"])
-    if SOLAR_AVOID:
-        prefs["_v5_solar_avoid"] = sorted(SOLAR_AVOID)
     design["prefs"] = prefs
     size = size_u or stated["size_u"]
     if size:
@@ -80,28 +78,6 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
 
 # parts the packer left out in an earlier layout round of the design being made (cleared for each design)
 COULD_NOT_PLACE = set()
-# solar panels the fix loop has ruled out for the design being made (cleared for each design)
-SOLAR_AVOID = set()
-_solar_patch = {"done": False}
-
-
-def install_solar_avoid():
-    """The Builder sizes the solar panels itself (body panels, then wings), so a panel cannot be swapped like other
-    slots. Instead the fix loop rules a panel out and the Builder sizes again from the rest."""
-    from t2s.builder import recommend
-    if _solar_patch["done"]:
-        return
-    original = recommend.solar_options
-
-    def solar_options_without_avoided(size):
-        body, deployable = original(size)
-        body = [panel for panel in body if panel["id"] not in SOLAR_AVOID]
-        deployable = [panel for panel in deployable if panel["id"] not in SOLAR_AVOID]
-        return body, deployable
-    recommend.solar_options = solar_options_without_avoided
-    _solar_patch["done"] = True
-
-
 def solar_without_mass(analysis):
     from t2s.builder import catalog
     out = []
@@ -122,6 +98,7 @@ def power_status(analysis):
 def fix_solar_mass(statement, size_u, preferences, selections, design, findings, analysis, log):
     """A panel with no published mass makes the total mass unknowable. Rule such panels out and let the Builder size
     the panels again. Kept only if every panel then has a mass and the power check is no worse."""
+    from t2s.builder import recommend
     missing = solar_without_mass(analysis)
     if not missing:
         return design, findings, analysis, log
@@ -132,13 +109,13 @@ def fix_solar_mass(statement, size_u, preferences, selections, design, findings,
         if not still_missing:
             break
         for panel in still_missing:
-            SOLAR_AVOID.add(panel["id"])
+            recommend.SOLAR_AVOID.add(panel["id"])
         trial_design, trial_findings, trial_analysis = builder_design(statement, size_u, preferences, selections)
     new_items = ((trial_analysis.get("picks") or {}).get("solar") or {}).get("items") or []
     new_names = ", ".join("%d x %s" % (int(item["qty"]), item["name"]) for item in new_items) or "no panels"
     worse = count_bad(trial_analysis)[0] > count_bad(analysis)[0] or power_status(trial_analysis) != power_status(analysis)
     if not new_items or solar_without_mass(trial_analysis) or worse:
-        SOLAR_AVOID.clear()
+        recommend.SOLAR_AVOID.clear()
         design, findings, analysis = builder_design(statement, size_u, preferences, selections)
         log.append({"slot": "solar", "tried": new_names, "kept": False,
                     "why": first_names + " does not publish its mass, but the panels that do give too little power for the design margin"})
@@ -196,9 +173,9 @@ def count_bad(analysis):
 def fix_loop(statement, size_u, preferences, max_rounds=8):
     """Design, then swap a part for the next-ranked one whenever a check says that part cannot work.
     A swap is kept only if it removes the problem without adding an incompatible check. Every swap is logged."""
+    from t2s.builder import recommend
     from t2s.builder import catalog
-    install_solar_avoid()
-    SOLAR_AVOID.clear()
+    recommend.SOLAR_AVOID.clear()
     selections = {}
     log = []
     tried = {}
@@ -243,7 +220,7 @@ NEXT_SIZE = {1: 2, 1.5: 2, 2: 3, 3: 6, 6: 12}
 
 def fix_loop_with_size(statement, size_u, preferences):
     """The fix loop, and when a part still cannot fit the frame and the person named no size, the next size up."""
-    from t2s_v5 import prompt
+    from t2s_v6 import prompt
     stated_size = size_u or prompt.read(statement)["size_u"]
     design, findings, analysis, log = fix_loop(statement, size_u, preferences)
     if stated_size:
@@ -352,7 +329,7 @@ def container_design(statement, name, preferences, budget_evals, wall_limit_s, p
     from t2s.builder import catalog
     from t2s.builder import recommend
     from t2s_v4.engine.parts import CATEGORY_SUBSYSTEM
-    from t2s_v5 import library, prompt, extra_checks
+    from t2s_v6 import library, prompt, extra_checks
     started_at = time.time()
     library.install()
     stated = prompt.read(statement)
@@ -388,7 +365,7 @@ def container_design(statement, name, preferences, budget_evals, wall_limit_s, p
     constraints = dict(stated["limits"])
     brief = {"format": "t2s-brief/1", "id": name, "title": statement[:80], "category": "custom_container", "difficulty": 2, "mission_summary": statement,
              "form_factor": "choose", "container": container, "required_parts": required_parts, "constraints": constraints, "expected": {"feasible": True}}
-    out = {"format": "t2s-v5-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "container",
+    out = {"format": "t2s-v6-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "container",
            "found_in_statement": {"found": [], "not_used": stated["not_used"], "container": container, "limits": stated["limits"], "wanted_kinds": stated["wanted_kinds"]},
            "fix_log": [], "parts": rows, "brief": brief,
            "library": {"catalog_parts": len(catalog.components()), "library_parts_added": len(library._installed["entries"]), "left_out": library.skipped()}}
@@ -439,7 +416,7 @@ def brief_from_picks(name, statement, analysis, preferences):
         "mission_summary": statement, "form_factor": FORM_FACTOR[size_u], "required_parts": required_parts,
         "constraints": {"max_mass_kg": CDS_MASS_LIMIT_KG[size_u], "required_subsystems": subsystems},
         "preferences": dict((key, value) for key, value in preferences.items() if key != "lifetime_years"),
-        "expected": {"feasible": True, "reason": "V5 run: the Builder's own picks from the catalog with the library added."},
+        "expected": {"feasible": True, "reason": "V6 run: the Builder's own picks from the catalog with the library added."},
     }
     return brief
 
@@ -469,7 +446,7 @@ def run_layout(brief, budget_evals, wall_limit_s, packers):
 
 
 def design(statement, name=None, size_u=None, preferences=None, budget_evals=2000, wall_limit_s=300, packers=None, structure=True):
-    from t2s_v5 import library, extra_checks
+    from t2s_v6 import library, extra_checks
     from t2s.builder import catalog
     preferences = preferences or {}
     name = name or slug_of(statement)
@@ -479,7 +456,7 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
     if prompt_has_box(statement):
         return container_design(statement, name, preferences, budget_evals, wall_limit_s, packers)
     design_record, found, analysis, fix_log = fix_loop_with_size(statement, size_u, preferences)
-    out = {"format": "t2s-v5-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+    out = {"format": "t2s-v6-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "kind": "cubesat", "found_in_statement": found, "fix_log": fix_log, "analysis": analysis, "requirements": design_record.get("requirements"),
            "answers": design_record.get("answers"),
            "library": {"catalog_parts": len(catalog.components()), "library_parts_added": len(library._installed["entries"]), "left_out": library.skipped()}}
@@ -566,10 +543,9 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
 
 def pipeline_of(run_id, variant_id, design_record, analysis):
     """V4's pipeline for the run. V4 would re-read the sentence itself and hold one part per slot, which loses the
-    numbers V5 read (a 40 W payload) and a second kind of solar panel. So V4 is handed V5's own analysis instead."""
+    numbers V6 read (a 40 W payload) and a second kind of solar panel. So V4 is handed V6's own analysis instead."""
     from t2s_v4 import pipeline as v4_pipeline
-    v4_pipeline._CACHE.clear()
-    v4_pipeline._analyse = lambda run, brief, form_factor: (design_record, analysis, [])
+    v4_pipeline.give_analysis(run_id, design_record, analysis)
     pipeline_arguments = {"run_id": run_id, "detail": "full"}
     if variant_id:
         pipeline_arguments["variant_id"] = variant_id
@@ -578,7 +554,7 @@ def pipeline_of(run_id, variant_id, design_record, analysis):
 
 def refresh(name):
     """Rebuild the checks of a saved design from its saved layout (no packing, no structure run)."""
-    from t2s_v5 import library, extra_checks
+    from t2s_v6 import library, extra_checks
     path = os.path.join(DESIGNS_FOLDER, name, "design.json")
     out = json.load(open(path, encoding="utf-8"))
     if out["kind"] != "cubesat" or not out.get("run_id"):
@@ -604,7 +580,7 @@ def refresh(name):
 
 
 def prompt_has_box(statement):
-    from t2s_v5 import prompt
+    from t2s_v6 import prompt
     return prompt.read(statement)["container"] is not None
 
 

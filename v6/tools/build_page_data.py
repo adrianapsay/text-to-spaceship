@@ -1,6 +1,6 @@
-"""Turns the saved designs (v5/data/designs/<name>/design.json) into the small files the V5 page reads.
-    python v5/tools/build_page_data.py <V4 data folder> <output folder>
-Writes <output>/index.json and <output>/<name>.json. Run from backend/ with the V5 environment (needs numpy, trimesh, t2s).
+"""Turns the saved designs (v6/data/designs/<name>/design.json) into the small files the V6 page reads.
+    python v6/tools/build_page_data.py <V4 data folder> <output folder>
+Writes <output>/index.json and <output>/<name>.json. Run from backend/ with the V6 environment (needs numpy, trimesh, t2s).
 """
 import os
 import base64
@@ -18,7 +18,7 @@ DESIGNS_FOLDER = os.path.abspath(os.path.join(HERE, "..", "data", "designs"))
 V4_DATA = sys.argv[1]
 OUTPUT = sys.argv[2]
 
-# V5 stage -> the V4 pipeline (stage, group) pairs shown in it, in order
+# V6 stage -> the V4 pipeline (stage, group) pairs shown in it, in order
 STAGES = [
     ("requirements", "Requirements", "What the design has to do, and where each value came from.", [("requirements", "brief"), ("requirements", "mission"), ("requirements", "orbit")]),
     ("parts", "Parts", "The real parts chosen, and whether they suit the mission.", [("subsystems", "payload"), ("subsystems", "attitude"), ("subsystems", "frame_fit")]),
@@ -58,7 +58,7 @@ def short_item(item):
 def extra_item(check):
     item = short_item({"key": check["key"], "title": check["title"], "status": EXTRA_STATUS[check["status"]], "value": check.get("value"), "unit": check.get("unit"),
                        "sentence": check.get("sentence"), "equation": check.get("equation"), "inputs": check.get("inputs"), "assumptions": check.get("assumptions"),
-                       "checked_by": check.get("checked_by"), "source": "V5 estimate"})
+                       "checked_by": check.get("checked_by"), "source": "V6 estimate"})
     if check.get("parts"):
         item["rows"] = check["parts"]
     for extra in ("table", "series", "shadow_min", "sun_min"):
@@ -377,8 +377,8 @@ def box_findings(found):
 def suggestions_of(design):
     if design["kind"] != "cubesat":
         return []
-    from t2s_v5 import design as designer
-    from t2s_v5 import library
+    from t2s_v6 import design as designer
+    from t2s_v6 import library
     library.install()
     return designer.what_would_work(design)
 
@@ -386,11 +386,11 @@ def suggestions_of(design):
 def page_data(design):
     if design["kind"] == "cubesat" and design.get("analysis"):
         # the estimates are closed-form on the saved analysis, so they are always worked out with the current code
-        from t2s_v5 import library, extra_checks
+        from t2s_v6 import library, extra_checks
         library.install()
         design["extra_checks"] = extra_checks.run(design["analysis"])
     if design["kind"] == "container" and design.get("parts"):
-        from t2s_v5 import library, extra_checks
+        from t2s_v6 import library, extra_checks
         library.install()
         box = ((design.get("found_in_statement") or {}).get("container") or {}).get("inner_mm")
         design["extra_checks"] = extra_checks.run_container([row for row in design["parts"] if not row.get("missing")], box)
@@ -426,12 +426,12 @@ def page_data(design):
                                              "sentence": requirement.get("note") or "", "fix": None, "source": requirement.get("source"), "equation": None, "inputs": [],
                                              "assumptions": [requirement["note"]] if requirement.get("source") == "default" and requirement.get("note") else [], "how": None, "group": "Requirements"})
         by_stage["layout"].append({"key": "layout:not_run", "title": "Layout", "status": "not_checked", "value": None, "unit": None, "limit": None,
-                                   "sentence": (design.get("layout") or {}).get("why") or "The layout was not run.", "fix": None, "source": "V5", "equation": None, "inputs": [],
+                                   "sentence": (design.get("layout") or {}).get("why") or "The layout was not run.", "fix": None, "source": "V6", "equation": None, "inputs": [],
                                    "assumptions": [], "how": None, "group": "Packing"})
     for check in design.get("extra_checks") or []:
         key = EXTRA_STAGE.get(check["key"], "power")
         item = extra_item(check)
-        item["group"] = "V5 estimates"
+        item["group"] = "V6 estimates"
         # the V4 pipeline lists these two as "not checked yet"; the estimate replaces that line
         replaced = {"battery_cycles": "power.cycles", "radiation_dose": "gap:radiation"}.get(check["key"])
         by_stage[key] = [old for old in by_stage[key] if old["key"] != replaced]

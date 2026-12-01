@@ -1,7 +1,7 @@
 """Makes Daniel's parts library usable by the Builder and the packer.
 
 The Builder (backend/src/t2s/builder) designs with its own catalog of about 70 parts. This module converts each
-library part (v5/library/library.json) into a Builder catalog entry and adds it to the catalog while the program runs.
+library part (v6/library/library.json) into a Builder catalog entry and adds it to the catalog while the program runs.
 Nothing under backend/ is changed on disk.
 
 Rules of the conversion:
@@ -331,16 +331,7 @@ def install():
         return _installed["entries"]
     from t2s.builder import catalog
     entries, skipped = converted()
-    original = list(catalog._load())
-    taken = set(entry["id"] for entry in original)
-    added = []
-    for entry in entries:
-        if entry["id"] not in taken:
-            entry["_file"] = "library.json"
-            added.append(entry)
-    combined = tuple(original + added)
-    catalog._load.cache_clear()
-    catalog._load = lambda: combined
+    added = catalog.add_entries(entries, "library.json")
     _installed["done"] = True
     _installed["entries"] = added
     _installed["skipped"] = skipped

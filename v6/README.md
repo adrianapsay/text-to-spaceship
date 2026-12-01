@@ -15,7 +15,7 @@ No language model runs inside. Missing data never counts as a pass. The module s
 ```
 cd backend
 export T2S_V4_DATA=<a data folder> PYTHONPATH=../v5/server:../v4/server:..:src
-python -m t2s_v5.design "A 3U amateur radio relay satellite for a 500 km orbit, as cheap as possible." --name relay
+python -m t2s_v6.design "A 3U amateur radio relay satellite for a 500 km orbit, as cheap as possible." --name relay
 python ../v5/tools/structure_fields.py $T2S_V4_DATA relay      # optional: the vibration shapes for the page (3 to 8 minutes)
 python ../v5/tools/build_page_data.py $T2S_V4_DATA ../v5/site/designs
 cd ../v5/site && python -m http.server 8932

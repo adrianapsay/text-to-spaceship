@@ -1,10 +1,10 @@
 """Solve the whole-satellite vibration model of a saved design again and keep the fields behind its numbers:
 the mode shapes, the stress in every element of the frame and mounts, and how each part moves.
 
-    python v5/tools/structure_fields.py <V4 data folder> <design name> [...]
+    python v6/tools/structure_fields.py <V4 data folder> <design name> [...]
 
 The V4 structure check stores only its summary numbers. This runs the same V3 solver on the same layout and the same
-bracket shapes, and writes v5/data/designs/<name>/fields.npz for the page to draw. Nothing in the result changes.
+bracket shapes, and writes v6/data/designs/<name>/fields.npz for the page to draw. Nothing in the result changes.
 """
 import os
 import sys

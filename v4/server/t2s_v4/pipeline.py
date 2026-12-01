@@ -17,6 +17,7 @@ A custom container is not a satellite: the orbit, power, link and thermal checks
 """
 from __future__ import annotations
 
+import json
 import re
 import threading
 from collections import Counter
@@ -138,6 +139,9 @@ def builder_analysis(run: C.RunRecord) -> tuple[dict, dict, list[str]] | None:
     ff = run.form_factor
     if run.envelope.container is not None or ff not in CUBESAT_U:
         return None
+    given = given_analysis(run.run_id)
+    if given is not None:
+        return given
     key = (run.run_id, run.brief_sha256, _parts_key(run))
     with _LOCK:
         if key in _CACHE:
@@ -146,6 +150,27 @@ def builder_analysis(run: C.RunRecord) -> tuple[dict, dict, list[str]] | None:
     with _LOCK:
         _CACHE[key] = out
     return out
+
+
+GIVEN_ANALYSIS_FILE = "given_analysis.json"
+
+
+def give_analysis(run_id: str, design: dict, analysis: dict) -> None:
+    """Store the Builder design and analysis a caller already has for this run (V6 reads the sentence itself, with the
+    numbers it states and the parts its fix loop chose). The pipeline then shows that analysis instead of working one
+    out again from the brief's mission summary, which would lose those numbers."""
+    from .paths import runs_dir
+    path = runs_dir() / run_id / GIVEN_ANALYSIS_FILE
+    path.write_text(json.dumps({"design": design, "analysis": analysis}, default=str), encoding="utf-8")
+
+
+def given_analysis(run_id: str) -> tuple[dict, dict, list[str]] | None:
+    from .paths import runs_dir
+    path = runs_dir() / run_id / GIVEN_ANALYSIS_FILE
+    if not path.exists():
+        return None
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    return saved["design"], saved["analysis"], []
 
 
 def _analyse(run: C.RunRecord, brief: Brief, ff: str) -> tuple[dict, dict, list[str]]:

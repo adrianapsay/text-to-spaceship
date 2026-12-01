@@ -1,6 +1,6 @@
-"""Copies Daniel's parts library (branch dadmehr_real_parts_database, folder satellite_parts) into v5/library.
-    python v5/tools/build_library.py <path to satellite_parts>
-Writes v5/library/library.json (one record per part, without the mesh lists) and v5/library/stl/<part id>.stl (the packing envelope).
+"""Copies Daniel's parts library (branch dadmehr_real_parts_database, folder satellite_parts) into v6/library.
+    python v6/tools/build_library.py <path to satellite_parts>
+Writes v6/library/library.json (one record per part, without the mesh lists) and v6/library/stl/<part id>.stl (the packing envelope).
 """
 import os
 import sys

@@ -54,7 +54,7 @@ UNSUPPORTED = (
     (r"geostationary|\bgeo\b|\bmeo\b", "an orbit above low Earth orbit", "the Builder only designs for low Earth orbit (300 to 1200 km)"),
     (r"\bcrew|astronaut|human.rated|passengers?", "people on board", "nothing here designs for crew"),
     (r"underwater|under water|subsea|submarine|submersible", "use under water", "pressure, sealing and cooling by water are not modelled; the box is packed and checked as a dry box in room air"),
-    (r"rocket|launch vehicle|lander|rover\b(?! electronics)", "a vehicle that is not a satellite or a box of parts", "V5 designs CubeSats and packs parts into a box; it has no model of this vehicle"),
+    (r"rocket|launch vehicle|lander|rover\b(?! electronics)", "a vehicle that is not a satellite or a box of parts", "V6 designs CubeSats and packs parts into a box; it has no model of this vehicle"),
 )
 
 

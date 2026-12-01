@@ -25,7 +25,7 @@ A failed check in 5 or 6 sends the design back to 4 (the fix loop), at most 8 sw
 
 | | |
 |---|---|
-| Code | `backend/src/t2s/builder/intake.py` (V3: mission type, region, night, video, fire) and `v5/server/t2s_v5/prompt.py` (V5: stated numbers) |
+| Code | `backend/src/t2s/builder/intake.py` (V3: mission type, region, night, video, fire) and `v5/server/t2s_v6/prompt.py` (V5: stated numbers) |
 | Input | One sentence |
 | Output | Findings `[{qid, value, why}]`; `size_u`; trade preferences; a box `{inner_mm, name}`; limits `{max_mass_kg, min_clearance_mm}`; `wanted_kinds`; `not_used` |
 | Must pass | Nothing. It never blocks. Every finding says which words it came from. |
@@ -48,7 +48,7 @@ A failed check in 5 or 6 sends the design back to 4 (the fix loop), at most 8 sw
 
 | | |
 |---|---|
-| Code | `v5/server/t2s_v5/library.py`; data in `v5/library/library.json` and `v5/library/stl/`; copied from the parts branch by `v5/tools/build_library.py` |
+| Code | `v5/server/t2s_v6/library.py`; data in `v5/library/library.json` and `v5/library/stl/`; copied from the parts branch by `v5/tools/build_library.py` |
 | Input | The team library: 852 parts |
 | Output | Builder catalog entries added while the program runs (the Builder's own 70 stay). Each entry: size, mass, power, supply voltage, data interfaces, temperature range, performance fields for its kind, price, source. |
 | Rules | Units converted (g to kg). An empty library value stays empty. Every value cites the library part's source. Ids get the prefix `lib-`. |
@@ -60,7 +60,7 @@ A failed check in 5 or 6 sends the design back to 4 (the fix loop), at most 8 sw
 
 | | |
 |---|---|
-| Code | `backend/src/t2s/builder/recommend.py`, `engine.py` (V3); `v5/server/t2s_v5/design.py` `fix_loop`, `fix_loop_with_size` (V5) |
+| Code | `backend/src/t2s/builder/recommend.py`, `engine.py` (V3); `v5/server/t2s_v6/design.py` `fix_loop`, `fix_loop_with_size` (V5) |
 | Input | Requirements, the catalog, trade preferences |
 | Output | One pick per slot: the part, the quantity, why it ranked first, the alternatives with the reason each lost, flags. The fix log: every swap tried, kept or not, and why. |
 | Slots | payload, attitude unit, wheels, magnetorquers, star tracker, sun sensors, GNSS, computer, power system, battery, solar panels, two radios, two antennas, propulsion, structure |
@@ -118,7 +118,7 @@ A failed check in 5 or 6 sends the design back to 4 (the fix loop), at most 8 sw
 
 | | |
 |---|---|
-| Code | `v5/server/t2s_v5/extra_checks.py` |
+| Code | `v5/server/t2s_v6/extra_checks.py` |
 | Battery cycles | cycles = orbits per day x 365.25 x years. Depth of discharge = eclipse energy / capacity, compared with a 30 % guide (ASSUMED rule of thumb). |
 | Battery through four orbits | A one-minute energy balance on the worst day, starting full at the start of a shadow. Reports the lowest charge and, if the panels do not replace what the loads use, how many orbits until flat. Uses the Builder's array energy, loads, eclipse time and its path efficiencies (0.85 and 0.65, ASSUMED). |
 | Everything on at once | Sum of every load's on-power against the battery capacity, as a discharge rate. Guide 1C (ASSUMED; the pack's own limit is not in the catalog). |

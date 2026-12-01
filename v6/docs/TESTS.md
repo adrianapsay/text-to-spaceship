@@ -1,6 +1,6 @@
 # V5 test sentences and results
 
-Run on 2026-11-24 with `python -m t2s_v5.design "<sentence>"`, default settings, on a 2-core machine.
+Run on 2026-11-24 with `python -m t2s_v6.design "<sentence>"`, default settings, on a 2-core machine.
 Every result is on the page (`v5/site`). No design is fully verified: each has checks with no published data to
 decide them and items nothing checks yet. "Certified" refers to the layout gate only.
 

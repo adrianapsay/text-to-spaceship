@@ -25,6 +25,9 @@ CATEGORIES = {
 }
 
 
+EXTRA_ENTRIES: list[dict] = []      # parts added while the program runs (see add_entries)
+
+
 @lru_cache(maxsize=1)
 def _load() -> tuple:
     out = []
@@ -33,7 +36,24 @@ def _load() -> tuple:
             c = dict(c)
             c["_file"] = p.name
             out.append(c)
-    return tuple(out)
+    return tuple(out + EXTRA_ENTRIES)
+
+
+def add_entries(entries: list[dict], file_name: str) -> list[dict]:
+    """Add catalog entries from another source (V6's parts library) to the catalog of this process. An entry whose id
+    the catalog already has is left out. Returns the entries added."""
+    taken = set(c["id"] for c in _load())
+    added = []
+    for entry in entries:
+        if entry["id"] in taken:
+            continue
+        entry = dict(entry)
+        entry["_file"] = file_name
+        taken.add(entry["id"])
+        added.append(entry)
+    EXTRA_ENTRIES.extend(added)
+    _load.cache_clear()
+    return added
 
 
 def components() -> list[dict]:
