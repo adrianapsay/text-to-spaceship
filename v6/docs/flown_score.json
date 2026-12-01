@@ -1,0 +1,855 @@
+{
+ "summary": {
+  "satellites": 7,
+  "mass_scored": 7,
+  "mass_median_ratio": 0.69,
+  "mass_within_30_pct": 3,
+  "battery_scored": 5,
+  "battery_median_ratio": 1.43,
+  "battery_within_30_pct": 1,
+  "load_scored": 2,
+  "load_median_ratio": 0.275,
+  "load_within_30_pct": 0,
+  "solar_scored": 4,
+  "solar_median_ratio": 0.46499999999999997,
+  "solar_within_30_pct": 0,
+  "attitude_same": 3,
+  "propulsion_same": 7,
+  "deployable_same": 6,
+  "size_same": 7,
+  "fails_though_it_flew": 5,
+  "inclination_within_5_deg": 7
+ },
+ "results": [
+  {
+   "id": "minxss-1",
+   "name": "MinXSS-1",
+   "sentence": "A 3U CubeSat that measures the Sun's soft X-ray spectrum with a 2.5 W spectrometer, pointing at the Sun to within a few arcseconds, deployed from the ISS at 400 km.",
+   "source": "https://www.eoportal.org/satellite-missions/minxss",
+   "flown": {
+    "id": "minxss-1",
+    "name": "MinXSS-1",
+    "who": "University of Colorado LASP",
+    "launched": "2015-12-06",
+    "sentence": "A 3U CubeSat that measures the Sun's soft X-ray spectrum with a 2.5 W spectrometer, pointing at the Sun to within a few arcseconds, deployed from the ISS at 400 km.",
+    "size_u": 3,
+    "mass_kg": 4.0,
+    "mass_note": "about 4 kg",
+    "altitude_km": 400,
+    "inclination_deg": 51.6,
+    "deployed_from": "ISS",
+    "solar_deployable": true,
+    "solar_sun_w": 20.0,
+    "solar_note": "about 20 W in sunlight (design figure); the fixed panel gives at most 7 W",
+    "load_avg_w": 7.3,
+    "load_peak_w": 18.1,
+    "battery_wh": 14.8,
+    "attitude": "three_axis_star_tracker",
+    "attitude_note": "Blue Canyon XACT; under 8 arcseconds measured in orbit",
+    "propulsion": false,
+    "payload_mass_kg": 0.18,
+    "payload_power_w": 2.5,
+    "radio_bands": [
+     "uhf"
+    ],
+    "life_note": "about one year in orbit before re-entry",
+    "worked": true,
+    "source": "https://www.eoportal.org/satellite-missions/minxss"
+   },
+   "v6": {
+    "size_u": 3,
+    "mass_kg": 2.77462,
+    "altitude_km": null,
+    "inclination_deg": 51.6,
+    "solar_deployable": true,
+    "solar_sun_w": 9.47836237834927,
+    "solar_orbit_avg_w": 5.780854447474298,
+    "load_avg_w": 2.63128,
+    "load_published_only_w": 2.63128,
+    "battery_wh": 43.0,
+    "attitude": "three_axis_star_tracker",
+    "propulsion": false,
+    "failing_checks": [
+     "MAI-400: optimiser packing model: 100 \u00d7 100 \u00d7 51.6 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one"
+    ],
+    "payload": [],
+    "parts": [
+     "1 x ISISPACE 3-Unit CubeSat structure",
+     "1 x Adcole Maryland Aerospace (now Redwire) MAI-400",
+     "1 x GomSpace NanoCom AX100",
+     "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
+     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x GomSpace NanoPower P31u",
+     "4 x GomSpace NanoPower MSP A-1-1",
+     "2 x AAC Clyde Space PHOTON-SD 3U",
+     "1 x GomSpace NanoPower BP4"
+    ]
+   },
+   "compare": {
+    "mass": 0.69,
+    "battery": 2.91,
+    "load": 0.36,
+    "solar": 0.47,
+    "inclination_off_deg": 0.0,
+    "attitude_same": true,
+    "propulsion_same": true,
+    "deployable_same": true,
+    "size_same": true,
+    "fails_though_it_flew": true
+   },
+   "read": [
+    {
+     "qid": "mission.type",
+     "value": "science",
+     "why": "from the words: measure"
+    },
+    {
+     "qid": "payload.power_w",
+     "value": 2.5,
+     "why": "you gave the payload power"
+    },
+    {
+     "qid": "payload.pointing",
+     "value": "inertial",
+     "why": "arcsecond pointing needs star-tracker class attitude control (ASSUMED)"
+    },
+    {
+     "qid": "science.instrument",
+     "value": "atmosphere",
+     "why": "from the words: spectrometer (an atmosphere instrument)"
+    },
+    {
+     "qid": "orbit.choice",
+     "value": "iss",
+     "why": "from the words: iss (deployment from the space station)"
+    },
+    {
+     "qid": "launch.environment",
+     "value": "nanoracks",
+     "why": "from the words: from the iss (an ISS deployer)"
+    },
+    {
+     "qid": "propulsion.need",
+     "value": "none",
+     "why": "you asked for no thruster and gave no mission length, so none is added"
+    },
+    {
+     "qid": "mission.lifetime_years",
+     "value": 0.16,
+     "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
+    }
+   ],
+   "not_used": []
+  },
+  {
+   "id": "asteria",
+   "name": "ASTERIA",
+   "sentence": "A 6U space telescope that measures the brightness of stars to find exoplanets, with pointing stable to 0.5 arcsecond, deployed from the ISS at 400 km.",
+   "source": "https://directory.eoportal.org/satellite-missions/asteria",
+   "flown": {
+    "id": "asteria",
+    "name": "ASTERIA",
+    "who": "JPL and MIT",
+    "launched": "2017-08-14",
+    "sentence": "A 6U space telescope that measures the brightness of stars to find exoplanets, with pointing stable to 0.5 arcsecond, deployed from the ISS at 400 km.",
+    "size_u": 6,
+    "mass_kg": 10.165,
+    "mass_note": "10.165 kg in the source's table; its overview text says 12 kg",
+    "altitude_km": 400,
+    "inclination_deg": 51.6,
+    "deployed_from": "ISS",
+    "solar_deployable": true,
+    "solar_sun_w": 48.0,
+    "solar_note": "48 W at beginning of life; two deployable panels plus cells on the top panel",
+    "load_avg_w": null,
+    "load_peak_w": null,
+    "battery_wh": 52.7,
+    "attitude": "three_axis_star_tracker",
+    "attitude_note": "Blue Canyon XACT plus a fine stage in the payload; about 0.5 arcsecond rms",
+    "propulsion": false,
+    "payload_mass_kg": null,
+    "payload_power_w": null,
+    "radio_bands": [
+     "s"
+    ],
+    "life_note": "90-day prime mission, operated about two years",
+    "worked": true,
+    "source": "https://directory.eoportal.org/satellite-missions/asteria"
+   },
+   "v6": {
+    "size_u": 6,
+    "mass_kg": 2.86587,
+    "altitude_km": null,
+    "inclination_deg": 51.6,
+    "solar_deployable": true,
+    "solar_sun_w": 15.833531139398362,
+    "solar_orbit_avg_w": 9.656872701500857,
+    "load_avg_w": 3.02,
+    "load_published_only_w": 1.62128,
+    "battery_wh": 30.0,
+    "attitude": "three_axis_star_tracker",
+    "propulsion": false,
+    "failing_checks": [
+     "The orbit lasts the mission: about 0.1 years < 0.1: needs a higher orbit or propulsion"
+    ],
+    "payload": [],
+    "parts": [
+     "1 x AAC Clyde Space ZAPHOD 6U Structure",
+     "1 x Blue Canyon Technologies XACT-15",
+     "1 x GomSpace NanoCom AX100",
+     "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
+     "1 x AAC Clyde Space Kryten-M3",
+     "1 x AAC Clyde Space STARBUCK-NANO",
+     "6 x GomSpace NanoPower MSP A-1-1",
+     "2 x EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "1 x AAC Clyde Space OPTIMUS-30"
+    ]
+   },
+   "compare": {
+    "mass": 0.28,
+    "battery": 0.57,
+    "load": null,
+    "solar": 0.33,
+    "inclination_off_deg": 0.0,
+    "attitude_same": true,
+    "propulsion_same": true,
+    "deployable_same": true,
+    "size_same": true,
+    "fails_though_it_flew": true
+   },
+   "read": [
+    {
+     "qid": "mission.type",
+     "value": "astronomy",
+     "why": "from the words: exoplanet (astronomy words)"
+    },
+    {
+     "qid": "astro.stability_arcsec",
+     "value": 0.5,
+     "why": "you asked for 0.5 arcsecond"
+    },
+    {
+     "qid": "payload.pointing",
+     "value": "inertial",
+     "why": "arcsecond pointing needs star-tracker class attitude control (ASSUMED)"
+    },
+    {
+     "qid": "orbit.choice",
+     "value": "iss",
+     "why": "from the words: iss (deployment from the space station)"
+    },
+    {
+     "qid": "launch.environment",
+     "value": "nanoracks",
+     "why": "from the words: from the iss (an ISS deployer)"
+    },
+    {
+     "qid": "propulsion.need",
+     "value": "none",
+     "why": "you asked for no thruster and gave no mission length, so none is added"
+    },
+    {
+     "qid": "mission.lifetime_years",
+     "value": 0.1,
+     "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
+    }
+   ],
+   "not_used": []
+  },
+  {
+   "id": "raincube",
+   "name": "RainCube",
+   "sentence": "A 6U satellite with a 22 W Ka-band rain radar payload of 5.5 kg that runs 25 % of the time, deployed from the ISS at 400 km.",
+   "source": "https://www.eoportal.org/satellite-missions/raincube",
+   "flown": {
+    "id": "raincube",
+    "name": "RainCube",
+    "who": "JPL, bus by Tyvak",
+    "launched": "2018-05-21",
+    "sentence": "A 6U satellite with a 22 W Ka-band rain radar payload of 5.5 kg that runs 25 % of the time, deployed from the ISS at 400 km.",
+    "size_u": 6,
+    "mass_kg": 12.0,
+    "mass_note": "",
+    "altitude_km": 400,
+    "inclination_deg": 51.6,
+    "deployed_from": "ISS",
+    "solar_deployable": true,
+    "solar_sun_w": null,
+    "solar_note": "large fixed-angle deployable arrays; power not stated",
+    "load_avg_w": null,
+    "load_peak_w": null,
+    "battery_wh": 70.0,
+    "attitude": "three_axis_star_tracker",
+    "attitude_note": "Tyvak Endeavour: two star cameras, three reaction wheels, three torque rods",
+    "propulsion": false,
+    "payload_mass_kg": 5.5,
+    "payload_power_w": 22.0,
+    "radio_bands": [
+     "uhf",
+     "s"
+    ],
+    "life_note": "nearly 2.5 years in orbit",
+    "worked": true,
+    "source": "https://www.eoportal.org/satellite-missions/raincube"
+   },
+   "v6": {
+    "size_u": 6,
+    "mass_kg": 7.91543,
+    "altitude_km": null,
+    "inclination_deg": 51.6,
+    "solar_deployable": true,
+    "solar_sun_w": 26.53695312527678,
+    "solar_orbit_avg_w": 16.184891162959538,
+    "load_avg_w": 7.0,
+    "load_published_only_w": 6.39628,
+    "battery_wh": 100.0,
+    "attitude": "three_axis_wheels",
+    "propulsion": false,
+    "failing_checks": [],
+    "payload": [],
+    "parts": [
+     "1 x AAC Clyde Space ZAPHOD 6U Structure",
+     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
+     "3 x NewSpace Systems NCTR-M002",
+     "5 x Needronix Eagle",
+     "1 x Spacemanic Celeste",
+     "1 x GomSpace NanoCom AX100",
+     "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
+     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x GomSpace NanoPower P31u",
+     "6 x GomSpace NanoPower MSP A-1-1",
+     "4 x EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "1 x GomSpace NanoPower BPX 100 Wh"
+    ]
+   },
+   "compare": {
+    "mass": 0.66,
+    "battery": 1.43,
+    "load": null,
+    "solar": null,
+    "inclination_off_deg": 0.0,
+    "attitude_same": false,
+    "propulsion_same": true,
+    "deployable_same": true,
+    "size_same": true,
+    "fails_though_it_flew": false
+   },
+   "read": [
+    {
+     "qid": "mission.type",
+     "value": "science",
+     "why": "you named your own payload (taken as a science mission: ASSUMED)"
+    },
+    {
+     "qid": "payload.power_w",
+     "value": 22.0,
+     "why": "you gave the payload power"
+    },
+    {
+     "qid": "payload.mass_kg",
+     "value": 5.5,
+     "why": "you gave the payload mass"
+    },
+    {
+     "qid": "payload.duty_pct",
+     "value": 25.0,
+     "why": "you said it runs 25 % of the time"
+    },
+    {
+     "qid": "payload.pointing",
+     "value": "nadir",
+     "why": "the instrument looks at the Earth (ASSUMED from the words)"
+    },
+    {
+     "qid": "orbit.choice",
+     "value": "iss",
+     "why": "from the words: iss (deployment from the space station)"
+    },
+    {
+     "qid": "launch.environment",
+     "value": "nanoracks",
+     "why": "from the words: from the iss (an ISS deployer)"
+    },
+    {
+     "qid": "propulsion.need",
+     "value": "none",
+     "why": "you asked for no thruster and gave no mission length, so none is added"
+    },
+    {
+     "qid": "mission.lifetime_years",
+     "value": 0.14,
+     "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
+    }
+   ],
+   "not_used": []
+  },
+  {
+   "id": "csswe",
+   "name": "CSSWE",
+   "sentence": "A 3U student CubeSat that measures radiation belt electrons and protons with a 1.25 kg particle detector, in a 490 by 790 km orbit at 65 degrees.",
+   "source": "https://eoportal.org/satellite-missions/csswe",
+   "flown": {
+    "id": "csswe",
+    "name": "CSSWE",
+    "who": "University of Colorado Boulder",
+    "launched": "2012-09-13",
+    "sentence": "A 3U student CubeSat that measures radiation belt electrons and protons with a 1.25 kg particle detector, in a 490 by 790 km orbit at 65 degrees.",
+    "size_u": 3,
+    "mass_kg": 3.5,
+    "mass_note": "3.5 kg in the launch manifest; 4 kg design limit",
+    "altitude_km": 640,
+    "inclination_deg": 65.0,
+    "deployed_from": "rocket",
+    "solar_deployable": false,
+    "solar_sun_w": null,
+    "solar_orbit_avg_w": 6.75,
+    "solar_note": "body-mounted, 28 cells, 6.75 W average",
+    "load_avg_w": null,
+    "load_peak_w": null,
+    "battery_wh": 14.8,
+    "attitude": "passive_magnetic",
+    "attitude_note": "a bar magnet and hysteresis rods; within 15 degrees of the magnetic field",
+    "propulsion": false,
+    "payload_mass_kg": 1.25,
+    "payload_power_w": null,
+    "radio_bands": [
+     "uhf"
+    ],
+    "life_note": "about two years of data",
+    "worked": true,
+    "source": "https://eoportal.org/satellite-missions/csswe"
+   },
+   "v6": {
+    "size_u": 3,
+    "mass_kg": 2.94368,
+    "altitude_km": null,
+    "inclination_deg": 65.0,
+    "solar_deployable": true,
+    "solar_sun_w": 4.836894754295759,
+    "solar_orbit_avg_w": 3.0810697735944634,
+    "load_avg_w": 1.93,
+    "load_published_only_w": 1.32776,
+    "battery_wh": 43.0,
+    "attitude": "magnetic_only",
+    "propulsion": false,
+    "failing_checks": [
+     "Re-entry within five years of the mission's end (FCC): stays up 7.8 years after the mission: needs a way down"
+    ],
+    "payload": [],
+    "parts": [
+     "1 x ISISPACE 3-Unit CubeSat structure",
+     "3 x NewSpace Systems NCTR-M002",
+     "5 x Needronix Eagle",
+     "1 x GomSpace NanoCom AX100",
+     "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
+     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x GomSpace NanoPower P31u",
+     "4 x GomSpace NanoPower MSP A-1-1",
+     "2 x AAC Clyde Space PHOTON-SD 3U",
+     "1 x GomSpace NanoPower BP4"
+    ]
+   },
+   "compare": {
+    "mass": 0.84,
+    "battery": 2.91,
+    "load": null,
+    "solar": 0.46,
+    "inclination_off_deg": 0.0,
+    "attitude_same": false,
+    "propulsion_same": true,
+    "deployable_same": false,
+    "size_same": true,
+    "fails_though_it_flew": true
+   },
+   "read": [
+    {
+     "qid": "mission.type",
+     "value": "science",
+     "why": "from the words: measure, radiation, particle"
+    },
+    {
+     "qid": "orbit.choice",
+     "value": "custom",
+     "why": "you gave an inclination"
+    },
+    {
+     "qid": "orbit.inclination_deg",
+     "value": 65.0,
+     "why": "you asked for orbit at 65 degrees"
+    },
+    {
+     "qid": "orbit.altitude_km",
+     "value": 640.0,
+     "why": "you gave 490 by 790 km (the middle height is used: the Builder only has circular orbits)"
+    },
+    {
+     "qid": "payload.mass_kg",
+     "value": 1.25,
+     "why": "you gave the payload mass"
+    },
+    {
+     "qid": "comms.licence",
+     "value": "amateur",
+     "why": "from the words: student (an amateur or educational mission)"
+    },
+    {
+     "qid": "science.instrument",
+     "value": "radiation",
+     "why": "from the words: particle detector (a radiation instrument)"
+    },
+    {
+     "qid": "propulsion.need",
+     "value": "none",
+     "why": "you asked for no thruster and gave no mission length, so none is added"
+    }
+   ],
+   "not_used": []
+  },
+  {
+   "id": "dove-flock-1",
+   "name": "Dove (Flock-1)",
+   "sentence": "A 3U CubeSat that takes pictures of Earth at 3 m resolution, deployed from the ISS at 400 km.",
+   "source": "https://www.eoportal.org/satellite-missions/planet",
+   "flown": {
+    "id": "dove-flock-1",
+    "name": "Dove (Flock-1)",
+    "who": "Planet Labs",
+    "launched": "2014-01-09",
+    "sentence": "A 3U CubeSat that takes pictures of Earth at 3 m resolution, deployed from the ISS at 400 km.",
+    "size_u": 3,
+    "mass_kg": 5.0,
+    "mass_note": "about 5 kg",
+    "altitude_km": 400,
+    "inclination_deg": 52.0,
+    "deployed_from": "ISS",
+    "solar_deployable": true,
+    "solar_sun_w": null,
+    "solar_note": "power not stated; the source says body-mounted cells, photographs show fold-out panels",
+    "load_avg_w": null,
+    "load_peak_w": null,
+    "battery_wh": null,
+    "battery_note": "8 lithium-ion cells, 20 Ah; watt-hours not stated",
+    "attitude": "three_axis_wheels",
+    "attitude_note": "magnetorquers and reaction wheels",
+    "propulsion": false,
+    "payload_mass_kg": null,
+    "payload_power_w": null,
+    "radio_bands": [
+     "vhf",
+     "s"
+    ],
+    "life_note": "about one year expected from the ISS orbit",
+    "worked": true,
+    "source": "https://www.eoportal.org/satellite-missions/planet"
+   },
+   "v6": {
+    "size_u": 3,
+    "mass_kg": 3.83197,
+    "altitude_km": null,
+    "inclination_deg": 51.6,
+    "solar_deployable": true,
+    "solar_sun_w": 9.47836237834927,
+    "solar_orbit_avg_w": 5.780854447474298,
+    "load_avg_w": 1.69908,
+    "load_published_only_w": 1.69908,
+    "battery_wh": 43.0,
+    "attitude": "three_axis_star_tracker",
+    "propulsion": false,
+    "failing_checks": [
+     "Caiman Imager: optimiser packing model: 100 \u00d7 100 \u00d7 250 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one",
+     "MAI-400: optimiser packing model: 100 \u00d7 100 \u00d7 51.6 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one",
+     "Caiman Imager: temperature range: the nominal 0.9 \u00b0C is outside its 10 to 30 \u00b0C",
+     "Volume: the parts fit with room to integrate: 112 % of the usable volume (> 70%)"
+    ],
+    "payload": [
+     "Dragonfly Aerospace Caiman Imager"
+    ],
+    "parts": [
+     "1 x ISISPACE 3-Unit CubeSat structure",
+     "1 x Dragonfly Aerospace Caiman Imager",
+     "1 x Adcole Maryland Aerospace (now Redwire) MAI-400",
+     "1 x Spacemanic Celeste",
+     "1 x GomSpace NanoCom AX100",
+     "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
+     "1 x GomSpace NanoCom AX2150",
+     "1 x ISISPACE S-Band Patch Antenna",
+     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x GomSpace NanoPower P31u",
+     "4 x GomSpace NanoPower MSP A-1-1",
+     "2 x AAC Clyde Space PHOTON-SD 3U",
+     "1 x GomSpace NanoPower BP4"
+    ]
+   },
+   "compare": {
+    "mass": 0.77,
+    "battery": null,
+    "load": null,
+    "solar": null,
+    "inclination_off_deg": 0.4,
+    "attitude_same": false,
+    "propulsion_same": true,
+    "deployable_same": true,
+    "size_same": true,
+    "fails_though_it_flew": true
+   },
+   "read": [
+    {
+     "qid": "mission.type",
+     "value": "earth_observation",
+     "why": "from the words: picture"
+    },
+    {
+     "qid": "imaging.gsd_m",
+     "value": 3.0,
+     "why": "you asked for 3 m resolution"
+    },
+    {
+     "qid": "orbit.choice",
+     "value": "iss",
+     "why": "from the words: iss (deployment from the space station)"
+    },
+    {
+     "qid": "launch.environment",
+     "value": "nanoracks",
+     "why": "from the words: from the iss (an ISS deployer)"
+    },
+    {
+     "qid": "propulsion.need",
+     "value": "none",
+     "why": "you asked for no thruster and gave no mission length, so none is added"
+    },
+    {
+     "qid": "mission.lifetime_years",
+     "value": 0.22,
+     "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
+    }
+   ],
+   "not_used": []
+  },
+  {
+   "id": "icecube",
+   "name": "IceCube",
+   "sentence": "A 3U technology demonstration of an 883 GHz cloud ice radiometer, a 6 W payload under 1 kg, deployed from the ISS at 400 km.",
+   "source": "https://www.eoportal.org/satellite-missions/icecube",
+   "flown": {
+    "id": "icecube",
+    "name": "IceCube",
+    "who": "NASA Goddard",
+    "launched": "2017-04-18",
+    "sentence": "A 3U technology demonstration of an 883 GHz cloud ice radiometer, a 6 W payload under 1 kg, deployed from the ISS at 400 km.",
+    "size_u": 3,
+    "mass_kg": 4.0,
+    "mass_note": "about 4 kg",
+    "altitude_km": 400,
+    "inclination_deg": 51.6,
+    "deployed_from": "ISS",
+    "solar_deployable": true,
+    "solar_sun_w": 30.0,
+    "solar_note": "30 W at beginning of life; two double-deployable 3U arrays plus a 2U body panel",
+    "load_avg_w": 24.0,
+    "load_note": "24.0 W is the total of the source's power table",
+    "load_peak_w": null,
+    "battery_wh": 40.0,
+    "attitude": "three_axis_star_tracker",
+    "attitude_note": "Blue Canyon XACT",
+    "propulsion": false,
+    "payload_mass_kg": 1.0,
+    "payload_power_w": 6.0,
+    "radio_bands": [
+     "uhf"
+    ],
+    "life_note": "planned 28 days, operated over a year",
+    "worked": true,
+    "source": "https://www.eoportal.org/satellite-missions/icecube"
+   },
+   "v6": {
+    "size_u": 3,
+    "mass_kg": 3.73642,
+    "altitude_km": null,
+    "inclination_deg": 51.6,
+    "solar_deployable": true,
+    "solar_sun_w": 14.49562996212752,
+    "solar_orbit_avg_w": 8.840886599452897,
+    "load_avg_w": 4.5,
+    "load_published_only_w": 3.89628,
+    "battery_wh": 43.0,
+    "attitude": "three_axis_wheels",
+    "propulsion": false,
+    "failing_checks": [],
+    "payload": [],
+    "parts": [
+     "1 x ISISPACE 3-Unit CubeSat structure",
+     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
+     "3 x NewSpace Systems NCTR-M002",
+     "5 x Needronix Eagle",
+     "1 x Spacemanic Celeste",
+     "1 x GomSpace NanoCom AX100",
+     "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
+     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x GomSpace NanoPower P31u",
+     "4 x GomSpace NanoPower MSP A-1-1",
+     "4 x AAC Clyde Space PHOTON-SD 3U",
+     "1 x GomSpace NanoPower BP4"
+    ]
+   },
+   "compare": {
+    "mass": 0.93,
+    "battery": 1.07,
+    "load": 0.19,
+    "solar": 0.48,
+    "inclination_off_deg": 0.0,
+    "attitude_same": false,
+    "propulsion_same": true,
+    "deployable_same": true,
+    "size_same": true,
+    "fails_though_it_flew": false
+   },
+   "read": [
+    {
+     "qid": "mission.type",
+     "value": "tech_demo",
+     "why": "from the words: technology demonstrat (a technology demonstration)"
+    },
+    {
+     "qid": "payload.power_w",
+     "value": 6.0,
+     "why": "you gave the payload power"
+    },
+    {
+     "qid": "payload.mass_kg",
+     "value": 1.0,
+     "why": "you gave the payload mass"
+    },
+    {
+     "qid": "payload.pointing",
+     "value": "nadir",
+     "why": "the instrument looks at the Earth (ASSUMED from the words)"
+    },
+    {
+     "qid": "orbit.choice",
+     "value": "iss",
+     "why": "from the words: iss (deployment from the space station)"
+    },
+    {
+     "qid": "launch.environment",
+     "value": "nanoracks",
+     "why": "from the words: from the iss (an ISS deployer)"
+    },
+    {
+     "qid": "propulsion.need",
+     "value": "none",
+     "why": "you asked for no thruster and gave no mission length, so none is added"
+    },
+    {
+     "qid": "mission.lifetime_years",
+     "value": 0.15,
+     "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
+    }
+   ],
+   "not_used": []
+  },
+  {
+   "id": "halosat",
+   "name": "HaloSat",
+   "sentence": "A 6U astronomy satellite that maps soft X-rays from the halo of our galaxy with three X-ray detectors, deployed from the ISS at 400 km.",
+   "source": "https://eoportal.org/satellite-missions/halosat",
+   "flown": {
+    "id": "halosat",
+    "name": "HaloSat",
+    "who": "University of Iowa, bus by Blue Canyon",
+    "launched": "2018-05-21",
+    "sentence": "A 6U astronomy satellite that maps soft X-rays from the halo of our galaxy with three X-ray detectors, deployed from the ISS at 400 km.",
+    "size_u": 6,
+    "mass_kg": 12.0,
+    "mass_note": "",
+    "altitude_km": 400,
+    "inclination_deg": 51.6,
+    "deployed_from": "ISS",
+    "solar_deployable": true,
+    "solar_sun_w": null,
+    "solar_note": "deployable; power not stated",
+    "load_avg_w": null,
+    "load_peak_w": null,
+    "battery_wh": null,
+    "attitude": "three_axis_star_tracker",
+    "attitude_note": "Blue Canyon XACT",
+    "propulsion": false,
+    "payload_mass_kg": null,
+    "payload_power_w": null,
+    "radio_bands": [],
+    "life_note": "about 2.5 years in orbit",
+    "worked": true,
+    "source": "https://eoportal.org/satellite-missions/halosat"
+   },
+   "v6": {
+    "size_u": 6,
+    "mass_kg": 2.86587,
+    "altitude_km": null,
+    "inclination_deg": 51.6,
+    "solar_deployable": true,
+    "solar_sun_w": 15.833531139398362,
+    "solar_orbit_avg_w": 9.656872701500857,
+    "load_avg_w": 3.02,
+    "load_published_only_w": 1.62128,
+    "battery_wh": 30.0,
+    "attitude": "three_axis_star_tracker",
+    "propulsion": false,
+    "failing_checks": [
+     "The orbit lasts the mission: about 0.1 years < 0.1: needs a higher orbit or propulsion"
+    ],
+    "payload": [],
+    "parts": [
+     "1 x AAC Clyde Space ZAPHOD 6U Structure",
+     "1 x Blue Canyon Technologies XACT-15",
+     "1 x GomSpace NanoCom AX100",
+     "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
+     "1 x AAC Clyde Space Kryten-M3",
+     "1 x AAC Clyde Space STARBUCK-NANO",
+     "6 x GomSpace NanoPower MSP A-1-1",
+     "2 x EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
+     "1 x AAC Clyde Space OPTIMUS-30"
+    ]
+   },
+   "compare": {
+    "mass": 0.24,
+    "battery": null,
+    "load": null,
+    "solar": null,
+    "inclination_off_deg": 0.0,
+    "attitude_same": true,
+    "propulsion_same": true,
+    "deployable_same": true,
+    "size_same": true,
+    "fails_though_it_flew": true
+   },
+   "read": [
+    {
+     "qid": "mission.type",
+     "value": "astronomy",
+     "why": "from the words: astronom (astronomy words)"
+    },
+    {
+     "qid": "orbit.choice",
+     "value": "iss",
+     "why": "from the words: iss (deployment from the space station)"
+    },
+    {
+     "qid": "launch.environment",
+     "value": "nanoracks",
+     "why": "from the words: from the iss (an ISS deployer)"
+    },
+    {
+     "qid": "propulsion.need",
+     "value": "none",
+     "why": "you asked for no thruster and gave no mission length, so none is added"
+    },
+    {
+     "qid": "mission.lifetime_years",
+     "value": 0.1,
+     "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
+    }
+   ],
+   "not_used": []
+  }
+ ]
+}

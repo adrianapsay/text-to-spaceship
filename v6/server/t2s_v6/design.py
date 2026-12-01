@@ -55,6 +55,15 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     if not found and not stated["size_u"]:
         stated["not_used"].append({"what": "the whole sentence", "serious": True,
                                    "why": "no word in it set a requirement, so every value below is a default. Say what the satellite should do, its size, orbit or payload."})
+    lower_statement = statement.lower()
+    life_stated = any(finding.get("qid") == "mission.lifetime_years" for finding in found)
+    thruster_asked = re.search(r"propulsion|thruster|hold (?:its|the) (?:orbit|altitude)|orbit raising|change orbit|de-?orbit", lower_statement) is not None
+    natural_life = not life_stated and not thruster_asked and "mission.lifetime_years" not in (overrides or {})
+    if natural_life:
+        # No flown reference satellite carried a thruster (v6/docs/FLOWN.md). Without a stated mission length or a
+        # request for one, none is added, and the mission is taken to last as long as the orbit does.
+        questions.answer(design, "propulsion.need", "none", source="statement")
+        found.append({"qid": "propulsion.need", "value": "none", "why": "you asked for no thruster and gave no mission length, so none is added"})
     for qid, value in (overrides or {}).items():
         questions.answer(design, qid, value, source="statement")
     questions.accept_defaults(design, False)
@@ -73,6 +82,15 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     for slot, chosen in (selections or {}).items():
         design.setdefault("selections", {})[slot] = {"component": chosen[0], "qty": chosen[1]}
     analysis = engine.analyse(design)
+    if natural_life:
+        orbit_years = ((analysis.get("calcs") or {}).get("orbit.lifetime") or {}).get("value")
+        mission_years = float(analysis.get("mission_years") or 2.0)
+        if orbit_years is not None and orbit_years < mission_years:
+            taken = max(0.1, int(orbit_years * 100) / 100.0)
+            questions.answer(design, "mission.lifetime_years", taken, source="statement")
+            found.append({"qid": "mission.lifetime_years", "value": taken,
+                          "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"})
+            analysis = engine.analyse(design)
     return design, {"found": found, "not_used": stated["not_used"], "stated_prefs": stated["prefs"]}, analysis
 
 
@@ -232,6 +250,7 @@ def fix_loop(statement, size_u, preferences, max_rounds=8):
         if not open_problems:
             break
         slot, part_id, qty, wrong = open_problems[0]
+        tried.setdefault(slot, set())
         candidates = [alt for alt in first_alternatives.get(slot, []) if alt.get("score") is not None and alt["id"] not in tried.setdefault(slot, set())]
         old_name = catalog.by_id(part_id)["manufacturer"] + " " + catalog.by_id(part_id)["product"]
         fixed = False

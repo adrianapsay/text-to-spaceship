@@ -217,9 +217,76 @@ def thermal_cases(analysis):
             "checked_by": "V6 estimate on the Builder's single-node temperatures"}
 
 
+POWERED_KINDS = ("adcs_unit", "reaction_wheel", "magnetorquer", "star_tracker", "obc", "gnss", "sun_sensor")
+MARGIN_TARGET_PCT = 20.0
+
+
+def median_of(values):
+    values = sorted(values)
+    middle = len(values) // 2
+    if len(values) % 2:
+        return values[middle]
+    return (values[middle - 1] + values[middle]) / 2.0
+
+
+def unpublished_power(analysis):
+    """The Builder leaves a part with no published power out of the power budget, which makes the budget look better
+    than it is (an attitude unit can be the largest load on the bus). This adds each such part back at the median
+    published power of the catalog's parts of the same kind, always on, and works the margin out again."""
+    from t2s.builder import catalog
+    calcs = analysis.get("calcs") or {}
+    load = calcs.get("power.load_avg") or {}
+    left_out_text = " ".join(text for text in load.get("assumptions") or [] if text.startswith("no published power for"))
+    if not left_out_text:
+        return None
+    rows = []
+    added_w = 0.0
+    still_unknown = []
+    for pick in (analysis.get("picks") or {}).values():
+        for item in pick.get("items") or []:
+            entry = catalog.by_id(item["id"])
+            if entry is None or entry["category"] not in POWERED_KINDS or item["name"] not in left_out_text:
+                continue
+            published = [catalog.power_w(other, "typical") for other in catalog.by_category(entry["category"])]
+            published = [value for value in published if value is not None]
+            if len(published) < 3:
+                still_unknown.append(item["name"])
+                continue
+            each_w = median_of(published)
+            own_peak = catalog.power_w(entry, "peak")
+            if own_peak is not None and own_peak < each_w:
+                each_w = own_peak
+            added_w += each_w * int(item["qty"])
+            rows.append([item["name"], "%d" % int(item["qty"]), "%.3g W" % each_w, "median of %d %s parts" % (len(published), catalog.CATEGORIES[entry["category"]].lower())])
+    if not rows:
+        return None
+    period_h = (calc_value(analysis, "orbit.period") or 0.0) / 60.0
+    need_wh = calc_value(analysis, "power.energy_need")
+    generation_wh = calc_value(analysis, "power.generation")
+    average_w = calc_value(analysis, "power.load_avg") or 0.0
+    out = {"key": "unpublished_power", "title": "Power budget with the parts that publish no power added back", "value": round(average_w + added_w, 2), "unit": "W",
+           "table": {"head": ["Part", "Count", "Taken as, each", "From"], "rows": rows},
+           "equation": "margin = generation / (need + added load x orbit period) - 1",
+           "inputs": [{"name": "average load, published parts only", "value": average_w, "unit": "W", "source": "the Builder's power analysis"},
+                      {"name": "added for parts with no published power", "value": added_w, "unit": "W", "source": "catalog medians, always on (ASSUMED)"}],
+           "assumptions": ["each added part is on all the time", "a part's own published peak is used when it is below the median"] +
+                          (["still left out, too few published parts of the kind: " + ", ".join(still_unknown)] if still_unknown else []),
+           "checked_by": "V6 estimate, closed-form"}
+    if not need_wh or generation_wh is None or not period_h:
+        out["status"] = "no_data"
+        out["sentence"] = "Adding the parts that publish no power raises the average load from %.3g W to %.3g W. The margin cannot be worked out again without the energy figures." % (average_w, average_w + added_w)
+        return out
+    margin_pct = (generation_wh / (need_wh + added_w * period_h) - 1.0) * 100.0
+    out["margin_pct"] = round(margin_pct, 1)
+    out["status"] = "estimate_ok" if margin_pct >= MARGIN_TARGET_PCT else "estimate_concern"
+    out["sentence"] = ("The power budget leaves out %d part kind(s) that publish no power. Added back at the catalog median, the average load is %.3g W instead of %.3g W, and the energy margin is %+.0f %% against a %g %% target."
+                       % (len(rows), average_w + added_w, average_w, margin_pct, MARGIN_TARGET_PCT))
+    return out
+
+
 def run(analysis):
     results = []
-    for check in (battery_cycles(analysis), battery_through_orbits(analysis), peak_power(analysis), thermal_cases(analysis), radiation(analysis)):
+    for check in (battery_cycles(analysis), battery_through_orbits(analysis), peak_power(analysis), unpublished_power(analysis), thermal_cases(analysis), radiation(analysis)):
         if check is not None:
             results.append(check)
     return results

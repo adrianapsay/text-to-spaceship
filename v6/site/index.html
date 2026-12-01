@@ -200,7 +200,29 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var tests = index.filter(function (d) { return d.name.charAt(0) === 't'; }), fresh = index.filter(function (d) { return d.name.charAt(0) !== 't'; });
     html += '<h2 style="font-size:17px">The eight planned test sentences</h2>' + cards(tests);
     if (fresh.length) html += '<h2 style="font-size:17px">New sentences, run without any tuning</h2>' + cards(fresh);
+    html += '<div id="flown"></div>';
+    fetch('designs/flown.json').then(function (r) { return r.json(); }).then(function (F) { if ($('flown')) $('flown').innerHTML = flownHtml(F); }).catch(function () {});
     $('main').innerHTML = html + '<p class="note">This page shows saved runs. A new sentence is run from the repository with <code style="font-family:var(--font-mono)">python -m t2s_v6.design "your sentence"</code>. Every design is a concept from published part data and simplified physics. None is flight-qualified.</p></div>';
+  }
+
+  /* ---------- the comparison with satellites that flew ---------- */
+  function flownHtml(F) {
+    var s = F.summary, n = s.satellites;
+    function cell(flown, ours, unit, ratio) {
+      if (flown == null) return '<td class="muted">not stated</td>';
+      var off = ratio != null && (ratio < 0.7 || ratio > 1.3);
+      return '<td' + tipAttr('Flown ' + num(flown) + ' ' + unit + ', V6 ' + num(ours) + ' ' + unit) + '>' + num(flown) + ' <span class="muted">→</span> ' + num(ours) + ' ' + unit + (off ? ' <span class="mark fail" title="More than 30 % off"></span>' : ' <span class="mark pass" title="Within 30 %"></span>') + '</td>';
+    }
+    var h = '<h2 style="font-size:17px;margin-top:8px">Checked against ' + n + ' satellites that flew</h2>' +
+      '<p class="muted">Each real mission is given to V6 as one plain sentence. The table shows what flew, then what V6 designed. Green is within 30 %.</p>' +
+      '<div class="kv" style="margin:6px 0 2px"><div><span>Thruster as flown</span><b>' + s.propulsion_same + ' of ' + n + '</b></div><div><span>Orbit as flown</span><b>' + s.inclination_within_5_deg + ' of ' + n + '</b></div><div><span>Attitude control as flown</span><b>' + s.attitude_same + ' of ' + n + '</b></div><div><span>Mass, V6 over flown</span><b>' + num(s.mass_median_ratio) + '</b></div><div><span>Power use, V6 over flown</span><b>' + num(s.load_median_ratio) + '</b></div><div><span>Fails in V6 though it flew</span><b>' + s.fails_though_it_flew + ' of ' + n + '</b></div></div>' +
+      '<div class="tw"><table><thead><tr><th>Satellite</th><th>Mass</th><th>Battery</th><th>Power use</th><th>Attitude control</th><th>V6 says</th></tr></thead><tbody>' + F.rows.map(function (r) {
+        var bad = r.v6.failing_checks.length;
+        return '<tr><td><a href="' + esc(r.source) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a><br><span class="muted small">' + r.size_u + 'U, ' + esc(r.who) + ', ' + esc(r.launched.slice(0, 4)) + '</span></td>' + cell(r.flown.mass_kg, r.v6.mass_kg, 'kg', r.compare.mass) + cell(r.flown.battery_wh, r.v6.battery_wh, 'Wh', r.compare.battery) + cell(r.flown.load_avg_w, r.v6.load_avg_w, 'W', r.compare.load) +
+          '<td>' + esc(r.flown.attitude) + ' <span class="muted">→</span> ' + esc(r.v6.attitude) + '</td><td' + (bad ? tipAttr(r.v6.failing_checks.join(' | ')) : '') + '>' + (bad ? mark('fail') + ' ' + bad + ' check' + (bad === 1 ? '' : 's') + ' fail' : mark('pass') + ' nothing fails') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="small muted">Before today\'s fixes V6 gave all ' + n + ' a thruster (none flew one) and the wrong orbit. Still wrong: power use is about a quarter of flown and mass is low, so V6 is not yet a sizing tool. Sources are linked on each name. Details: docs/FLOWN.md in the repository.</p>';
+    return h;
   }
 
   /* ---------- charts (inline SVG) ---------- */

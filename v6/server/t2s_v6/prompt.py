@@ -78,6 +78,10 @@ def launch_of(text):
             "why": "no launch was named, so the general NASA levels (GEVS) are used, the usual choice before a launch is picked. ASSUMED."}
 
 
+# nouns that stand for the payload in "a 2.5 W spectrometer" or "a 1.25 kg particle detector"
+PAYLOAD_WORDS = r"payload|spectrometer|radiometer|radar|instrument|detector|telescope|sensor|imager|receiver|experiment"
+
+
 def read(text):
     """{"answers": [...], "size_u", "prefs", "container", "limits", "not_used": [...], "wanted_kinds": [...]}"""
     lower = " " + re.sub(r"\s+", " ", text.lower()) + " "
@@ -104,21 +108,48 @@ def read(text):
     if match:
         answers.append({"qid": "imaging.gsd_m", "value": float(match.group(1)), "why": "you asked for " + match.group(0).strip()})
 
+    from_station = re.search(r"\biss\b|space station", lower)
+    inclined = re.search(r"(?:orbit at|inclination of|inclined at)\s+" + NUMBER + r"\s*(?:degrees?|deg\b|°)|" + NUMBER + r"\s*(?:degrees?|deg|°)\s*(?:inclination|inclined)", lower)
+    two_heights = re.search(NUMBER + r"\s*(?:by|x|to)\s*" + NUMBER + r"\s*km", lower)
     match = re.search(NUMBER + r"\s*km\s+(?:orbit|altitude|sun)|(?:at|altitude of)\s+" + NUMBER + r"\s*km", lower)
-    if match:
+    altitude = None
+    if two_heights:
+        altitude = (float(two_heights.group(1)) + float(two_heights.group(2))) / 2.0
+        altitude_why = "you gave " + two_heights.group(0).strip() + " (the middle height is used: the Builder only has circular orbits)"
+    elif match:
+        altitude = float(match.group(1) or match.group(2))
+        altitude_why = "you asked for " + match.group(0).strip()
+    if inclined:
+        answers.append({"qid": "orbit.choice", "value": "custom", "why": "you gave an inclination"})
+        answers.append({"qid": "orbit.inclination_deg", "value": float(inclined.group(1) or inclined.group(2)), "why": "you asked for " + inclined.group(0).strip()})
+        if altitude is not None:
+            answers.append({"qid": "orbit.altitude_km", "value": altitude, "why": altitude_why})
+    elif altitude is not None and not from_station:
         answers.append({"qid": "orbit.choice", "value": "sso", "why": "you gave an altitude (a sun-synchronous orbit is ASSUMED)"})
-        answers.append({"qid": "orbit.altitude_km", "value": float(match.group(1) or match.group(2)), "why": "you asked for " + match.group(0).strip()})
+        answers.append({"qid": "orbit.altitude_km", "value": altitude, "why": altitude_why})
 
     match = re.search(NUMBER + r"\s*(?:-| )?years?", lower)
     if match:
         answers.append({"qid": "mission.lifetime_years", "value": float(match.group(1)), "why": "you asked for " + match.group(0).strip()})
 
-    match = re.search(NUMBER + r"\s*w\b[^.]{0,40}?payload|payload[^.]{0,30}?" + NUMBER + r"\s*w\b", lower)
+    match = re.search(NUMBER + r"\s*w\b[^.,]{0,40}?(?:" + PAYLOAD_WORDS + r")|payload[^.]{0,30}?" + NUMBER + r"\s*w\b", lower)
     if match:
         answers.append({"qid": "payload.power_w", "value": float(match.group(1) or match.group(2)), "why": "you gave the payload power"})
-    match = re.search(NUMBER + r"\s*kg\s+(?:[a-z-]+\s+){0,2}payload|payload(?: of| weighing|,)?\s+" + NUMBER + r"\s*kg", lower)
+    match = re.search(NUMBER + r"\s*kg\s+(?:[a-z-]+\s+){0,2}(?:" + PAYLOAD_WORDS + r")|payload(?: of| weighing| under|,)?\s+" + NUMBER + r"\s*kg", lower)
     if match:
         answers.append({"qid": "payload.mass_kg", "value": float(match.group(1) or match.group(2)), "why": "you gave the payload mass"})
+    match = re.search(r"(?:runs|is on|operates|operating|on for)\s+" + NUMBER + r"\s*%\s+of (?:the|each) (?:time|orbit)", lower)
+    if match:
+        answers.append({"qid": "payload.duty_pct", "value": float(match.group(1)), "why": "you said it " + match.group(0).strip()})
+    arcseconds = re.search(NUMBER + r"\s*(?:arc ?seconds?|arcsec\b)|(a few|several) arc ?seconds", lower)
+    if arcseconds:
+        value = float(arcseconds.group(1)) if arcseconds.group(1) else 5.0
+        answers.append({"qid": "astro.stability_arcsec", "value": value, "why": "you asked for " + arcseconds.group(0).strip()})
+        answers.append({"qid": "payload.pointing", "value": "inertial", "why": "arcsecond pointing needs star-tracker class attitude control (ASSUMED)"})
+    elif re.search(r"point(?:s|ing|ed)? at the sun|sun.pointing|looks at the sun", lower):
+        answers.append({"qid": "payload.pointing", "value": "sun", "why": "you said it points at the Sun"})
+    elif re.search(r"radar|radiometer|point(?:s|ing|ed)? at the (?:earth|ground)|nadir|looks down", lower):
+        answers.append({"qid": "payload.pointing", "value": "nadir", "why": "the instrument looks at the Earth (ASSUMED from the words)"})
     if re.search(r"through (?:the )?eclipse|in eclipse|all the time|continuous", lower):
         answers.append({"qid": "payload.duty_pct", "value": 100.0, "why": "you said it runs through eclipse (always on)"})
 
