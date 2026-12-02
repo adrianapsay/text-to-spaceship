@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Text to Spaceship</title>
+<title>T2S V6 clean</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
@@ -135,11 +135,13 @@ th { font: 500 11px var(--font-mono); letter-spacing: .05em; text-transform: upp
 details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; padding: 4px 0; }
 .swap { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
 .note { font-size: 12.5px; color: var(--muted); padding-top: 8px; }
-#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12.5px; padding: 6px 9px; border-radius: 7px; max-width: 260px; display: none; }
-@media (max-width: 960px) { .top { flex-wrap: wrap; } #verdict { min-width: 0; } #verdict .pill { white-space: normal; } .design { flex-direction: column; height: auto; } .viewer { height: 82vh; flex: none; } .panel { border-left: 0; border-top: 1px solid var(--line); flex: none; height: auto; overflow: visible; } .top .say { flex-basis: 100%; order: 3; white-space: normal; } .work { display: none; } }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12.5px; line-height: 1.4; padding: 8px 12px; border-radius: 8px; max-width: min(560px, calc(100vw - 16px)); box-sizing: border-box; display: none; }
+#tip b { display: block; font-weight: 600; font-size: 13px; } #tip span { display: block; opacity: .86; overflow-wrap: anywhere; } #tip b + span { margin-top: 3px; }
+.hint { padding: 0 14px 7px; font-size: 12px; color: var(--faint); }
+@media (max-width: 960px) { .top { flex-wrap: wrap; } #verdict { min-width: 0; } #verdict .pill { white-space: normal; } .design { flex-direction: column; height: auto; } .viewer { height: 82vh; flex: none; } .panel { border-left: 0; border-top: 1px solid var(--line); flex: none; height: auto; overflow: visible; } .top .say { flex-basis: 100%; order: 3; white-space: normal; } }
 </style>
 
-<div class="top"><button class="brand" id="home-link">Text to Spaceship<small>V6</small></button><button class="say" id="say" data-tip="Pick another sentence"></button><span id="verdict"></span></div>
+<div class="top"><button class="brand" id="home-link" data-tip="All saved designs">Text to Spaceship<small>V6 clean</small></button><button class="say" id="say" data-tip="Pick another sentence"></button><span id="verdict"></span></div>
 <main id="main"><p class="muted" style="padding:32px 16px">Loading the saved designs…</p></main>
 <div id="tip"></div>
 
@@ -160,7 +162,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function num(v) { if (typeof v !== 'number') return v == null ? '' : String(v); var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : String(+v.toPrecision(2)); }
   function valueText(i) { if (i.value == null || typeof i.value === 'object') return ''; return num(i.value) + (i.unit ? ' ' + i.unit : ''); }
-  function mark(s) { return '<span class="mark ' + s + '" title="' + STATUS_WORD[s] + '"></span>'; }
+  function mark(s) { return '<span class="mark ' + s + '" data-tip="' + STATUS_WORD[s] + '"></span>'; }
   function verdictText(d) {
     var s = d.summary, parts = [];
     if (s.fail) parts.push(s.fail + (s.fail === 1 ? ' check fails' : ' checks fail'));
@@ -169,7 +171,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var bad = s.fail || s.concern;
     return { cls: bad ? 'fail' : (s.unproven || s.not_checked ? 'warn' : 'pass'), text: (bad ? '' : 'Nothing fails · ') + parts.join(' · ') };
   }
-  function pill(cls, text) { return '<span class="pill ' + cls + '"><i></i>' + esc(text) + '</span>'; }
+  function pill(cls, text, tip) { return '<span class="pill ' + cls + '"' + (tip ? tipAttr(tip) : '') + '><i></i>' + esc(text) + '</span>'; }
   function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
 
   /* ---------- a small drawing of each design for the home page ---------- */
@@ -192,7 +194,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
 
   /* ---------- home ---------- */
   function home() {
-    current = null; stopViewer(); $('say').textContent = ''; $('verdict').innerHTML = '';
+    current = null; stopViewer(); $('say').textContent = ''; litKey = ''; $('verdict').innerHTML = '';
     var html = '<div class="home"><h1>One sentence in. A checked design out.</h1>' +
       '<p class="muted">Fixed code reads the sentence, picks real parts from a catalog of 529, packs them, and checks power, fit, vibration, temperature and lifetime. Open a design to turn it, take it apart and see each check.</p>';
     function cards(list) {
@@ -368,7 +370,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       h += '<h4>' + esc(g) + '</h4>';
       seen[g].slice().sort(function (a, b) { return ORDER[a.status] - ORDER[b.status]; }).forEach(function (i) {
         var open = openCheck === i.key;
-        h += '<div class="chk"><button data-chk="' + esc(i.key) + '" aria-expanded="' + open + '">' + mark(i.status) + '<span>' + esc(i.title) + '</span><span class="v">' + esc(valueText(i)) + '</span></button>' + (open ? '<div class="d">' + detailHtml(i) + '</div>' : '') + '</div>';
+        h += '<div class="chk"><button data-chk="' + esc(i.key) + '" aria-expanded="' + open + '"' + tipAttr(i.title + '\n' + clip(i.sentence || STATUS_WORD[i.status], 220) + '\nClick for the equation, inputs and source') + '>' + mark(i.status) + '<span>' + esc(i.title) + '</span><span class="v">' + esc(valueText(i)) + '</span></button>' + (open ? '<div class="d">' + detailHtml(i) + '</div>' : '') + '</div>';
       });
     });
     var bad = s.items.filter(function (i) { return ORDER[i.status] <= 1; }).length;
@@ -438,7 +440,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   function railHtml(d) {
     return d.stages.map(function (s, n) {
       var f = stageFigure(d, s);
-      return '<button class="tile" style="--n:' + n + '" data-stage="' + s.key + '" aria-current="' + (openStage === s.key) + '"' + tipAttr(s.title + ': ' + (s.lead || s.counts || STATUS_WORD[s.status])) + '><span class="name">' + mark(s.status) + esc(SHORT[s.key] || s.title) + '</span><span class="fig' + (f ? '' : ' none') + '">' + esc(f || '–') + '</span></button>';
+      return '<button class="tile" style="--n:' + n + '" data-stage="' + s.key + '" aria-current="' + (openStage === s.key) + '"' + tipAttr(stageTip(d, s)) + '><span class="name">' + mark(s.status) + esc(SHORT[s.key] || s.title) + '</span><span class="fig' + (f ? '' : ' none') + '">' + esc(f || '–') + '</span></button>';
     }).join('');
   }
   var READ_WORDS = { 'orbit.altitude_km': function (v) { return num(v) + ' km'; }, 'orbit.inclination_deg': function (v) { return num(v) + '° orbit'; }, 'payload.power_w': function (v) { return num(v) + ' W payload'; }, 'payload.mass_kg': function (v) { return num(v) + ' kg payload'; },
@@ -455,22 +457,43 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     });
     return out.slice(0, 7);
   }
-  function workHtml(d) {
+  var BAD_WORD = { fail: 'Fails', estimate_concern: 'Outside its guide' };
+  function clip(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; }
+  function badItems(s) { return s.items.filter(function (i) { return BAD_WORD[i.status]; }).sort(function (a, b) { return ORDER[a.status] - ORDER[b.status]; }); }
+  function stageTip(d, s) {
+    var f = stageFigure(d, s), lines = [(SHORT[s.key] || s.title) + (f ? ': ' + f : '')], bad = badItems(s);
+    lines.push(clip(s.question || s.lead || s.counts || STATUS_WORD[s.status], 150));
+    bad.slice(0, 3).forEach(function (i) { var v = valueText(i); lines.push(BAD_WORD[i.status] + ': ' + clip(i.title, 70) + (v ? ' (' + v + ')' : '')); });
+    if (bad.length > 3) lines.push('and ' + (bad.length - 3) + ' more');
+    var blind = s.items.filter(function (i) { return i.status === 'unproven'; }).length;
+    if (blind) lines.push(blind + (blind === 1 ? ' item has' : ' items have') + ' no published data to decide');
+    if (!bad.length && !blind && s.items.length) lines.push('Nothing fails in this stage');
+    lines.push('Click for every check and its source');
+    return lines.join('\n');
+  }
+  function workLine(d) {
     var checks = 0, bits = []; d.stages.forEach(function (s) { checks += s.items.length; });
-    if (d.library) bits.push('<b data-count="' + d.library.catalog_parts + '">' + d.library.catalog_parts + '</b> parts considered');
-    bits.push('<b data-count="' + checks + '">' + checks + '</b> checks run');
-    if (d.variants && d.variants.length) bits.push('<b data-count="' + d.variants.length + '">' + d.variants.length + '</b> layout' + (d.variants.length === 1 ? '' : 's') + ' compared');
-    if (d.whole_satellite) bits.push('<b data-count="' + d.whole_satellite.n_modes + '">' + d.whole_satellite.n_modes + '</b> vibration modes solved');
-    if (d.seconds) bits.push('computed in <b>' + (d.seconds >= 90 ? (d.seconds / 60).toFixed(1) + ' min' : Math.round(d.seconds) + ' s') + '</b>');
+    if (d.library) bits.push(d.library.catalog_parts + ' parts considered');
+    bits.push(checks + ' checks run');
+    if (d.variants && d.variants.length) bits.push(d.variants.length + ' layout' + (d.variants.length === 1 ? '' : 's') + ' compared');
+    if (d.whole_satellite) bits.push(d.whole_satellite.n_modes + ' vibration modes solved');
+    if (d.seconds) bits.push('computed in ' + (d.seconds >= 90 ? (d.seconds / 60).toFixed(1) + ' min' : Math.round(d.seconds) + ' s'));
+    return bits.join(' · ');
+  }
+  function verdictTip(d, v) {
+    var lines = [v.text], bad = [];
+    d.stages.forEach(function (s) { badItems(s).forEach(function (i) { bad.push(BAD_WORD[i.status] + ': ' + (SHORT[s.key] || s.title) + ', ' + clip(i.title, 70)); }); });
+    bad.slice(0, 4).forEach(function (b) { lines.push(b); });
+    if (bad.length > 4) lines.push('and ' + (bad.length - 4) + ' more');
+    lines.push('Behind this: ' + workLine(d));
+    lines.push('A concept from published part data. Not flight-qualified.');
+    return lines.join('\n');
+  }
+  function sayTip(d) {
     var chips = readChips(d);
-    return (chips.length ? '<span class="readline">Read from your words: ' + chips.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join('') + '</span>' : '') + '<span class="counts">' + bits.join(' &nbsp;·&nbsp; ') + '</span>';
+    return 'Read from your words\n' + (chips.length ? chips.join(' · ') : 'No word set a requirement, so every value is a default') + '\nClick to pick another sentence';
   }
-  function countUp(root) {
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var els = root.querySelectorAll('[data-count]'), t0 = performance.now();
-    function step(now) { var k = Math.min(1, (now - t0 - 300) / 1100), e = k <= 0 ? 0 : 1 - Math.pow(1 - k, 3); els.forEach(function (el) { el.textContent = Math.round(+el.dataset.count * e); }); if (k < 1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
-  }
+  var TOUCH = window.matchMedia && matchMedia('(hover: none)').matches;
   function panelHtml(d) {
     var s = d.stages.filter(function (x) { return x.key === openStage; })[0];
     if (!s) return '';
@@ -481,15 +504,14 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var fresh = current !== d;
     current = d; openStage = stage || null;
     var v = verdictText(d);
-    $('say').textContent = d.statement; $('verdict').innerHTML = pill(v.cls, v.text);
+    $('say').textContent = d.statement; $('say').dataset.tip = sayTip(d); $('verdict').innerHTML = pill(v.cls, v.text, verdictTip(d, v));
     if (fresh || !$('panel')) {
       stopViewer();
       $('main').innerHTML = '<div class="design"><div class="viewer" id="viewer"></div><div class="panel" id="panel" hidden></div></div>';
       startViewer(d);
       var banner = (d.warnings || []).map(function (w) { return '<div class="banner"><b>Not supported: ' + esc(w.what) + '.</b> <span class="muted">' + esc(w.why.charAt(0).toUpperCase() + w.why.slice(1)) + '.</span></div>'; }).join('');
       $('viewer').insertAdjacentHTML('beforeend', banner ? '<div id="banners" style="order:-1">' + banner + '</div>' : '');
-      $('viewer').insertAdjacentHTML('beforeend', '<div class="work" id="work">' + workHtml(d) + '</div><div class="rail fresh" id="rail"></div>');
-      countUp($('work'));
+      $('viewer').insertAdjacentHTML('beforeend', '<div class="hint">' + (TOUCH ? 'Tap anything for details' : 'Hover over anything for details') + '</div><div class="rail fresh" id="rail"></div>');
     } else $('rail').classList.remove('fresh');
     $('rail').innerHTML = railHtml(d);
     $('panel').hidden = !openStage; $('panel').innerHTML = panelHtml(d); $('panel').scrollTop = 0;
@@ -619,6 +641,17 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       if (st.colour === 'thermal') { var r = p.row.temp_range_c, t = d.charts && d.charts.thermal ? d.charts.thermal.nominal_c : null; return r && r[0] != null && r[1] != null && t != null ? Math.min(t - r[0], r[1] - t) : null; }
       return null;
     }
+    function glow(p) { var on = st.lit ? st.lit(p) : null; p.mat.emissive.setHex(st.sel === p ? 0x2a2a2a : on || st.hover === p ? 0x1c1c1c : 0x000000); p.mat.opacity = st.hidden[p.system] ? 0.05 : on === false ? 0.22 : 1; }
+    function partRelated(p) { var out = []; d.stages.forEach(function (s) { s.items.forEach(function (i) { if (i.title.indexOf(':') > 0 && (p.m.name || '').indexOf(i.title.split(':')[0]) >= 0) out.push(i); }); }); return out; }
+    function partTip(p) {
+      var row = p.row, pw = row.power_w ? (row.power_w.typical != null ? num(row.power_w.typical) + ' W' : row.power_w.peak != null ? num(row.power_w.peak) + ' W peak' : null) : null;
+      var lines = [p.m.name, row.slot_label || SYSTEMS.filter(function (s) { return s[0] === p.system; })[0][1]];
+      lines.push('Mass ' + (p.m.mass_kg != null ? num(p.m.mass_kg * 1000) + ' g' : 'not published') + ' · Power ' + (pw || 'not published'));
+      partRelated(p).filter(function (i) { return BAD_WORD[i.status]; }).slice(0, 2).forEach(function (i) { lines.push(BAD_WORD[i.status] + ': ' + i.title.split(':').slice(1).join(':').trim()); });
+      if (row.why) lines.push(row.why.length > 170 ? row.why.slice(0, 167).replace(/\s+\S*$/, '') + '…' : row.why);
+      lines.push('Click for the full card');
+      return lines.join('\n');
+    }
     function recolour() {
       var values = parts.map(partValue).filter(function (v) { return v != null; }), max = Math.max.apply(null, values.concat([1e-9]));
       parts.forEach(function (p) {
@@ -627,7 +660,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         else { var v = partValue(p); c = v == null ? new T.Color(css('--s0')) : (st.colour === 'thermal' && v < 0) ? new T.Color(css('--crit')) : seq(Math.sqrt(Math.max(0, v) / max)); }
         p.mat.color.copy(c);
         var ghost = !!st.hidden[p.system], dim = st.mode !== 'layout';
-        p.mat.opacity = ghost ? 0.05 : 1; p.mat.depthWrite = !ghost; p.mat.emissive.setHex(st.sel === p ? 0x2a2a2a : 0x000000);
+        p.mat.depthWrite = !ghost; glow(p);
         Object.keys(p.meshes).forEach(function (k) { p.meshes[k].visible = p.ext || k === st.shape; p.edges[k].visible = (p.ext || k === st.shape) && !ghost; });
       });
       if (fe) {
@@ -666,13 +699,24 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     function resize() { var w = box3.clientWidth, h = box3.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
     var cv = renderer.domElement;
     cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; moved = false; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; th -= dx * 0.008; ph = Math.max(-1.45, Math.min(1.45, ph + dy * 0.008)); drag = [e.clientX, e.clientY]; });
-    cv.addEventListener('pointerup', function (e) {
-      drag = null; if (moved) return;
+    function partAt(e) {
       var b = cv.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam);
       var targets = parts.filter(function (p) { return !st.hidden[p.system] && (!p.ext || p.group.visible); }).map(function (p) { return p.meshes[st.shape]; });
       var hit = ray.intersectObjects(targets).filter(function (h) { return st.cut >= 1 || h.point.getComponent(longAxis) <= sc.lo[longAxis] + size[longAxis] * st.cut; })[0];
-      st.sel = hit ? hit.object.userData.part : null; recolour();
+      return hit ? hit.object.userData.part : null;
+    }
+    var hoverWait = 0, lastMove = null;
+    function hoverNow() {
+      hoverWait = 0; if (drag || !lastMove) return;
+      var p = partAt(lastMove);
+      if (p !== st.hover) { st.hover = p; parts.forEach(glow); cv.style.cursor = p ? 'pointer' : ''; }
+      if (p) showTip(partTip(p), lastMove.clientX, lastMove.clientY); else hideTip();
+    }
+    cv.addEventListener('pointerleave', function () { lastMove = null; if (st.hover) { st.hover = null; parts.forEach(glow); } hideTip(); });
+    cv.addEventListener('pointermove', function (e) { if (!drag) { if (e.pointerType !== 'touch') { lastMove = e; if (!hoverWait) hoverWait = requestAnimationFrame(hoverNow); } return; } hideTip(); var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; th -= dx * 0.008; ph = Math.max(-1.45, Math.min(1.45, ph + dy * 0.008)); drag = [e.clientX, e.clientY]; });
+    cv.addEventListener('pointerup', function (e) {
+      drag = null; if (moved) return;
+      st.sel = partAt(e); hideTip(); recolour();
     });
     cv.addEventListener('wheel', function (e) { e.preventDefault(); r = Math.max(longest * 0.5, Math.min(longest * 16, r * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
 
@@ -681,32 +725,38 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var info = document.createElement('div'); info.className = 'info'; info.hidden = true; box3.appendChild(info);
     var note = '';
     function hudNote(text) { note = text; hud(); }
-    function segHtml(name, options, value) { return '<span class="seg" role="group">' + options.map(function (o) { return '<button data-set="' + name + '" data-value="' + o[0] + '" aria-pressed="' + (o[0] === value) + '"' + (o[2] ? ' disabled' + tipAttr(o[2]) : '') + '>' + o[1] + '</button>'; }).join('') + '</span>'; }
+    var TIPS = { 'mode:layout': 'Layout\nThe packed parts inside the frame.', 'mode:vibration': 'Vibration\nThe shapes the satellite shakes in during launch, from the solved structure model.', 'mode:stress': 'Stress\nHow hard the frame and mounts are loaded, as a share of yield strength.',
+      'shape:detailed': 'Detailed\nSimplified part models made from published sizes.', 'shape:hulls': 'Hulls\nThe convex shapes the packer works with.', 'shape:boxes': 'Boxes\nBounding boxes only.',
+      'walls:cutaway': 'Cutaway\nHides the walls that face you.', 'walls:solid': 'Solid walls\nThe whole frame, as built.', 'walls:hidden': 'No frame\nParts only.',
+      'stressCase:0': 'Static load\nThe steady launch acceleration.', 'stressCase:1': 'Random, flight\nRandom vibration at flight level.', 'stressCase:2': 'Random, test\nRandom vibration at test level.',
+      'play:0': 'Pause the motion.', 'play:1': 'Play the motion.' };
+    function segHtml(name, options, value) { return '<span class="seg" role="group">' + options.map(function (o) { var tip = o[2] || o[3] || TIPS[name + ':' + o[0]]; return '<button data-set="' + name + '" data-value="' + o[0] + '" aria-pressed="' + (o[0] === value) + '"' + (o[2] ? ' disabled' : '') + (tip ? tipAttr(tip) : '') + '>' + o[1] + '</button>'; }).join('') + '</span>'; }
     function hud() {
       var noF = d.has_fields ? null : 'No structure check was saved for this design';
       var h = segHtml('mode', [['layout', 'Layout'], ['vibration', 'Vibration', noF], ['stress', 'Stress', noF]], st.mode), o = '';
       if (st.mode === 'layout') {
         o += segHtml('shape', [['detailed', 'Detailed'], ['hulls', 'Hulls'], ['boxes', 'Boxes']], st.shape);
-        o += '<label class="tool">Colour <select data-select="colour">' + [['system', 'System'], ['mass', 'Mass'], ['power', 'Power draw'], ['thermal', 'Temperature room']].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === st.colour ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>';
-        o += '<label class="tool">Explode <input type="range" min="0" max="1" step="0.01" value="' + st.explode + '" data-range="explode"></label>';
-        if (parts.some(function (p) { return p.ext; })) o += '<label class="tool"><input type="checkbox" data-check="outside"' + (st.outside ? ' checked' : '') + '> Outside parts</label>';
+        o += '<label class="tool"' + tipAttr('Colour\nColour the parts by system, mass, power draw or room to their temperature limit.') + '>Colour <select data-select="colour">' + [['system', 'System'], ['mass', 'Mass'], ['power', 'Power draw'], ['thermal', 'Temperature room']].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === st.colour ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>';
+        o += '<label class="tool"' + tipAttr('Explode\nPull the parts apart to see between them.') + '>Explode <input type="range" min="0" max="1" step="0.01" value="' + st.explode + '" data-range="explode"></label>';
+        if (parts.some(function (p) { return p.ext; })) o += '<label class="tool"' + tipAttr('Outside parts\nPanels, antennas and sun sensors. Real sizes, illustrative positions: the packer does not place them.') + '><input type="checkbox" data-check="outside"' + (st.outside ? ' checked' : '') + '> Outside parts</label>';
         if (sc.com_box) o += '<label class="tool"' + tipAttr('The black dot is the centre of mass. The blue box is where the CubeSat standard allows it to be.') + '><input type="checkbox" data-check="balance"' + (st.balance ? ' checked' : '') + '> Balance</label>';
       } else if (fe) {
         if (st.mode === 'vibration') {
-          h += segHtml('modeIndex', fe.F.modes_hz.map(function (f, i) { return [String(i), num(f) + ' Hz']; }), String(st.modeIndex));
-          h += segHtml('modeIndex', ['x', 'y', 'z'].map(function (ax, i) { return [String(fe.F.modes_kept + i), 'Load ' + ax]; }), String(st.modeIndex));
-          o += '<span class="seg"><button data-set="play" data-value="' + (st.play ? '0' : '1') + '" aria-pressed="false">' + (st.play ? 'Pause' : 'Play') + '</button></span><label class="tool">Size <input type="range" min="0.2" max="3" step="0.05" value="' + st.amp + '" data-range="amp"></label>';
+          h += segHtml('modeIndex', fe.F.modes_hz.map(function (f, i) { return [String(i), num(f) + ' Hz', null, 'Mode ' + (i + 1) + '\nA natural shape of the structure, at ' + num(f) + ' Hz.']; }), String(st.modeIndex));
+          h += segHtml('modeIndex', ['x', 'y', 'z'].map(function (ax, i) { return [String(fe.F.modes_kept + i), 'Load ' + ax, null, 'Load ' + ax + '\nHow the structure bends under the steady launch load along ' + ax + '.']; }), String(st.modeIndex));
+          o += '<span class="seg"><button data-set="play" data-value="' + (st.play ? '0' : '1') + '" aria-pressed="false">' + (st.play ? 'Pause' : 'Play') + '</button></span><label class="tool"' + tipAttr('Size\nHow much the motion is enlarged. The real motion is far smaller.') + '>Size <input type="range" min="0.2" max="3" step="0.05" value="' + st.amp + '" data-range="amp"></label>';
         } else h += segHtml('stressCase', [['0', 'Static load'], ['1', 'Random, flight'], ['2', 'Random, test']], String(st.stressCase));
       }
       if (d.has_fields) o += segHtml('walls', [['cutaway', 'Cutaway'], ['solid', 'Solid walls'], ['hidden', 'No frame']], st.walls);
-      o += '<label class="tool">Cut <input type="range" min="0.05" max="1" step="0.01" value="' + st.cut + '" data-range="cut"></label>';
-      o += '<label class="tool"><input type="checkbox" data-check="spin"' + (st.spin ? ' checked' : '') + '> Spin</label>';
-      h += '<button class="tool btn" data-options aria-expanded="' + st.options + '">View options</button><div class="options"' + (st.options ? '' : ' hidden') + '>' + o + '</div>';
+      o += '<label class="tool"' + tipAttr('Cut\nSlice the model along its long axis.') + '>Cut <input type="range" min="0.05" max="1" step="0.01" value="' + st.cut + '" data-range="cut"></label>';
+      o += '<label class="tool"' + tipAttr('Spin\nTurn the model slowly.') + '><input type="checkbox" data-check="spin"' + (st.spin ? ' checked' : '') + '> Spin</label>';
+      h += '<button class="tool btn" data-options aria-expanded="' + st.options + '"' + tipAttr('View options\nShape, colour, explode, cut and spin.') + '>View options</button><div class="options"' + (st.options ? '' : ' hidden') + '>' + o + '</div>';
       top.innerHTML = h;
       var b = '';
       if (st.mode === 'layout' && st.colour === 'system') {
         var present = {}; parts.forEach(function (p) { present[p.system] = 1; });
-        b += '<span class="chips">' + SYSTEMS.filter(function (s) { return present[s[0]]; }).map(function (s) { return '<button class="chip" data-system="' + s[0] + '" aria-pressed="' + !st.hidden[s[0]] + '"><i style="background:var(' + s[2] + ')"></i>' + s[1] + '</button>'; }).join('') + '</span>';
+        b += '<span class="chips">' + SYSTEMS.filter(function (s) { return present[s[0]]; }).map(function (s) { var mine = parts.filter(function (p) { return p.system === s[0]; }), kg = 0, known = 0; mine.forEach(function (p) { if (p.m.mass_kg != null) { kg += p.m.mass_kg; known++; } });
+          return '<button class="chip" data-system="' + s[0] + '" aria-pressed="' + !st.hidden[s[0]] + '"' + tipAttr(s[1] + '\n' + mine.length + (mine.length === 1 ? ' part' : ' parts') + (known ? ', ' + num(kg * 1000) + ' g' + (known < mine.length ? ' published' : '') : '') + '\nClick to hide or show') + '><i style="background:var(' + s[2] + ')"></i>' + s[1] + '</button>'; }).join('') + '</span>';
       } else if (st.mode === 'layout') {
         var vals = parts.map(partValue).filter(function (v) { return v != null; }), mx = vals.length ? Math.max.apply(null, vals) : 0, unit = { mass: ' kg', power: ' W', thermal: ' °C of room' }[st.colour];
         b += '<span class="ramp">0<span class="bar"></span>' + num(mx) + unit + '</span><span class="cap">Grey: not published.' + (st.colour === 'thermal' ? ' Red: outside its range.' : '') + '</span>';
@@ -741,7 +791,13 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     el.addEventListener('input', function (e) { var t = e.target; if (t.dataset.range) { st[t.dataset.range] = +t.value; if (t.dataset.range === 'explode') intro = 0; } });
     el.addEventListener('change', function (e) { var t = e.target; if (t.dataset.select) { st[t.dataset.select] = t.value; recolour(); } if (t.dataset.check) { st[t.dataset.check] = t.checked; recolour(); } });
     var ro = new ResizeObserver(resize); ro.observe(box3);
-    V = { renderer: renderer, ro: ro, raf: 0, name: d.name, setMode: setMode, setColour: function (c) { st.colour = c; st.hidden = {}; recolour(); }, setBalance: function (on) { st.balance = on; recolour(); },
+    V = { renderer: renderer, ro: ro, raf: 0, name: d.name, setMode: setMode, canvas: cv,
+      light: function (key) {
+        var kind = key.split(':')[0], what = key.slice(kind.length + 1), names = [];
+        if (kind === 'stage') d.stages.forEach(function (s) { if (s.key === what) badItems(s).forEach(function (i) { if (i.title.indexOf(':') > 0) names.push(i.title.split(':')[0]); }); });
+        st.lit = kind === 'sys' ? function (p) { return p.system === what; } : kind === 'part' ? function (p) { return p.m.id.replace(/\.\d+$/, '') === what; } : names.length ? function (p) { return names.some(function (n) { return (p.m.name || '').indexOf(n) >= 0; }); } : null;
+        parts.forEach(glow);
+      }, setColour: function (c) { st.colour = c; st.hidden = {}; recolour(); }, setBalance: function (on) { st.balance = on; recolour(); },
       select: function (id) { var hit = parts.filter(function (p) { return p.m.id.replace(/\.\d+$/, '') === id; })[0]; if (hit) { st.sel = hit; if (st.mode !== 'layout') setMode('layout'); recolour(); } } };
     resize(); recolour(); V.raf = requestAnimationFrame(frame); if (d.has_fields) needFields(function () { note = ''; loadShape(); recolour(); });
   }
@@ -765,12 +821,36 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var c = e.target.closest('[data-chk]'); if (c && current) { openCheck = openCheck === c.dataset.chk ? null : c.dataset.chk; var keep = $('panel').scrollTop; $('panel').innerHTML = panelHtml(current); $('panel').scrollTop = keep; return; }
     var p = e.target.closest('[data-part]'); if (p && V && !e.target.closest('a')) V.select(p.dataset.part);
   });
+  function showTip(textOfTip, x, y, above) {
+    var tip = $('tip'), lines = String(TOUCH ? String(textOfTip).replace(/\bClick\b/g, 'Tap') : textOfTip).split('\n');
+    tip.innerHTML = lines.length > 1 ? '<b>' + esc(lines[0]) + '</b>' + lines.slice(1).map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') : esc(lines[0]);
+    tip.style.display = 'block';
+    var w = tip.offsetWidth, h = tip.offsetHeight, left = x + 14, top = y + 16;
+    if (left + w > innerWidth - 8) left = x - 14 - w;
+    if (top + h > innerHeight - 8) top = y - 12 - h;
+    if (above) { var r = above.getBoundingClientRect(); left = r.left; top = r.top - h - 6; }
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, left)) + 'px'; tip.style.top = Math.max(8, top) + 'px';
+  }
+  function hideTip() { $('tip').style.display = 'none'; }
+  document.addEventListener('mouseleave', hideTip); window.addEventListener('scroll', hideTip, true);
+  var litKey = '', lastPointer = 'mouse';
+  function lightFor(target) {
+    var el = target && target.closest ? target.closest('.tile[data-stage], [data-system], [data-part]') : null;
+    var key = !el ? '' : el.dataset.system ? 'sys:' + el.dataset.system : el.dataset.part ? 'part:' + el.dataset.part : 'stage:' + el.dataset.stage;
+    if (key !== litKey) { litKey = key; if (V && V.light) V.light(key); }
+  }
+  function tipFor(e) {
+    var t = e.target.closest ? e.target.closest('[data-tip]') : null;
+    lightFor(e.target);
+    if (!t || !t.dataset.tip) { hideTip(); return; }
+    showTip(t.dataset.tip, e.clientX, e.clientY, t.classList.contains('tile') || t.classList.contains('chip') ? t : null);
+  }
+  document.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType || 'mouse'; }, true);
   document.addEventListener('pointermove', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-tip]') : null, tip = $('tip');
-    if (!t || !t.dataset.tip) { tip.style.display = 'none'; return; }
-    tip.textContent = t.dataset.tip; tip.style.display = 'block';
-    tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+    if (e.pointerType === 'touch' || (V && e.target === V.canvas)) return;
+    tipFor(e);
   });
+  document.addEventListener('click', function (e) { if (lastPointer === 'touch' && !(V && e.target === V.canvas)) tipFor(e); else if (lastPointer !== 'touch') hideTip(); }, true);
   fetch('designs/flown.json').then(function (r) { return r.json(); }).then(function (F) { FLOWN = F; if (current && openStage === 'layout') $('panel').innerHTML = panelHtml(current); }).catch(function () {});
   document.addEventListener('keydown', function (e) {
     if (!current || /INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ''))) return;

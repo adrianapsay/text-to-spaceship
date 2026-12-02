@@ -25,6 +25,7 @@ What is new in V6:
 - **More is read.** "Deployed from the ISS", a stated inclination, payload power and mass on the instrument ("a 2.5 W spectrometer"), a duty cycle, arcsecond pointing.
 - **Two new estimates.** Orbit life for a quiet, a moderate and an active Sun (ECSS-E-ST-10-04C densities), at the counted mass and at the size's mass limit. The power budget in the worst case, with parts that publish no power added back.
 - **A quieter page.** The model, the sentence, one verdict, and a rail of eight stages with one number each. A stage opens as a drawer. View options sit behind one button.
+- **Hover for detail (V6 clean).** Every part in the model, stage tile, check row, legend chip and control has a tooltip; the verdict lists what fails. Hovering a stage, a legend chip or a part row highlights the parts it refers to. On a phone a tap shows the same tooltip. The line of counts and the "read from your words" chips moved into the verdict's and the sentence's tooltips.
 
 No language model runs inside. Missing data never counts as a pass. The module spec is in `docs/MODULES.md`.
 
