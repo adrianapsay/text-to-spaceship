@@ -796,6 +796,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         var kind = key.split(':')[0], what = key.slice(kind.length + 1), names = [];
         if (kind === 'stage') d.stages.forEach(function (s) { if (s.key === what) badItems(s).forEach(function (i) { if (i.title.indexOf(':') > 0) names.push(i.title.split(':')[0]); }); });
         st.lit = kind === 'sys' ? function (p) { return p.system === what; } : kind === 'part' ? function (p) { return p.m.id.replace(/\.\d+$/, '') === what; } : names.length ? function (p) { return names.some(function (n) { return (p.m.name || '').indexOf(n) >= 0; }); } : null;
+        if (st.lit && !parts.some(st.lit)) st.lit = null;
         parts.forEach(glow);
       }, setColour: function (c) { st.colour = c; st.hidden = {}; recolour(); }, setBalance: function (on) { st.balance = on; recolour(); },
       select: function (id) { var hit = parts.filter(function (p) { return p.m.id.replace(/\.\d+$/, '') === id; })[0]; if (hit) { st.sel = hit; if (st.mode !== 'layout') setMode('layout'); recolour(); } } };
