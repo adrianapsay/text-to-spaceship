@@ -209,8 +209,10 @@ def thermal_cases(analysis):
                 outside = outside + 1
             rows.append([name, "%g to %g °C" % (low, high), "; ".join(problems) or "inside in both cases"])
     status = "estimate_concern" if outside else ("estimate_ok" if known else "no_data")
-    sentence = "Cold case %.0f °C, hot case %.0f °C. %d of the %d parts with a published range fall outside it in one of the cases; %d parts publish no range." % (cold, hot, outside, known, len(rows) - known)
-    return {"key": "thermal_cases", "title": "Each part in the coldest and hottest case", "status": status, "value": [round(cold, 1), round(hot, 1)], "unit": "°C", "sentence": sentence,
+    blind = len(rows) - known
+    sentence = "Min temp: %.0f °C. Max temp: %.0f °C. %d of %d parts %s. %d %s no published range." % (
+        cold, hot, outside, known, "does not pass" if outside == 1 else "do not pass", blind, "part has" if blind == 1 else "parts have")
+    return {"key": "thermal_cases", "title": "Parts in the cold and hot case", "status": status, "value": [round(cold, 1), round(hot, 1)], "unit": "°C", "sentence": sentence,
             "table": {"head": ["Part", "Works from", "Result"], "rows": rows}, "equation": "part minimum <= cold case and hot case <= part maximum",
             "inputs": [{"name": "cold case", "value": cold, "unit": "°C", "source": "the Builder's thermal analysis, smallest Earth heat, longest eclipse, base load"},
                        {"name": "hot case", "value": hot, "unit": "°C", "source": "the Builder's thermal analysis, largest Earth heat, shortest eclipse, average load"}],

@@ -204,3 +204,45 @@ def test_parts_with_no_published_power_are_added_back_as_an_estimate():
     assert check is not None
     assert check["status"] in ("estimate_ok", "estimate_concern")
     assert check["value"] > analysis["calcs"]["power.load_avg"]["value"]
+
+
+def test_the_server_opens_a_saved_sentence_without_running_it(tmp_path, monkeypatch):
+    import json
+    from t2s_v6 import serve
+    designs = tmp_path / "designs"
+    page = tmp_path / "page"
+    (designs / "t9-saved").mkdir(parents=True)
+    page.mkdir()
+    (designs / "t9-saved" / "design.json").write_text(json.dumps({"statement": "A 3U relay satellite, as cheap as possible."}))
+    (page / "t9-saved.json").write_text("{}")
+    monkeypatch.setattr(serve, "DESIGNS_FOLDER", str(designs))
+    monkeypatch.setattr(serve, "PAGE_DESIGNS", str(page))
+    code, answer = serve.start("a 3U relay satellite as cheap as possible")
+    assert code == 200
+    assert answer == {"state": "done", "name": "t9-saved", "saved": True}
+
+
+def test_the_server_refuses_an_empty_or_very_long_sentence():
+    from t2s_v6 import serve
+    assert serve.start("   ")[0] == 400
+    assert serve.start("word " * 200)[0] == 400
+
+
+def test_the_server_runs_one_sentence_at_a_time(tmp_path, monkeypatch):
+    import time
+    from t2s_v6 import serve
+    monkeypatch.setattr(serve, "DESIGNS_FOLDER", str(tmp_path))
+    monkeypatch.setattr(serve, "JOBS", {"a": {"id": "a", "sentence": "A 6U weather satellite.", "name": "u-a", "state": "running", "steps": [], "started": time.time(), "error": None, "seconds": None}})
+    code, answer = serve.start("A 3U radio satellite.")
+    assert code == 409
+    assert answer["busy_with"] == "A 6U weather satellite."
+    code, answer = serve.start("a 6u weather satellite")
+    assert code == 200
+    assert answer["job"] == "a"
+
+
+def test_a_typed_sentence_gets_a_name_that_cannot_clash_with_a_test():
+    from t2s_v6 import serve
+    name = serve.name_for("Design a satellite that can relay information between satellites")
+    assert name.startswith("u-")
+    assert name == serve.name_for("design a satellite that can relay information between satellites!")

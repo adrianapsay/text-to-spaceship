@@ -63,6 +63,14 @@ a { color: var(--accent); }
 .ask .msg { padding: 0 22px; font-size: 14.5px; color: var(--muted); min-height: 1.5em; }
 .ask .msg a { color: var(--fg); cursor: pointer; text-decoration: underline; }
 .ask .msg code { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+.run { display: grid; gap: 6px; padding: 4px 22px 0; }
+.run .q { font: 500 clamp(18px, 2.4vw, 22px) var(--font-display); margin-bottom: 10px; }
+.run .st { display: flex; gap: 10px; align-items: baseline; font-size: 15px; color: var(--muted); }
+.run .st i { width: 8px; height: 8px; border-radius: 50%; background: var(--pass, #1a9b4b); flex: none; transform: translateY(-1px); }
+.run .st.now { color: var(--fg); } .run .st.now i { background: var(--fg); animation: beat 1.1s ease-in-out infinite; }
+.run .st small { margin-left: auto; font: 12px var(--font-mono); color: var(--faint); }
+.run .clock { margin-top: 12px; font-size: 13.5px; color: var(--faint); }
+@keyframes beat { 50% { opacity: .25; } }
 .home { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; display: grid; gap: 22px; }
 .home h1 { font-size: clamp(30px, 5vw, 44px); }
 .cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
@@ -217,17 +225,58 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     });
     return { near: bestScore >= 0.5 ? best : null };
   }
+  var runTimer = 0;
+  function loadIndex(then) {
+    fetch('designs/index.json').then(function (r) { return r.json(); }).then(function (base) {
+      fetch('designs/local.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (mine) {
+        var names = {}; index = base.concat(mine || []).filter(function (d) { if (names[d.name]) return false; names[d.name] = 1; return true; }); then();
+      });
+    }).catch(function () { $('main').innerHTML = '<p style="padding:32px 16px">The saved designs did not load. Reload the page to try again.</p>'; });
+  }
+  function say(html) { if ($('ask-msg')) $('ask-msg').innerHTML = html; }
+  function clockText(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function runView(job) {
+    var steps = job.steps || [], running = job.state === 'running';
+    var h = '<div class="ask"><div class="in"><div class="run"><div class="q">' + esc(job.sentence) + '</div>';
+    if (!steps.length) h += '<div class="st now"><i></i>Starting the engine</div>';
+    steps.forEach(function (s, n) { var last = n === steps.length - 1 && running; h += '<div class="st' + (last ? ' now' : '') + '"><i></i>' + esc(s.text) + (last ? '' : '<small>' + clockText((steps[n + 1] ? steps[n + 1].at : job.seconds) - s.at) + '</small>') + '</div>'; });
+    if (job.state === 'failed') h += '<p class="msg" style="padding:10px 0 0">' + esc(job.error || 'The run failed.') + ' <a data-back>Try another sentence</a></p>';
+    else h += '<div class="clock">' + clockText(job.seconds) + ' so far. A satellite takes 5 to 10 minutes, a plain box under a minute. You can leave this page open.</div>';
+    $('main').innerHTML = h + '</div></div></div>';
+  }
+  function watch(id) {
+    clearTimeout(runTimer);
+    fetch('api/job/' + id, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (job) {
+      if (job.state === 'done') { asked = ''; loadIndex(function () { go(job.name); }); return; }
+      if (!job.state) { asked = ''; search(); say(esc(job.error || 'That run is gone.')); return; }
+      runView(job);
+      if (job.state === 'running') runTimer = setTimeout(function () { watch(id); }, 1500);
+    }).catch(function () { runTimer = setTimeout(function () { watch(id); }, 3000); });
+  }
   function ask(text) {
     text = String(text || '').trim(); if (!text) return;
     var found = findSaved(text);
     if (found.exact) { asked = ''; go(found.exact.name); return; }
     asked = text;
-    $('ask-msg').innerHTML = 'That sentence has not been run yet. This page opens saved designs; a new one runs from the repository with <code>python -m t2s_v6.design "' + esc(text) + '"</code>.' +
-      (found.near ? ' Closest saved sentence: <a data-go="' + found.near.name + '">' + esc(found.near.statement) + '</a>' : '');
+    var near = found.near ? ' Closest saved sentence: <a data-go="' + found.near.name + '">' + esc(found.near.statement) + '</a>' : '';
+    say('Starting…');
+    fetch('api/design', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sentence: text }) }).then(function (r) {
+      return r.json().then(function (body) { return { status: r.status, body: body }; });
+    }).then(function (res) {
+      var b = res.body || {};
+      if (res.status === 200 && b.state === 'done') { asked = ''; loadIndex(function () { go(b.name); }); return; }
+      if (res.status === 200 && b.job) { current = null; $('say').textContent = ''; $('verdict').innerHTML = ''; runView(b); watch(b.job); return; }
+      if (res.status === 409) { say(esc(b.error) + ' Running now: <a data-watch="' + esc(b.job) + '">' + esc(b.busy_with) + '</a>'); return; }
+      if (b.error && res.status === 400) { say(esc(b.error)); return; }
+      throw new Error('no engine');
+    }).catch(function () {
+      say('This copy of the page can open saved designs only. To design from a new sentence, start the engine on a computer with the repository (<code>python -m t2s_v6.serve</code>) and open the page from there.' + near);
+    });
   }
   function search() {
     var keep = current ? current.statement : asked;
     current = null; stopViewer(); $('say').textContent = ''; litKey = ''; $('verdict').innerHTML = '';
+    fetch('api/health', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (b) { if (b && b.job && $('ask-msg') && !$('ask-msg').innerHTML) say('Running now: <a data-watch="' + esc(b.job) + '">' + esc(b.busy_with) + '</a>'); }).catch(function () {});
     $('main').innerHTML = '<div class="ask"><div class="in"><form id="ask-form"><input id="ask-q" type="text" autocomplete="off" spellcheck="false" aria-label="Describe a spacecraft in one sentence" placeholder="Describe a spacecraft in one sentence"><button type="submit" aria-label="Design it"' + tipAttr('Design it') + '>→</button></form>' +
       '<button class="eg" data-eg' + tipAttr('Use this example') + '>Try: ' + esc(EXAMPLE) + '</button><p class="msg" id="ask-msg"></p></div></div>';
     if (keep) $('ask-q').value = keep;
@@ -852,6 +901,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     fetch('designs/' + name + '.json').then(function (r) { return r.json(); }).then(function (d) { cache[name] = d; then(d); }).catch(function () { $('main').innerHTML = '<p style="padding:32px 16px">That design did not load. Go back and try another sentence.</p>'; });
   }
   function route() {
+    clearTimeout(runTimer);
     var h = (location.hash || '').replace(/^#/, ''), parts = h.split('--');
     var known = index.filter(function (d) { return d.name === parts[0]; })[0];
     if (!known) return h === 'tests' || h === 'all' ? home() : search();
@@ -859,6 +909,8 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go]'); if (t) { go(t.dataset.go); return; }
+    var w = e.target.closest('[data-watch]'); if (w) { stopViewer(); watch(w.dataset.watch); return; }
+    if (e.target.closest('[data-back]')) { search(); return; }
     if (e.target.closest('[data-eg]')) { $('ask-q').value = EXAMPLE; ask(EXAMPLE); return; }
     if (e.target.closest('#home-link') || e.target.closest('#say')) { if (e.target.closest('#home-link')) { current = null; asked = ''; } var had = location.hash; go(''); if (!had || had === '#') route(); return; }
     var s = e.target.closest('[data-stage]'); if (s && current) { go(current.name + (openStage === s.dataset.stage ? '' : '--' + s.dataset.stage)); return; }
@@ -904,6 +956,6 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     go(current.name + '--' + keys[next]);
   });
   window.addEventListener('hashchange', route);
-  fetch('designs/index.json').then(function (r) { return r.json(); }).then(function (d) { index = d; route(); }).catch(function () { $('main').innerHTML = '<p style="padding:32px 16px">The saved designs did not load. Reload the page to try again.</p>'; });
+  loadIndex(route);
 })();
 </script>

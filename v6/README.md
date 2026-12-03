@@ -25,12 +25,28 @@ What is new in V6:
 - **More is read.** "Deployed from the ISS", a stated inclination, payload power and mass on the instrument ("a 2.5 W spectrometer"), a duty cycle, arcsecond pointing.
 - **Two new estimates.** Orbit life for a quiet, a moderate and an active Sun (ECSS-E-ST-10-04C densities), at the counted mass and at the size's mass limit. The power budget in the worst case, with parts that publish no power added back.
 - **A quieter page.** The model, the sentence, one verdict, and a rail of eight stages with one number each. A stage opens as a drawer. View options sit behind one button.
-- **A search bar for a front page (V6 clean).** The page opens on one centered input with one grey example under it. A sentence that matches a saved design opens it (capitals and punctuation ignored). Any other sentence gets the command to run it, and the closest saved sentence if there is one. The test sentences and the comparison with flown satellites are for the team only: they live at `#tests` and nothing on the front page links there.
+- **A search bar for a front page (V6 clean).** The page opens on one centered input with one grey example under it. A sentence that matches a saved design opens it (capitals and punctuation ignored). Any other sentence is run by the engine when the page is served by `v6/serve.py`, with live progress. The test sentences and the comparison with flown satellites are for the team only: they live at `#tests` and nothing on the front page links there.
 - **Hover for detail (V6 clean).** Every part in the model, stage tile, check row, legend chip and control has a tooltip; the verdict lists what fails. Hovering a stage, a legend chip or a part row highlights the parts it refers to. On a phone a tap shows the same tooltip. The line of counts and the "read from your words" chips moved into the verdict's and the sentence's tooltips.
 
 No language model runs inside. Missing data never counts as a pass. The module spec is in `docs/MODULES.md`.
 
-## Run a design
+## Run the page with the engine behind it
+
+```
+bash tools/setup-v4.sh --no-ui          # once: Python and the packages, inside this folder (about 1 GB)
+cd backend
+uv run --frozen python ../v6/serve.py   # then open http://127.0.0.1:8932
+```
+
+Type any sentence in the search bar. A sentence that is already saved opens at once. A new one is run by the engine:
+the page shows each step as it happens and opens the design when it is done (a satellite 5 to 10 minutes, a box under
+a minute). One sentence runs at a time. New designs are kept in `v6/data/designs/` and listed in
+`v6/site/designs/local.json`; neither is committed. The server has no login, so keep it on `127.0.0.1`.
+
+The same page published as a static site (the claude.ai artifact) has no engine: it opens saved designs and says so
+for anything else.
+
+## Run a design from the command line
 
 ```
 cd backend
@@ -50,7 +66,8 @@ Each extra launch level takes about 4 minutes. The structure check needs `ngsolv
 
 ## Limits
 
-- The page shows saved runs. The search bar opens a saved design; it does not run a new sentence. A new sentence is run from the command line.
+- A new sentence runs only when the page is opened from `v6/serve.py`. The static copy opens saved designs only.
+- A design run from the search bar has no vibration shapes in the 3D view until `tools/structure_fields.py` is run for it (3 to 8 minutes). Its structure check and numbers are there.
 - Sizes packed: 3U, 6U, 12U and plain boxes. 1U and 2U get the checks but no layout.
 - The reader works by fixed patterns (about 50). Words outside them are ignored. What it knows it cannot use is listed on the design.
 - A named part is picked by kind, not by detail: "a multispectral camera" gets the best-ranked camera that fits, which may not be multispectral.

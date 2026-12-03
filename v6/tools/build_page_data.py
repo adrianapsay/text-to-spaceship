@@ -1,5 +1,6 @@
 """Turns the saved designs (v6/data/designs/<name>/design.json) into the small files the V6 page reads.
-    python v6/tools/build_page_data.py <V4 data folder> <output folder>
+    python v6/tools/build_page_data.py <V4 data folder> <output folder> [one design's name]
+With a name, only that design is built and it is listed in <output>/local.json, which is not committed (the page's server does this).
 Writes <output>/index.json and <output>/<name>.json. Run from backend/ with the V6 environment (needs numpy, trimesh, t2s).
 """
 import os
@@ -17,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DESIGNS_FOLDER = os.path.abspath(os.path.join(HERE, "..", "data", "designs"))
 V4_DATA = sys.argv[1]
 OUTPUT = sys.argv[2]
+ONLY = sys.argv[3] if len(sys.argv) > 3 else None
 
 # V6 stage -> the V4 pipeline (stage, group) pairs shown in it, in order
 STAGES = [
@@ -528,9 +530,14 @@ def page_data(design):
 
 os.makedirs(OUTPUT, exist_ok=True)
 index = []
+index_path = os.path.join(OUTPUT, "local.json" if ONLY else "index.json")
+if ONLY and os.path.exists(index_path):
+    index = [row for row in json.load(open(index_path, encoding="utf-8")) if row["name"] != ONLY]
 for path in sorted(glob.glob(os.path.join(DESIGNS_FOLDER, "*", "design.json"))):
     design = json.load(open(path, encoding="utf-8"))
-    if design["name"][0] not in "tn":
+    if ONLY and design["name"] != ONLY:
+        continue
+    if not ONLY and design["name"][0] not in "tn":
         continue
     data = page_data(design)
     fields = fields_of(os.path.dirname(path))
@@ -547,4 +554,4 @@ for path in sorted(glob.glob(os.path.join(DESIGNS_FOLDER, "*", "design.json"))):
                  "boxes": [[round(value, 1) for value in placement["world_min_mm"] + placement["world_max_mm"]] + [category_of.get(placement["part_id"])] for placement in placements if placement["part_id"] in category_of]}
     index.append({"name": data["name"], "statement": data["statement"], "kind": data["kind"], "size": data["size"], "summary": data["summary"], "thumb": thumb})
     print(data["name"], os.path.getsize(os.path.join(OUTPUT, design["name"] + ".json")), "bytes;", data["summary"], "; mesh box error", worst_box, "mm")
-json.dump(index, open(os.path.join(OUTPUT, "index.json"), "w", encoding="utf-8"), indent=1)
+json.dump(index, open(index_path, "w", encoding="utf-8"), indent=1)

@@ -25,6 +25,11 @@ CDS_MASS_LIMIT_KG = {1: 2.0, 1.5: 3.0, 2: 4.0, 3: 6.0, 6: 12.0, 12: 24.0}
 FORM_FACTOR = {3: "3U", 6: "6U", 12: "12U"}
 
 
+def step(text):
+    """One line of progress, for the person waiting (the page's server reads these lines)."""
+    print("[step] " + text, flush=True)
+
+
 def slug_of(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "design"
 
@@ -530,10 +535,15 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
     name = name or slug_of(statement)
     started_at = time.time()
     COULD_NOT_PLACE.clear()
+    step("Reading the sentence")
     library.install()
     if prompt_has_box(statement):
+        step("A box with stated sizes: picking the named parts and packing them")
         return container_design(statement, name, preferences, budget_evals, wall_limit_s, packers)
+    step("Choosing parts from " + str(len(catalog.components())) + " in the catalog")
     design_record, found, analysis, fix_log = fix_loop_with_size(statement, size_u, preferences)
+    swaps = len([entry for entry in fix_log if entry.get("kept")])
+    step("Chose " + str(len(part_rows(analysis))) + " kinds of part for a %gU" % analysis["size_u"] + ((", after " + str(swaps) + " swaps for failed checks") if swaps else ""))
     out = {"format": "t2s-v6-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "kind": "cubesat", "found_in_statement": found, "fix_log": fix_log, "analysis": analysis, "requirements": design_record.get("requirements"),
            "answers": design_record.get("answers"),
@@ -550,6 +560,7 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         out["brief"] = brief
         packed_ids = [part["catalog_id"] for part in brief["required_parts"]]
         out["cad"] = library.register_cad(packed_ids)
+        step("Packing " + str(len(packed_ids)) + " parts into the frame" + (", round " + str(layout_round + 1) if layout_round else ""))
         run_id, run, compare = run_layout(brief, budget_evals, wall_limit_s, packers)
         if run_id is None:
             out["layout"] = {"status": "not_run", "why": "V4 could not take the brief", "detail": run}
@@ -558,6 +569,7 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         top = call("get_variant", {"run_id": run_id, "variant_id": rows[0]["variant_id"]})["variant"] if rows else {}
         unplaced = sorted(set(part_id.split(".")[0] for part_id in top.get("unplaced") or []))
         layout_rounds.append({"run_id": run_id, "certified": bool(rows and rows[0]["certified"]), "unplaced": unplaced})
+        step("Compared " + str(len(rows)) + " layouts: " + ("the best passes every layout check" if rows and rows[0]["certified"] else (str(len(unplaced)) + " parts could not be placed" if unplaced else "the best does not pass every layout check")))
         round_states.append({"run_id": run_id, "run": run, "compare": compare, "analysis": analysis, "design_record": design_record, "found": found,
                              "brief": brief, "cad": out["cad"], "unplaced": len(unplaced)})
         if not unplaced or layout_round == 2:
@@ -607,7 +619,9 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         if launch:
             out["launch"] = {"environment": launch, "stated": True, "why": "set by you"}
         if structure:
+            step("Checking the structure under " + out["launch"]["environment"].upper() + " launch levels")
             out["structure"] = structure_check(run_id, best, out["launch"]["environment"])
+        step("Writing the build package")
         try:
             out["package"] = call("export_package", {"run_id": run_id, "variant_id": best})
         except RuntimeError as error:
