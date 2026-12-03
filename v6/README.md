@@ -25,6 +25,7 @@ What is new in V6:
 - **More is read.** "Deployed from the ISS", a stated inclination, payload power and mass on the instrument ("a 2.5 W spectrometer"), a duty cycle, arcsecond pointing.
 - **Two new estimates.** Orbit life for a quiet, a moderate and an active Sun (ECSS-E-ST-10-04C densities), at the counted mass and at the size's mass limit. The power budget in the worst case, with parts that publish no power added back.
 - **A quieter page.** The model, the sentence, one verdict, and a rail of eight stages with one number each. A stage opens as a drawer. View options sit behind one button.
+- **A search bar for a front page (V6 clean).** The page opens on one centered input with one grey example under it. A sentence that matches a saved design opens it (capitals and punctuation ignored). Any other sentence gets the command to run it, and the closest saved sentence if there is one. The test sentences and the comparison with flown satellites are for the team only: they live at `#tests` and nothing on the front page links there.
 - **Hover for detail (V6 clean).** Every part in the model, stage tile, check row, legend chip and control has a tooltip; the verdict lists what fails. Hovering a stage, a legend chip or a part row highlights the parts it refers to. On a phone a tap shows the same tooltip. The line of counts and the "read from your words" chips moved into the verdict's and the sentence's tooltips.
 
 No language model runs inside. Missing data never counts as a pass. The module spec is in `docs/MODULES.md`.
@@ -49,7 +50,7 @@ Each extra launch level takes about 4 minutes. The structure check needs `ngsolv
 
 ## Limits
 
-- The page shows saved runs. A new sentence is run from the command line.
+- The page shows saved runs. The search bar opens a saved design; it does not run a new sentence. A new sentence is run from the command line.
 - Sizes packed: 3U, 6U, 12U and plain boxes. 1U and 2U get the checks but no layout.
 - The reader works by fixed patterns (about 50). Words outside them are ignored. What it knows it cannot use is listed on the design.
 - A named part is picked by kind, not by detail: "a multispectral camera" gets the best-ranked camera that fits, which may not be multispectral.

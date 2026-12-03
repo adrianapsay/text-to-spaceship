@@ -51,6 +51,18 @@ a { color: var(--accent); }
 .mark.unproven { background: none; border: 2px solid var(--warn-fill); border-radius: 2px; } .mark.estimate { background: none; border: 2px solid var(--good); }
 .mark.not_checked, .mark.given, .mark.not_applicable { height: 2px; border-radius: 0; background: var(--faint); }
 /* home */
+.ask { min-height: calc(100vh - 53px); display: grid; place-items: center; padding: 16px 16px 14vh; box-sizing: border-box; }
+.ask .in { width: min(100%, 760px); display: grid; gap: 14px; }
+.ask form { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; padding: 6px 6px 6px 22px; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+.ask form:focus-within { border-color: var(--fg); }
+.ask input { all: unset; flex: 1; min-width: 0; font: 500 clamp(17px, 2.2vw, 21px) var(--font-display); padding: 16px 0; color: var(--fg); }
+.ask input::placeholder { color: var(--faint); }
+.ask form button { all: unset; cursor: pointer; width: 46px; height: 46px; border-radius: 12px; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-size: 20px; flex: none; }
+.ask .eg { all: unset; cursor: pointer; color: var(--faint); font-size: 14.5px; padding: 0 22px; }
+.ask .eg:hover { color: var(--muted); }
+.ask .msg { padding: 0 22px; font-size: 14.5px; color: var(--muted); min-height: 1.5em; }
+.ask .msg a { color: var(--fg); cursor: pointer; text-decoration: underline; }
+.ask .msg code { font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
 .home { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; display: grid; gap: 22px; }
 .home h1 { font-size: clamp(30px, 5vw, 44px); }
 .cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
@@ -141,7 +153,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
 @media (max-width: 960px) { .top { flex-wrap: wrap; } #verdict { min-width: 0; } #verdict .pill { white-space: normal; } .design { flex-direction: column; height: auto; } .viewer { height: 82vh; flex: none; } .panel { border-left: 0; border-top: 1px solid var(--line); flex: none; height: auto; overflow: visible; } .top .say { flex-basis: 100%; order: 3; white-space: normal; } }
 </style>
 
-<div class="top"><button class="brand" id="home-link" data-tip="All saved designs">Text to Spaceship<small>V6 clean</small></button><button class="say" id="say" data-tip="Pick another sentence"></button><span id="verdict"></span></div>
+<div class="top"><button class="brand" id="home-link" data-tip="Start a new sentence">Text to Spaceship<small>V6 clean</small></button><button class="say" id="say" data-tip="Type another sentence"></button><span id="verdict"></span></div>
 <main id="main"><p class="muted" style="padding:32px 16px">Loading the saved designs…</p></main>
 <div id="tip"></div>
 
@@ -150,7 +162,6 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var FEATURED = 't2-amateur-relay';
   var FLOWN = null;
   var index = [], cache = {}, fieldCache = {}, current = null, V = null, openStage = null, openCheck = null;
   var STATUS_WORD = { pass: 'Passes', fail: 'Fails', unproven: 'No data to decide', not_checked: 'Not checked yet', given: 'Given', not_applicable: 'Does not apply', estimate: 'Estimate, inside its guide', estimate_concern: 'Estimate, outside its guide' };
@@ -192,7 +203,39 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     return '<svg viewBox="0 0 120 120" class="thumb" aria-hidden="true">' + polys.map(function (p) { return '<polygon points="' + p.pts.map(function (q) { return (6 + (q[0] - x0) * k + (108 - (x1 - x0) * k) / 2).toFixed(1) + ',' + (6 + (q[1] - y0) * k + (108 - (y1 - y0) * k) / 2).toFixed(1); }).join(' ') + '" fill="' + p.fill + '" stroke="' + p.stroke + '" stroke-width="0.7" style="filter:brightness(' + p.shade + ')"/>'; }).join('') + '</svg>';
   }
 
-  /* ---------- home ---------- */
+  /* ---------- the front page: one search bar ---------- */
+  var EXAMPLE = 'A 3U amateur radio relay satellite for a 500 km orbit, as cheap as possible.', asked = '';
+  function plain(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function findSaved(text) {
+    var want = plain(text), exact = index.filter(function (d) { return plain(d.statement) === want; })[0];
+    if (exact) return { exact: exact };
+    var words = want.split(' ').filter(function (w) { return w.length > 2; }), best = null, bestScore = 0;
+    index.forEach(function (d) {
+      var theirs = plain(d.statement).split(' '), hit = words.filter(function (w) { return theirs.indexOf(w) >= 0; }).length;
+      var score = words.length ? hit / Math.max(words.length, theirs.filter(function (w) { return w.length > 2; }).length) : 0;
+      if (score > bestScore) { bestScore = score; best = d; }
+    });
+    return { near: bestScore >= 0.5 ? best : null };
+  }
+  function ask(text) {
+    text = String(text || '').trim(); if (!text) return;
+    var found = findSaved(text);
+    if (found.exact) { asked = ''; go(found.exact.name); return; }
+    asked = text;
+    $('ask-msg').innerHTML = 'That sentence has not been run yet. This page opens saved designs; a new one runs from the repository with <code>python -m t2s_v6.design "' + esc(text) + '"</code>.' +
+      (found.near ? ' Closest saved sentence: <a data-go="' + found.near.name + '">' + esc(found.near.statement) + '</a>' : '');
+  }
+  function search() {
+    var keep = current ? current.statement : asked;
+    current = null; stopViewer(); $('say').textContent = ''; litKey = ''; $('verdict').innerHTML = '';
+    $('main').innerHTML = '<div class="ask"><div class="in"><form id="ask-form"><input id="ask-q" type="text" autocomplete="off" spellcheck="false" aria-label="Describe a spacecraft in one sentence" placeholder="Describe a spacecraft in one sentence"><button type="submit" aria-label="Design it"' + tipAttr('Design it') + '>→</button></form>' +
+      '<button class="eg" data-eg' + tipAttr('Use this example') + '>Try: ' + esc(EXAMPLE) + '</button><p class="msg" id="ask-msg"></p></div></div>';
+    if (keep) $('ask-q').value = keep;
+    $('ask-form').addEventListener('submit', function (e) { e.preventDefault(); ask($('ask-q').value); });
+    if (!TOUCH) { $('ask-q').focus(); $('ask-q').select(); }
+  }
+
+  /* ---------- the team's test page (#tests), not linked from the front page ---------- */
   function home() {
     current = null; stopViewer(); $('say').textContent = ''; litKey = ''; $('verdict').innerHTML = '';
     var html = '<div class="home"><h1>One sentence in. A checked design out.</h1>' +
@@ -491,7 +534,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   }
   function sayTip(d) {
     var chips = readChips(d);
-    return 'Read from your words\n' + (chips.length ? chips.join(' · ') : 'No word set a requirement, so every value is a default') + '\nClick to pick another sentence';
+    return 'Read from your words\n' + (chips.length ? chips.join(' · ') : 'No word set a requirement, so every value is a default') + '\nClick to type another sentence';
   }
   var TOUCH = window.matchMedia && matchMedia('(hover: none)').matches;
   function panelHtml(d) {
@@ -806,18 +849,18 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   /* ---------- routing and events ---------- */
   function load(name, then) {
     if (cache[name]) return then(cache[name]);
-    fetch('designs/' + name + '.json').then(function (r) { return r.json(); }).then(function (d) { cache[name] = d; then(d); }).catch(function () { $('main').innerHTML = '<p style="padding:32px 16px">That design did not load. Go back and pick another.</p>'; });
+    fetch('designs/' + name + '.json').then(function (r) { return r.json(); }).then(function (d) { cache[name] = d; then(d); }).catch(function () { $('main').innerHTML = '<p style="padding:32px 16px">That design did not load. Go back and try another sentence.</p>'; });
   }
   function route() {
     var h = (location.hash || '').replace(/^#/, ''), parts = h.split('--');
     var known = index.filter(function (d) { return d.name === parts[0]; })[0];
-    if (!known && h !== 'all' && index.length) { var first = index.filter(function (d) { return d.name === FEATURED; })[0] || index[0]; return load(first.name, function (d) { openCheck = null; design(d, null); }); }
-    if (!known) return home();
+    if (!known) return h === 'tests' || h === 'all' ? home() : search();
     load(parts[0], function (d) { openCheck = null; design(d, parts[1]); });
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go]'); if (t) { go(t.dataset.go); return; }
-    if (e.target.closest('#home-link') || e.target.closest('#say')) { go('all'); return; }
+    if (e.target.closest('[data-eg]')) { $('ask-q').value = EXAMPLE; ask(EXAMPLE); return; }
+    if (e.target.closest('#home-link') || e.target.closest('#say')) { if (e.target.closest('#home-link')) { current = null; asked = ''; } var had = location.hash; go(''); if (!had || had === '#') route(); return; }
     var s = e.target.closest('[data-stage]'); if (s && current) { go(current.name + (openStage === s.dataset.stage ? '' : '--' + s.dataset.stage)); return; }
     var c = e.target.closest('[data-chk]'); if (c && current) { openCheck = openCheck === c.dataset.chk ? null : c.dataset.chk; var keep = $('panel').scrollTop; $('panel').innerHTML = panelHtml(current); $('panel').scrollTop = keep; return; }
     var p = e.target.closest('[data-part]'); if (p && V && !e.target.closest('a')) V.select(p.dataset.part);
