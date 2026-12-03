@@ -104,11 +104,32 @@ def run_job(job):
             job["state"] = "failed"
             return
         job["state"] = "done"
+        job["seconds"] = round(time.time() - job["started"], 1)
+        shapes_after(job, environment)
     except Exception as error:
         job["error"] = "The engine could not start: " + str(error)[:300]
         job["state"] = "failed"
     finally:
-        job["seconds"] = round(time.time() - job["started"], 1)
+        if job["seconds"] is None:
+            job["seconds"] = round(time.time() - job["started"], 1)
+
+
+def shapes_after(job, environment):
+    """The design is open by now. Solve its vibration shapes for the 3D view (3 to 8 minutes) and add them to the page data."""
+    design_file = os.path.join(DESIGNS_FOLDER, job["name"], "design.json")
+    try:
+        has_structure = (json.load(open(design_file, encoding="utf-8")).get("structure") or {}).get("status") == "done"
+    except (OSError, ValueError):
+        has_structure = False
+    if not has_structure:
+        return
+    job["shapes"] = "running"
+    shapes = subprocess.run([sys.executable, os.path.join(V6, "tools", "structure_fields.py"), environment["T2S_V4_DATA"], job["name"]],
+                            cwd=BACKEND, env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if shapes.returncode == 0:
+        subprocess.run([sys.executable, os.path.join(V6, "tools", "build_page_data.py"), environment["T2S_V4_DATA"], PAGE_DESIGNS, job["name"]],
+                       cwd=BACKEND, env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    job["shapes"] = "done" if shapes.returncode == 0 else "failed"
 
 
 def start(sentence):

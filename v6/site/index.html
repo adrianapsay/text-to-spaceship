@@ -824,7 +824,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       'play:0': 'Pause the motion.', 'play:1': 'Play the motion.' };
     function segHtml(name, options, value) { return '<span class="seg" role="group">' + options.map(function (o) { var tip = o[2] || o[3] || TIPS[name + ':' + o[0]]; return '<button data-set="' + name + '" data-value="' + o[0] + '" aria-pressed="' + (o[0] === value) + '"' + (o[2] ? ' disabled' : '') + (tip ? tipAttr(tip) : '') + '>' + o[1] + '</button>'; }).join('') + '</span>'; }
     function hud() {
-      var noF = d.has_fields ? null : 'No structure check was saved for this design';
+      var noF = d.has_fields ? null : d.whole_satellite ? 'The vibration shapes are still being prepared. Reload in a few minutes.' : 'No structure check was saved for this design';
       var h = segHtml('mode', [['layout', 'Layout'], ['vibration', 'Vibration', noF], ['stress', 'Stress', noF]], st.mode), o = '';
       if (st.mode === 'layout') {
         o += segHtml('shape', [['detailed', 'Detailed'], ['hulls', 'Hulls'], ['boxes', 'Boxes']], st.shape);
