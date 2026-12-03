@@ -18,7 +18,6 @@ No line holds a secret, an absolute home path or the user name: paths become rel
 from __future__ import annotations
 
 import contextlib
-import fcntl
 import functools
 import getpass
 import json
@@ -29,6 +28,36 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
+
+try:                                # POSIX
+    import fcntl
+except ImportError:                 # Windows (Fusion's MCP server is local, so the app runs beside it)
+    fcntl = None
+    import msvcrt
+
+
+def _lock(fd: int) -> None:
+    """Exclusive lock on the open log file, held until _unlock."""
+    if fcntl is not None:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        return
+    os.lseek(fd, 0, os.SEEK_SET)    # Windows locks a byte range: byte 0 stands for the whole file
+    msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
+
+
+def _unlock(fd: int) -> None:
+    if fcntl is not None:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        return
+    os.lseek(fd, 0, os.SEEK_SET)
+    msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+
+
+def _pread(fd: int, n: int, pos: int) -> bytes:
+    if hasattr(os, "pread"):
+        return os.pread(fd, n, pos)
+    os.lseek(fd, pos, os.SEEK_SET)  # Windows has no pread; appends use O_APPEND, so moving the offset is safe
+    return os.read(fd, n)
 
 from . import paths
 
@@ -369,7 +398,7 @@ def _read_tail(fd: int, size: int, need_lines: int) -> list[bytes]:
     while pos > 0:
         step = min(chunk, pos)
         pos -= step
-        buf = os.pread(fd, step, pos) + buf
+        buf = _pread(fd, step, pos) + buf
         if buf.count(b"\n") > need_lines:
             break
         chunk *= 2
@@ -408,10 +437,10 @@ def append(entry: dict[str, Any]) -> dict:
     with _THREAD_LOCK:
         fd = os.open(p, os.O_RDWR | os.O_APPEND | os.O_CREAT, 0o644)
         try:
-            fcntl.flock(fd, fcntl.LOCK_EX)
+            _lock(fd)
             size = os.fstat(fd).st_size
             lead = b""
-            if size and os.pread(fd, 1, size - 1) != b"\n":
+            if size and _pread(fd, 1, size - 1) != b"\n":
                 lead = b"\n"            # a writer died mid-line: start a fresh one
             line = scrub_obj({"seq": _last_seq_fd(fd) + 1, "ts": _ts(), **entry})
             data = json.dumps(line, ensure_ascii=False, default=str)
@@ -419,7 +448,7 @@ def append(entry: dict[str, Any]) -> dict:
             return line
         finally:
             with contextlib.suppress(OSError):
-                fcntl.flock(fd, fcntl.LOCK_UN)
+                _unlock(fd)
             os.close(fd)
 
 

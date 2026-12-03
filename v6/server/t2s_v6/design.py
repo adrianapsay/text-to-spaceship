@@ -745,7 +745,13 @@ def main():
     parser.add_argument("--launch", choices=["gevs", "spacex", "nanoracks"], help="launch levels for the structure check (default: read from the sentence)")
     parser.add_argument("--also-launch", help="with a saved design's name: repeat its structure check under these launch levels, e.g. spacex,nanoracks")
     parser.add_argument("--pref", action="append", default=[], help="slider=value, e.g. cost_performance=0")
+    parser.add_argument("--fusion", action="store_true", help="then check the layout in the running Fusion 360 through its MCP server (t2s_v6.fusion)")
     arguments = parser.parse_args()
+    if arguments.fusion:
+        from t2s_v6.fusion_mcp import fusion_status
+        reach = fusion_status()
+        if not reach["connected"]:
+            print("note: Fusion 360 is not reachable now (" + reach["error"] + "); the design runs, and the Fusion check is tried at the end")
     if arguments.also_launch:
         print(arguments.statement + ": " + other_launches(arguments.statement, arguments.also_launch.split(",")))
         return
@@ -764,6 +770,10 @@ def main():
     print("saved " + out["_path"] + " in " + str(out["seconds"]) + " s")
     summary = (out.get("compare") or {}).get("summary") or (out.get("layout") or {}).get("why")
     print(summary)
+    if arguments.fusion and out.get("variant"):
+        from t2s_v6 import fusion
+        print("Fusion 360 check:")
+        sys.exit(fusion.main(["check", out["name"]]))
 
 
 if __name__ == "__main__":

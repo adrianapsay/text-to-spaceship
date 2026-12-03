@@ -15,8 +15,8 @@ from t2s.core.rotations import ROTATIONS_F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DESIGNS_FOLDER = os.path.abspath(os.path.join(HERE, "..", "data", "designs"))
-V4_DATA = sys.argv[1]
-OUTPUT = sys.argv[2]
+V4_DATA = sys.argv[1] if __name__ == "__main__" else None      # imported (add_fusion_to_page.py): only the helpers
+OUTPUT = sys.argv[2] if __name__ == "__main__" else None
 
 # V6 stage -> the V4 pipeline (stage, group) pairs shown in it, in order
 STAGES = [
@@ -65,6 +65,33 @@ def extra_item(check):
         if check.get(extra) is not None:
             item[extra] = check[extra]
     return item
+
+
+def fusion_item(design, group):
+    """The Fusion 360 check (t2s_v6.fusion) in place of V4's line "package prepared, nothing run in Fusion"."""
+    check = design.get("fusion")
+    if not check:
+        return None
+    solids, clear, inter = check["solids"], check.get("clearance") or {}, check["interference"]
+
+    def pct(x):
+        return "" if x is None else "%.4f %%" % (100.0 * x)
+    rows = [[p["name"], "agrees" if p["ok"] else (p.get("error") or "differs"), pct(p.get("volume_rel")),
+             "" if p.get("com_mm") is None else "%.4f mm" % p["com_mm"], pct(p.get("inertia_rel"))] for p in check["parts"]]
+    said = "%d of %d parts became solids in Fusion and %d agree with the app (volume, centre of mass, inertia). " % (solids["converted"], solids["total"], solids["agree"])
+    said += ("Fusion's interference analysis finds %d overlapping part pairs. " % inter["part_pairs"]) if inter.get("done") else "Fusion's interference analysis did not run. "
+    if clear.get("fusion_min_mm") is not None:
+        said += "Closest parts in Fusion: %.2f mm (the app: %s). " % (clear["fusion_min_mm"], "n/a" if clear.get("app_min_mm") is None else "%.2f mm" % clear["app_min_mm"])
+    if check["problems"]:
+        said += "Problems: " + "; ".join(check["problems"][:4]) + "."
+    return {"key": "fusion:check", "title": "Checked in Autodesk Fusion 360", "status": "pass" if check["verdict"] == "PASS" else "fail",
+            "value": "%d of %d" % (solids["agree"], solids["total"]), "unit": "solids agree", "limit": None, "sentence": said.strip(),
+            "fix": None if check["verdict"] == "PASS" else "Open the checked assembly in Fusion (python -m t2s_v6.fusion open %s) and look at the parts named." % design["name"],
+            "source": "Fusion 360 %s, run by the app through Fusion's MCP server, %s" % (check.get("fusion_version") or "", check.get("checked_at") or ""),
+            "equation": None, "inputs": [], "assumptions": [check["note"]] if check.get("note") else [],
+            "how": {"method": "Each placed mesh converted to a faceted solid in Fusion and measured; Fusion's interference analysis and minimum distances; compared with the app's values within the tolerances shown.",
+                    "software": "Autodesk Fusion 360 " + (check.get("fusion_version") or ""), "reference": None},
+            "group": group, "table": {"head": ["Part", "Fusion", "Volume off", "Centre of mass off", "Inertia off"], "rows": rows}}
 
 
 def stage_line(items):
@@ -460,6 +487,10 @@ def page_data(design):
         replaced = {"battery_cycles": "power.cycles", "radiation_dose": "gap:radiation"}.get(check["key"])
         by_stage[key] = [old for old in by_stage[key] if old["key"] != replaced]
         by_stage[key].append(item)
+    package_line = [old for old in by_stage["build"] if old["key"] == "assemble:fusion"]
+    checked = fusion_item(design, package_line[0].get("group") if package_line else "Assemble")
+    if checked:
+        by_stage["build"] = [old for old in by_stage["build"] if old["key"] != "assemble:fusion"] + [checked]
     propulsion_holds_orbit(design, by_stage)
     found = design.get("found_in_statement") or {}
     for unused in found.get("not_used") or []:
@@ -518,6 +549,7 @@ def page_data(design):
         "structure_environment": structure.get("environment_name"), "bolts": structure.get("bolts") or [],
         "launch": design.get("launch"), "launches": launches_of(design),
         "package": {"files": len(package.get("files") or []), "bytes": package.get("bytes")} if package.get("files") else None,
+        "fusion": {key: value for key, value in (design.get("fusion") or {}).items() if key != "folder"} or None,
         "layout_note": (design.get("layout") or {}).get("why"), "layout_rounds": design.get("layout_rounds") or [],
         "disclaimer": (pipeline or {}).get("disclaimer") or analysis.get("disclaimer"),
         "charts": charts_of(design), "brackets": bracket_meshes(design),
@@ -526,25 +558,30 @@ def page_data(design):
     }
 
 
-os.makedirs(OUTPUT, exist_ok=True)
-index = []
-for path in sorted(glob.glob(os.path.join(DESIGNS_FOLDER, "*", "design.json"))):
-    design = json.load(open(path, encoding="utf-8"))
-    if design["name"][0] not in "tn":
-        continue
-    data = page_data(design)
-    fields = fields_of(os.path.dirname(path))
-    data["has_fields"] = fields is not None
-    if fields is not None:
-        json.dump(fields, open(os.path.join(OUTPUT, design["name"] + ".fields.json"), "w", encoding="utf-8"), separators=(",", ":"))
-    json.dump(data, open(os.path.join(OUTPUT, design["name"] + ".json"), "w", encoding="utf-8"), separators=(",", ":"), default=str)
-    worst_box = max([mesh["box_error_mm"] for mesh in (data["scene"] or {}).get("meshes", [])] or [0.0])
-    thumb = None
-    if data["scene"]:
-        placements = ((design.get("variant") or {}).get("variant") or {}).get("placements") or []
-        category_of = dict((mesh["id"], mesh["category"]) for mesh in data["scene"]["meshes"])
-        thumb = {"lo": data["scene"]["lo"], "hi": data["scene"]["hi"],
-                 "boxes": [[round(value, 1) for value in placement["world_min_mm"] + placement["world_max_mm"]] + [category_of.get(placement["part_id"])] for placement in placements if placement["part_id"] in category_of]}
-    index.append({"name": data["name"], "statement": data["statement"], "kind": data["kind"], "size": data["size"], "summary": data["summary"], "thumb": thumb})
-    print(data["name"], os.path.getsize(os.path.join(OUTPUT, design["name"] + ".json")), "bytes;", data["summary"], "; mesh box error", worst_box, "mm")
-json.dump(index, open(os.path.join(OUTPUT, "index.json"), "w", encoding="utf-8"), indent=1)
+def main():
+    os.makedirs(OUTPUT, exist_ok=True)
+    index = []
+    for path in sorted(glob.glob(os.path.join(DESIGNS_FOLDER, "*", "design.json"))):
+        design = json.load(open(path, encoding="utf-8"))
+        if design["name"][0] not in "tn":
+            continue
+        data = page_data(design)
+        fields = fields_of(os.path.dirname(path))
+        data["has_fields"] = fields is not None
+        if fields is not None:
+            json.dump(fields, open(os.path.join(OUTPUT, design["name"] + ".fields.json"), "w", encoding="utf-8"), separators=(",", ":"))
+        json.dump(data, open(os.path.join(OUTPUT, design["name"] + ".json"), "w", encoding="utf-8"), separators=(",", ":"), default=str)
+        worst_box = max([mesh["box_error_mm"] for mesh in (data["scene"] or {}).get("meshes", [])] or [0.0])
+        thumb = None
+        if data["scene"]:
+            placements = ((design.get("variant") or {}).get("variant") or {}).get("placements") or []
+            category_of = dict((mesh["id"], mesh["category"]) for mesh in data["scene"]["meshes"])
+            thumb = {"lo": data["scene"]["lo"], "hi": data["scene"]["hi"],
+                     "boxes": [[round(value, 1) for value in placement["world_min_mm"] + placement["world_max_mm"]] + [category_of.get(placement["part_id"])] for placement in placements if placement["part_id"] in category_of]}
+        index.append({"name": data["name"], "statement": data["statement"], "kind": data["kind"], "size": data["size"], "summary": data["summary"], "thumb": thumb})
+        print(data["name"], os.path.getsize(os.path.join(OUTPUT, design["name"] + ".json")), "bytes;", data["summary"], "; mesh box error", worst_box, "mm")
+    json.dump(index, open(os.path.join(OUTPUT, "index.json"), "w", encoding="utf-8"), indent=1)
+
+
+if __name__ == "__main__":
+    main()

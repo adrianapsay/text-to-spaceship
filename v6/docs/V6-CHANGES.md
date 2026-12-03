@@ -17,6 +17,8 @@ because the other choice was replacing V3 functions while the program runs (what
 | `v4/server/t2s_v4/cli.py` | Commands `sentence` and `design` | `design` imports `t2s_v6` and runs the whole flow. |
 | `v4/tests/test_contract.py`, `test_mcp_tools.py` | `read_sentence` in the expected sets | |
 | `docs/USE-FROM-YOUR-AGENT.md` | One table row | A V4 test checks that the guide lists every tool. |
+| `v4/server/t2s_v4/activity.py` | `fcntl` imported only where it exists; `_lock`, `_unlock`, `_pread` use `msvcrt` and `lseek` on Windows | The Fusion check talks to Fusion's MCP server, which listens only on the computer Fusion runs on, so V4 has to run on Windows too. No change on Linux or macOS. |
+| `v4/server/t2s_v4/engine/worker.py` | `wall_guard` does nothing when `signal.SIGALRM` does not exist | Windows has no SIGALRM; the parent's timeout still stops a packer that runs too long. No change on Linux or macOS. |
 
 Folder and package: `v5/` is now `v6/`, `t2s_v5` is now `t2s_v6`. Saved designs made by V5 still load.
 

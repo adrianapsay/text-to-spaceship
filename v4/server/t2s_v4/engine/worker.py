@@ -65,7 +65,8 @@ def _pin(form_factor: str) -> None:
 @contextlib.contextmanager
 def wall_guard(seconds: float | None):
     """Raise WallLimit after `seconds` (main thread only; elsewhere the parent's timeout is the only guard)."""
-    if not seconds or threading.current_thread() is not threading.main_thread():
+    if (not seconds or threading.current_thread() is not threading.main_thread()
+            or not hasattr(signal, "SIGALRM")):         # Windows: the parent's timeout is the only guard
         yield
         return
 
