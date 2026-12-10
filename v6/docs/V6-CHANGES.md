@@ -34,6 +34,8 @@ because the other choice was replacing V3 functions while the program runs (what
 | `backend/src/t2s/builder/recommend.py` | `PLACEHOLDER_FOR_MISSING` (False by default) | V7. With it on, an AIS or ADS-B mission gets a labelled placeholder payload instead of no payload. |
 | `backend/src/t2s/gd/frame_eval.py` | `STACK_ON_RIBS`, `RIB_REACH` (off by default) | V7. Stack parts are tied to the walls beside them at their own height. The ribs are assumed, and the result says so. |
 | `v4/server/t2s_v4/contract.py`, `service/core.py`, `buildlog.py` | `RANK_TIE`; `rank_key` puts the centre-of-mass offset before the variant id | V7. **Changes V4's ranking for everyone:** layouts that tie on verdict, checks passed and fill now go to the better balanced one, not to the first packer by name. `v4/fixtures/run-sample/compare.json` was reordered to match. |
+| `backend/src/t2s/builder/recommend.py` | `rank`: a tie between price currencies goes by name (`max(sorted(set(...)))`) | V7. **Not an option: this changes V3 and V4.** The tie went by the order of a Python set, which differs from run to run, so the same sentence could give different parts. |
+| `backend/src/t2s/builder/intake.py` | "star tracker" does not count toward astronomy | V7. **Changes V3 and V4.** |
 
 Folder and package: `v5/` is now `v6/`, `t2s_v5` is now `t2s_v6`. Saved designs made by V5 still load.
 

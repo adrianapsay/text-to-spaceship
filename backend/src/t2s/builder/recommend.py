@@ -142,7 +142,9 @@ def rank(cands: list[dict], w: dict, perf=None, extra=None) -> list[tuple[float,
     """(score, entry, parts) best first. perf(c) -> a number, higher better (None: unknown); extra(c) -> {name: (0…1,
     weight)} more criteria. Lower-better criteria: listed price, mass, power, volume. Unknown values score 0."""
     listed = [K.price(c)["currency"] for c in cands if K.price(c)["value"] is not None]
-    cur = max(set(listed), key=listed.count) if listed else None        # prices compare only in one currency
+    # prices compare only in one currency: the one most parts list. A tie goes by name, not by the order a set happens
+    # to come out in (that order changes from run to run, and the same sentence then gave different parts).
+    cur = max(sorted(set(listed)), key=listed.count) if listed else None
 
     def cost(c):
         p = K.price(c)

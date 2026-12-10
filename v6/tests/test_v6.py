@@ -534,3 +534,20 @@ def test_maps_at_a_resolution_is_an_imaging_mission():
     record = design.builder_design("A 6U CubeSat that maps forests at 5 m resolution from a 500 km sun-synchronous orbit for 3 years.", None, {})[0]
     assert record["answers"]["mission.type"]["value"] == "earth_observation"
     assert record["answers"]["imaging.gsd_m"]["value"] == 5.0
+
+
+def test_the_same_sentence_gives_the_same_parts_on_every_run():
+    """Python orders a set differently from run to run. The Builder's ranking took its price currency from such an
+    order when two currencies tied, so the same sentence could give different wheels on the next run."""
+    import os
+    import subprocess
+    import sys
+    code = ("from t2s_v6 import design, library\n"
+            "library.install()\n"
+            "analysis = design.builder_design('A 3U satellite with a 40 W radar payload that runs through eclipse.', None, {})[2]\n"
+            "print(sorted((slot, [item['id'] for item in pick.get('items') or []]) for slot, pick in analysis['picks'].items()))\n")
+    seen = set()
+    for seed in ("0", "2"):
+        environment = dict(os.environ, PYTHONHASHSEED=seed)
+        seen.add(subprocess.run([sys.executable, "-c", code], env=environment, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, check=True).stdout)
+    assert len(seen) == 1

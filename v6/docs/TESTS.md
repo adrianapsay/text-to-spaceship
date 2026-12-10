@@ -25,7 +25,7 @@ each estimate twice and counted the copy as a failed check.
 | A satellite that provides internet of things connectivity for remote sensors. | 3U | certified, 10 %, 0.9 kg, 448 Hz | certified, 20 %, 1.8 kg, 513 Hz | 0 | 12 |
 | Weather monitoring cubesat, 3U, sun-synchronous at 600 km. | 3U | 5 of 7, 32 %, 2.6 kg, 423 Hz | certified, 50 %, 2.5 kg, 642 Hz | 0 (1) | 16 |
 | A 6U satellite with a 15 W laser communication payload, 3 kg, pointing 0.005 deg. | 6U | 6 of 7, 6 %, 1.7 kg, 124 Hz | certified, 21 %, 7.2 kg, 62 Hz | 1 | 14 |
-| A 12U technology demonstration satellite with electric propulsion and an X-band downlink. | 12U | certified, 19 %, 4.6 kg, 113 Hz | certified, 34 %, 10.0 kg, 72 Hz | 4 (2) | 11 |
+| A 12U technology demonstration satellite with electric propulsion and an X-band downlink. | 12U | certified, 19 %, 4.6 kg, 113 Hz | certified, 33 %, 10.1 kg, 74 Hz | 4 (2) | 12 |
 | I need a 6U CubeSat for hyperspectral imaging of farmland at 10 m resolution, 5 year mission. | 6U | 4 of 7, 24 %, 4.9 kg, 112 Hz | certified, 56 %, 6.6 kg, 117 Hz | 3 (1) | 20 |
 | Rover electronics box 250 x 200 x 100 mm with a battery, a radio and a camera. | Rover electronics box | certified, 5 %, 0.4 kg | certified, 5 %, 0.4 kg | 0 | 0 |
 | Put a star tracker, three reaction wheels and a flight computer in a 150 x 150 x 100 mm box under 1.5 kg. | Box | certified, 7 %, 0.5 kg | certified, 13 %, 0.4 kg | 0 | 0 |
@@ -43,14 +43,14 @@ each estimate twice and counted the copy as a failed check.
 
 What still fails in V7, by cause:
 
-- **Structure, 6U laser (62 Hz) and 12U technology demo (72 Hz), guide 100 Hz.** The app's own frame model has 2 mm
+- **Structure, 6U laser (62 Hz) and 12U technology demo (74 Hz), guide 100 Hz.** The app's own frame model has 2 mm
   walls and no cross members; a heavy stack tied to the long walls bends them. The stack's ribs are assumed, not
   designed.
 - **Thermal.** At the orbit-average temperature (about 0 °C, estimate) the Caiman and Mantis imagers are
   below their published 10 to 30 °C and the Comet-1000 thruster is below its 5 °C. No heater is modelled. The radar
   3U runs hot instead (44 to 57 °C, 2 parts out of range).
 - **Power.** The 3U with a 40 W radar through eclipse cannot be powered (-58 %), as the sentence intends. The 12U
-  technology demo has +14 % energy margin against a 20 % target.
+  technology demo has +7 % energy margin against a 20 % target.
 - **Data.** The 6U hyperspectral brings down 18 % of its daily data.
 - **Radiation.** The Satlab SRX-8 X-band transmitter (10 krad) is under the estimated dose on the hyperspectral
   mission (20.1 krad) and under NASA's margin of 2 on the technology demo. The MultiScape100 camera (15 krad) is just

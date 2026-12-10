@@ -2,7 +2,7 @@
  "summary": {
   "satellites": 7,
   "mass_scored": 7,
-  "mass_median_ratio": 0.97,
+  "mass_median_ratio": 0.98,
   "mass_within_30_pct": 6,
   "battery_scored": 5,
   "battery_median_ratio": 1.43,
@@ -31,8 +31,8 @@
  "held_out": {
   "satellites": 2,
   "mass_scored": 2,
-  "mass_median_ratio": 0.53,
-  "mass_within_30_pct": 0,
+  "mass_median_ratio": 0.64,
+  "mass_within_30_pct": 1,
   "battery_scored": 0,
   "battery_median_ratio": null,
   "battery_within_30_pct": 0,
@@ -53,7 +53,7 @@
   "life_scored": 1,
   "life_in_range": 1,
   "life_in_range_to_mass_limit": 1,
-  "life_builder_median_ratio": 0.27,
+  "life_builder_median_ratio": 0.28,
   "fails_though_it_flew": 1,
   "inclination_within_5_deg": 2
  },
@@ -188,7 +188,7 @@
     {
      "qid": "propulsion.need",
      "value": "none",
-     "why": "you asked for no thruster and gave no mission length, so none is added"
+     "why": "you did not ask for a thruster and gave no mission length, so none is added"
     },
     {
      "qid": "payload.volume_u",
@@ -333,7 +333,7 @@
     {
      "qid": "propulsion.need",
      "value": "none",
-     "why": "you asked for no thruster and gave no mission length, so none is added"
+     "why": "you did not ask for a thruster and gave no mission length, so none is added"
     },
     {
      "qid": "payload.volume_u",
@@ -395,24 +395,24 @@
    "v6": {
     "size_u": 6,
     "life_years_quiet_moderate_active": [
-     1.2006529701710753,
-     0.16467511969078244,
-     0.07180087528044686
+     1.2060605610630273,
+     0.16543130763686786,
+     0.07213058481099045
     ],
-    "life_years_builder": 0.215618,
+    "life_years_builder": 0.216608,
     "life_years_at_mass_limit": [
      1.2358824972165579,
      0.16961224958924276,
      0.07395353956117336
     ],
-    "mass_kg": 11.6507,
+    "mass_kg": 11.7042,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 26.53695312527678,
     "solar_orbit_avg_w": 16.184891162959538,
-    "load_avg_w": 7.71,
-    "load_published_only_w": 7.10524,
+    "load_avg_w": 7.83,
+    "load_published_only_w": 7.22524,
     "battery_wh": 100.0,
     "attitude": "three_axis_wheels",
     "propulsion": false,
@@ -423,7 +423,7 @@
     "parts": [
      "1 x AAC Clyde Space ZAPHOD 6U Structure",
      "1 x Your payload (placeholder block)",
-     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
+     "3 x NanoAvionics (Kongsberg NanoAvionics) RW0",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
      "1 x Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
@@ -439,7 +439,7 @@
     ]
    },
    "compare": {
-    "mass": 0.97,
+    "mass": 0.98,
     "battery": 1.43,
     "load": null,
     "solar": null,
@@ -492,7 +492,7 @@
     {
      "qid": "propulsion.need",
      "value": "none",
-     "why": "you asked for no thruster and gave no mission length, so none is added"
+     "why": "you did not ask for a thruster and gave no mission length, so none is added"
     },
     {
      "qid": "mission.lifetime_years",
@@ -545,28 +545,28 @@
     "size_u": 3,
     "life_years_quiet_moderate_active": [
      null,
-     7.4697104455415655,
-     1.7336789191483277
+     7.561808152375142,
+     1.7550570295177965
     ],
-    "life_years_builder": 10.2821,
+    "life_years_builder": 10.4085,
     "life_years_at_mass_limit": [
      null,
      10.312397683134465,
      2.395306483974211
     ],
-    "mass_kg": 4.34269,
+    "mass_kg": 4.39624,
     "altitude_km": null,
     "inclination_deg": 65.0,
     "solar_deployable": true,
     "solar_sun_w": 5.784907774382882,
     "solar_orbit_avg_w": 3.6849477592732547,
-    "load_avg_w": 2.74,
-    "load_published_only_w": 2.14424,
+    "load_avg_w": 2.86,
+    "load_published_only_w": 2.26424,
     "battery_wh": 43.0,
     "attitude": "three_axis_wheels",
     "propulsion": false,
     "failing_checks": [
-     "Re-entry within five years of the mission's end (FCC): stays up 8.3 years after the mission: needs a way down"
+     "Re-entry within five years of the mission's end (FCC): stays up 8.4 years after the mission: needs a way down"
     ],
     "payload": [
      "Your payload (placeholder block)"
@@ -574,7 +574,7 @@
     "parts": [
      "1 x ISISPACE 3-Unit CubeSat structure",
      "1 x Your payload (placeholder block)",
-     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
+     "3 x NanoAvionics (Kongsberg NanoAvionics) RW0",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
      "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
@@ -589,7 +589,7 @@
     ]
    },
    "compare": {
-    "mass": 1.24,
+    "mass": 1.26,
     "battery": 2.91,
     "load": null,
     "solar": 0.55,
@@ -642,7 +642,7 @@
     {
      "qid": "propulsion.need",
      "value": "none",
-     "why": "you asked for no thruster and gave no mission length, so none is added"
+     "why": "you did not ask for a thruster and gave no mission length, so none is added"
     }
    ],
    "not_used": []
@@ -753,7 +753,7 @@
     {
      "qid": "mission.type",
      "value": "earth_observation",
-     "why": "you asked for pictures"
+     "why": "from the words: pictures (taking pictures of the Earth)"
     },
     {
      "qid": "imaging.gsd_m",
@@ -773,7 +773,7 @@
     {
      "qid": "propulsion.need",
      "value": "none",
-     "why": "you asked for no thruster and gave no mission length, so none is added"
+     "why": "you did not ask for a thruster and gave no mission length, so none is added"
     },
     {
      "qid": "mission.lifetime_years",
@@ -825,24 +825,24 @@
    "v6": {
     "size_u": 3,
     "life_years_quiet_moderate_active": [
-     0.9895051694509255,
-     0.13576835399809614,
-     0.059197082538963025
+     1.002200219113485,
+     0.137510220589421,
+     0.05995656306105851
     ],
-    "life_years_builder": 0.177769,
+    "life_years_builder": 0.18005,
     "life_years_at_mass_limit": [
      1.421796111193829,
      0.19513068610808887,
      0.08507996886805441
     ],
-    "mass_kg": 4.17469,
+    "mass_kg": 4.22825,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 14.49562996212752,
     "solar_orbit_avg_w": 8.840886599452897,
-    "load_avg_w": 5.21,
-    "load_published_only_w": 4.60524,
+    "load_avg_w": 5.33,
+    "load_published_only_w": 4.72524,
     "battery_wh": 43.0,
     "attitude": "three_axis_wheels",
     "propulsion": false,
@@ -853,7 +853,7 @@
     "parts": [
      "1 x ISISPACE 3-Unit CubeSat structure",
      "1 x Your payload (placeholder block)",
-     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
+     "3 x NanoAvionics (Kongsberg NanoAvionics) RW0",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
      "1 x Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
@@ -869,7 +869,7 @@
     ]
    },
    "compare": {
-    "mass": 1.04,
+    "mass": 1.06,
     "battery": 1.07,
     "load": 0.22,
     "solar": 0.48,
@@ -917,11 +917,11 @@
     {
      "qid": "propulsion.need",
      "value": "none",
-     "why": "you asked for no thruster and gave no mission length, so none is added"
+     "why": "you did not ask for a thruster and gave no mission length, so none is added"
     },
     {
      "qid": "mission.lifetime_years",
-     "value": 0.17,
+     "value": 0.18,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],
@@ -1040,7 +1040,7 @@
     {
      "qid": "propulsion.need",
      "value": "none",
-     "why": "you asked for no thruster and gave no mission length, so none is added"
+     "why": "you did not ask for a thruster and gave no mission length, so none is added"
     },
     {
      "qid": "payload.volume_u",
@@ -1102,31 +1102,31 @@
    "v6": {
     "size_u": 6,
     "life_years_quiet_moderate_active": [
-     15.241602258128593,
-     1.265167226333677,
-     0.426601506459845
+     10.321046649718689,
+     0.8557388134912061,
+     0.2885464145553417
     ],
-    "life_years_builder": 1.54583,
+    "life_years_builder": 1.04558,
     "life_years_at_mass_limit": [
-     39.03158427847728,
-     3.2410106919216366,
-     1.094156286806379
+     19.47761908568729,
+     1.6173377856081166,
+     0.5453498331554802
     ],
-    "mass_kg": 4.67869,
+    "mass_kg": 6.34924,
     "altitude_km": null,
     "inclination_deg": 97.4014,
-    "solar_deployable": false,
-    "solar_sun_w": 3.952933338492676,
-    "solar_orbit_avg_w": 2.483280365011103,
-    "load_avg_w": 2.18,
-    "load_published_only_w": 1.57625,
+    "solar_deployable": true,
+    "solar_sun_w": 39.76725757960669,
+    "solar_orbit_avg_w": 24.982270496732593,
+    "load_avg_w": 2.3,
+    "load_published_only_w": 1.69625,
     "battery_wh": 100.0,
     "attitude": "three_axis_wheels",
     "propulsion": true,
     "failing_checks": [
-     "The orbit lasts the mission: about 1.5 years < 3: needs a higher orbit or propulsion",
-     "Mantis: temperature range: the nominal -1.0 \u00b0C is outside its 10 to 30 \u00b0C",
-     "Comet-1000: temperature range: the nominal -1.0 \u00b0C is outside its 5 to 60 \u00b0C"
+     "The orbit lasts the mission: about 1.0 years < 3: needs a higher orbit or propulsion",
+     "Mantis: temperature range: the nominal -0.9 \u00b0C is outside its 10 to 30 \u00b0C",
+     "Comet-1000: temperature range: the nominal -0.9 \u00b0C is outside its 5 to 60 \u00b0C"
     ],
     "payload": [
      "Dragonfly Aerospace Mantis"
@@ -1134,7 +1134,7 @@
     "parts": [
      "1 x AAC Clyde Space ZAPHOD 6U Structure",
      "1 x Dragonfly Aerospace Mantis",
-     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
+     "3 x NanoAvionics (Kongsberg NanoAvionics) RW0",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
      "1 x Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
@@ -1146,11 +1146,12 @@
      "1 x Bradford Space (Deep Space Industries heritage) Comet-1000",
      "1 x GomSpace NanoPower P31u",
      "6 x GomSpace NanoPower MSP A-1-1",
+     "2 x EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
      "1 x GomSpace NanoPower BPX 100 Wh"
     ]
    },
    "compare": {
-    "mass": 0.58,
+    "mass": 0.79,
     "battery": null,
     "load": null,
     "solar": null,
@@ -1258,24 +1259,24 @@
    "v6": {
     "size_u": 3,
     "life_years_quiet_moderate_active": [
-     12.547685328464608,
-     0.9728265771491609,
-     0.3149924431473367
+     12.805074352860752,
+     0.9927727681255241,
+     0.32145083930417256
     ],
-    "life_years_builder": 1.19433,
+    "life_years_builder": 1.21882,
     "life_years_at_mass_limit": [
      28.782056421429356,
      2.235217214941382,
      0.7236298214942428
     ],
-    "mass_kg": 2.61177,
+    "mass_kg": 2.66532,
     "altitude_km": null,
     "inclination_deg": 97.4584,
     "solar_deployable": true,
     "solar_sun_w": 19.199265583770604,
     "solar_orbit_avg_w": 12.095379558814233,
-    "load_avg_w": 2.41,
-    "load_published_only_w": 1.80545,
+    "load_avg_w": 2.53,
+    "load_published_only_w": 1.92545,
     "battery_wh": 43.0,
     "attitude": "three_axis_wheels",
     "propulsion": false,
@@ -1286,7 +1287,7 @@
     "parts": [
      "1 x ISISPACE 3-Unit CubeSat structure",
      "1 x Crystalspace Micro Camera System",
-     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
+     "3 x NanoAvionics (Kongsberg NanoAvionics) RW0",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
      "1 x Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
@@ -1302,7 +1303,7 @@
     ]
    },
    "compare": {
-    "mass": 0.48,
+    "mass": 0.49,
     "battery": null,
     "load": null,
     "solar": 0.64,
@@ -1313,7 +1314,7 @@
     "size_same": true,
     "life_in_range": true,
     "life_in_range_to_mass_limit": true,
-    "life_builder": 0.27,
+    "life_builder": 0.28,
     "fails_though_it_flew": false
    },
    "read": [
@@ -1345,7 +1346,7 @@
     {
      "qid": "propulsion.need",
      "value": "none",
-     "why": "you asked for no thruster and gave no mission length, so none is added"
+     "why": "you did not ask for a thruster and gave no mission length, so none is added"
     },
     {
      "qid": "payload.volume_u",
@@ -1359,7 +1360,7 @@
     },
     {
      "qid": "mission.lifetime_years",
-     "value": 1.19,
+     "value": 1.21,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],

@@ -14,7 +14,10 @@ The mass ratio of the seven is now near 1. Do not read that as the picker being 
 a payload nobody sized now takes a third of the satellite at 1.33 kg per U (a default chosen after looking at this table);
 the 6U deployable panel's mass is now counted (the maker gives a range and the heavier end is used);
 and standard boards and units replaced the lightest small modules. The held-out pair, which carry catalog cameras and state no payload size,
-stayed near half the flown mass. The held-out number is the honest one for a new mission.
+moved less: see their own section below. The held-out numbers are the honest ones for a new mission.
+
+Until the last hour of 2026-12-10 the part ranking could break a tie differently from one run to the next (`v6/docs/V7-OPEN.md`, item 1).
+An earlier run of the held-out pair that day read 0.58 and 0.48. The numbers below are the same on every run.
 
 ## Summary, before the fixes of 2026-12-01 and now
 
@@ -25,7 +28,7 @@ stayed near half the flown mass. The held-out number is the honest one for a new
 | Attitude control of the same class | 2 of 7 | 3 of 7 |
 | Solar panels deployable or not, same as flown | 6 of 7 | 6 of 7 |
 | V6 says it fails, although it flew | 7 of 7 | 2 of 7 |
-| Mass: median ratio | 0.77 (7 scored) | 0.97 (7 scored) |
+| Mass: median ratio | 0.77 (7 scored) | 0.98 (7 scored) |
 | Battery: median ratio | 1.43 (5 scored) | 1.43 (5 scored) |
 | Solar power: median ratio | 0.91 (4 scored) | 0.47 (4 scored) |
 | Average power use: median ratio | 0.16 (2 scored) | 0.32 (2 scored) |
@@ -36,13 +39,13 @@ stayed near half the flown mass. The held-out number is the honest one for a new
 |---|---|---|---|---|---|---|
 | [MinXSS-1](https://www.eoportal.org/satellite-missions/minxss) | 3U | 4, 4.02 kg | 14.8, 43 Wh | 7.3, 3.09 W | three-axis, star tracker, three-axis, star tracker | 0 |
 | [ASTERIA](https://directory.eoportal.org/satellite-missions/asteria) | 6U | 10.2, 7.15 kg | 52.7, 30 Wh | not stated, 3.14 W | three-axis, star tracker, three-axis, star tracker | 0 |
-| [RainCube](https://www.eoportal.org/satellite-missions/raincube) | 6U | 12, 11.7 kg | 70, 100 Wh | not stated, 7.71 W | three-axis, star tracker, three-axis, wheels | 0 |
-| [CSSWE](https://eoportal.org/satellite-missions/csswe) | 3U | 3.5, 4.34 kg | 14.8, 43 Wh | not stated, 2.74 W | passive magnets, three-axis, wheels | 1 |
+| [RainCube](https://www.eoportal.org/satellite-missions/raincube) | 6U | 12, 11.7 kg | 70, 100 Wh | not stated, 7.83 W | three-axis, star tracker, three-axis, wheels | 0 |
+| [CSSWE](https://eoportal.org/satellite-missions/csswe) | 3U | 3.5, 4.4 kg | 14.8, 43 Wh | not stated, 2.86 W | passive magnets, three-axis, wheels | 1 |
 | [Dove (Flock-1)](https://www.eoportal.org/satellite-missions/planet) | 3U | 5, 4.09 kg | not stated, 43 Wh | not stated, 2.29 W | three-axis, wheels, three-axis, star tracker | 2 |
-| [IceCube](https://www.eoportal.org/satellite-missions/icecube) | 3U | 4, 4.17 kg | 40, 43 Wh | 24, 5.21 W | three-axis, star tracker, three-axis, wheels | 0 |
+| [IceCube](https://www.eoportal.org/satellite-missions/icecube) | 3U | 4, 4.23 kg | 40, 43 Wh | 24, 5.33 W | three-axis, star tracker, three-axis, wheels | 0 |
 | [HaloSat](https://eoportal.org/satellite-missions/halosat) | 6U | 12, 7.15 kg | not stated, 30 Wh | not stated, 3.14 W | three-axis, star tracker, three-axis, star tracker | 0 |
-| [GOMX-4B](https://directory.eoportal.org/satellite-missions/gomx-4) | 6U | 8, 4.68 kg | not stated, 100 Wh | not stated, 2.18 W | three-axis, star tracker, three-axis, wheels | 3 |
-| [OPS-SAT](https://www.eoportal.org/satellite-missions/ops-sat) | 3U | 5.4, 2.61 kg | not stated, 43 Wh | not stated, 2.41 W | three-axis, star tracker, three-axis, wheels | 0 |
+| [GOMX-4B](https://directory.eoportal.org/satellite-missions/gomx-4) | 6U | 8, 6.35 kg | not stated, 100 Wh | not stated, 2.3 W | three-axis, star tracker, three-axis, wheels | 3 |
+| [OPS-SAT](https://www.eoportal.org/satellite-missions/ops-sat) | 3U | 5.4, 2.67 kg | not stated, 43 Wh | not stated, 2.53 W | three-axis, star tracker, three-axis, wheels | 0 |
 
 ## The held-out pair
 
@@ -55,11 +58,11 @@ The numbers below are after that change. It moved GOMX-4B's mass ratio from 0.32
 | Thruster as flown | 1 of 1 scored |
 | Orbit inclination within 5 degrees | 2 of 2 |
 | Attitude control of the same class | 0 of 2 |
-| Mass: median ratio | 0.53 |
+| Mass: median ratio | 0.64 |
 | V6 says it fails, although it flew | 1 of 2 |
 | Flown orbit life inside V6's quiet-to-active range | 1 of 1 scored |
 
-The reader fixes held (orbit and thruster right on both). Mass and attitude control did not: V6 came out at 0.58 and 0.48 of the flown mass,
+The reader fixes held (orbit and thruster right on both). Mass and attitude control did not: V6 came out at 0.79 and 0.49 of the flown mass,
 and gave neither the star tracker both flew.
 
 
@@ -75,10 +78,10 @@ Allowing the mass to be anywhere from what V6 counted up to the size's limit, th
 |---|---|---|---|---|---|---|
 | MinXSS-1 | 0.97 | 1.34 | 0.18 | 0.08 | 2.00 | 1.00 x |
 | ASTERIA | 2.00 | 1.11 | 0.15 | 0.07 | 1.86 | 0.70 x |
-| RainCube | 2.45 | 1.20 | 0.16 | 0.07 | 1.24 | 0.97 x |
-| IceCube | 1.30 | 0.99 | 0.14 | 0.06 | 1.42 | 1.04 x |
+| RainCube | 2.45 | 1.21 | 0.17 | 0.07 | 1.24 | 0.98 x |
+| IceCube | 1.30 | 1.00 | 0.14 | 0.06 | 1.42 | 1.06 x |
 | HaloSat | 2.48 | 1.11 | 0.15 | 0.07 | 1.86 | 0.60 x |
-| OPS-SAT | 4.40 | 12.55 | 0.97 | 0.31 | 28.78 | 0.48 x |
+| OPS-SAT | 4.40 | 12.81 | 0.99 | 0.32 | 28.78 | 0.49 x |
 
 These five flew between 2015 and 2021, mostly with a quiet Sun, so the quiet column is the fair one to compare. It is still
 short by up to five times. The satellites where V6's mass is closest (MinXSS-1, IceCube) are also closest on life, which points at mass
@@ -87,12 +90,12 @@ and the drag area of the deployed panels as the remaining causes.
 
 ## What V6 says fails, for satellites that worked
 
-- **CSSWE**: Re-entry within five years of the mission's end (FCC): stays up 8.3 years after the mission: needs a way down
+- **CSSWE**: Re-entry within five years of the mission's end (FCC): stays up 8.4 years after the mission: needs a way down
 - **Dove (Flock-1)**: Caiman Imager: temperature range: the nominal 1.8 °C is outside its 10 to 30 °C
 - **Dove (Flock-1)**: Volume: the parts fit with room to integrate: 124 % of the usable volume (> 70%)
-- **GOMX-4B**: The orbit lasts the mission: about 1.5 years < 3: needs a higher orbit or propulsion
-- **GOMX-4B**: Mantis: temperature range: the nominal -1.0 °C is outside its 10 to 30 °C
-- **GOMX-4B**: Comet-1000: temperature range: the nominal -1.0 °C is outside its 5 to 60 °C
+- **GOMX-4B**: The orbit lasts the mission: about 1.0 years < 3: needs a higher orbit or propulsion
+- **GOMX-4B**: Mantis: temperature range: the nominal -0.9 °C is outside its 10 to 30 °C
+- **GOMX-4B**: Comet-1000: temperature range: the nominal -0.9 °C is outside its 5 to 60 °C
 
 ## What this shows
 

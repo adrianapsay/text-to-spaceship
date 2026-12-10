@@ -3,9 +3,16 @@
 Written at the end of the overnight session of 2026-12-10. Each item is something the work ran into that is a
 judgement, not a bug. Nothing here was done.
 
-## 1. Two changes that reach V3 and V4
+## 1. Three changes that reach V3 and V4
 
-Both are on by default for everyone, not behind a V6 switch. Keep or revert.
+All three are on by default for everyone, not behind a V6 switch. Keep or revert.
+
+- **The same sentence now gives the same parts on every run** (`backend/src/t2s/builder/recommend.py`, `rank`). The
+  ranking compares prices in the currency most candidates list, and took a tie from the order of a Python set, which
+  changes from run to run. In six runs of the radar sentence with six set orders, one came out with different reaction wheels,
+  and with them a different computer, power board and battery. A tie now goes by the currency's name. Found in the last
+  hour of the session by running the saved sentences again and comparing parts. One saved design (the 12U
+  technology demo) had been made on the other side of the tie and was rerun.
 
 - **Mission words match at the start of a word** (`backend/src/t2s/builder/intake.py`, `_hits`). "raises its orbit"
   was read as a communications mission because "raises" holds "ais". "star tracker" no longer counts as astronomy.
@@ -49,7 +56,7 @@ this session made the default a note instead of a requirement. With no size name
 
 ## 5. First frequency under 100 Hz on 6U and 12U
 
-The 6U laser design reads 62 Hz and the 12U technology demo 72 Hz. The frame model is 2 mm walls with no cross
+The 6U laser design reads 62 Hz and the 12U technology demo 74 Hz. The frame model is 2 mm walls with no cross
 members, and the stack's ribs to the walls are assumed, not designed. Options: design the ribs as real parts and put
 them in the model; add a mid frame to the 6U and 12U frame model; or keep the result as a stated limit. A validated
 model of a fully loaded 12U with minimised walls came out above 70 Hz (Miller, AFIT, 2016), so the number is not
@@ -64,7 +71,7 @@ picker can add.
 
 ## 7. Power on a 12U
 
-A 12U imager comes out with +1 to +14 % energy margin against a 20 % target. The catalog has no deployable panel
+A 12U imager comes out with +1 to +7 % energy margin against a 20 % target. The catalog has no deployable panel
 that the picker accepts for a 12U.
 
 ## 8. The experiment that was not run

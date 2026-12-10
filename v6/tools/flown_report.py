@@ -41,7 +41,9 @@ def main():
              "a payload nobody sized now takes a third of the satellite at 1.33 kg per U (a default chosen after looking at this table);",
              "the 6U deployable panel's mass is now counted (the maker gives a range and the heavier end is used);",
              "and standard boards and units replaced the lightest small modules. The held-out pair, which carry catalog cameras and state no payload size,",
-             "stayed near half the flown mass. The held-out number is the honest one for a new mission.", "",
+             "moved less: see their own section below. The held-out numbers are the honest ones for a new mission.", "",
+             "Until the last hour of 2026-12-10 the part ranking could break a tie differently from one run to the next (`v6/docs/V7-OPEN.md`, item 1).",
+             "An earlier run of the held-out pair that day read 0.58 and 0.48. The numbers below are the same on every run.", "",
              "## Summary, before the fixes of 2026-12-01 and now", "",
              "| Measure | Before | After |", "|---|---|---|"]
     rows = (("Thruster: same as flown (none of the seven had one)", "propulsion_same", None),
