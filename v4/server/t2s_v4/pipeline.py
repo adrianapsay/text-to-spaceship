@@ -550,6 +550,12 @@ def build_pipeline(run: C.RunRecord, v: C.VariantRecord | None, layout_name: str
         for g in stages[3].groups:
             if g.key == "not_modelled":
                 g.items = [i for i in g.items if not i.title.lower().startswith("harness routing")]
+                for i in g.items:       # the Builder's note, said for what is still true once cables are routed
+                    if i.sentence.startswith("Connectors, harness routing, PC/104 stack connectors and rods"):
+                        i.title = "Connectors, thermal paths and access"
+                        i.sentence = ("Connector positions and pin-outs, thermal paths between parts and access for "
+                                      "integration are not modelled. Cables are routed between assumed connectors, "
+                                      "and stack boards are taken to share the stack connector.")
     mp = mass_properties(run, v) if v is not None and v.placements else None
     if mp is not None:
         ver = stages[4]

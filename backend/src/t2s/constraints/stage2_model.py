@@ -75,6 +75,8 @@ COM_BOX_Z = 70.0               # CDS Rev 14.1 COM box half-height (mm, "shall")
 COM_SHIFT_MARGIN = 0.5         # the minimal shift puts the COM this far inside the box edge (rounding, standoff mass)
 STACK_OFFSET_MAX = 40.0        # ASSUMED longest gap (mm) the stack key leaves between the end plate and the nearest
                                # board, beyond the wall clearance; it grows as the key's cube (half the keys: ≤ 5 mm)
+STACK_COLUMNS = False           # True (V6): in a frame two units wide (6U, 12U) the stack key that is unused in the
+                               # default mode chooses the stack's axis, the frame's own or one column's
 ROD_MODEL = "v2.5-end-plate"   # meta["rod_model"]: PC/104 rods from the stack's end plate (absent: rules before v2.5)
 ROD_DIAMETER, ROD_DENSITY = 3.0, 7850.0          # PC/104 rods: M3 steel threaded rod (ASSUMED)
 SPACER_BORE, SPACER_DENSITY = s2.ROD_D, 2700.0   # spacer tubes: aluminium, ROD_KEEP outside, M3 clearance bore (ASSUMED)
@@ -113,10 +115,13 @@ def stack_rods(meta: dict, inner=None) -> list[tuple[str, np.ndarray]]:
     x = float(meta.get("rod_xy", s2.ROD_XY))          # layouts decoded before rods followed the boards
     end = meta.get("rod_end")
     if end is None:
-        return s2.pc104_rods(x, float(span[0]), float(span[1]), s2.ROD_D)
-    if end == "-z":
-        return s2.pc104_rods(x, float(lo[2]), float(span[1]))
-    return s2.pc104_rods(x, float(span[0]), float(hi[2]))
+        rods = s2.pc104_rods(x, float(span[0]), float(span[1]), s2.ROD_D)
+    elif end == "-z":
+        rods = s2.pc104_rods(x, float(lo[2]), float(span[1]))
+    else:
+        rods = s2.pc104_rods(x, float(span[0]), float(hi[2]))
+    cx, cy = meta.get("stack_xy") or (0.0, 0.0)       # the stack's axis: the frame's own unless it stands in a column
+    return [(name, b + np.array([cx, cy, 0.0, cx, cy, 0.0])) for name, b in rods]
 
 
 def flat_orient(rec) -> int | None:
@@ -376,10 +381,28 @@ class Stage2Model:
         u = 2.0 * (k if k < 0.5 else k - 0.5)
         return end, STACK_OFFSET_MAX * u ** 3
 
-    def stack_layout(self, key_z: float):
+    def stack_centres(self) -> list[tuple[float, float]]:
+        """Where the stack's axis may stand in the cross-section. One unit wide (3U): the frame's axis. Two units
+        wide along x or y (6U, 12U) with STACK_COLUMNS: the axis of each column as well, with the frame's axis as the
+        middle option, so the default key (0.5) keeps the stack where it always was."""
+        e = s2.ENVELOPE
+        xs = [-e[0] / 4, e[0] / 4] if e[0] > 150.0 else [0.0]
+        ys = [-e[1] / 4, e[1] / 4] if e[1] > 150.0 else [0.0]
+        cols = [(float(x), float(y)) for y in ys for x in xs]
+        if not STACK_COLUMNS or len(cols) == 1:
+            return [(0.0, 0.0)]
+        return cols[:len(cols) // 2] + [(0.0, 0.0)] + cols[len(cols) // 2:]
+
+    def stack_centre(self, key_xy: float) -> tuple[float, float]:
+        opts = self.stack_centres()
+        return opts[min(int(float(np.clip(key_xy, 0.0, 1.0)) * len(opts)), len(opts) - 1)]
+
+    def stack_layout(self, key_z: float, key_xy: float = 0.5):
         """Board poses, the reserved stack block and its z-span for a stack key in [0, 1): the boards from the end
-        plate and offset of stack_place, 15.24 mm apart (None if the stack does not fit the length)."""
+        plate and offset of stack_place, 15.24 mm apart (None if the stack does not fit the length). key_xy chooses
+        the stack's axis (stack_centre)."""
         lo, hi = self.inner
+        cx, cy = self.stack_centre(key_xy)
         poses, boxes = [], []
         thick = []
         for pid in self.pcb:
@@ -404,7 +427,7 @@ class Stage2Model:
             o = self.flat[pid]
             b = self.records[pid].orient_bounds[o]
             c = 0.5 * (b[:3] + b[3:])
-            t = np.array([-c[0], -c[1], z0 + starts[k] - b[2]])
+            t = np.array([cx - c[0], cy - c[1], z0 + starts[k] - b[2]])
             t = np.round(t * 1000.0) / 1000.0
             poses.append((pid, o, t))
             boxes.append(np.concatenate([b[:3] + t, b[3:] + t]))
@@ -504,7 +527,7 @@ class Stage2Model:
         else:
             obstacles = self._statics_rails + ([corridor_box("+x", ztop)]
                                                if self.mode == "default" and self.harness_on else [])
-            stack = self.stack_layout(extra[0]) if self.stack_ok and self.pcb else None
+            stack = self.stack_layout(extra[0], extra[1]) if self.stack_ok and self.pcb else None
             if self.pcb and stack is None:
                 return DecodeResult([], np.zeros((0, 6)), list(self.ids), 0.0)
             if stack is None:
@@ -515,6 +538,8 @@ class Stage2Model:
                 # the end plate is decided here, once: the COM shift below never moves the stack
                 meta.update(stack_z=span[0], stack_span=span, stack_block=block.tolist(), stack_ids=list(self.pcb),
                             rod_end=self.stack_place(extra[0])[0], rod_xy=self.rod_xy)
+                if self.stack_centre(extra[1]) != (0.0, 0.0):
+                    meta["stack_xy"] = list(self.stack_centre(extra[1]))
                 # harness interrupted across the stack span (default mode); rods from the end plate through the stack
                 plain = [b for _, b in self.harness_segments(span, ztop)] \
                     if self.mode == "default" and self.harness_on else []

@@ -74,6 +74,7 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
         found.append({"qid": "propulsion.need", "value": "none", "why": "you asked for no thruster and gave no mission length, so none is added"})
     for qid, value in (overrides or {}).items():
         questions.answer(design, qid, value, source="statement")
+    payload_by_size(design, found, size_u or stated["size_u"], overrides)
     questions.accept_defaults(design, False)
     prefs = dict(design.get("prefs") or {})
     merged = dict(stated["prefs"])
@@ -103,6 +104,29 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
             analysis = engine.analyse(design)
             short_orbit_is_a_note(analysis, orbit_years)
     return design, {"found": found, "not_used": stated["not_used"], "stated_prefs": stated["prefs"]}, analysis
+
+
+PAYLOAD_SHARE = 1.0 / 3.0       # ASSUMED: with no payload size given, the payload takes a third of the satellite
+PAYLOAD_KG_PER_U = 1.33         # and weighs 1.33 kg per unit, the CubeSat Design Specification's limit up to Rev 13
+
+
+def payload_by_size(design, found, size_u, overrides):
+    """A payload nobody sized, in a satellite whose size is given: a third of the satellite instead of the Builder's
+    fixed half unit and 0.5 kg, which leaves a 6U nearly empty. Says so in `found`. Only a mission that flies its own
+    instrument has these questions; a camera or a radio payload comes from the catalog."""
+    from t2s.builder import questions
+    given = set(finding.get("qid") for finding in found) | set((overrides or {}).keys())
+    if not size_u or given & {"payload.mass_kg", "payload.volume_u"}:
+        return
+    volume_u = round(float(size_u) * PAYLOAD_SHARE, 2)
+    mass_kg = round(volume_u * PAYLOAD_KG_PER_U, 2)
+    try:
+        questions.answer(design, "payload.volume_u", volume_u, source="default")
+        questions.answer(design, "payload.mass_kg", mass_kg, source="default")
+    except ValueError:
+        return
+    found.append({"qid": "payload.volume_u", "value": volume_u, "why": "you gave no payload size, so it is taken as a third of the %gU (ASSUMED). Say its size to change this" % size_u})
+    found.append({"qid": "payload.mass_kg", "value": mass_kg, "why": "you gave no payload mass, so it is taken as 1.33 kg per unit of its volume (ASSUMED)"})
 
 
 def short_orbit_is_a_note(analysis, orbit_years):

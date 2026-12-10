@@ -100,7 +100,7 @@ def _js(x):
     return x
 
 
-STACK_KEYS = ("stack_z", "stack_span", "stack_block", "stack_ids", "rod_end", "rod_xy")
+STACK_KEYS = ("stack_z", "stack_span", "stack_block", "stack_ids", "rod_end", "rod_xy", "stack_xy")
 
 
 def stack_facts(model, recs: dict, poses) -> dict:
@@ -114,8 +114,12 @@ def stack_facts(model, recs: dict, poses) -> dict:
     block = np.concatenate([boxes[:, :3].min(0), boxes[:, 3:].max(0)])
     lo, hi = model.inner
     end = "-z" if block[2] - lo[2] <= hi[2] - block[5] else "+z"
-    return {"stack_z": float(block[2]), "stack_span": (float(block[2]), float(block[5])), "stack_block": block.tolist(),
-            "stack_ids": [pid for pid, _, _ in boards], "rod_end": end, "rod_xy": model.rod_xy}
+    facts = {"stack_z": float(block[2]), "stack_span": (float(block[2]), float(block[5])), "stack_block": block.tolist(),
+             "stack_ids": [pid for pid, _, _ in boards], "rod_end": end, "rod_xy": model.rod_xy}
+    axis = (round(float(block[0] + block[3]) / 2, 3), round(float(block[1] + block[4]) / 2, 3))
+    if max(abs(axis[0]), abs(axis[1])) > 1.0:          # the stack stands in a column, off the frame's axis
+        facts["stack_xy"] = list(axis)
+    return facts
 
 
 def proposed_meta(model, recs: dict, poses, stack: dict | None = None) -> dict:

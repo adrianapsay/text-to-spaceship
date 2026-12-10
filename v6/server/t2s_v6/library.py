@@ -340,6 +340,7 @@ def install():
     v4_parts.PREPARE_CAD = register_cad
     from t2s.constraints import stage2_model
     stage2_model.STACK_OFFSET_MAX = STACK_ANYWHERE_MM
+    stage2_model.STACK_COLUMNS = True           # 6U and 12U: the search may stand the stack in a column
     _installed["done"] = True
     _installed["entries"] = added
     _installed["skipped"] = skipped
