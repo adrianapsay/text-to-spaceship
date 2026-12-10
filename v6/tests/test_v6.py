@@ -350,6 +350,11 @@ def test_a_bare_daughterboard_is_swapped_for_a_board_that_fits_the_card_stack():
     radio = catalog.by_id(analysis["picks"]["radio_ttc"]["items"][0]["id"])
     computer = catalog.by_id(analysis["picks"]["obc"]["items"][0]["id"])
     assert library.stack_board(radio["id"]) and library.stack_board(computer["id"])
+    # a second radio that the swap made necessary is checked too, although the first design had none
+    for pick in analysis["picks"].values():
+        for item in pick["items"]:
+            entry = catalog.by_id(item["id"])
+            assert entry is None or not library.daughterboard(entry), item["id"]
     assert [entry for entry in log if entry.get("kept") and "daughterboard" in entry["why"]]
 
 

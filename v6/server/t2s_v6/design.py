@@ -323,7 +323,9 @@ def fix_loop(statement, size_u, preferences, max_rounds=8):
             break
         slot, part_id, qty, wrong = open_problems[0]
         tried.setdefault(slot, set())
-        candidates = [alt for alt in first_alternatives.get(slot, []) if alt.get("score") is not None and alt["id"] not in tried.setdefault(slot, set())]
+        # a slot the first design left empty (a second radio that a swap made necessary) has no first list: use its own
+        ranked = first_alternatives.get(slot) or list(((analysis.get("picks") or {}).get(slot) or {}).get("alternatives") or [])
+        candidates = [alt for alt in ranked if alt.get("score") is not None and alt["id"] not in tried.setdefault(slot, set())]
         old_name = catalog.by_id(part_id)["manufacturer"] + " " + catalog.by_id(part_id)["product"]
         fixed = False
         for alternative in candidates:
