@@ -47,7 +47,12 @@ on a shared model. The seats below are the ones the tools can check today.
 - **Use the card stack.** Most CubeSat electronics are PC/104 boards (about 90 x 96 mm) that stack on four rods
   and share one connector. A stack needs no cables between its boards. The app puts every thin frame-width board
   in the stack by itself. Source: maker datasheets (ISISPACE, GomSpace, AAC Clyde Space boards in the catalog all
-  give this size); GomSpace states its NanoDock "is the size of a standard PC104 board (9.0 cm x 9.6 cm)".
+  give this size); GomSpace states its NanoDock "is the size of a standard PC104 board (9.0 cm x 9.6 cm)". The
+  PC/104 Consortium gives the 0.600 inch (15.24 mm) stacking height and the four corner mounting holes.
+- **Slices, not loose boxes.** A unit as wide as the frame (a battery pack, an attitude unit) sits in the same
+  stack as a slice. ISISPACE's 3U structure "allows up to three 1-Unit stacks of PCBs, or other modules, to be
+  mounted inside the chassis", and its secondary structure "includes the Stack Rods". The order of your part list
+  is the order of the stack. The app balances the stack along the frame; you choose what sits at which end.
 - **A bare daughterboard needs a carrier.** GomSpace's AX100 radio (65 x 40 x 6.5 mm) "integrates in a CubeSat
   using the NanoDock". The catalog holds no carrier board, so the app swaps such a board for one that mounts by
   itself. If you want the daughterboard, add the carrier's mass and one stack slot by hand and say so.
@@ -63,6 +68,11 @@ on a shared model. The seats below are the ones the tools can check today.
 - **One seat does not overrule a check.** If a check fails, change the design or report the failure. Do not
   reword it.
 
+- **The deployer has its own list.** At least one deployment switch, a remove-before-flight pin, three inhibits
+  between the battery and the loads, 30 minutes before anything deploys and 45 before it transmits (CubeSat Design
+  Specification Rev 14.1). An ISS deployer asks for three deployment switches. The app lists these as not designed
+  yet. Check whether your power board includes the inhibits.
+
 ## What the tools cannot check yet
 
 Say these in every report: fields of view and sun or Earth keep-out; connector positions and pin-outs; power
@@ -75,5 +85,9 @@ go in; test and assembly access. `Not checked yet` on the page lists them per de
 - Mason et al., MinXSS, Table 1: https://arxiv.org/pdf/1508.05354
 - University of Hawaii EPET 302, general arrangement and design drivers: https://pressbooks-dev.oer.hawaii.edu/epet302/chapter/4-4-general-arrangement-and-design-drivers/
 - ANSI/AIAA S-120A-2015, Mass Properties Control for Space Systems (standard, not open): https://webstore.ansi.org/standards/aiaa/ansiaiaa120a2015
+- PC/104 Consortium, PCI/104-Express (stacking height, mounting holes): https://pc104.org/?p=29
+- ISISPACE 3-Unit CubeSat structure (stacks, stack rods): https://www.isispace.nl/?p=2271
+- CubeSat Design Specification Rev 14.1: https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
+- University of Hawaii EPET 302, power system requirements (inhibits, timers): https://pressbooks-dev.oer.hawaii.edu/epet302/chapter/5-3-typical-requirements-and-design-considerations/
 - GomSpace NanoCom AX100 flyer: https://gomspace.com/UserFiles/Subsystems/flyer/gomspace_nanocom_ax100_flyer.pdf
 - GomSpace NanoMind A3200 page (NanoDock size): https://gomspace.com/shop/subsystems/computers/nanomind-a3200.aspx

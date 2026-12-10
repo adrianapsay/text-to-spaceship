@@ -1577,6 +1577,16 @@ def _build(run, v, a, by_stage, structure: dict | None = None, fusion_package: s
                        sentence="Not planned yet: the order the parts go in, the tests and the operations.",
                        source="not planned yet"),
     ]
+    if run.form_factor != "custom":
+        assemble.append(C.PipelineItem(
+            key="assemble:deployer", title="Deployer and safety items", status="not_checked",
+            sentence=("Not in the design yet. The CubeSat Design Specification asks every CubeSat for at least one "
+                      "deployment switch, a remove-before-flight pin and three independent inhibits between the "
+                      "battery and its loads; an ISS deployer asks for three deployment switches. The satellite must "
+                      "also wait 30 minutes after release before it deploys anything and 45 minutes before it "
+                      "transmits. No slot holds these parts, so they are not in the part list, the mass or the "
+                      "layout. Some power boards include the inhibits: check yours."),
+            source="CubeSat Design Specification Rev 14.1 (Cal Poly); NanoRacks CubeSat Deployer interface document"))
     groups = [_group("build", "buy", buy, "The parts with their makers and sources." if buy else "No layout yet.",
                      "given"),
               _group("build", "make", make, (
