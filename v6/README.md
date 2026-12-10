@@ -14,6 +14,8 @@ What it does, from V5:
 
 What is new in V6:
 
+- **The payload is packed (V7, 2026-12-10).** A payload with no catalog part (a spectrometer, a radar) used to count in the mass budget but was never sent to the layout, so the satellite was packed and drawn without its instrument. It is now packed as a block of its mass, power and volume and listed in the parts table. The block's shape is ASSUMED. Blocks made this way are remembered in `v6/data/payload-parts.json` (not committed).
+
 - **One pipeline.** No runtime patches. See `docs/V6-CHANGES.md` for each file changed outside `v6/`.
 - **`t2s4 sentence "<sentence>"`** and the MCP tool **`read_sentence`**: requirements, real parts and a brief in seconds, nothing packed.
 - **`t2s4 design "<sentence>"`**: the whole flow (parts, layout, structure check, build package).
