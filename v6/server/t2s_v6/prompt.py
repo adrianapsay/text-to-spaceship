@@ -224,9 +224,10 @@ def read(text):
     sized_own = sized and re.search(r"payload|instrument", lower) and not re.search(r"camera|picture|photo|relay|radio|communicat", lower)
     if not typed and (names_own or is_radar or sized_own):
         answers.insert(0, {"qid": "mission.type", "value": "science", "why": "you named your own payload (taken as a science mission: ASSUMED)"})
-    elif not typed and re.search(r"pictures?\b|photos?\b|photograph|camera", lower):
+    elif not typed and re.search(r"pictures?\b|photos?\b|photograph|camera|\bmaps?\b|\bmapping|resolution|\bpixels?\b", lower):
         # every satellite has a radio, so radio words beside a camera do not make it a communications mission
-        answers.insert(0, {"qid": "mission.type", "value": "earth_observation", "why": "you named a camera or pictures"})
+        seen = re.search(r"pictures?\b|photos?\b|photograph|camera|\bmaps?\b|\bmapping|resolution|\bpixels?\b", lower).group(0)
+        answers.insert(0, {"qid": "mission.type", "value": "earth_observation", "why": "from the words: " + seen + " (taking pictures of the Earth)"})
     elif not typed and re.search(r"thruster|propulsion", lower) and not re.search(r"imag|radio|relay|communicat", lower):
         answers.insert(0, {"qid": "mission.type", "value": "tech_demo", "why": "the thruster is what the satellite is for (taken as a technology demonstration: ASSUMED)"})
 

@@ -517,3 +517,10 @@ def test_heat_that_would_hold_uses_the_builders_own_balance():
     assert 5.0 < float(heat["title"].split()[1]) < 6.0
     analysis["calcs"]["thermal.nominal"]["value"] = 15.0
     assert design.heat_that_would_hold(analysis) is None
+
+
+def test_maps_at_a_resolution_is_an_imaging_mission():
+    from t2s_v6 import design
+    record = design.builder_design("A 6U CubeSat that maps forests at 5 m resolution from a 500 km sun-synchronous orbit for 3 years.", None, {})[0]
+    assert record["answers"]["mission.type"]["value"] == "earth_observation"
+    assert record["answers"]["imaging.gsd_m"]["value"] == 5.0
