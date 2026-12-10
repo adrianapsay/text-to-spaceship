@@ -146,7 +146,18 @@ A failed check in 5 or 6 sends the design back to 4 (the fix loop), at most 8 sw
 |---|---|
 | Code | `v4/server/t2s_v4/service/export.py`, `buildlog.py` |
 | Output | Parts list with prices where listed; the placed meshes and transforms as a package for Autodesk Fusion; the run record |
-| Not done | Drawings, harness, assembly order. Nothing is run in Fusion from here. |
+| Not done | Drawings, harness, assembly order. |
+
+## 9b. Fusion 360 check
+
+| | |
+|---|---|
+| Code | `v6/server/t2s_v6/fusion.py` (flow), `fusion_mcp.py` (client for Fusion's MCP server), `fusion_compare.py` (comparison), `fusion_check_t2s/` (the script that runs inside Fusion) |
+| Input | A saved design with a packed layout; Fusion 360 running with Preferences > General > API > Fusion MCP Server on (`http://127.0.0.1:27182/mcp`, or `T2S_FUSION_MCP_URL`) |
+| Output | `v6/data/designs/<name>/fusion/`: the package, Fusion's `fusion_result.json`, the comparison `fusion_check.json`, `t2s_assembly_<id>.f3d` (components, materials with the app's masses, the app's data as attributes), a STEP file and three pictures. A summary in `design.json` under `fusion`; the page shows it in the Build stage. |
+| Pass | Every part becomes a closed faceted solid in Fusion; its volume within 0.2 %, centre of mass within 0.05 mm and principal moments within 1 % of the app's (V4's own part records); Fusion's interference analysis finds no overlapping part pair; Fusion's closest part pair is no closer than the app's minimum clearance (less 0.05 mm). |
+| How | V4's package, plus each part's volume, centre of mass and inertia in the world frame, the structure and thermal results, and the script. The script is run through the MCP tool `fusion_mcp_execute` with no dialogs. The same script runs by hand from Fusion's Scripts and Add-Ins dialog; `python -m t2s_v6.fusion ingest` then compares its result. |
+| Not done | Fusion's own modal and thermal solvers: its Simulation API cannot set up or read those studies from a script. The app's results are stored in the Fusion assembly instead. Mounts that are reserved boxes are converted and checked for contact, not compared. |
 
 ## 10. Page
 
