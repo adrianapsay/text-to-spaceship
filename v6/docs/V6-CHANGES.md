@@ -29,6 +29,11 @@ because the other choice was replacing V3 functions while the program runs (what
 | `v4/server/t2s_v4/pipeline.py` | `_analyse`: with V6 on, the run is analysed by `t2s_v6.design.builder_design` (V6's reader), a payload block counts, two panel kinds share the solar slot; `mount_sentence` handles a design with no brackets; the not-modelled note is reworded once cables are routed | V7. An agent's run and V6's run of one sentence are checked against the same numbers. |
 | `v4/server/t2s_v4/service/harness.py` | `stack_links`, `stack_ids`: two stack boards connect on the stack connector with no cable; a cable from a stack board leaves from the outside of the stack | V7. |
 | `v4/server/t2s_v4/cli.py`, `contract.py`, `mcp_server.py`, `service/v6tools.py` | `design --parts`, `start-design --parts`, `start_design(parts=)`, prompt `design_as_the_designer`; `sentence --brief-out` no longer crashes | V7. A designer's own part list runs through the whole flow. |
+| `backend/src/t2s/builder/recommend.py` | `CAMERA_SHARE_MAX` (None by default), read by `pick_camera` | V7. V6 sets 0.5 when the sentence names the size, so a 2.5 U imager is not put in a 3U. Unset, nothing changes. |
+| `backend/src/t2s/builder/intake.py` | `_hits` matches a keyword at the start of a word | V7. **Not an option: this changes V3 and V4.** "raises its orbit" was read as a communications mission because "raises" holds "ais". |
+| `backend/src/t2s/builder/recommend.py` | `PLACEHOLDER_FOR_MISSING` (False by default) | V7. With it on, an AIS or ADS-B mission gets a labelled placeholder payload instead of no payload. |
+| `backend/src/t2s/gd/frame_eval.py` | `STACK_ON_RIBS`, `RIB_REACH` (off by default) | V7. Stack parts are tied to the walls beside them at their own height. The ribs are assumed, and the result says so. |
+| `v4/server/t2s_v4/contract.py`, `service/core.py`, `buildlog.py` | `RANK_TIE`; `rank_key` puts the centre-of-mass offset before the variant id | V7. **Changes V4's ranking for everyone:** layouts that tie on fill within 3 points now go to the better balanced one, not to the first packer by name. `v4/fixtures/run-sample/compare.json` was reordered to match. |
 
 Folder and package: `v5/` is now `v6/`, `t2s_v5` is now `t2s_v6`. Saved designs made by V5 still load.
 
