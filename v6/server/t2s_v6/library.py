@@ -340,6 +340,8 @@ def install():
     v4_parts.PREPARE_CAD = register_cad
     from t2s.constraints import stage2_model
     stage2_model.STACK_OFFSET_MAX = STACK_ANYWHERE_MM
+    from t2s.gd import frame_eval
+    frame_eval.STACK_ON_RIBS = True             # the structure check ties each slice to the walls beside it
     stage2_model.STACK_OF_SLICES = True         # the stack in a column of a 6U or 12U; rods to the nearer end plate
     _installed["done"] = True
     _installed["entries"] = added

@@ -40,6 +40,11 @@ from .frame import FRAME_MATERIAL, LOCAL, centre_strain_matrix, elasticity, fram
 from .materials import fea_material
 from .vibration import modal_covariance, vm_rms, von_mises_voigt
 
+STACK_ON_RIBS = False   # True (V6): a stack part is tied to the frame's walls beside it, at its own height, where its
+                        # corners come within RIB_REACH of a wall (ASSUMED: ribs hold the stack to the side frames, as
+                        # in ISISPACE's structure, whose stacks are "integrated with the load-carrying frames"). False:
+                        # every stack part hangs on rigid rods from their feet on one end plate.
+RIB_REACH = 12.0        # mm from a part's corner to an inner wall for a rib to hold it there (ASSUMED)
 FIELD_SINK = None       # set to a function to receive the solved fields (V6's page pictures; see the end of frame_check)
 N_MODES = 12            # modes computed first; doubled until they pass F_COVER × the spectra's upper band edge
 MAX_MODES = 96
@@ -469,7 +474,7 @@ def layout_frame_check(snap: dict, items: list, threads: int = 4, mem_guard=None
     for r in rods:                                   # the rod's end on an end plate (its other end is the stack)
         z = r[2] if abs(r[2] - lo[2]) < abs(r[5] - hi[2]) else r[5]
         feet.append([0.5 * (r[0] + r[3]), 0.5 * (r[1] + r[4]), z])
-    parts, notes = [], []
+    parts, notes, on_ribs = [], [], []
     reach = CONTACT_GAP + 1.5 * float(np.max(h))
     for pid, (o, t) in snap["poses"].items():
         mass = (snap.get("masses") or {}).get(pid)
@@ -482,14 +487,26 @@ def layout_frame_check(snap: dict, items: list, threads: int = 4, mem_guard=None
             _, _, close = part_masks(origin, h, shape, v, f, CONTACT_GAP, reach)
             parts.append(Rigid(pid, float(mass), com, inertia, close & union))
         elif feet:
-            parts.append(Rigid(pid, float(mass), com, inertia, np.zeros(shape, bool), anchor=np.array(feet)))
+            anchor = np.array(feet)
+            if STACK_ON_RIBS:
+                p_lo, p_hi = np.asarray(v).min(0), np.asarray(v).max(0)
+                corners = [[x, y, float(com[2])] for x in (p_lo[0], p_hi[0]) for y in (p_lo[1], p_hi[1])]
+                held_at = [c for c in corners if min(c[0] - lo[0], hi[0] - c[0], c[1] - lo[1], hi[1] - c[1]) <= RIB_REACH]
+                if len(held_at) >= 2:
+                    anchor = np.array(held_at)
+                    on_ribs.append(pid)
+            parts.append(Rigid(pid, float(mass), com, inertia, np.zeros(shape, bool), anchor=anchor))
         else:
             parts.append(Rigid(pid, float(mass), com, inertia, np.zeros(shape, bool)))
     out = frame_check(origin, h, shape, solids, parts, env=env or snap.get("environment"), threads=threads,
                       mem_guard=mem_guard)
     out["estimated"] = estimated
     out["notes"] = notes + out["notes"]
-    if feet:
+    if feet and on_ribs:
+        out["assumed"].append(f"stack parts ({len(on_ribs)}): rigid masses tied to the frame's walls beside them, at "
+                              "their own height, as ribs hold a stack to the side frames (ASSUMED; the ribs are not "
+                              "designed and their mass is not counted)")
+    if feet and len(on_ribs) < sum(1 for p in parts if p.anchor is not None):
         out["assumed"].append("PC/104 boards: rigid masses on rigid rods, tied at the rods' feet on their end plate")
     E = _env.get(env or snap.get("environment"))
     worst = min((min(g["ms_yield"], g["ms_ult"]) for g in out["groups"].values()), default=None)

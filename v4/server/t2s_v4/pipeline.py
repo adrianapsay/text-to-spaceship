@@ -1073,7 +1073,10 @@ def structure_items(r: dict | None, packed: bool) -> tuple[list[C.PipelineItem],
             sentence=(f"Held at its rail ends, the satellite first resonates at {f1:.0f} Hz"
                       + (f", mostly along {axis}" if axis else "") +
                       f"; launch guidance asks for at least {guide:g} Hz so it stays clear of the rocket's "
-                      "low-frequency loads."),
+                      "low-frequency loads."
+                      + (" The stack is taken as held to the walls beside it by ribs that are not designed yet "
+                         "(ASSUMED); hung from one end plate alone it would resonate lower."
+                         if any("ribs hold a stack" in a for a in ws.get("assumed") or []) else "")),
             fix=None if ok else "Stiffer mounts, or the heavy parts nearer the rails (Layout).",
             source=src,
             inputs=inputs, assumptions=assumed, checked_by=ws_by))
@@ -1585,7 +1588,7 @@ def _build(run, v, a, by_stage, structure: dict | None = None, fusion_package: s
                       "battery and its loads; an ISS deployer asks for three deployment switches. The satellite must "
                       "also wait 30 minutes after release before it deploys anything and 45 minutes before it "
                       "transmits. No slot holds these parts, so they are not in the part list, the mass or the "
-                      "layout. Some power boards include the inhibits: check yours."),
+                      "layout. Some frames include deployment switches and some power boards the inhibits: check yours."),
             source="CubeSat Design Specification Rev 14.1 (Cal Poly); NanoRacks CubeSat Deployer interface document"))
     groups = [_group("build", "buy", buy, "The parts with their makers and sources." if buy else "No layout yet.",
                      "given"),
