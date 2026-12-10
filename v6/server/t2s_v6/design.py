@@ -703,8 +703,18 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
             out["package"] = call("export_package", {"run_id": run_id, "variant_id": best})
         except RuntimeError as error:
             out["package"] = {"status": "error", "why": str(error)}
+    if best:
+        out["harness"] = cable_routes(run_id, best)
     out["pipeline"] = pipeline_of(run_id, best, design_record, analysis)
     return save(out, started_at)
+
+
+def cable_routes(run_id, variant_id):
+    """V4's cable routes for the layout: which parts connect, over what, and the path each cable takes."""
+    try:
+        return call("route_harness", {"run_id": run_id, "variant_id": variant_id})
+    except RuntimeError as error:
+        return {"status": "error", "why": str(error)}
 
 
 def structure_check(run_id, variant_id, environment):
@@ -775,6 +785,7 @@ def refresh(name):
     out["fix_log"] = out["fix_log"] + [entry for entry in fix_log if entry not in out["fix_log"]]
     out["extra_checks"] = extra_checks.run(analysis)
     best = (out.get("variant") or {}).get("variant", {}).get("variant_id") or out["run"].get("best_variant_id") or out["compare"]["rows"][0]["variant_id"]
+    out["harness"] = cable_routes(out["run_id"], best)
     out["pipeline"] = pipeline_of(out["run_id"], best, design_record, analysis)
     json.dump(out, open(path, "w", encoding="utf-8"), indent=1, default=str)
     return "refreshed"

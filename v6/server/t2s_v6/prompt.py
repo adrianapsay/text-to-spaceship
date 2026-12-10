@@ -142,10 +142,14 @@ def read(text):
     if match:
         answers.append({"qid": "payload.duty_pct", "value": float(match.group(1)), "why": "you said it " + match.group(0).strip()})
     arcseconds = re.search(NUMBER + r"\s*(?:arc ?seconds?|arcsec\b)|(a few|several) arc ?seconds", lower)
-    if arcseconds:
-        value = float(arcseconds.group(1)) if arcseconds.group(1) else 5.0
-        answers.append({"qid": "astro.stability_arcsec", "value": value, "why": "you asked for " + arcseconds.group(0).strip()})
-        answers.append({"qid": "payload.pointing", "value": "inertial", "why": "arcsecond pointing needs star-tracker class attitude control (ASSUMED)"})
+    arcminutes = re.search(NUMBER + r"\s*(?:arc ?minutes?|arcmin\b)|(a few|several) arc ?minutes", lower)
+    if arcseconds or arcminutes:
+        asked = arcseconds or arcminutes
+        value = float(asked.group(1)) if asked.group(1) else 5.0
+        if not arcseconds:
+            value = value * 60.0
+        answers.append({"qid": "astro.stability_arcsec", "value": value, "why": "you asked for " + asked.group(0).strip()})
+        answers.append({"qid": "payload.pointing", "value": "inertial", "why": ("arcsecond" if arcseconds else "arcminute") + " pointing needs star-tracker class attitude control (ASSUMED)"})
     elif re.search(r"point(?:s|ing|ed)? at the sun|sun.pointing|looks at the sun", lower):
         answers.append({"qid": "payload.pointing", "value": "sun", "why": "you said it points at the Sun"})
     elif re.search(r"radar|radiometer|camera|imager|hyperspectral|multispectral|point(?:s|ing|ed)? at the (?:earth|ground)|nadir|looks down", lower):

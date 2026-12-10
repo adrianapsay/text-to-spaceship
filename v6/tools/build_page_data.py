@@ -158,7 +158,43 @@ def scene_of(design):
     container = envelope.get("container") or {}
     return {"lo": envelope["lo_mm"], "hi": envelope["hi_mm"], "form_factor": envelope["form_factor"], "container_name": container.get("name"),
             "com_box": envelope.get("com_box_mm"), "meshes": meshes, "unplaced": variant["variant"].get("unplaced") or [],
+            "hardware": hardware_of(design),
             "com": ((variant["variant"].get("metrics") or {}).get("com_mm"))}
+
+
+def hardware_of(design):
+    """What holds and connects the parts, from the layout's own certified boxes: the frame's corner rails, the
+    stack's rods, each mount's reserved block, and the route of each cable (V4's route_harness)."""
+    variant = design.get("variant")
+    if not variant or not design.get("run_id"):
+        return None
+    path = os.path.join(sys.argv[1], "runs", design["run_id"], "variants", variant["variant"]["variant_id"], "geometry.json")
+    if not os.path.exists(path):
+        return None
+    geometry = json.load(open(path, encoding="utf-8"))
+    how = (geometry.get("meta") or {}).get("mounts") or {}
+    names = dict((part["part_id"], part.get("name")) for part in variant["parts"])
+    out = {"rails": [], "rods": [], "mounts": [], "cables": [], "on_stack": 0, "not_routed": 0}
+    for name, box in (geometry.get("static_boxes") or {}).items():
+        pair = [[round(value, 1) for value in box["lo"]], [round(value, 1) for value in box["hi"]]]
+        if box["kind"] == "rail":
+            out["rails"].append(pair)
+        if box["kind"] == "rod":
+            out["rods"].append(pair)
+        if box["kind"] == "bracket":
+            part_id = name.split(":", 1)[1]
+            out["mounts"].append({"part_id": part_id, "part": names.get(part_id), "box": pair, "how": (how.get(part_id) or {}).get("how")})
+    stack_how = sorted(set(value.get("how") for value in how.values() if "rods" in (value.get("how") or "")))
+    out["rods_how"] = stack_how[0] if stack_how else None
+    for route in (design.get("harness") or {}).get("routes") or []:
+        if not route.get("routed"):
+            out["not_routed"] += 1
+        elif not route.get("path_mm"):
+            out["on_stack"] += 1
+        else:
+            out["cables"].append({"kind": route["kind"], "from": route.get("from_name"), "to": route.get("to_name"), "interface": route.get("interface"),
+                                  "wires": route.get("wires"), "length_mm": route.get("length_mm"), "path": route["path_mm"]})
+    return out
 
 
 def packed(array):

@@ -183,6 +183,9 @@ def test_reader_takes_payload_power_from_the_instrument_and_its_duty():
 def test_arcsecond_pointing_asks_for_fine_attitude_control():
     findings = prompt.read("A 3U CubeSat pointing at the Sun to within a few arcseconds.")
     assert answer_of(findings, "payload.pointing") == "inertial"
+    findings = prompt.read("A 3U CubeSat pointing at the Sun to within 2 arcminutes.")
+    assert answer_of(findings, "payload.pointing") == "inertial"
+    assert answer_of(findings, "astro.stability_arcsec") == 120.0
 
 
 def test_no_thruster_unless_asked_and_the_mission_lasts_as_long_as_the_orbit():

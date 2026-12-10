@@ -179,6 +179,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   var STAGE_VIEW = { structure: ['vibration', null], thermal: ['layout', 'thermal'], power: ['layout', 'power'], layout: ['layout', 'system'], parts: ['layout', 'system'], requirements: ['layout', 'system'], environment: ['layout', 'system'], build: ['layout', 'mass'] };
   function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function num(v) { if (typeof v !== 'number') return v == null ? '' : String(v); var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : String(+v.toPrecision(2)); }
   function valueText(i) { if (i.value == null || typeof i.value === 'object') return ''; return num(i.value) + (i.unit ? ' ' + i.unit : ''); }
   function mark(s) { return '<span class="mark ' + s + '" data-tip="' + STATUS_WORD[s] + '"></span>'; }
@@ -687,6 +688,28 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       }
     });
     var bracketMeshes = (d.brackets || []).map(function (b) { var mesh = new T.Mesh(geometry(b.v, b.f), new T.MeshLambertMaterial({ color: 0x8d8b84, flatShading: true, clippingPlanes: [clip] })); scene.add(mesh); return mesh; });
+    /* what holds and connects the parts: corner rails, stack rods, mount blocks and cables, from the layout's own boxes */
+    var hw = sc.hardware || {}, hardware = new T.Group(), railGroup = new T.Group(), hwTargets = []; hardware.add(railGroup); scene.add(hardware);
+    var metal = new T.MeshLambertMaterial({ color: 0x8d8b84, flatShading: true, clippingPlanes: [clip] }), railMat = new T.MeshLambertMaterial({ color: 0xb9b7b0, flatShading: true, transparent: true, opacity: 0.55, clippingPlanes: [clip] });
+    function hwBox(b, mat, tip, into) { var g = new T.BoxGeometry(b[1][0] - b[0][0], b[1][1] - b[0][1], b[1][2] - b[0][2]); g.translate((b[1][0] + b[0][0]) / 2, (b[1][1] + b[0][1]) / 2, (b[1][2] + b[0][2]) / 2); var m = new T.Mesh(g, mat); m.userData.tip = tip; (into || hardware).add(m); hwTargets.push(m); return m; }
+    (hw.rails || []).forEach(function (b) { hwBox(b, railMat, 'Corner rail\nOne of the frame\'s four rails. The satellite slides out of its deployer on them.', railGroup); });
+    (hw.rods || []).forEach(function (b) { hwBox(b, metal, 'Stack rod\n' + (hw.rods_how ? cap(hw.rods_how) + '.' : 'One of four rods that hold the stack.') + '\nM3 rod in a spacer tube (ASSUMED).'); });
+    var designedFor = {}; (d.brackets || []).forEach(function (b) { designedFor[b.part_id] = 1; });
+    (hw.mounts || []).forEach(function (m) { if (!designedFor[m.part_id]) hwBox(m.box, metal, 'Mount for ' + (m.part || 'a part') + '\n' + (m.how ? cap(m.how) + '.' : '') + '\nThe block is the space kept for the mount. Its shape is not designed here.'); });
+    (hw.cables || []).forEach(function (c) {
+      var mat = new T.MeshLambertMaterial({ color: new T.Color(css(c.kind === 'data' || c.kind === 'image' ? '--s5' : '--s2')), clippingPlanes: [clip] });
+      var tip = (c.kind === 'data' ? 'Data cable' : c.kind === 'image' ? 'Image data cable' : c.kind === 'battery' ? 'Battery cable' : 'Power cable') + '\n' + c.from + ' to ' + c.to + '\n' + (c.interface ? c.interface + ' · ' : '') + c.wires + ' conductors · ' + num(c.length_mm) + ' mm\nShortest route through free space. Connector positions are ASSUMED.';
+      for (var i = 1; i < c.path.length; i++) {
+        var a = new T.Vector3(c.path[i - 1][0], c.path[i - 1][1], c.path[i - 1][2]), b = new T.Vector3(c.path[i][0], c.path[i][1], c.path[i][2]), len = a.distanceTo(b); if (len < 0.01) continue;
+        var g = new T.CylinderGeometry(1.1, 1.1, len, 8); g.translate(0, len / 2, 0); var m = new T.Mesh(g, mat); m.position.copy(a); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), b.clone().sub(a).normalize()); m.userData.tip = tip; hardware.add(m); hwTargets.push(m);
+        var j = new T.Mesh(new T.SphereGeometry(1.1, 8, 6), mat); j.position.copy(b); j.userData.tip = tip; hardware.add(j);
+      }
+    });
+    function hardwareAt(e) {
+      if (!hardware.visible) return null;
+      var b = cv.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1), cam);
+      var hit = ray.intersectObjects(hwTargets.filter(function (m) { return m.parent.visible; }))[0]; return hit ? hit.object.userData.tip : null;
+    }
     if (sc.com_box) { var cb = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(sc.com_box[0] * 2, sc.com_box[1] * 2, sc.com_box[2] * 2)), new T.LineBasicMaterial({ color: new T.Color(css('--accent')), depthTest: false, transparent: true, opacity: 0.8 })); cb.position.set(centre[0], centre[1], centre[2]); cb.renderOrder = 4; cb.visible = false; scene.add(cb); var comBox = cb; }
     // centre of mass marker
     if (sc.com) { var dot = new T.Mesh(new T.SphereGeometry(Math.max(2.5, longest / 110), 16, 12), new T.MeshBasicMaterial({ color: ink, depthTest: false })); dot.position.set(sc.com[0], sc.com[1], sc.com[2]); dot.renderOrder = 5; scene.add(dot); }
@@ -761,6 +784,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         fe.mat.uniforms.uMounts.value = st.mode === 'layout' ? 0 : 1;
       }
       bracketMeshes.forEach(function (b) { b.visible = st.mode === 'layout'; });
+      railGroup.visible = !(fe && fe.mesh.visible);
       if (typeof comBox !== 'undefined') comBox.visible = st.balance && st.mode === 'layout';
       box.visible = !(fe && fe.mesh.visible);
       hud();
@@ -783,6 +807,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         else p.group.matrix.makeTranslation(tx, ty, tz);
         p.group.matrixWorldNeedsUpdate = true;
       });
+      hardware.visible = st.mode === 'layout' && st.explode < 0.02;
       if (st.spin && !drag) th += 0.004;
       cam.position.set(centre[0] + r * Math.cos(ph) * Math.sin(th), centre[1] + r * Math.cos(ph) * Math.cos(th), centre[2] + r * Math.sin(ph)); cam.up.set(0, 0, 1); cam.lookAt(centre[0], centre[1], centre[2]);
       dl.position.copy(cam.position).add(new T.Vector3(200, 100, 400));
@@ -802,7 +827,8 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
       hoverWait = 0; if (drag || !lastMove) return;
       var p = partAt(lastMove);
       if (p !== st.hover) { st.hover = p; parts.forEach(glow); cv.style.cursor = p ? 'pointer' : ''; }
-      if (p) showTip(partTip(p), lastMove.clientX, lastMove.clientY); else hideTip();
+      var hwTip = p ? null : hardwareAt(lastMove);
+      if (p) showTip(partTip(p), lastMove.clientX, lastMove.clientY); else if (hwTip) showTip(hwTip, lastMove.clientX, lastMove.clientY); else hideTip();
     }
     cv.addEventListener('pointerleave', function () { lastMove = null; if (st.hover) { st.hover = null; parts.forEach(glow); } hideTip(); });
     cv.addEventListener('pointermove', function (e) { if (!drag) { if (e.pointerType !== 'touch') { lastMove = e; if (!hoverWait) hoverWait = requestAnimationFrame(hoverNow); } return; } hideTip(); var dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; th -= dx * 0.008; ph = Math.max(-1.45, Math.min(1.45, ph + dy * 0.008)); drag = [e.clientX, e.clientY]; });

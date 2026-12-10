@@ -130,13 +130,24 @@ BUS_ASSUMED = ("Two boards of the card stack connect through the stack connector
                "cable (ASSUMED: makers' bus pin-outs are not in the catalog, so a pin clash is not checked).")
 
 
+STACK = "__card_stack__"
+STACK_ASSUMED = ("A cable from a board of the card stack leaves from the outside of the stack, at the point nearest the "
+                 "other part (ASSUMED: makers' connector positions are not in the catalog).")
+
+
+def stack_ids(run: C.RunRecord) -> set[str]:
+    """The part ids that sit in the card stack (V6's rule; none when V6 is not installed)."""
+    from ..engine import parts as P
+    P.v6_rules()
+    if P.STACK_BOARD is None:
+        return set()
+    return {p.part_id for p in run.parts if p.role == "packed" and p.catalog_id and P.STACK_BOARD(p.catalog_id)}
+
+
 def stack_links(run: C.RunRecord, links: list[dict]) -> tuple[list[dict], list[dict]]:
     """(routes on the stack connector, links that still need a cable): a link between two boards of the card stack
     is carried by the connector that joins every board of the stack, so it gets no cable."""
-    from ..engine import parts as P
-    if P.STACK_BOARD is None:
-        return [], links
-    in_stack = {p.part_id for p in run.parts if p.catalog_id and P.STACK_BOARD(p.catalog_id)}
+    in_stack = stack_ids(run)
     on_bus, cables = [], []
     for link in links:
         if link["from"] in in_stack and link["to"] in in_stack:
@@ -188,9 +199,23 @@ def route_harness(inp: C.RouteHarnessIn) -> C.RouteHarnessOut:
     t0 = time.time()
     links, not_routed, assumed = netlist(run, set((g.get("world") or {}).keys()))
     on_bus, links = stack_links(run, links)
-    r = H.route(g, links)
+    # A cable between a stack board and a part outside the stack leaves from the stack's outside (boards sit 2.2 mm
+    # apart, with no room between them for a connector), so the router sees the stack as one block.
+    block = (g.get("static_boxes") or {}).get("stack_reserve")
+    in_stack = stack_ids(run)
+    routed_from = links
+    if block and in_stack:
+        g = {**g, "world": {**(g.get("world") or {}), STACK: [block["lo"], block["hi"]]}}
+        routed_from = [{**ln, "from": STACK if ln["from"] in in_stack else ln["from"],
+                        "to": STACK if ln["to"] in in_stack else ln["to"]} for ln in links]
+        if any(a != b for a, b in zip(routed_from, links)):
+            assumed = sorted(set(assumed) | {STACK_ASSUMED})
+    r = H.route(g, routed_from)
     for x, ln in zip(r["routes"], links):
         x["wires_why"] = ln.get("wires_why", "")
+        x["from"], x["to"] = ln["from"], ln["to"]
+        if x.get("problem"):
+            x["problem"] = x["problem"].replace(STACK, "the card stack")
     r["routes"] = r["routes"] + on_bus
     if on_bus:
         assumed = sorted(set(assumed) | {BUS_ASSUMED})
