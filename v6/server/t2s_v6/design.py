@@ -258,7 +258,7 @@ def named_parts(statement, design, analysis):
     The Builder sizes from the mission type alone, so a technology demonstration gets no camera even when the sentence
     asks for one. Returns ({slot: (catalog id, qty)}, log entries) for the best-ranked part of each such kind."""
     from t2s.builder import catalog, recommend
-    from t2s_v6 import prompt
+    from t2s_v6 import library, prompt
     picks = analysis.get("picks") or {}
     kinds_picked = set()
     for pick in picks.values():
@@ -292,7 +292,8 @@ def named_parts(statement, design, analysis):
             log.append({"slot": slot, "tried": "a " + catalog.CATEGORIES[kind].lower(), "kept": False,
                         "why": "you named one, but no catalog part of this kind fits a %gU" % analysis["size_u"]})
             continue
-        entry = ranked[0][1]
+        # the best-ranked part that mounts by itself; a bare daughterboard only when nothing else is ranked
+        entry = next((candidate for _, candidate in ranked if not library.daughterboard(candidate)), ranked[0][1])
         selections[slot] = (entry["id"], wanted["qty"])
         log.append({"slot": slot, "replaced": "nothing in this slot", "with": "%d x %s" % (wanted["qty"], recommend.name(entry)), "kept": True,
                     "why": "you named a " + described + catalog.CATEGORIES[kind].lower() + ", and the mission type alone would have left it out"})

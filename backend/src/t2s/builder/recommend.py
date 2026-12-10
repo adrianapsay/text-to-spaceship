@@ -342,9 +342,13 @@ def pick_payload(ctx: dict) -> dict:
     if mt == "communications":
         service = req.get("comms.service") or "store_forward"
         if service == "ais_adsb":
-            return {"slot": "payload", "label": SLOT["payload"].label, "items": [], "status": "missing",
-                    "why": "The catalog has no AIS or ADS-B receiver yet: add your own receiver as a custom part.",
-                    "need": "an AIS/ADS-B receiver", "alternatives": [], "flags": []}
+            # the catalog has no such receiver: a labelled block stands in for it, so the design is not sized, packed
+            # and drawn without its payload
+            return {"slot": "payload", "label": SLOT["payload"].label, "items": [(placeholder_payload(req), 1)],
+                    "status": "placeholder",
+                    "why": "The catalog has no AIS or ADS-B receiver yet: a placeholder block stands in for yours.",
+                    "need": "an AIS/ADS-B receiver", "alternatives": [],
+                    "flags": ["placeholder: replace with your receiver's real data and CAD"]}
         band = "s" if service == "relay" else "uhf"
         radios = [c for c in K.by_category("radio") if band in P.band(c)]
         radios, rejected = _split_fit(radios, ctx["size"])

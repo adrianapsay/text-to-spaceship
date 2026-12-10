@@ -202,7 +202,12 @@ def read(text):
         if found:
             answers.append({"qid": qid, "value": value, "why": "from the words: " + found.group(0).strip() + " (" + what + ")"})
     typed = [answer for answer in answers if answer["qid"] == "mission.type"]
-    if re.search(r"radar|instrument|payload", lower) and not typed and not re.search(r"picture|image|imaging|camera|photo|relay|radio|communicat", lower):
+    names_own = re.search(r"radar|instrument|payload", lower) and not re.search(r"picture|image|imaging|camera|photo|relay|radio|communicat", lower)
+    # a radar is never a catalog camera, whatever it "images"; and a payload whose mass or power you state is your own
+    is_radar = re.search(r"radar|\bsar\b|synthetic aperture", lower) is not None
+    sized = any(answer["qid"] in ("payload.mass_kg", "payload.power_w") for answer in answers)
+    sized_own = sized and re.search(r"payload|instrument", lower) and not re.search(r"camera|picture|photo|relay|radio|communicat", lower)
+    if not typed and (names_own or is_radar or sized_own):
         answers.insert(0, {"qid": "mission.type", "value": "science", "why": "you named your own payload (taken as a science mission: ASSUMED)"})
 
     wanted_kinds = []
