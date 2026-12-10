@@ -65,7 +65,7 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     found = found + [finding for finding in prompt.apply(design, stated) if finding["qid"] != "mission.type"]
     if not found and not stated["size_u"]:
         stated["not_used"].append({"what": "the whole sentence", "serious": True,
-                                   "why": "no word in it set a requirement, so every value below is a default. Say what the satellite should do, its size, orbit or payload."})
+                                   "why": "no word in it set a requirement, so every value below is a default. Say what the satellite should do, its size, orbit or payload"})
     lower_statement = statement.lower()
     life_stated = any(finding.get("qid") == "mission.lifetime_years" for finding in found)
     thruster_asked = re.search(r"propulsion|thruster|hold (?:its|the) (?:orbit|altitude)|orbit raising|change orbit|de-?orbit", lower_statement) is not None
@@ -688,6 +688,9 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
     out["extra_checks"] = extra_checks.run(analysis)
     if analysis["size_u"] not in FORM_FACTOR:
         out["layout"] = {"status": "not_run", "why": "The packer has 3U, 6U and 12U frames; this design is %gU." % analysis["size_u"]}
+        return save(out, started_at)
+    if any(unused["what"] == "the whole sentence" for unused in found.get("not_used") or []):
+        out["layout"] = {"status": "not_run", "why": "No word in the sentence set a requirement, so every value here is a default and no layout was packed. Say what the satellite should do, its size, orbit or payload."}
         return save(out, started_at)
     layout_rounds = []
     round_states = []

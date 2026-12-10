@@ -106,7 +106,7 @@ def read(text):
         if size_u == int(size_u):
             size_u = int(size_u)
         if size_u not in SIZES_BUILT:
-            not_used.append({"what": "a %gU size" % size_u, "why": "the Builder has frames for 1U, 1.5U, 2U, 3U, 6U and 12U only, so it chose the size itself"})
+            not_used.append({"what": "a %gU size" % size_u, "serious": True, "why": "the Builder has frames for 1U, 1.5U, 2U, 3U, 6U and 12U only, so it chose the size itself. The design below is not the size you asked for"})
             size_u = None
     for pattern, what, why in UNSUPPORTED:
         if re.search(pattern, lower):
@@ -140,7 +140,7 @@ def read(text):
         answers.append({"qid": "orbit.choice", "value": "sso", "why": "you gave an altitude (a sun-synchronous orbit is ASSUMED)"})
         answers.append({"qid": "orbit.altitude_km", "value": altitude, "why": altitude_why})
 
-    match = re.search(NUMBER + r"\s*(?:-| )?years?", lower)
+    match = re.search(NUMBER + r"\s*(?:-| )?(?:years?|yrs?)\b", lower)
     if match:
         answers.append({"qid": "mission.lifetime_years", "value": float(match.group(1)), "why": "you asked for " + match.group(0).strip()})
 
@@ -175,10 +175,13 @@ def read(text):
     if re.search(r"high.resolution|sharpest|best image", lower):
         prefs["imaging"] = 1.0
 
-    match = re.search(NUMBER + r"\s*[x×]\s*" + NUMBER + r"\s*[x×]\s*" + NUMBER + r"\s*mm", lower)
+    match = re.search(NUMBER + r"\s*[x×]\s*" + NUMBER + r"\s*[x×]\s*" + NUMBER + r"\s*(mm|cm)\b", lower)
+    if not match and re.search(NUMBER + r"\s*[x×]\s*" + NUMBER + r"\s*[x×]\s*" + NUMBER, lower):
+        not_used.append({"what": "a box size not in mm or cm", "serious": True, "why": "box sizes are read as A x B x C mm or cm only, so this was not read as a box. Give the three sizes in mm"})
     if match:
-        container = {"inner_mm": [float(match.group(1)), float(match.group(2)), float(match.group(3))]}
-        after = re.search(r"mm\s+(?!with\b|under\b|and\b|that\b|for\b)([a-z ]{3,40}?)(?:,| with| under| and|\.|$)", lower[match.start():])
+        scale = 10.0 if match.group(4) == "cm" else 1.0
+        container = {"inner_mm": [scale * float(match.group(1)), scale * float(match.group(2)), scale * float(match.group(3))]}
+        after = re.search(r"(?:mm|cm)\s+(?!with\b|under\b|and\b|that\b|for\b)([a-z ]{3,40}?)(?:,| with| under| and|\.|$)", lower[match.start():])
         before = re.search(r"((?:[a-z]+ ){1,3})$", lower[:match.start()])
         if after:
             container["name"] = after.group(1).strip().capitalize()
@@ -264,7 +267,7 @@ def apply(design, findings):
         try:
             questions.answer(design, qid, value, source="statement")
         except ValueError as error:
-            findings["not_used"].append({"what": "%s = %s" % (qid, finding["value"]), "why": "the Builder does not accept this value: " + str(error)})
+            findings["not_used"].append({"what": "%s (%s)" % (finding.get("why") or qid, finding["value"]), "serious": True, "why": "the Builder does not accept this value: " + str(error) + ". The design below uses a default instead"})
             continue
         set_here.add(qid)
         finding = dict(finding)

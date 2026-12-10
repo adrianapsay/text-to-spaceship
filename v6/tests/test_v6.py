@@ -493,3 +493,16 @@ def test_a_stated_pixel_size_lifts_the_camera_size_limit():
     assert recommend.CAMERA_SHARE_MAX == design.CAMERA_SHARE
     design.builder_design("Design a CubeSat that takes pictures of Earth.", None, {})
     assert recommend.CAMERA_SHARE_MAX is None
+
+
+def test_reader_handles_awkward_wording():
+    from t2s_v6 import prompt
+    read = prompt.read("A 3U cubesat at 500km SSO with a 5W payload, 2yr life")
+    assert {"qid": "mission.lifetime_years", "value": 2.0, "why": "you asked for 2yr"} in read["answers"]
+    box = prompt.read("A box 20 x 15 x 10 cm with a camera and a battery.")
+    assert box["container"]["inner_mm"] == [200.0, 150.0, 100.0]
+    inches = prompt.read("A box 10 x 8 x 6 inches with a camera and a battery.")
+    assert inches["container"] is None
+    assert [entry for entry in inches["not_used"] if entry.get("serious") and "mm or cm" in entry["what"]]
+    big = prompt.read("A 27U satellite with a telescope.")
+    assert [entry for entry in big["not_used"] if entry.get("serious") and entry["what"] == "a 27U size"]
