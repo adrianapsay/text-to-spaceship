@@ -435,3 +435,14 @@ def test_a_certified_layout_where_the_instrument_sees_out_is_preferred(monkeypat
     assert chosen == "third" and log[0]["kept"]              # the uncertified second layout is never taken
     chosen, log = design.layout_that_sees_out("run", compare, "third", {})
     assert chosen == "third" and log == []
+
+
+def test_a_box_design_runs_from_the_sentence_to_a_saved_layout(tmp_path, monkeypatch):
+    # the whole flow, so a change to one branch (the CubeSat's) cannot break the other unnoticed
+    from t2s_v6 import design
+    monkeypatch.setenv("T2S_V4_DATA", str(tmp_path / "v4"))
+    monkeypatch.setenv("T2S_V4_WORKERS", "0")
+    monkeypatch.setattr(design, "DESIGNS_FOLDER", str(tmp_path / "designs"))
+    out = design.design("Rover electronics box 250 x 200 x 100 mm with a battery, a radio and a camera.", name="box-test", budget_evals=200)
+    assert out["kind"] == "container" and out["variant"]["variant"]["placements"]
+    assert len(out["variant"]["variant"]["placements"]) == 3 and not out["variant"]["variant"]["unplaced"]
