@@ -19,6 +19,8 @@ because the other choice was replacing V3 functions while the program runs (what
 | `docs/USE-FROM-YOUR-AGENT.md` | One table row | A V4 test checks that the guide lists every tool. |
 | `v4/server/t2s_v4/activity.py` | `fcntl` imported only where it exists; `_lock`, `_unlock`, `_pread` use `msvcrt` and `lseek` on Windows | The Fusion check talks to Fusion's MCP server, which listens only on the computer Fusion runs on, so V4 has to run on Windows too. No change on Linux or macOS. |
 | `v4/server/t2s_v4/engine/worker.py` | `wall_guard` does nothing when `signal.SIGALRM` does not exist | Windows has no SIGALRM; the parent's timeout still stops a packer that runs too long. No change on Linux or macOS. |
+| `backend/src/t2s/builder/analysis/structure.py` | `unit_format(dims)` and the switch `UNIT_FORMAT_PACKS`; `packing_fit` returns `stage2` for a frame-width part when the switch is on | V7. A PC/104 board or a 10 x 10 cm unit could never be placed as a plain box, so 128 catalog parts were unusable. V6 turns the switch on and gives the packer a notched outline for them. Off, nothing changes. |
+| `v4/server/t2s_v4/engine/parts.py` | `STACK_BOARD`: a function V6 sets; a board it names gets the `pcb` tag | V7. The frame model has had a PC/104 card stack since V2; V4 never tagged a part for it. Unset, no part is tagged, as before. |
 
 Folder and package: `v5/` is now `v6/`, `t2s_v5` is now `t2s_v6`. Saved designs made by V5 still load.
 

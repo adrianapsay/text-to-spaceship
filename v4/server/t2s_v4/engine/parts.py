@@ -47,6 +47,7 @@ SUBSYSTEM_SLOTS = {
     "obc": ("obc",), "gnss": ("gnss",), "propulsion": ("propulsion",), "structure": ("structure",),
 }
 PACKED_SIZES = ("3U", "6U", "12U")
+STACK_BOARD = None      # V6 sets this to a function(catalog id) -> True for a PC/104 board that goes in the card stack
 
 
 @dataclass
@@ -461,7 +462,8 @@ def build_records(plan_parts_: list[RunPart], stl: dict[str, bytes]) -> dict:
             e.subsystem_override = V3_SUBSYSTEM.get(p.subsystem or "", "unknown")
         else:
             e.subsystem_override = SUBSYSTEM.get(p.category, "unknown")
-        e.tags, e.tags_user = [], True                  # send.py: no automatic PC/104-stack tag
+        # send.py gives no PC/104-stack tag. V6 sets STACK_BOARD, and a board it names joins the frame model's stack.
+        e.tags, e.tags_user = (["pcb"] if STACK_BOARD is not None and STACK_BOARD(p.catalog_id) else []), True
         r = build_part(data, e.name, e.id, units="mm", units_confirmed=True, file=e.file)
         recs[p.part_id] = ProjectStore.apply_entry(r, e)
     return recs

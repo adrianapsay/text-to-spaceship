@@ -14,6 +14,8 @@ What it does, from V5:
 
 What is new in V6:
 
+- **Standard boards and units can be placed (V7, 2026-12-10).** A part as wide as the frame (a PC/104 board, a 10 x 10 cm attitude unit) could never be placed, so the fix loop swapped it for a small module and the frame came out nearly empty. Such a part now gets an outline trimmed to the frame's inner section with the corners notched for the rails (ASSUMED outline, replaced by the maker's CAD when imported). Thin boards (up to 16.5 mm) join the frame model's PC/104 card stack: flat, on the long axis, 15.24 mm apart, on four rods. For the MinXSS sentence the layout went from 5 of 7 checks with the attitude unit left out, to certified with every part placed.
+
 - **The payload is packed (V7, 2026-12-10).** A payload with no catalog part (a spectrometer, a radar) used to count in the mass budget but was never sent to the layout, so the satellite was packed and drawn without its instrument. It is now packed as a block of its mass, power and volume and listed in the parts table. The block's shape is ASSUMED. Blocks made this way are remembered in `v6/data/payload-parts.json` (not committed).
 
 - **One pipeline.** No runtime patches. See `docs/V6-CHANGES.md` for each file changed outside `v6/`.

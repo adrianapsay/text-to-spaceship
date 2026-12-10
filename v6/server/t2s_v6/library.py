@@ -333,6 +333,10 @@ def install():
     entries, skipped = converted()
     added = catalog.add_entries(entries, "library.json")
     catalog.add_entries(saved_payload_parts(), "payload-parts.json")
+    from t2s.builder.analysis import structure
+    structure.UNIT_FORMAT_PACKS = True          # register_cad gives the packer the notched outline of such parts
+    from t2s_v4.engine import parts as v4_parts
+    v4_parts.STACK_BOARD = stack_board
     _installed["done"] = True
     _installed["entries"] = added
     _installed["skipped"] = skipped
@@ -392,14 +396,94 @@ def stl_path(entry_id):
     return os.path.join(LIBRARY_FOLDER, "stl", "missing.stl")
 
 
+UNIT_OUTLINE_NAME = "unit-format-outline.stl"
+OUTSIDE_CATEGORIES = ("structure", "solar_panel", "antenna")      # the frame and what sits outside it keep their shape
+STACK_SLOT_MM = 16.5        # a board up to this thick takes one slot of the PC/104 stack (pitch 15.24 mm)
+STACK_BOARD_MM = 13.0       # its thickness in the stack: the pitch less the 2.2 mm kept between parts (ASSUMED: the
+                            # stack connector reaches into the next board's slot)
+
+
+def stack_board(catalog_id):
+    """True for a PC/104-class board: as wide as the frame both ways and thin enough for one slot of the card stack."""
+    from t2s.builder import catalog
+    from t2s.builder.analysis import structure
+    entry = catalog.by_id(catalog_id)
+    dims = catalog.dims_mm(entry) if entry else None
+    if not dims or entry["category"] in OUTSIDE_CATEGORIES:
+        return False
+    return structure.unit_format(dims) and min(dims) <= STACK_SLOT_MM
+
+
+def unit_format_mesh(dims):
+    """STL bytes for a part as wide as the frame (a PC/104 board, a 10 x 10 cm unit): its box, trimmed to the room the
+    frame model leaves between the walls, with the four corners notched where the rails run. The outline is ASSUMED:
+    real boards have notched corners of their own, and the maker's CAD replaces this when it is imported."""
+    import numpy
+    import trimesh
+    from t2s.builder.analysis import structure
+    thin = min(range(3), key=lambda axis: dims[axis])
+    wide = [axis for axis in range(3) if axis != thin]
+    half_room = (100.0 - 2 * structure.WALL - 2 * structure.C_WALL) / 2.0 - 0.05
+    rail_free = 50.0 - structure.RAIL - structure.C_WALL - 0.05
+    half_a = min(dims[wide[0]] / 2.0, half_room)
+    half_b = min(dims[wide[1]] / 2.0, half_room)
+    notch_a = min(half_a, rail_free)
+    notch_b = min(half_b, rail_free)
+    outline = [(notch_a, -half_b), (notch_a, -notch_b), (half_a, -notch_b), (half_a, notch_b), (notch_a, notch_b), (notch_a, half_b),
+               (-notch_a, half_b), (-notch_a, notch_b), (-half_a, notch_b), (-half_a, -notch_b), (-notch_a, -notch_b), (-notch_a, -half_b)]
+    half_thin = (min(dims[thin], STACK_BOARD_MM) if dims[thin] <= STACK_SLOT_MM else dims[thin]) / 2.0
+    count = len(outline)
+    vertices = []
+    for side in (-half_thin, half_thin):
+        for a, b in outline:
+            point = [0.0, 0.0, 0.0]
+            point[wide[0]] = a
+            point[wide[1]] = b
+            point[thin] = side
+            vertices.append(point)
+    bottom_centre = [0.0, 0.0, 0.0]
+    bottom_centre[thin] = -half_thin
+    top_centre = [0.0, 0.0, 0.0]
+    top_centre[thin] = half_thin
+    vertices.append(bottom_centre)
+    vertices.append(top_centre)
+    faces = []
+    for index in range(count):
+        following = (index + 1) % count
+        faces.append([2 * count, following, index])
+        faces.append([2 * count + 1, count + index, count + following])
+        faces.append([index, following, count + following])
+        faces.append([index, count + following, count + index])
+    mesh = trimesh.Trimesh(vertices=numpy.array(vertices), faces=numpy.array(faces), process=True)
+    mesh.fix_normals()
+    return mesh.export(file_type="stl")
+
+
 def register_cad(entry_ids):
-    """Give the packer the library STL of these parts. Returns {entry id: "registered" | "kept" | reason it failed}."""
+    """Give the packer the shape of these parts: the library STL, or for a part as wide as the frame the notched
+    outline (unit_format_mesh). Returns {entry id: "registered" | "kept" | "frame-width outline" | reason it failed}."""
+    from t2s.builder import catalog
+    from t2s.builder.analysis import structure
     from t2s.builder.cad import CAD_DIR, CadError, CadStore
     install()
     store = CadStore(CAD_DIR)
     by_id = dict((entry["id"], entry) for entry in _installed["entries"])
     result = {}
     for entry_id in entry_ids:
+        catalog_entry = catalog.by_id(entry_id)
+        dims = catalog.dims_mm(catalog_entry) if catalog_entry else None
+        stored = store.entry(entry_id)
+        packed_inside = catalog_entry is not None and catalog_entry["category"] not in OUTSIDE_CATEGORIES
+        if dims and packed_inside and structure.unit_format(dims) and not (stored and stored.get("origin") == "manufacturer"):
+            if stored and stored.get("source_name") == UNIT_OUTLINE_NAME:
+                result[entry_id] = "frame-width outline"
+                continue
+            try:
+                store.import_file(entry_id, UNIT_OUTLINE_NAME, unit_format_mesh(dims), origin="reconstructed")
+                result[entry_id] = "frame-width outline"
+            except (CadError, KeyError, ValueError) as error:
+                result[entry_id] = "not accepted: " + str(error)
+            continue
         if entry_id not in by_id:
             continue
         if store.entry(entry_id):

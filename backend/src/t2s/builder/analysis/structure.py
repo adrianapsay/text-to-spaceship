@@ -81,9 +81,29 @@ def packing_fit(dims: tuple | None, size) -> str | None:
                 (p[0] <= room[0] - clear or p[1] <= room[1] - clear):
             return "stage2"
     o = outer(size)
+    if UNIT_FORMAT_PACKS and unit_format(dims):
+        # a standard CubeSat board or unit (PC/104 class, 10 x 10 cm units): it sits on the frame's long axis with
+        # its corners notched for the rails. V6 gives the packer that outline (t2s_v6.library.unit_format_mesh).
+        if any(p[2] <= room[2] - PACK_SLACK and p[0] <= o[0] and p[1] <= o[1] for p in perms):
+            return "stage2"
     if any(all(p[i] <= o[i] - PACK_SLACK for i in range(3)) for p in perms):
         return "stage1"
     return "too_big"
+
+
+UNIT_FORMAT_PACKS = False                 # set by V6 when it supplies the notched outline
+UNIT_SIDE_MM = 100.5                      # the CubeSat unit's side, with a little room for rounding in datasheets
+
+
+def unit_format(dims: tuple | None) -> bool:
+    """A part as wide as the frame in two directions: both of its two larger sides are too long to clear the corner
+    rails as a plain box, and neither is longer than one CubeSat unit."""
+    if dims is None:
+        return False
+    big = sorted(dims, reverse=True)
+    clear = 2 * (RAIL - WALL + C_WALL)
+    limit = 100.0 - 2 * WALL - 2 * C_WALL - clear
+    return big[1] > limit and big[0] <= UNIT_SIDE_MM
 
 
 def structure_calcs(ctx: dict) -> dict:

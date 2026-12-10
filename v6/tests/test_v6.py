@@ -268,3 +268,46 @@ def test_a_payload_with_no_catalog_part_is_packed_as_a_block(tmp_path, monkeypat
     again = design.brief_from_picks("payload-test", "A 3U CubeSat with a 2.5 W spectrometer.", analysis, {})
     assert again["required_parts"][0]["catalog_id"] == entry["id"]
     assert len(library.saved_payload_parts()) == 1
+
+
+def test_a_frame_width_part_gets_a_notched_outline_that_clears_the_rails():
+    import io
+    import trimesh
+    from t2s.builder.analysis import structure
+    from t2s_v6 import library
+    assert structure.unit_format((100.0, 100.0, 51.6))
+    assert structure.unit_format((95.89, 90.17, 5.5))
+    assert not structure.unit_format((65.0, 40.0, 6.5))
+    assert not structure.unit_format((325.0, 83.0, 7.0))
+    mesh = trimesh.load(io.BytesIO(library.unit_format_mesh((100.0, 100.0, 51.6))), file_type="stl")
+    assert mesh.is_watertight
+    room = 100.0 - 2 * structure.WALL - 2 * structure.C_WALL
+    assert max(mesh.extents[0], mesh.extents[1]) < room
+    assert abs(mesh.extents[2] - 51.6) < 1e-4
+    rail_free = 50.0 - structure.RAIL - structure.C_WALL
+    corner = [vertex for vertex in mesh.vertices if abs(vertex[0]) > rail_free and abs(vertex[1]) > rail_free]
+    assert corner == []
+
+
+def test_only_thin_frame_width_boards_join_the_card_stack():
+    from t2s.builder import catalog
+    from t2s_v6 import library
+    library.install()
+    by_name = dict((entry["id"], entry) for entry in catalog.components())
+    assert library.stack_board("lib-gomspace-nanopower-p31u")            # 92.9 x 89.3 x 15.3 mm: one slot
+    assert not library.stack_board("lib-adcole-mai-400")                 # 51.6 mm thick: a unit, not a board
+    assert not library.stack_board("lib-gomspace-nanocom-ax100")         # 65 x 40 mm: a small module
+    assert not library.stack_board("lib-gomspace-msp-a-1-1")             # a solar panel sits outside
+    board = library.unit_format_mesh(catalog.dims_mm(by_name["lib-gomspace-nanopower-p31u"]))
+    import io
+    import trimesh
+    assert trimesh.load(io.BytesIO(board), file_type="stl").extents[2] <= library.STACK_BOARD_MM + 1e-4
+
+
+def test_with_the_outline_a_frame_width_part_counts_as_placeable():
+    from t2s.builder.analysis import structure
+    from t2s_v6 import library
+    library.install()
+    assert structure.packing_fit((100.0, 100.0, 51.6), 3) == "stage2"
+    assert structure.packing_fit((95.89, 90.17, 5.5), 3) == "stage2"
+    assert structure.packing_fit((120.0, 100.0, 50.0), 3) != "stage2"
