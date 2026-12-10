@@ -321,6 +321,9 @@ def pick_camera(ctx: dict) -> dict:
     return pick("payload", ranked, why, rejected, need=f"{gsd_need:g} m pixels in {', '.join(bands)}", flags=flags)
 
 
+PLACEHOLDER_FOR_MISSING = False     # True (V6): a payload kind the catalog lacks gets a labelled placeholder block
+
+
 def placeholder_payload(req: dict) -> dict:
     """The user's own instrument as a clearly labelled block (their numbers, ASSUMED shape)."""
     vol_u = float(req.get("payload.volume_u") or 0.5)
@@ -341,7 +344,7 @@ def pick_payload(ctx: dict) -> dict:
         return pick_camera(ctx)
     if mt == "communications":
         service = req.get("comms.service") or "store_forward"
-        if service == "ais_adsb":
+        if service == "ais_adsb" and PLACEHOLDER_FOR_MISSING:
             # the catalog has no such receiver: a labelled block stands in for it, so the design is not sized, packed
             # and drawn without its payload
             return {"slot": "payload", "label": SLOT["payload"].label, "items": [(placeholder_payload(req), 1)],
@@ -349,6 +352,10 @@ def pick_payload(ctx: dict) -> dict:
                     "why": "The catalog has no AIS or ADS-B receiver yet: a placeholder block stands in for yours.",
                     "need": "an AIS/ADS-B receiver", "alternatives": [],
                     "flags": ["placeholder: replace with your receiver's real data and CAD"]}
+        if service == "ais_adsb":
+            return {"slot": "payload", "label": SLOT["payload"].label, "items": [], "status": "missing",
+                    "why": "The catalog has no AIS or ADS-B receiver yet: add your own receiver as a custom part.",
+                    "need": "an AIS/ADS-B receiver", "alternatives": [], "flags": []}
         band = "s" if service == "relay" else "uhf"
         radios = [c for c in K.by_category("radio") if band in P.band(c)]
         radios, rejected = _split_fit(radios, ctx["size"])

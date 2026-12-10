@@ -293,7 +293,7 @@ def named_parts(statement, design, analysis):
                         "why": "you named one, but no catalog part of this kind fits a %gU" % analysis["size_u"]})
             continue
         # the best-ranked part that mounts by itself; a bare daughterboard only when nothing else is ranked
-        entry = next((candidate for _, candidate in ranked if not library.daughterboard(candidate)), ranked[0][1])
+        entry = next((row[1] for row in ranked if not library.daughterboard(row[1])), ranked[0][1])
         selections[slot] = (entry["id"], wanted["qty"])
         log.append({"slot": slot, "replaced": "nothing in this slot", "with": "%d x %s" % (wanted["qty"], recommend.name(entry)), "kept": True,
                     "why": "you named a " + described + catalog.CATEGORIES[kind].lower() + ", and the mission type alone would have left it out"})
