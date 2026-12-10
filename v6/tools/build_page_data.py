@@ -41,6 +41,9 @@ EXTRA_STAGE = {"battery_cycles": "power", "battery_soc": "power", "peak_power": 
 RANK = {"fail": 6, "estimate_concern": 5, "unproven": 4, "not_checked": 3, "estimate": 2, "pass": 1, "given": 0, "not_applicable": 0}
 
 
+NOTE_MARK = "this is a note, not a failed requirement"
+
+
 def short_item(item):
     checked = item.get("checked_by")
     how = None
@@ -52,8 +55,14 @@ def short_item(item):
     inputs = []
     for one in item.get("inputs") or []:
         inputs.append({"name": one.get("name"), "value": one.get("value"), "unit": one.get("unit"), "source": one.get("source")})
-    return {"key": item.get("key"), "title": item.get("title"), "status": item.get("status"), "value": item.get("value"), "unit": item.get("unit"), "limit": item.get("limit"),
-            "sentence": item.get("sentence"), "fix": item.get("fix"), "source": item.get("source"), "equation": item.get("equation"), "inputs": inputs,
+    status = item.get("status")
+    sentence = item.get("sentence")
+    if NOTE_MARK in (sentence or ""):
+        # V6 turned a requirement nobody stated into a note. V4 scores that "pass"; the page says it does not apply.
+        status = "not_applicable"
+        sentence = sentence[:sentence.index(NOTE_MARK) + len(NOTE_MARK)].rstrip() + (" (ASSUMED)." if "(ASSUMED)" in sentence else ".")
+    return {"key": item.get("key"), "title": item.get("title"), "status": status, "value": item.get("value"), "unit": item.get("unit"), "limit": item.get("limit"),
+            "sentence": sentence, "fix": item.get("fix"), "source": item.get("source"), "equation": item.get("equation"), "inputs": inputs,
             "assumptions": item.get("assumptions") or [], "how": how}
 
 
