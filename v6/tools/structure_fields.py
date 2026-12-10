@@ -24,6 +24,8 @@ def solve_fields(data_folder, name):
     from t2s.gd import environment
     from t2s.gd.layouts import run_frame_check
     from t2s_v4.engine import structure
+    from t2s_v6 import library
+    library.install()       # the same rules the saved check ran under (the stack, its ribs)
     design = json.load(open(os.path.join(DESIGNS_FOLDER, name, "design.json"), encoding="utf-8"))
     saved = design.get("structure") or {}
     if not saved.get("whole_satellite"):
