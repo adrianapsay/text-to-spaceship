@@ -75,8 +75,10 @@ COM_BOX_Z = 70.0               # CDS Rev 14.1 COM box half-height (mm, "shall")
 COM_SHIFT_MARGIN = 0.5         # the minimal shift puts the COM this far inside the box edge (rounding, standoff mass)
 STACK_OFFSET_MAX = 40.0        # ASSUMED longest gap (mm) the stack key leaves between the end plate and the nearest
                                # board, beyond the wall clearance; it grows as the key's cube (half the keys: ≤ 5 mm)
-STACK_COLUMNS = False           # True (V6): in a frame two units wide (6U, 12U) the stack key that is unused in the
-                               # default mode chooses the stack's axis, the frame's own or one column's
+STACK_OF_SLICES = False         # True (V6, where the stack holds most of the satellite): in a frame two units wide (6U,
+                               # 12U) the stack key that is unused in the default mode chooses the stack's axis, the
+                               # frame's own or one column's; and the stack never passes the middle of the frame from
+                               # its own end plate, so its rods run to the nearer plate
 ROD_MODEL = "v2.5-end-plate"   # meta["rod_model"]: PC/104 rods from the stack's end plate (absent: rules before v2.5)
 ROD_DIAMETER, ROD_DENSITY = 3.0, 7850.0          # PC/104 rods: M3 steel threaded rod (ASSUMED)
 SPACER_BORE, SPACER_DENSITY = s2.ROD_D, 2700.0   # spacer tubes: aluminium, ROD_KEEP outside, M3 clearance bore (ASSUMED)
@@ -383,13 +385,13 @@ class Stage2Model:
 
     def stack_centres(self) -> list[tuple[float, float]]:
         """Where the stack's axis may stand in the cross-section. One unit wide (3U): the frame's axis. Two units
-        wide along x or y (6U, 12U) with STACK_COLUMNS: the axis of each column as well, with the frame's axis as the
+        wide along x or y (6U, 12U) with STACK_OF_SLICES: the axis of each column as well, with the frame's axis as the
         middle option, so the default key (0.5) keeps the stack where it always was."""
         e = s2.ENVELOPE
         xs = [-e[0] / 4, e[0] / 4] if e[0] > 150.0 else [0.0]
         ys = [-e[1] / 4, e[1] / 4] if e[1] > 150.0 else [0.0]
         cols = [(float(x), float(y)) for y in ys for x in xs]
-        if not STACK_COLUMNS or len(cols) == 1:
+        if not STACK_OF_SLICES or len(cols) == 1:
             return [(0.0, 0.0)]
         return cols[:len(cols) // 2] + [(0.0, 0.0)] + cols[len(cols) // 2:]
 
@@ -419,10 +421,11 @@ class Stage2Model:
         if zmax < zmin:
             return None
         end, off = self.stack_place(key_z)
+        far_lo, far_hi = (0.5 * (zmin + zmax),) * 2 if STACK_OF_SLICES else (zmax, zmin)
         if end == "-z":
-            z0 = np.ceil(min(zmin + off, zmax) * 1000.0) / 1000.0
+            z0 = np.ceil(min(zmin + off, far_lo) * 1000.0) / 1000.0
         else:
-            z0 = np.floor(max(zmax - off, zmin) * 1000.0) / 1000.0
+            z0 = np.floor(max(zmax - off, far_hi) * 1000.0) / 1000.0
         for k, pid in enumerate(self.pcb):
             o = self.flat[pid]
             b = self.records[pid].orient_bounds[o]
