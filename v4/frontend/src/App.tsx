@@ -32,7 +32,7 @@ export default function App() {
   const mock = new URLSearchParams(search).has('mock');
   if (screenFromSearch(search) === 'live') return <LiveScreen key="live" mock={mock} />;
   const tq = new URLSearchParams(search);
-  if (tq.get('run') && tq.has('tour')) return <TourScreen key={`tour-${tq.get('run')}`} runId={String(tq.get('run'))} play={tq.has('play')} pace={tq.get('pace')} only={tq.get('only')} />;
+  if (tq.get('run') && tq.has('tour')) return <TourScreen key={`tour-${tq.get('run')}`} runId={String(tq.get('run'))} play={tq.has('play')} pace={tq.get('pace')} only={tq.get('only')} variant={tq.get('variant')} />;
   const pinned = liveRunFromSearch(search);
   if (pinned) return <LiveScreen key={`live-${pinned}`} pin={pinned} mock={mock} />;
   return <RunLoader key={search} search={search} onHome={() => go('')} mock={mock} />;

@@ -23,12 +23,31 @@ export interface TourStep {
   holdMs: number;
   /** Left out of the one-minute demo (detail for the team, not the general audience). */
   detail?: boolean;
+  /** A page drawn over the model instead of tags: the parts catalog. */
+  panel?: 'catalog';
 }
 
 const fmt = (x: number, d = 1) => `${+x.toFixed(d)}`;
 const num = (i?: PipelineItem) => (i && typeof i.value === 'number' ? i.value : null);
 
-export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | null, steps: GetStepsOut | null): TourStep[] {
+/** What V6's tools answered for this run, beyond the pipeline: read_sentence on the person's words and
+ * what_would_work on the run. A recording passes the agent's own results (window.__T2S_EXTRAS); otherwise the tour
+ * asks the server, and both tools are deterministic. */
+export interface TourExtras {
+  read?: { sentence: string; launch: string; launch_why: string; found: { qid: string; value: unknown; why?: string }[]; not_used: { word?: string; why?: string }[] } | null;
+  www?: { energy_margin_pct?: number | null; options: { about: string; title: string; text: string }[]; note: string } | null;
+  catalog?: TourCatalog | null;
+}
+/** The catalog the agents searched (a recording reads it from the server): size by category, the agents' searches
+ * and the parts the brief ended with. lib marks V6's parts library (catalog ids lib-…). */
+export interface TourCatalog {
+  total: number; lib: number;
+  cats: { label: string; n: number; lib: number }[];
+  picks: { id: string; name: string; vendor: string; label: string; mass_kg: number | null; dims_mm: number[] | null; host: string | null; lib: boolean }[];
+  searches: { q: string; n: number | null }[];
+}
+
+export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | null, steps: GetStepsOut | null, extras: TourExtras = {}): TourStep[] {
   const vv = view.variants[vid];
   if (!vv) return [];
   const env: Envelope = vv.envelope;
@@ -76,8 +95,45 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
     sceneAt: () => ({ scene: sc({ boxes: [], fit: 'frame' }), callouts: [] }),
   });
 
+  // 1b. what V6's reader took from the words: fixed patterns, no language model
+  const rs = extras.read;
+  if (rs && rs.found.length) {
+    const f = (q: string) => rs.found.find((x) => x.qid === q);
+    const assumed = (x?: { why?: string }) => /ASSUMED/.test(x?.why ?? '');
+    const alt = f('orbit.altitude_km'); const kind = f('mission.type'); const svc = f('comms.service');
+    const orb = f('orbit.choice'); const prop = f('propulsion.need');
+    const words = [
+      kind && `a ${String(kind.value)} mission`,
+      svc && svc.value === 'amateur' ? 'amateur radio' : svc && `${String(svc.value)} service`,
+      alt && `a ${String(alt.value)} km orbit`,
+      prop && prop.value === 'none' ? 'no thruster' : null,
+    ].filter(Boolean) as string[];
+    const corner: Vec3[] = [[-h[0], -h[1], h[2]], [h[0], h[1], h[2]], [h[0], -h[1], -h[2] * 0.2], [-h[0], h[1], -h[2] * 0.2]];
+    const tags: Callout[] = ([
+      alt && { title: 'Altitude', value: `${String(alt.value)} km`, x: alt },
+      orb && { title: 'Orbit', value: orb.value === 'sso' ? 'Sun-synchronous' : String(orb.value), x: orb },
+      svc && { title: 'Radio service', value: String(svc.value), x: svc },
+      { title: 'Launch levels', value: rs.launch.toUpperCase(), x: { why: rs.launch_why } },
+    ].filter(Boolean) as { title: string; value: string; x: { why?: string } }[]).slice(0, 4).map((t, n) => ({
+      id: `read-${n}`, icon: 'brief', title: t.title, anchor: { kind: 'point', p: corner[n], xray: true },
+      value: { key: t.title, value: t.value }, short: assumed(t.x) ? 'ASSUMED' : 'From your words',
+    }) as Callout);
+    const noLaunch = /no launch was named/i.test(rs.launch_why);
+    out.push({
+      key: 'read', stage: 'Requirements', title: 'What it read from your words', frames: 1, holdMs: 9000,
+      line: `A fixed reader with no language model in it took ${words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : words[0] ?? 'the mission'} from the sentence.${noLaunch ? ` No launch was named, so NASA's general GEVS levels are ASSUMED for the structure check.` : ''}${rs.not_used.length ? ` ${rs.not_used.length} ${rs.not_used.length === 1 ? 'phrase was' : 'phrases were'} not used, and the agent is told so.` : ''}`,
+      checked: 'Fixed word patterns, each value with the words it came from (V6 sentence reader, read_sentence)',
+      sceneAt: () => ({ scene: sc({ boxes: [], fit: 'frame' }), callouts: tags }),
+    });
+  }
+
   // 2. requirements
-  const gsd = it('req:imaging.gsd_m'); const life = it('req:mission.lifetime_years'); const orbit = it('orbit.choice');
+  const gsd = it('req:imaging.gsd_m'); const orbit = it('orbit.choice');
+  // the requirement's mission life, unless the analysis used another one (the pipeline can keep the Builder's default
+  // here while the orbit and radiation use the brief's): then neither is shown, rather than two that disagree
+  const lifeReq = it('req:mission.lifetime_years');
+  const usedYears = /the ([\d.]+)-year mission/.exec(it('orbit.lifetime')?.sentence ?? '')?.[1];
+  const life = lifeReq && usedYears && !String(lifeReq.value ?? '').startsWith(String(Number(usedYears))) ? undefined : lifeReq;
   const reqTags: Callout[] = [
     gsd && { id: 'gsd', icon: 'brief', title: 'Pixel on the ground', anchor: { kind: 'point', p: [-h[0], -h[1], h[2]] as Vec3, xray: true }, value: { key: 'GSD', value: String(gsd.value ?? '') }, short: gsd.assumptions.length ? 'ASSUMED default' : 'From the mission' },
     orbit && { id: 'orbit', icon: 'brief', title: 'Sun-synchronous orbit', anchor: { kind: 'point', p: [h[0], h[1], h[2]] as Vec3, xray: true }, value: { key: 'Orbit', value: String(orbit.value ?? '') }, short: 'Worked out from the defaults' },
@@ -91,17 +147,39 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
     sceneAt: () => ({ scene: sc({ boxes: [], fit: 'frame' }), callouts: reqTags }),
   });
 
+  // 3a. the catalog the parts came from (a recording passes it; without it the step is left out)
+  const cat = extras.catalog;
+  if (cat && cat.total) {
+    const nLib = cat.picks.filter((p) => p.lib).length;
+    out.push({
+      key: 'catalog', stage: 'Subsystems', title: cat.lib ? 'The parts catalog, with V6’s library in it' : 'The parts catalog it searches', frames: 1, holdMs: 9500, panel: 'catalog',
+      line: `The agent searched a catalog of ${cat.total} real parts${cat.lib ? `, ${cat.lib} of them from V6’s parts library` : ''}, ${cat.searches.length} times, and picked ${cat.picks.length}${cat.lib ? `: ${nLib} from the library, ${cat.picks.length - nLib} from V4’s catalog` : ''}.`,
+      checked: 'Every number from the maker’s datasheet or page, with its link',
+      legend: cat.lib ? { mark: 'swatch', text: 'From V6’s parts library' } : undefined,
+      sceneAt: () => ({ scene: sc({ boxes: [], fit: 'frame' }), callouts: [] }),
+    });
+  }
+
   // 3. real parts beside the frame; the part that sets the size in the accent
   const biggest = [...packed].sort((a, b) => Math.max(...b.dimensions_mm) - Math.max(...a.dimensions_mm))[0];
   const fitAll = it('fit:all');
+  // parts from V6's parts library (catalog ids lib-…, in the catalog when T2S_V6_LIBRARY is on)
+  const isLib = (p: { catalog_id?: string | null }) => !!p.catalog_id?.startsWith('lib-');
+  const lib = packed.filter(isLib);
   out.push({
-    key: 'parts', stage: 'Subsystems', title: 'Real parts, with their makers’ numbers', frames: 1, holdMs: 9000,
-    line: `${packed.length} catalog parts, each with its published size, mass and power.${biggest ? ` The ${fmt(Math.max(...biggest.dimensions_mm))} mm ${name(biggest)} sets the size: ${env.form_factor}.` : ''}`,
-    checked: fitAll ? `Each part against the ${env.form_factor} frame in all six orientations, before packing` : undefined,
-    legend: { mark: 'swatch', text: 'The part that sets the size' },
+    key: 'parts', stage: 'Subsystems', title: lib.length ? 'Real parts, from V6’s parts library' : 'Real parts, with their makers’ numbers', frames: 1, holdMs: 9000,
+    line: lib.length
+      ? `${lib.length} of the ${packed.length} parts inside come from V6’s parts library, ${packed.length - lib.length === 0 ? 'all of them' : `the other ${packed.length - lib.length} from V4’s catalog`}, each with its maker’s published size, mass and power.${biggest ? ` The ${fmt(Math.max(...biggest.dimensions_mm))} mm ${name(biggest)} sets the size: ${env.form_factor}.` : ''}`
+      : `${packed.length} catalog parts, each with its published size, mass and power.${biggest ? ` The ${fmt(Math.max(...biggest.dimensions_mm))} mm ${name(biggest)} sets the size: ${env.form_factor}.` : ''}`,
+    checked: fitAll ? `Each part against the ${env.form_factor} frame in all six orientations, before packing${lib.length ? ' (library parts carry V6’s source for every number)' : ''}` : undefined,
+    legend: { mark: 'swatch', text: lib.length ? 'From V6’s parts library' : 'The part that sets the size' },
     sceneAt: () => ({
-      scene: sc({ boxes: packed.map((p) => benchBox(p.part_id, { accent: p.part_id === biggest?.part_id })).filter((b): b is SceneBox => !!b), fit: 'bench', fitBoxes: [...bench.values()] }),
-      callouts: biggest ? [{ id: 'big', icon: 'part', title: name(biggest), anchor: { kind: 'part', id: biggest.part_id, xray: true }, value: { key: 'Length', value: fmt(Math.max(...biggest.dimensions_mm)), unit: 'mm' }, short: `Fits a ${env.form_factor}, not smaller` }] : [],
+      scene: sc({ boxes: packed.map((p) => benchBox(p.part_id, { accent: lib.length ? isLib(p) : p.part_id === biggest?.part_id })).filter((b): b is SceneBox => !!b), fit: 'bench', fitBoxes: [...bench.values()] }),
+      callouts: [
+        ...(biggest ? [{ id: 'big', icon: 'part' as const, title: name(biggest), anchor: { kind: 'part' as const, id: biggest.part_id, xray: true }, value: { key: 'Length', value: fmt(Math.max(...biggest.dimensions_mm)), unit: 'mm' }, short: lib.length ? `${isLib(biggest) ? 'V6 library' : 'V4 catalog'} part; fits a ${env.form_factor}` : `Fits a ${env.form_factor}, not smaller` }] : []),
+        ...(lib.length ? packed.filter((p) => p.part_id !== biggest?.part_id && !isLib(p)).slice(0, 1).map((p) => ({ id: 'v4cat', icon: 'part' as const, title: name(p), anchor: { kind: 'part' as const, id: p.part_id, xray: true }, short: 'V4 catalog part' })) : []),
+        ...(lib.length ? lib.filter((p) => p.part_id !== biggest?.part_id).slice(0, 1).map((p) => ({ id: 'v6lib', icon: 'part' as const, title: name(p), anchor: { kind: 'part' as const, id: p.part_id, xray: true }, short: 'V6 library part' })) : []),
+      ],
     }),
   });
 
@@ -249,6 +327,67 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
     });
   }
 
+  // 9b. two answers for power: the Builder's budget from published loads beside V6's worst case, which adds back the
+  // parts that publish no power as always on. Both shown, neither hidden; V6's is an estimate, never certification.
+  const v6 = (fn: string) => [...items.values()].find((x) => x.key.startsWith('v6.') && (x.source ?? '').includes(`extra_checks.${fn}`));
+  const worst = v6('unpublished_power');
+  const worstPct = /energy margin is ([+−-]?\d+(?:\.\d+)?) %/.exec(worst?.sentence ?? '')?.[1];
+  if (worst && pMargin && num(pMargin) != null && worstPct != null && final.size) {
+    const m = num(pMargin) as number;
+    const wm = Number(worstPct.replace('−', '-'));
+    const target = /against a (\d+(?:\.\d+)?) % target/.exec(worst.sentence ?? '')?.[1] ?? '20';
+    const added = worst.inputs.find((x) => /added/.test(x.name))?.value;
+    const avg = worst.inputs.find((x) => /published parts only/.test(x.name))?.value;
+    const kinds = unpubParts.length ? unpubParts : packed.filter((p) => /magnetorquer|sun sensor/i.test(p.name)).slice(0, 1);
+    const sign = (x: number) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.trunc(x))}`;
+    const tags: Callout[] = [
+      { id: 'builder', icon: 'check', title: 'Average budget', anchor: eps && final.has(eps.part_id) ? { kind: 'part', id: eps.part_id, xray: true } : { kind: 'point', p: [-h[0], -h[1], h[2]], xray: true }, status: pMargin.status === 'pass' ? 'ok' : pMargin.status === 'fail' ? 'fail' : 'unproven', value: { key: 'Margin', value: sign(m), unit: '%' }, short: 'Published loads only' },
+      { id: 'worst', icon: 'warn', title: 'Worst case (estimate)', anchor: { kind: 'point', p: topCorner, xray: true }, status: worst.status === 'pass' ? 'ok' : worst.status === 'fail' ? 'fail' : 'unproven', value: { key: 'Margin', value: sign(wm), unit: '%' }, short: `Against ${target} %` },
+      ...kinds.slice(0, 1).filter((p) => final.has(p.part_id)).map((p) => ({ id: `w-${p.part_id}`, icon: 'unchecked' as const, title: name(p), anchor: { kind: 'part' as const, id: p.part_id, xray: true }, status: 'unproven' as const, short: 'No published power, added back' })),
+    ];
+    out.push({
+      key: 'worst', stage: 'Verification', title: 'Two answers for power', frames: 1, holdMs: 10500,
+      line: `From published loads the energy margin is ${sign(m)} %, not proven. Counting the parts with no published power as always on${added != null ? `, ${fmt(Number(added), 2)} W more than the ${avg != null ? fmt(Number(avg), 2) : '?'} W average` : ''}, it is ${sign(wm)} % against the ${target} % target. Both are shown.`,
+      checked: 'Average from the makers’ datasheets (V3 Builder); worst case from catalog medians, always on (V6 estimate, never part of certification)',
+      legend: { mark: 'dashed', text: 'No published power' },
+      sceneAt: () => ({
+        scene: sc({ boxes: allFinal((id) => ({ accent: kinds.some((p) => p.part_id === id), edge: kinds.some((p) => p.part_id === id) ? 'dashed' : 'solid' })), ghost: true }),
+        callouts: tags,
+      }),
+    });
+  }
+
+  // 9c. V6's other first estimates on the same run, one line each: cold and hot cases, orbit life across the solar
+  // cycle, the battery's lowest charge
+  const vCases = v6('thermal_cases'); const vLife = v6('orbit_life_range'); const vSoc = v6('battery_through_orbits');
+  const caseRange = vCases && typeof vCases.value === 'string' ? /(-?[\d.]+) to (-?[\d.]+)/.exec(vCases.value) : null;
+  const caseFailM = /(\d+) of (\d+) parts do not pass/.exec(vCases?.sentence ?? '');
+  const caseFail = caseFailM && Number(caseFailM[1]) > 0 ? caseFailM : null;
+  const lifeMission = /outlasts the ([\d.]+)-year mission/.exec(vLife?.sentence ?? '')?.[1];
+  const lifeYears = /about ([\d.]+) years with a quiet Sun, ([\d.]+) years with a moderate Sun and ([\d.]+) years with an active Sun/.exec(vLife?.sentence ?? '');
+  if ((caseRange || lifeYears) && final.size) {
+    const tags: Callout[] = [];
+    const st = (x?: PipelineItem) => (x?.status === 'pass' ? 'ok' : x?.status === 'fail' ? 'fail' : 'unproven') as Callout['status'];
+    if (caseRange) tags.push({ id: 'cases', icon: vCases!.status === 'pass' ? 'check' : 'warn', title: 'Cold and hot case', anchor: { kind: 'point', p: [-h[0], -h[1], h[2]], xray: true }, status: st(vCases), value: { key: 'Satellite', value: `${fmt(Number(caseRange[1]), 0)} to ${fmt(Number(caseRange[2]), 0)}`, unit: '°C' }, short: caseFail ? `${caseFail[1]} of ${caseFail[2]} parts out of range` : 'Every part in range' });
+    const shortActive = !!lifeYears && lifeMission != null && Number(lifeYears[3]) < Number(lifeMission);
+    if (lifeYears) tags.push({ id: 'life', icon: shortActive ? 'warn' : 'check', title: 'Orbit life', anchor: { kind: 'point', p: topCorner, xray: true }, status: shortActive ? 'unproven' : st(vLife), value: { key: 'Active Sun', value: lifeYears[3], unit: 'years' }, short: `${lifeYears[1]} years with a quiet Sun${lifeMission ? `; mission ${lifeMission}` : ''}` });
+    if (vSoc && num(vSoc) != null && battery && final.has(battery.part_id)) tags.push({ id: 'soc', icon: 'check', title: name(battery), anchor: { kind: 'part', id: battery.part_id, xray: true }, status: st(vSoc), value: { key: 'Lowest charge', value: fmt(num(vSoc) as number, 0), unit: '%' }, short: 'Four orbits, worst day' });
+    const said = [
+      caseRange && `In the cold and hot case the satellite sits between ${fmt(Number(caseRange[1]), 0)} and ${fmt(Number(caseRange[2]), 0)} °C${caseFail ? `, with ${caseFail[1]} of ${caseFail[2]} parts outside their rated range` : ', and every part is rated for both'}.`,
+      lifeYears && `Its orbit lasts ${lifeYears[1]} years with a quiet Sun but only ${lifeYears[3]} with an active one${lifeMission ? `, against a ${lifeMission}-year mission` : ''}.`,
+    ].filter(Boolean);
+    out.push({
+      key: 'estimates', stage: 'Verification', title: 'First estimates for the cases that matter', frames: 1, holdMs: 10500,
+      line: `${said.join(' ')} These are first estimates, never part of certification.`,
+      checked: 'ECSS-E-ST-10-04C heat fluxes and atmosphere densities across the solar cycle (V6 estimates)',
+      legend: battery && tags.some((t) => t.id === 'soc') ? { mark: 'swatch', text: 'The battery' } : undefined,
+      sceneAt: () => ({
+        scene: sc({ boxes: allFinal((id) => ({ accent: !!battery && id === battery.part_id && tags.some((t) => t.id === 'soc') })), ghost: true }),
+        callouts: tags,
+      }),
+    });
+  }
+
   // 10. temperature over an orbit: the parts whose rated range the cold or hot case leaves in the accent
   const tNom = it('thermal.nominal'); const tHot = it('thermal.hot'); const tCold = it('thermal.cold');
   const thermalGroup = pipe?.stages.flatMap((s) => s.groups).find((g) => g.key === 'thermal');
@@ -351,6 +490,23 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
     }),
   });
 
+  // 13b. what would work: V6's options for a short margin or a crowded size, word for word; nothing in the run changes
+  const ww = extras.www;
+  if (ww && final.size) {
+    const opts = ww.options.slice(0, 2);
+    out.push({
+      key: 'www', stage: 'Subsystems', title: 'What would work instead', frames: 1, holdMs: 10000, detail: !opts.length,
+      line: opts.length
+        ? `${opts.map((o) => `${o.title.replace(/\.$/, '')}. ${o.text}`).join(' ')} Nothing in this design changes until the person chooses.`
+        : `Asked for a bigger size or less payload time, nothing was needed${ww.energy_margin_pct != null ? `, since the energy margin is ${ww.energy_margin_pct >= 0 ? '+' : '−'}${Math.abs(Math.trunc(ww.energy_margin_pct))} % by the published loads` : ''}${unpubParts.length ? `. The ${unpubParts.map(name).join(' and ')} publish no power, so that is not proven` : ''}. Nothing in the design changed.`,
+      checked: 'The Builder run again at each option, with its own part picks (V6, what_would_work)',
+      sceneAt: () => ({
+        scene: sc({ boxes: allFinal(), ghost: true }),
+        callouts: opts.map((o, n) => ({ id: `opt-${n}`, icon: 'next', title: o.title.replace(/\.$/, ''), anchor: { kind: 'point', p: n === 0 ? topCorner : [-h[0], h[1], -h[2] * 0.2], xray: true }, short: o.about === 'power' ? 'For the energy margin' : 'For the size' })),
+      }),
+    });
+  }
+
   // 14. the build package: an exploded view, each part slid straight out through the wall it bolts to
   const normalOf = new Map(mounts.filter((m) => m.part_id && m.normal_axis != null).map((m) => {
     const c = mid(m);
@@ -377,9 +533,17 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
 
   // 15. the end: the whole design, turning once
   const failing = (pipe?.stages ?? []).filter((s) => s.key === 'verification' || s.key === 'subsystems').flatMap((s) => s.groups.flatMap((g) => g.items)).filter((x) => x.status === 'fail');
+  // the certifier's failures said by their reason (a part that cannot be mounted), the others by their title
+  const certFails = failing.filter((x) => x.key.startsWith('check:'));
+  const otherFails = failing.filter((x) => !x.key.startsWith('check:'));
+  const unmounted = [...new Set(certFails.map((x) => /([A-Z][^.()]*?) (?:\([^)]*\) )?cannot be mounted/.exec(x.sentence ?? '')?.[1]).filter((x): x is string => !!x))]
+    .map((n) => { const p = packed.find((q) => q.name.startsWith(n)); return p ? name(p) : n; });
+  const otherWords = otherFails.map((x) => x.title.replace(/^(.*): (.*)$/, 'the $1’s $2')).join(' and ');
+  const certWords = certFails.length ? `the certifier rejects the layout because ${unmounted.length ? `the ${unmounted.join(' and the ')} cannot be mounted` : certFails.map((x) => x.title.toLowerCase()).join(' and ')}` : '';
+  const failWords = [otherWords && `${otherWords} ${otherFails.length > 1 ? 'fail' : 'fails'}`, certWords].filter(Boolean).join(', and ').replace(/^t/, 'T');
   out.push({
     key: 'end', stage: 'Where it stands', title: pipe?.headline.split('.')[0] ?? 'Where the design stands', frames: 1, holdMs: 8000,
-    line: `${failing.length ? `${failing.length === 1 ? 'The one that fails is' : `The ${failing.length} that fail are`} ${failing.map((x) => x.title.replace(/^(.*): (.*)$/, 'the $1’s $2')).join(' and ')}. ` : ''}Every step says what it checked, how, and with what. A conceptual design from published data, not flight-qualified.`,
+    line: `${failWords ? `${failWords}. ` : ''}Every step says what it checked, how, and with what. A conceptual design from published data, not flight-qualified.`,
     sceneAt: () => ({ scene: sc({ boxes: allFinal(), hardware: hw.length ? { items: hw, focus: false } : undefined, turn: true }), callouts: [] }),
   });
   return out;
