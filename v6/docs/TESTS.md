@@ -7,6 +7,78 @@ Run with `python -m t2s_v6.design "<sentence>"`, default settings, on a 2-core m
 Every result is on the page (`v6/site`). No design is fully verified: each has checks with no published data to
 decide them and items nothing checks yet. "Certified" refers to the layout gate only.
 
+## Rerun by V7 on 2026-12-10
+
+Every sentence below was run again on the night of 2026-12-10 with V7's rules: a CubeSat is a stack of slices, bare
+daughterboards are swapped, an unsized payload takes a third of the satellite, ties between layouts go to the better
+balanced one, and among certified layouts one where the instruments can see out is preferred. "V6 clean" is the page
+in the repository before that night. The older sections further down describe the V5 and V6 runs and are kept as a
+record; where they disagree with this table, this table is the current result.
+
+Of the 11 CubeSat sentences that get a layout, V6 clean certified 6 and V7 certifies 11. The median volume used went
+from 16 % to 38 %. "Certified" is the layout gate only: the last two columns count what still fails and what has no
+published data to decide it.
+
+| Sentence | Size | V6 clean: layout, volume used, mass, first frequency | V7 | V7 checks that fail | V7 checks with no data |
+|---|---|---|---|---|---|
+| A satellite that provides internet of things connectivity for remote sensors. | 3U | certified, 10 %, 0.9 kg, 448 Hz | certified, 20 %, 1.8 kg, 513 Hz | 0 | 12 |
+| Weather monitoring cubesat, 3U, sun-synchronous at 600 km. | 3U | 5 of 7, 32 %, 2.6 kg, 423 Hz | certified, 53 %, 2.9 kg, 277 Hz | 2 | 15 |
+| A 6U satellite with a 15 W laser communication payload, 3 kg, pointing 0.005 deg. | 6U | 6 of 7, 6 %, 1.7 kg, 124 Hz | certified, 21 %, 7.2 kg, 62 Hz | 1 | 14 |
+| A 12U technology demonstration satellite with electric propulsion and an X-band downlink. | 12U | certified, 19 %, 4.6 kg, 113 Hz | certified, 34 %, 10.0 kg, 72 Hz | 6 | 11 |
+| I need a 6U CubeSat for hyperspectral imaging of farmland at 10 m resolution, 5 year mission. | 6U | 4 of 7, 24 %, 4.9 kg, 112 Hz | certified, 56 %, 6.6 kg, 117 Hz | 4 | 20 |
+| Rover electronics box 250 x 200 x 100 mm with a battery, a radio and a camera. | Rover electronics box | certified, 5 %, 0.4 kg | certified, 5 %, 0.4 kg | 0 | 0 |
+| Put a star tracker, three reaction wheels and a flight computer in a 150 x 150 x 100 mm box under 1.5 kg. | Box | certified, 7 %, 0.5 kg | certified, 13 %, 0.4 kg | 0 | 0 |
+| An underwater drone housing 500 x 150 x 150 mm with battery, flight computer and GNSS. | Underwater drone housing | certified, 1 %, 0.3 kg | certified, 1 %, 0.3 kg | 0 | 0 |
+| Send a CubeSat to the Moon to take pictures. | 6U | certified, 16 %, 4.8 kg, 120 Hz | certified, 38 %, 5.5 kg, 115 Hz | 1 | 18 |
+| Design a CubeSat that takes pictures of Earth. | 6U | certified, 16 %, 4.8 kg, 120 Hz | certified, 38 %, 5.5 kg, 115 Hz | 1 | 18 |
+| A 3U amateur radio relay satellite for a 500 km orbit, as cheap as possible. | 3U | certified, 8 %, 0.9 kg, 529 Hz | certified, 17 %, 1.7 kg, 476 Hz | 0 | 11 |
+| A 6U satellite that spots wildfires with a thermal infrared camera and downlinks alerts within 30 minutes. | 6U | 6 of 7, 22 %, 2.9 kg, 133 Hz | certified, 26 %, 4.8 kg, 107 Hz | 2 | 17 |
+| A 6U satellite with a high-resolution camera that needs pointing better than 0.01 degrees. | 6U | 4 of 7, 13 %, 3.8 kg, 128 Hz | certified, 46 %, 5.6 kg, 132 Hz | 2 | 20 |
+| A 3U satellite with a 40 W radar payload that runs through eclipse. | 3U | certified, 18 %, 2.9 kg, 414 Hz | certified, 56 %, 4.6 kg, 439 Hz | 5 | 13 |
+| A 1U satellite carrying a 2 kg payload. | 1U | no layout | no layout | 2 | 6 |
+| Fit a GNSS receiver, a radio, a flight computer and a battery into a 300 × 200 × 120 mm drone avionics bay, under 2 kg. | Drone avionics bay | certified, 4 %, 0.5 kg | certified, 4 %, 0.5 kg | 0 | 0 |
+| Pack a battery, a camera and two reaction wheels into a 400 × 300 × 200 mm lab transport case with 5 mm between parts. | Lab transport case | certified, 1 %, 0.6 kg | certified, 1 %, 0.5 kg | 0 | 1 |
+
+What still fails in V7, by cause:
+
+- **Structure, 6U laser (62 Hz) and 12U technology demo (72 Hz), guide 100 Hz.** The app's own frame model has 2 mm
+  walls and no cross members; a heavy stack tied to the long walls bends them. The stack's ribs are assumed, not
+  designed.
+- **Thermal.** At the orbit-average temperature (about 0 °C, estimate) the Gecko, Caiman and Mantis imagers are
+  below their published 10 to 30 °C and the Comet-1000 thruster is below its 5 °C. No heater is modelled. The radar
+  3U runs hot instead (44 to 57 °C, 2 parts out of range).
+- **Power.** The 3U with a 40 W radar through eclipse cannot be powered (-58 %), as the sentence intends. The 12U
+  technology demo has +14 % energy margin against a 20 % target.
+- **Data.** The 6U hyperspectral brings down 18 % of its daily data.
+- **Radiation.** The Satlab SRX-8 X-band transmitter (10 krad) is under the estimated dose on the hyperspectral
+  mission (20.1 krad) and under NASA's margin of 2 on the technology demo. The MultiScape100 camera (15 krad) is just
+  under the margin of 2 (15.4 krad) on the two Earth imagers.
+- **1U.** "A 1U satellite carrying a 2 kg payload" is rejected, as intended. A 1U or 2U that is feasible still gets no
+  layout: the packer has 3U, 6U and 12U frames.
+
+Two readings changed and are worth a look. "Design a CubeSat that takes pictures of Earth" and "Send a CubeSat to the
+Moon to take pictures" now come out as a 6U (before: 12U), because the cameras that only fit a 12U as plain boxes fit
+a 6U column as frame-width units. The Moon is still not read: both get the same Earth-orbit design.
+
+### Twelve new sentences, run once (2026-12-10)
+
+Written after the code, to see what breaks. Run without the structure check. None crashed.
+
+| Sentence | Result |
+|---|---|
+| A 1U amateur radio beacon for a 400 km orbit. | Parts and budgets, **no layout** (1U is not packed). |
+| A 2U CubeSat that tests a new star tracker in a 550 km sun-synchronous orbit. | Parts and budgets, **no layout** (2U is not packed). |
+| A 6U satellite that tracks ships by receiving their AIS signals, 3 year mission. | Certified. **Was designed with no payload** (the catalog has no AIS receiver). Fixed afterwards: a labelled placeholder block. |
+| A 3U CubeSat carrying a 0.4 kg magnetometer that needs 1 W, in a polar orbit at 500 km. | Certified, 54 % used, nothing fails. |
+| A 12U radar imaging satellite with a 60 W payload of 8 kg that images 10 % of each orbit. | Certified, but **read as an optical imager**: a catalog camera, the 60 W and 8 kg lost. Fixed afterwards: a radar, or a payload whose mass or power is stated, is the user's own. |
+| One satellite of an internet of things constellation: 3U, store and forward messages, 5 year life at 600 km. | Certified, 42 % used, nothing fails. |
+| A 6U biology experiment that keeps a 4 kg, 10 W sample chamber at room temperature for 6 months. | Certified, nothing fails. "Room temperature" is not used: no heater or thermal control is designed. |
+| A 12U satellite with a camera that inspects a piece of space debris from 100 m, with a thruster to approach it. | Certified. **Short of power (-14 %)**: the picker has no deployable panel for a 12U. Proximity operations are not modelled. |
+| A 3U CubeSat that measures the atmosphere with GNSS radio occultation, 2 W payload, 500 km. | Certified, 55 % used. The named GNSS receiver was a bare daughterboard. Fixed afterwards. |
+| A cheap 1U student satellite that takes a photo of Earth and sends it down on UHF. | Parts need 177 % of a 1U's volume; no layout. The reader asks for a 10 m pixel by default, which no student 1U needs. |
+| A 6U technology demonstration of a 12 W quantum key distribution payload, 5 kg, pointing 0.01 deg, 500 km sun-synchronous. | Certified, nothing fails. The exact 0.01 degrees is flagged as not checked (one fine-pointing class). |
+| I want a satellite that monitors methane leaks. | Certified 6U with an ordinary multispectral camera. **"Methane" is not read** and nothing says so. |
+
 ## The eight planned sentences
 
 | # | Sentence | What it tests | Layout | Result |

@@ -2,16 +2,16 @@
  "summary": {
   "satellites": 7,
   "mass_scored": 7,
-  "mass_median_ratio": 0.69,
-  "mass_within_30_pct": 3,
+  "mass_median_ratio": 0.97,
+  "mass_within_30_pct": 6,
   "battery_scored": 5,
   "battery_median_ratio": 1.43,
   "battery_within_30_pct": 1,
   "load_scored": 2,
-  "load_median_ratio": 0.275,
+  "load_median_ratio": 0.32,
   "load_within_30_pct": 0,
   "solar_scored": 4,
-  "solar_median_ratio": 0.46499999999999997,
+  "solar_median_ratio": 0.475,
   "solar_within_30_pct": 0,
   "attitude_same": 3,
   "attitude_same_scored": 7,
@@ -22,16 +22,16 @@
   "size_same": 7,
   "size_same_scored": 7,
   "life_scored": 5,
-  "life_in_range": 0,
+  "life_in_range": 1,
   "life_in_range_to_mass_limit": 2,
-  "life_builder_median_ratio": 0.06,
+  "life_builder_median_ratio": 0.1,
   "fails_though_it_flew": 2,
   "inclination_within_5_deg": 7
  },
  "held_out": {
   "satellites": 2,
   "mass_scored": 2,
-  "mass_median_ratio": 0.485,
+  "mass_median_ratio": 0.53,
   "mass_within_30_pct": 0,
   "battery_scored": 0,
   "battery_median_ratio": null,
@@ -53,7 +53,7 @@
   "life_scored": 1,
   "life_in_range": 1,
   "life_in_range_to_mass_limit": 1,
-  "life_builder_median_ratio": 0.25,
+  "life_builder_median_ratio": 0.27,
   "fails_though_it_flew": 1,
   "inclination_within_5_deg": 2
  },
@@ -99,24 +99,24 @@
    "v6": {
     "size_u": 3,
     "life_years_quiet_moderate_active": [
-     0.9263431340534356,
-     0.12710199646320322,
-     0.05541841787081495
+     1.3404399107966998,
+     0.18397453059364127,
+     0.08021571413299648
     ],
-    "life_years_builder": 0.166422,
+    "life_years_builder": 0.240888,
     "life_years_at_mass_limit": [
      2.002410097771618,
      0.2748527649837525,
      0.11984001673198129
     ],
-    "mass_kg": 2.77462,
+    "mass_kg": 4.01614,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 9.47836237834927,
     "solar_orbit_avg_w": 5.780854447474298,
-    "load_avg_w": 2.63128,
-    "load_published_only_w": 2.63128,
+    "load_avg_w": 3.09024,
+    "load_published_only_w": 3.09024,
     "battery_wh": 43.0,
     "attitude": "three_axis_star_tracker",
     "propulsion": false,
@@ -128,9 +128,11 @@
      "1 x ISISPACE 3-Unit CubeSat structure",
      "1 x Your payload (placeholder block)",
      "1 x Adcole Maryland Aerospace (now Redwire) MAI-400",
-     "1 x GomSpace NanoCom AX100",
+     "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
-     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x Satlab SRS-3",
+     "1 x ISISPACE S-Band Patch Antenna",
+     "1 x AAC Clyde Space Kryten-M3",
      "1 x GomSpace NanoPower P31u",
      "4 x GomSpace NanoPower MSP A-1-1",
      "2 x AAC Clyde Space PHOTON-SD 3U",
@@ -138,18 +140,18 @@
     ]
    },
    "compare": {
-    "mass": 0.69,
+    "mass": 1.0,
     "battery": 2.91,
-    "load": 0.36,
+    "load": 0.42,
     "solar": 0.47,
     "inclination_off_deg": 0.0,
     "attitude_same": true,
     "propulsion_same": true,
     "deployable_same": true,
     "size_same": true,
-    "life_in_range": false,
+    "life_in_range": true,
     "life_in_range_to_mass_limit": true,
-    "life_builder": 0.17,
+    "life_builder": 0.25,
     "fails_though_it_flew": false
    },
    "read": [
@@ -189,8 +191,18 @@
      "why": "you asked for no thruster and gave no mission length, so none is added"
     },
     {
+     "qid": "payload.volume_u",
+     "value": 1.0,
+     "why": "you gave no payload size, so it is taken as a third of the 3U (ASSUMED). Say its size to change this"
+    },
+    {
+     "qid": "payload.mass_kg",
+     "value": 1.33,
+     "why": "you gave no payload mass, so it is taken as 1.33 kg per unit of its volume (ASSUMED)"
+    },
+    {
      "qid": "mission.lifetime_years",
-     "value": 0.16,
+     "value": 0.24,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],
@@ -237,24 +249,24 @@
    "v6": {
     "size_u": 6,
     "life_years_quiet_moderate_active": [
-     0.44330243886340615,
-     0.060824788294156856,
-     0.02652053963263519
+     1.1070321355671793,
+     0.15164757510982524,
+     0.06612066623961431
     ],
-    "life_years_builder": 0.0796413,
+    "life_years_builder": 0.198561,
     "life_years_at_mass_limit": [
      1.855288970610134,
      0.254686171923319,
      0.11104707317206373
     ],
-    "mass_kg": 2.86587,
+    "mass_kg": 7.14515,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 15.833531139398362,
     "solar_orbit_avg_w": 9.656872701500857,
-    "load_avg_w": 3.02,
-    "load_published_only_w": 1.62128,
+    "load_avg_w": 3.14,
+    "load_published_only_w": 1.74024,
     "battery_wh": 30.0,
     "attitude": "three_axis_star_tracker",
     "propulsion": false,
@@ -266,8 +278,10 @@
      "1 x AAC Clyde Space ZAPHOD 6U Structure",
      "1 x Your payload (placeholder block)",
      "1 x Blue Canyon Technologies XACT-15",
-     "1 x GomSpace NanoCom AX100",
+     "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
+     "1 x Satlab SRS-3",
+     "1 x GomSpace NanoCom ANT2150",
      "1 x AAC Clyde Space Kryten-M3",
      "1 x AAC Clyde Space STARBUCK-NANO",
      "6 x GomSpace NanoPower MSP A-1-1",
@@ -276,7 +290,7 @@
     ]
    },
    "compare": {
-    "mass": 0.28,
+    "mass": 0.7,
     "battery": 0.57,
     "load": null,
     "solar": 0.33,
@@ -287,7 +301,7 @@
     "size_same": true,
     "life_in_range": false,
     "life_in_range_to_mass_limit": false,
-    "life_builder": 0.04,
+    "life_builder": 0.1,
     "fails_though_it_flew": false
    },
    "read": [
@@ -322,8 +336,18 @@
      "why": "you asked for no thruster and gave no mission length, so none is added"
     },
     {
+     "qid": "payload.volume_u",
+     "value": 2.0,
+     "why": "you gave no payload size, so it is taken as a third of the 6U (ASSUMED). Say its size to change this"
+    },
+    {
+     "qid": "payload.mass_kg",
+     "value": 2.66,
+     "why": "you gave no payload mass, so it is taken as 1.33 kg per unit of its volume (ASSUMED)"
+    },
+    {
      "qid": "mission.lifetime_years",
-     "value": 0.1,
+     "value": 0.19,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],
@@ -371,24 +395,24 @@
    "v6": {
     "size_u": 6,
     "life_years_quiet_moderate_active": [
-     0.8153986637779653,
-     0.11187949073051494,
-     0.048781172137391526
+     1.2006529701710753,
+     0.16467511969078244,
+     0.07180087528044686
     ],
-    "life_years_builder": 0.14649,
+    "life_years_builder": 0.215618,
     "life_years_at_mass_limit": [
      1.2358824972165579,
      0.16961224958924276,
      0.07395353956117336
     ],
-    "mass_kg": 7.91543,
+    "mass_kg": 11.6507,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 26.53695312527678,
     "solar_orbit_avg_w": 16.184891162959538,
-    "load_avg_w": 7.0,
-    "load_published_only_w": 6.39628,
+    "load_avg_w": 7.71,
+    "load_published_only_w": 7.10524,
     "battery_wh": 100.0,
     "attitude": "three_axis_wheels",
     "propulsion": false,
@@ -402,10 +426,12 @@
      "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
-     "1 x Spacemanic Celeste",
-     "1 x GomSpace NanoCom AX100",
+     "1 x Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
+     "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
-     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x Satlab SRS-3",
+     "1 x GomSpace NanoCom ANT2150",
+     "1 x AAC Clyde Space Kryten-M3",
      "1 x GomSpace NanoPower P31u",
      "6 x GomSpace NanoPower MSP A-1-1",
      "4 x EnduroSat 6U Deployable Solar Panel (6U Solar Array)",
@@ -413,7 +439,7 @@
     ]
    },
    "compare": {
-    "mass": 0.66,
+    "mass": 0.97,
     "battery": 1.43,
     "load": null,
     "solar": null,
@@ -424,7 +450,7 @@
     "size_same": true,
     "life_in_range": false,
     "life_in_range_to_mass_limit": false,
-    "life_builder": 0.06,
+    "life_builder": 0.09,
     "fails_though_it_flew": false
    },
    "read": [
@@ -470,7 +496,7 @@
     },
     {
      "qid": "mission.lifetime_years",
-     "value": 0.14,
+     "value": 0.21,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],
@@ -519,28 +545,28 @@
     "size_u": 3,
     "life_years_quiet_moderate_active": [
      null,
-     7.132937792657668,
-     1.6552933700348442
+     7.4697104455415655,
+     1.7336789191483277
     ],
-    "life_years_builder": 9.81827,
+    "life_years_builder": 10.2821,
     "life_years_at_mass_limit": [
      null,
-     14.51568589252965,
-     3.373458985872555
+     10.312397683134465,
+     2.395306483974211
     ],
-    "mass_kg": 2.94368,
+    "mass_kg": 4.34269,
     "altitude_km": null,
     "inclination_deg": 65.0,
     "solar_deployable": true,
-    "solar_sun_w": 4.836894754295759,
-    "solar_orbit_avg_w": 3.0810697735944634,
-    "load_avg_w": 1.93,
-    "load_published_only_w": 1.32776,
+    "solar_sun_w": 5.784907774382882,
+    "solar_orbit_avg_w": 3.6849477592732547,
+    "load_avg_w": 2.74,
+    "load_published_only_w": 2.14424,
     "battery_wh": 43.0,
-    "attitude": "magnetic_only",
+    "attitude": "three_axis_wheels",
     "propulsion": false,
     "failing_checks": [
-     "Re-entry within five years of the mission's end (FCC): stays up 7.8 years after the mission: needs a way down"
+     "Re-entry within five years of the mission's end (FCC): stays up 8.3 years after the mission: needs a way down"
     ],
     "payload": [
      "Your payload (placeholder block)"
@@ -548,22 +574,25 @@
     "parts": [
      "1 x ISISPACE 3-Unit CubeSat structure",
      "1 x Your payload (placeholder block)",
+     "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
-     "1 x GomSpace NanoCom AX100",
+     "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
-     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x Satlab SRS-3",
+     "1 x ISISPACE S-Band Patch Antenna",
+     "1 x AAC Clyde Space Kryten-M3",
      "1 x GomSpace NanoPower P31u",
      "4 x GomSpace NanoPower MSP A-1-1",
-     "2 x AAC Clyde Space PHOTON-SD 3U",
+     "4 x AAC Clyde Space PHOTON-SD 3U",
      "1 x GomSpace NanoPower BP4"
     ]
    },
    "compare": {
-    "mass": 0.84,
+    "mass": 1.24,
     "battery": 2.91,
     "load": null,
-    "solar": 0.46,
+    "solar": 0.55,
     "inclination_off_deg": 0.0,
     "attitude_same": false,
     "propulsion_same": true,
@@ -661,30 +690,30 @@
    "v6": {
     "size_u": 3,
     "life_years_quiet_moderate_active": [
-     1.2807410330929119,
-     0.17553792497246484,
-     0.07653722481940832
+     1.3671001708879007,
+     0.1873414769646922,
+     0.08168375433796327
     ],
-    "life_years_builder": 0.229841,
+    "life_years_builder": 0.245296,
     "life_years_at_mass_limit": [
      2.002410097771618,
      0.2748527649837525,
      0.11984001673198129
     ],
-    "mass_kg": 3.83197,
+    "mass_kg": 4.08964,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 9.47836237834927,
     "solar_orbit_avg_w": 5.780854447474298,
-    "load_avg_w": 1.69908,
-    "load_published_only_w": 1.69908,
+    "load_avg_w": 2.29143,
+    "load_published_only_w": 2.29143,
     "battery_wh": 43.0,
     "attitude": "three_axis_star_tracker",
     "propulsion": false,
     "failing_checks": [
-     "Caiman Imager: temperature range: the nominal 0.9 \u00b0C is outside its 10 to 30 \u00b0C",
-     "Volume: the parts fit with room to integrate: 112 % of the usable volume (> 70%)"
+     "Caiman Imager: temperature range: the nominal 1.8 \u00b0C is outside its 10 to 30 \u00b0C",
+     "Volume: the parts fit with room to integrate: 124 % of the usable volume (> 70%)"
     ],
     "payload": [
      "Dragonfly Aerospace Caiman Imager"
@@ -693,12 +722,12 @@
      "1 x ISISPACE 3-Unit CubeSat structure",
      "1 x Dragonfly Aerospace Caiman Imager",
      "1 x Adcole Maryland Aerospace (now Redwire) MAI-400",
-     "1 x Spacemanic Celeste",
-     "1 x GomSpace NanoCom AX100",
+     "1 x Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
+     "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
-     "1 x GomSpace NanoCom AX2150",
+     "1 x AAC Clyde Space PULSAR-HSTX",
      "1 x ISISPACE S-Band Patch Antenna",
-     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x AAC Clyde Space Kryten-M3",
      "1 x GomSpace NanoPower P31u",
      "4 x GomSpace NanoPower MSP A-1-1",
      "2 x AAC Clyde Space PHOTON-SD 3U",
@@ -706,7 +735,7 @@
     ]
    },
    "compare": {
-    "mass": 0.77,
+    "mass": 0.82,
     "battery": null,
     "load": null,
     "solar": null,
@@ -748,7 +777,7 @@
     },
     {
      "qid": "mission.lifetime_years",
-     "value": 0.22,
+     "value": 0.24,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],
@@ -796,24 +825,24 @@
    "v6": {
     "size_u": 3,
     "life_years_quiet_moderate_active": [
-     0.8856242991071975,
-     0.12151503303133082,
-     0.05298241621299596
+     0.9895051694509255,
+     0.13576835399809614,
+     0.059197082538963025
     ],
-    "life_years_builder": 0.159106,
+    "life_years_builder": 0.177769,
     "life_years_at_mass_limit": [
      1.421796111193829,
      0.19513068610808887,
      0.08507996886805441
     ],
-    "mass_kg": 3.73642,
+    "mass_kg": 4.17469,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 14.49562996212752,
     "solar_orbit_avg_w": 8.840886599452897,
-    "load_avg_w": 4.5,
-    "load_published_only_w": 3.89628,
+    "load_avg_w": 5.21,
+    "load_published_only_w": 4.60524,
     "battery_wh": 43.0,
     "attitude": "three_axis_wheels",
     "propulsion": false,
@@ -827,10 +856,12 @@
      "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
-     "1 x Spacemanic Celeste",
-     "1 x GomSpace NanoCom AX100",
+     "1 x Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
+     "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
-     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x Satlab SRS-3",
+     "1 x ISISPACE S-Band Patch Antenna",
+     "1 x AAC Clyde Space Kryten-M3",
      "1 x GomSpace NanoPower P31u",
      "4 x GomSpace NanoPower MSP A-1-1",
      "4 x AAC Clyde Space PHOTON-SD 3U",
@@ -838,9 +869,9 @@
     ]
    },
    "compare": {
-    "mass": 0.93,
+    "mass": 1.04,
     "battery": 1.07,
-    "load": 0.19,
+    "load": 0.22,
     "solar": 0.48,
     "inclination_off_deg": 0.0,
     "attitude_same": false,
@@ -849,7 +880,7 @@
     "size_same": true,
     "life_in_range": false,
     "life_in_range_to_mass_limit": true,
-    "life_builder": 0.12,
+    "life_builder": 0.14,
     "fails_though_it_flew": false
    },
    "read": [
@@ -890,7 +921,7 @@
     },
     {
      "qid": "mission.lifetime_years",
-     "value": 0.15,
+     "value": 0.17,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],
@@ -935,24 +966,24 @@
    "v6": {
     "size_u": 6,
     "life_years_quiet_moderate_active": [
-     0.44330243886340615,
-     0.060824788294156856,
-     0.02652053963263519
+     1.1070321355671793,
+     0.15164757510982524,
+     0.06612066623961431
     ],
-    "life_years_builder": 0.0796413,
+    "life_years_builder": 0.198561,
     "life_years_at_mass_limit": [
      1.855288970610134,
      0.254686171923319,
      0.11104707317206373
     ],
-    "mass_kg": 2.86587,
+    "mass_kg": 7.14515,
     "altitude_km": null,
     "inclination_deg": 51.6,
     "solar_deployable": true,
     "solar_sun_w": 15.833531139398362,
     "solar_orbit_avg_w": 9.656872701500857,
-    "load_avg_w": 3.02,
-    "load_published_only_w": 1.62128,
+    "load_avg_w": 3.14,
+    "load_published_only_w": 1.74024,
     "battery_wh": 30.0,
     "attitude": "three_axis_star_tracker",
     "propulsion": false,
@@ -964,8 +995,10 @@
      "1 x AAC Clyde Space ZAPHOD 6U Structure",
      "1 x Your payload (placeholder block)",
      "1 x Blue Canyon Technologies XACT-15",
-     "1 x GomSpace NanoCom AX100",
+     "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
+     "1 x Satlab SRS-3",
+     "1 x GomSpace NanoCom ANT2150",
      "1 x AAC Clyde Space Kryten-M3",
      "1 x AAC Clyde Space STARBUCK-NANO",
      "6 x GomSpace NanoPower MSP A-1-1",
@@ -974,7 +1007,7 @@
     ]
    },
    "compare": {
-    "mass": 0.24,
+    "mass": 0.6,
     "battery": null,
     "load": null,
     "solar": null,
@@ -985,7 +1018,7 @@
     "size_same": true,
     "life_in_range": false,
     "life_in_range_to_mass_limit": false,
-    "life_builder": 0.03,
+    "life_builder": 0.08,
     "fails_though_it_flew": false
    },
    "read": [
@@ -1010,8 +1043,18 @@
      "why": "you asked for no thruster and gave no mission length, so none is added"
     },
     {
+     "qid": "payload.volume_u",
+     "value": 2.0,
+     "why": "you gave no payload size, so it is taken as a third of the 6U (ASSUMED). Say its size to change this"
+    },
+    {
+     "qid": "payload.mass_kg",
+     "value": 2.66,
+     "why": "you gave no payload mass, so it is taken as 1.33 kg per unit of its volume (ASSUMED)"
+    },
+    {
      "qid": "mission.lifetime_years",
-     "value": 0.1,
+     "value": 0.19,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],
@@ -1059,31 +1102,31 @@
    "v6": {
     "size_u": 6,
     "life_years_quiet_moderate_active": [
-     13.628832029389775,
-     1.1310111347078877,
-     0.3813654383756468
+     15.241602258128593,
+     1.265167226333677,
+     0.426601506459845
     ],
-    "life_years_builder": 1.38191,
+    "life_years_builder": 1.54583,
     "life_years_at_mass_limit": [
      39.03158427847728,
      3.2410106919216366,
      1.094156286806379
     ],
-    "mass_kg": 4.18257,
+    "mass_kg": 4.67869,
     "altitude_km": null,
     "inclination_deg": 97.4014,
     "solar_deployable": false,
-    "solar_sun_w": 3.1431431498794566,
-    "solar_orbit_avg_w": 1.974560408724501,
-    "load_avg_w": 1.83,
-    "load_published_only_w": 1.22775,
+    "solar_sun_w": 3.952933338492676,
+    "solar_orbit_avg_w": 2.483280365011103,
+    "load_avg_w": 2.18,
+    "load_published_only_w": 1.57625,
     "battery_wh": 100.0,
     "attitude": "three_axis_wheels",
     "propulsion": true,
     "failing_checks": [
-     "The orbit lasts the mission: about 1.4 years < 3: needs a higher orbit or propulsion",
-     "Mantis: temperature range: the nominal -1.3 \u00b0C is outside its 10 to 30 \u00b0C",
-     "Comet-1000: temperature range: the nominal -1.3 \u00b0C is outside its 5 to 60 \u00b0C"
+     "The orbit lasts the mission: about 1.5 years < 3: needs a higher orbit or propulsion",
+     "Mantis: temperature range: the nominal -1.0 \u00b0C is outside its 10 to 30 \u00b0C",
+     "Comet-1000: temperature range: the nominal -1.0 \u00b0C is outside its 5 to 60 \u00b0C"
     ],
     "payload": [
      "Dragonfly Aerospace Mantis"
@@ -1094,18 +1137,20 @@
      "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
-     "1 x Spacemanic Celeste",
-     "1 x GomSpace NanoCom AX100",
+     "1 x Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
+     "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
+     "1 x Satlab SRS-3",
+     "1 x GomSpace NanoCom ANT2150",
      "1 x AAC Clyde Space Kryten-M3",
      "1 x Bradford Space (Deep Space Industries heritage) Comet-1000",
      "1 x GomSpace NanoPower P31u",
-     "5 x GomSpace NanoPower MSP A-1-1",
+     "6 x GomSpace NanoPower MSP A-1-1",
      "1 x GomSpace NanoPower BPX 100 Wh"
     ]
    },
    "compare": {
-    "mass": 0.52,
+    "mass": 0.58,
     "battery": null,
     "load": null,
     "solar": null,
@@ -1154,6 +1199,16 @@
      "qid": "propulsion.need",
      "value": "maneuver",
      "why": "from the words: thruster (propulsion)"
+    },
+    {
+     "qid": "payload.volume_u",
+     "value": 2.0,
+     "why": "you gave no payload size, so it is taken as a third of the 6U (ASSUMED). Say its size to change this"
+    },
+    {
+     "qid": "payload.mass_kg",
+     "value": 2.66,
+     "why": "you gave no payload mass, so it is taken as 1.33 kg per unit of its volume (ASSUMED)"
     }
    ],
    "not_used": []
@@ -1203,24 +1258,24 @@
    "v6": {
     "size_u": 3,
     "life_years_quiet_moderate_active": [
-     11.656303473694587,
-     0.903445120694123,
-     0.29252735533904783
+     12.547685328464608,
+     0.9728265771491609,
+     0.3149924431473367
     ],
-    "life_years_builder": 1.10915,
+    "life_years_builder": 1.19433,
     "life_years_at_mass_limit": [
      28.782056421429356,
      2.235217214941382,
      0.7236298214942428
     ],
-    "mass_kg": 2.4255,
+    "mass_kg": 2.61177,
     "altitude_km": null,
     "inclination_deg": 97.4584,
     "solar_deployable": true,
     "solar_sun_w": 19.199265583770604,
     "solar_orbit_avg_w": 12.095379558814233,
-    "load_avg_w": 1.77,
-    "load_published_only_w": 1.16616,
+    "load_avg_w": 2.41,
+    "load_published_only_w": 1.80545,
     "battery_wh": 43.0,
     "attitude": "three_axis_wheels",
     "propulsion": false,
@@ -1234,12 +1289,12 @@
      "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
-     "1 x Spacemanic Celeste",
-     "1 x GomSpace NanoCom AX100",
+     "1 x Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
+     "1 x AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
      "1 x Satlab SRX-8 X-band Transmitter",
      "1 x Printech Circuit Laboratories Ltd X-Band 2x2 Patch Antenna Array",
-     "1 x Spacemanic CZ s.r.o. Eddie OBC v4a",
+     "1 x AAC Clyde Space Kryten-M3",
      "1 x GomSpace NanoPower P31u",
      "4 x GomSpace NanoPower MSP A-1-1",
      "2 x AAC Clyde Space PHOTON-SD 3U",
@@ -1247,7 +1302,7 @@
     ]
    },
    "compare": {
-    "mass": 0.45,
+    "mass": 0.48,
     "battery": null,
     "load": null,
     "solar": 0.64,
@@ -1258,7 +1313,7 @@
     "size_same": true,
     "life_in_range": true,
     "life_in_range_to_mass_limit": true,
-    "life_builder": 0.25,
+    "life_builder": 0.27,
     "fails_though_it_flew": false
    },
    "read": [
@@ -1293,8 +1348,18 @@
      "why": "you asked for no thruster and gave no mission length, so none is added"
     },
     {
+     "qid": "payload.volume_u",
+     "value": 1.0,
+     "why": "you gave no payload size, so it is taken as a third of the 3U (ASSUMED). Say its size to change this"
+    },
+    {
+     "qid": "payload.mass_kg",
+     "value": 1.33,
+     "why": "you gave no payload mass, so it is taken as 1.33 kg per unit of its volume (ASSUMED)"
+    },
+    {
      "qid": "mission.lifetime_years",
-     "value": 1.1,
+     "value": 1.19,
      "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
     }
    ],

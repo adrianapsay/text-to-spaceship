@@ -28,13 +28,21 @@ def main():
     before = json.load(open(os.path.join(V6, "docs", "flown_score_before.json"), encoding="utf-8"))
     count = now["summary"]["satellites"]
     held = now["held_out"]
+    reference = json.load(open(os.path.join(V6, "reference", "flown.json"), encoding="utf-8"))
+    held_ids = set(row["id"] for row in (reference if isinstance(reference, list) else reference["satellites"]) if row.get("group") == "held_out")
     lines = ["# V6 against satellites that flew", "",
              "Nine CubeSats with public data: seven used to find and fix faults, and two added afterwards as a check on those fixes (the held-out pair).", "",
              "For each, a plain sentence a person asking for that mission could write is given to V6,",
              "and V6's design is compared with what flew. Nothing is packed: this scores the reader, the part picker and the budgets.",
              "Data and sources: `v6/reference/flown.json`. Run: `python v6/tools/score_flown.py v6/docs`, then `python v6/tools/flown_report.py`.", "",
              "A ratio is V6 divided by flown. 1.00 is a match. A value the source does not state is not scored.", "",
-             "## Summary, before and after the fixes of 2026-12-01", "",
+             "## Read this first (2026-12-10)", "",
+             "The mass ratio of the seven is now near 1. Do not read that as the picker being right. Three things moved it on 2026-12-10:",
+             "a payload nobody sized now takes a third of the satellite at 1.33 kg per U (a default chosen after looking at this table);",
+             "the 6U deployable panel's mass is now counted (the maker gives a range and the heavier end is used);",
+             "and standard boards and units replaced the lightest small modules. The held-out pair, which carry catalog cameras and state no payload size,",
+             "stayed near half the flown mass. The held-out number is the honest one for a new mission.", "",
+             "## Summary, before the fixes of 2026-12-01 and now", "",
              "| Measure | Before | After |", "|---|---|---|"]
     rows = (("Thruster: same as flown (none of the seven had one)", "propulsion_same", None),
             ("Orbit inclination within 5 degrees", "inclination_within_5_deg", None),
@@ -79,8 +87,8 @@ def main():
               "| Mass: median ratio | %.2f |" % held["mass_median_ratio"],
               "| V6 says it fails, although it flew | %d of %d |" % (held["fails_though_it_flew"], held["satellites"]),
               "| Flown orbit life inside V6's quiet-to-active range | %d of %d scored |" % (held["life_in_range"], held["life_scored"]), "",
-              "The reader fixes held (orbit and thruster right on both). Mass and attitude control did not: V6 came out at 0.3 to 0.45 of the flown mass,",
-              "and gave neither the star tracker both flew. That matches what the first seven show.", ""]
+              "The reader fixes held (orbit and thruster right on both). Mass and attitude control did not: V6 came out at %s of the flown mass," % " and ".join("%.2f" % result["compare"]["mass"] for result in now["results"] if result["id"] in held_ids and result["compare"].get("mass") is not None),
+              "and gave neither the star tracker both flew.", ""]
     lines += ["", "## Orbit life", "",
               "The Builder's own estimate uses one fixed atmosphere and comes out at %.2f of the flown life at the median (%d scored)." % (now["summary"]["life_builder_median_ratio"], now["summary"]["life_scored"]),
               "V6 now repeats the sum with the ECSS-E-ST-10-04C densities for a quiet, a moderate and an active Sun.",
