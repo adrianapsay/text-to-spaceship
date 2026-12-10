@@ -25,13 +25,13 @@
   "life_in_range": 0,
   "life_in_range_to_mass_limit": 2,
   "life_builder_median_ratio": 0.06,
-  "fails_though_it_flew": 5,
+  "fails_though_it_flew": 2,
   "inclination_within_5_deg": 7
  },
  "held_out": {
   "satellites": 2,
   "mass_scored": 2,
-  "mass_median_ratio": 0.45,
+  "mass_median_ratio": 0.485,
   "mass_within_30_pct": 0,
   "battery_scored": 0,
   "battery_median_ratio": null,
@@ -120,12 +120,13 @@
     "battery_wh": 43.0,
     "attitude": "three_axis_star_tracker",
     "propulsion": false,
-    "failing_checks": [
-     "MAI-400: optimiser packing model: 100 \u00d7 100 \u00d7 51.6 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one"
+    "failing_checks": [],
+    "payload": [
+     "Your payload (placeholder block)"
     ],
-    "payload": [],
     "parts": [
      "1 x ISISPACE 3-Unit CubeSat structure",
+     "1 x Your payload (placeholder block)",
      "1 x Adcole Maryland Aerospace (now Redwire) MAI-400",
      "1 x GomSpace NanoCom AX100",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x2U",
@@ -149,7 +150,7 @@
     "life_in_range": false,
     "life_in_range_to_mass_limit": true,
     "life_builder": 0.17,
-    "fails_though_it_flew": true
+    "fails_though_it_flew": false
    },
    "read": [
     {
@@ -257,12 +258,13 @@
     "battery_wh": 30.0,
     "attitude": "three_axis_star_tracker",
     "propulsion": false,
-    "failing_checks": [
-     "The orbit lasts the mission: about 0.1 years < 0.1: needs a higher orbit or propulsion"
+    "failing_checks": [],
+    "payload": [
+     "Your payload (placeholder block)"
     ],
-    "payload": [],
     "parts": [
      "1 x AAC Clyde Space ZAPHOD 6U Structure",
+     "1 x Your payload (placeholder block)",
      "1 x Blue Canyon Technologies XACT-15",
      "1 x GomSpace NanoCom AX100",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
@@ -286,7 +288,7 @@
     "life_in_range": false,
     "life_in_range_to_mass_limit": false,
     "life_builder": 0.04,
-    "fails_though_it_flew": true
+    "fails_though_it_flew": false
    },
    "read": [
     {
@@ -391,9 +393,12 @@
     "attitude": "three_axis_wheels",
     "propulsion": false,
     "failing_checks": [],
-    "payload": [],
+    "payload": [
+     "Your payload (placeholder block)"
+    ],
     "parts": [
      "1 x AAC Clyde Space ZAPHOD 6U Structure",
+     "1 x Your payload (placeholder block)",
      "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
@@ -537,9 +542,12 @@
     "failing_checks": [
      "Re-entry within five years of the mission's end (FCC): stays up 7.8 years after the mission: needs a way down"
     ],
-    "payload": [],
+    "payload": [
+     "Your payload (placeholder block)"
+    ],
     "parts": [
      "1 x ISISPACE 3-Unit CubeSat structure",
+     "1 x Your payload (placeholder block)",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
      "1 x GomSpace NanoCom AX100",
@@ -675,8 +683,6 @@
     "attitude": "three_axis_star_tracker",
     "propulsion": false,
     "failing_checks": [
-     "Caiman Imager: optimiser packing model: 100 \u00d7 100 \u00d7 250 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one",
-     "MAI-400: optimiser packing model: 100 \u00d7 100 \u00d7 51.6 mm is not smaller than the 3U rail envelope (100 \u00d7 100 \u00d7 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one",
      "Caiman Imager: temperature range: the nominal 0.9 \u00b0C is outside its 10 to 30 \u00b0C",
      "Volume: the parts fit with room to integrate: 112 % of the usable volume (> 70%)"
     ],
@@ -812,9 +818,12 @@
     "attitude": "three_axis_wheels",
     "propulsion": false,
     "failing_checks": [],
-    "payload": [],
+    "payload": [
+     "Your payload (placeholder block)"
+    ],
     "parts": [
      "1 x ISISPACE 3-Unit CubeSat structure",
+     "1 x Your payload (placeholder block)",
      "3 x Rocket Lab (formerly Sinclair Interplanetary) RW-0.01 (10 mNms reaction wheel)",
      "3 x NewSpace Systems NCTR-M002",
      "5 x Needronix Eagle",
@@ -947,12 +956,13 @@
     "battery_wh": 30.0,
     "attitude": "three_axis_star_tracker",
     "propulsion": false,
-    "failing_checks": [
-     "The orbit lasts the mission: about 0.1 years < 0.1: needs a higher orbit or propulsion"
+    "failing_checks": [],
+    "payload": [
+     "Your payload (placeholder block)"
     ],
-    "payload": [],
     "parts": [
      "1 x AAC Clyde Space ZAPHOD 6U Structure",
+     "1 x Your payload (placeholder block)",
      "1 x Blue Canyon Technologies XACT-15",
      "1 x GomSpace NanoCom AX100",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
@@ -976,7 +986,7 @@
     "life_in_range": false,
     "life_in_range_to_mass_limit": false,
     "life_builder": 0.03,
-    "fails_though_it_flew": true
+    "fails_though_it_flew": false
    },
    "read": [
     {
@@ -1049,17 +1059,17 @@
    "v6": {
     "size_u": 6,
     "life_years_quiet_moderate_active": [
-     11.684474882814234,
-     0.9691704090003277,
-     0.3267943935711786
+     13.628832029389775,
+     1.1310111347078877,
+     0.3813654383756468
     ],
-    "life_years_builder": 1.18417,
+    "life_years_builder": 1.38191,
     "life_years_at_mass_limit": [
      39.03158427847728,
      3.2410106919216366,
      1.094156286806379
     ],
-    "mass_kg": 3.58407,
+    "mass_kg": 4.18257,
     "altitude_km": null,
     "inclination_deg": 97.4014,
     "solar_deployable": false,
@@ -1071,8 +1081,9 @@
     "attitude": "three_axis_wheels",
     "propulsion": true,
     "failing_checks": [
-     "The orbit lasts the mission: about 1.2 years < 3: needs a higher orbit or propulsion",
-     "Mantis: temperature range: the nominal -1.3 \u00b0C is outside its 10 to 30 \u00b0C"
+     "The orbit lasts the mission: about 1.4 years < 3: needs a higher orbit or propulsion",
+     "Mantis: temperature range: the nominal -1.3 \u00b0C is outside its 10 to 30 \u00b0C",
+     "Comet-1000: temperature range: the nominal -1.3 \u00b0C is outside its 5 to 60 \u00b0C"
     ],
     "payload": [
      "Dragonfly Aerospace Mantis"
@@ -1087,14 +1098,14 @@
      "1 x GomSpace NanoCom AX100",
      "1 x NanoAvionics (Kongsberg NanoAvionics) UHF antenna 1x1U",
      "1 x AAC Clyde Space Kryten-M3",
-     "1 x ENPULSION IFM Nano Thruster",
+     "1 x Bradford Space (Deep Space Industries heritage) Comet-1000",
      "1 x GomSpace NanoPower P31u",
      "5 x GomSpace NanoPower MSP A-1-1",
      "1 x GomSpace NanoPower BPX 100 Wh"
     ]
    },
    "compare": {
-    "mass": 0.45,
+    "mass": 0.52,
     "battery": null,
     "load": null,
     "solar": null,

@@ -311,3 +311,19 @@ def test_with_the_outline_a_frame_width_part_counts_as_placeable():
     assert structure.packing_fit((100.0, 100.0, 51.6), 3) == "stage2"
     assert structure.packing_fit((95.89, 90.17, 5.5), 3) == "stage2"
     assert structure.packing_fit((120.0, 100.0, 50.0), 3) != "stage2"
+    assert structure.packing_fit((100.0, 100.0, 250.0), 3) == "stage2"            # a long instrument as wide as the frame
+    assert structure.section_axes((100.0, 100.0, 250.0)) == (0, 1, 2)
+    assert structure.section_axes((95.89, 5.5, 90.17)) == (0, 2, 1)
+
+
+def test_an_unasked_short_orbit_is_a_note_not_a_failure():
+    from t2s_v6 import design
+    analysis = {"checks": [{"rule": "lifetime", "status": "incompatible", "status_text": "Incompatible", "title": "The orbit lasts the mission", "detail": "about 0.1 years < 0.1"},
+                           {"rule": "thermal", "status": "unknown", "status_text": "", "title": "x", "detail": ""}],
+                "failures": ["the orbit decays before the mission ends (and no thruster holds it)"],
+                "check_summary": {"counts": {"compatible": 3, "incompatible": 1, "unknown": 1}, "overall": "incompatible"}}
+    design.short_orbit_is_a_note(analysis, 0.0868)
+    assert analysis["checks"][0]["status"] == "assumptions"
+    assert "32 days" in analysis["checks"][0]["detail"]
+    assert analysis["failures"] == []
+    assert analysis["check_summary"] == {"counts": {"compatible": 3, "incompatible": 0, "unknown": 1, "assumptions": 1}, "overall": "unknown"}

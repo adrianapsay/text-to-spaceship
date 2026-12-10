@@ -97,7 +97,25 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
             found.append({"qid": "mission.lifetime_years", "value": taken,
                           "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"})
             analysis = engine.analyse(design)
+            short_orbit_is_a_note(analysis, orbit_years)
     return design, {"found": found, "not_used": stated["not_used"], "stated_prefs": stated["prefs"]}, analysis
+
+
+def short_orbit_is_a_note(analysis, orbit_years):
+    """No mission length was asked for and the mission is taken as the orbit's life. The Builder's shortest mission is
+    0.1 years, so an orbit estimated to last less than that failed "the orbit lasts the mission", a requirement nobody
+    stated. That check becomes a note here (the drag estimate also runs short against flown satellites)."""
+    for check in analysis.get("checks") or []:
+        if check["rule"] == "lifetime" and check["status"] == "incompatible" and check["title"] == "The orbit lasts the mission":
+            check["status"] = "assumptions"
+            check["status_text"] = "Compatible with assumptions or modifications"
+            check["detail"] = "about %d days by the app's drag estimate. You gave no mission length, so this is a note, not a failed requirement (ASSUMED)" % round(orbit_years * 365.25)
+            analysis["failures"] = [text for text in analysis.get("failures") or [] if not text.startswith("the orbit decays before the mission ends")]
+            counts = analysis["check_summary"]["counts"]
+            counts["incompatible"] = counts["incompatible"] - 1
+            counts["assumptions"] = counts.get("assumptions", 0) + 1
+            order = ["incompatible", "unknown", "assumptions", "compatible"]
+            analysis["check_summary"]["overall"] = [status for status in order if counts.get(status)][0]
 
 
 # parts the packer left out in an earlier layout round of the design being made (cleared for each design)

@@ -16,7 +16,7 @@ A ratio is V6 divided by flown. 1.00 is a match. A value the source does not sta
 | Orbit inclination within 5 degrees | 0 of 7 | 7 of 7 |
 | Attitude control of the same class | 2 of 7 | 3 of 7 |
 | Solar panels deployable or not, same as flown | 6 of 7 | 6 of 7 |
-| V6 says it fails, although it flew | 7 of 7 | 5 of 7 |
+| V6 says it fails, although it flew | 7 of 7 | 2 of 7 |
 | Mass: median ratio | 0.77 (7 scored) | 0.69 (7 scored) |
 | Battery: median ratio | 1.43 (5 scored) | 1.43 (5 scored) |
 | Solar power: median ratio | 0.91 (4 scored) | 0.46 (4 scored) |
@@ -26,14 +26,14 @@ A ratio is V6 divided by flown. 1.00 is a match. A value the source does not sta
 
 | Satellite | Size | Mass flown, V6 | Battery flown, V6 | Power use flown, V6 | Attitude flown, V6 | V6 failing checks |
 |---|---|---|---|---|---|---|
-| [MinXSS-1](https://www.eoportal.org/satellite-missions/minxss) | 3U | 4, 2.77 kg | 14.8, 43 Wh | 7.3, 2.63 W | three-axis, star tracker, three-axis, star tracker | 1 |
-| [ASTERIA](https://directory.eoportal.org/satellite-missions/asteria) | 6U | 10.2, 2.87 kg | 52.7, 30 Wh | not stated, 3.02 W | three-axis, star tracker, three-axis, star tracker | 1 |
+| [MinXSS-1](https://www.eoportal.org/satellite-missions/minxss) | 3U | 4, 2.77 kg | 14.8, 43 Wh | 7.3, 2.63 W | three-axis, star tracker, three-axis, star tracker | 0 |
+| [ASTERIA](https://directory.eoportal.org/satellite-missions/asteria) | 6U | 10.2, 2.87 kg | 52.7, 30 Wh | not stated, 3.02 W | three-axis, star tracker, three-axis, star tracker | 0 |
 | [RainCube](https://www.eoportal.org/satellite-missions/raincube) | 6U | 12, 7.92 kg | 70, 100 Wh | not stated, 7 W | three-axis, star tracker, three-axis, wheels | 0 |
 | [CSSWE](https://eoportal.org/satellite-missions/csswe) | 3U | 3.5, 2.94 kg | 14.8, 43 Wh | not stated, 1.93 W | passive magnets, magnetorquers only | 1 |
-| [Dove (Flock-1)](https://www.eoportal.org/satellite-missions/planet) | 3U | 5, 3.83 kg | not stated, 43 Wh | not stated, 1.7 W | three-axis, wheels, three-axis, star tracker | 4 |
+| [Dove (Flock-1)](https://www.eoportal.org/satellite-missions/planet) | 3U | 5, 3.83 kg | not stated, 43 Wh | not stated, 1.7 W | three-axis, wheels, three-axis, star tracker | 2 |
 | [IceCube](https://www.eoportal.org/satellite-missions/icecube) | 3U | 4, 3.74 kg | 40, 43 Wh | 24, 4.5 W | three-axis, star tracker, three-axis, wheels | 0 |
-| [HaloSat](https://eoportal.org/satellite-missions/halosat) | 6U | 12, 2.87 kg | not stated, 30 Wh | not stated, 3.02 W | three-axis, star tracker, three-axis, star tracker | 1 |
-| [GOMX-4B](https://directory.eoportal.org/satellite-missions/gomx-4) | 6U | 8, 3.58 kg | not stated, 100 Wh | not stated, 1.83 W | three-axis, star tracker, three-axis, wheels | 2 |
+| [HaloSat](https://eoportal.org/satellite-missions/halosat) | 6U | 12, 2.87 kg | not stated, 30 Wh | not stated, 3.02 W | three-axis, star tracker, three-axis, star tracker | 0 |
+| [GOMX-4B](https://directory.eoportal.org/satellite-missions/gomx-4) | 6U | 8, 4.18 kg | not stated, 100 Wh | not stated, 1.83 W | three-axis, star tracker, three-axis, wheels | 3 |
 | [OPS-SAT](https://www.eoportal.org/satellite-missions/ops-sat) | 3U | 5.4, 2.43 kg | not stated, 43 Wh | not stated, 1.77 W | three-axis, star tracker, three-axis, wheels | 0 |
 
 ## The held-out pair
@@ -47,7 +47,7 @@ The numbers below are after that change. It moved GOMX-4B's mass ratio from 0.32
 | Thruster as flown | 1 of 1 scored |
 | Orbit inclination within 5 degrees | 2 of 2 |
 | Attitude control of the same class | 0 of 2 |
-| Mass: median ratio | 0.45 |
+| Mass: median ratio | 0.48 |
 | V6 says it fails, although it flew | 1 of 2 |
 | Flown orbit life inside V6's quiet-to-active range | 1 of 1 scored |
 
@@ -79,16 +79,12 @@ and the drag area of the deployed panels as the remaining causes.
 
 ## What V6 says fails, for satellites that worked
 
-- **MinXSS-1**: MAI-400: optimiser packing model: 100 × 100 × 51.6 mm is not smaller than the 3U rail envelope (100 × 100 × 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one
-- **ASTERIA**: The orbit lasts the mission: about 0.1 years < 0.1: needs a higher orbit or propulsion
 - **CSSWE**: Re-entry within five years of the mission's end (FCC): stays up 7.8 years after the mission: needs a way down
-- **Dove (Flock-1)**: Caiman Imager: optimiser packing model: 100 × 100 × 250 mm is not smaller than the 3U rail envelope (100 × 100 × 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one
-- **Dove (Flock-1)**: MAI-400: optimiser packing model: 100 × 100 × 51.6 mm is not smaller than the 3U rail envelope (100 × 100 × 340.5 mm): the optimiser keeps every part strictly inside it, so it cannot place this one
 - **Dove (Flock-1)**: Caiman Imager: temperature range: the nominal 0.9 °C is outside its 10 to 30 °C
 - **Dove (Flock-1)**: Volume: the parts fit with room to integrate: 112 % of the usable volume (> 70%)
-- **HaloSat**: The orbit lasts the mission: about 0.1 years < 0.1: needs a higher orbit or propulsion
-- **GOMX-4B**: The orbit lasts the mission: about 1.2 years < 3: needs a higher orbit or propulsion
+- **GOMX-4B**: The orbit lasts the mission: about 1.4 years < 3: needs a higher orbit or propulsion
 - **GOMX-4B**: Mantis: temperature range: the nominal -1.3 °C is outside its 10 to 30 °C
+- **GOMX-4B**: Comet-1000: temperature range: the nominal -1.3 °C is outside its 5 to 60 °C
 
 ## What this shows
 
@@ -107,7 +103,7 @@ Still wrong, in order of size:
 1. **Power use is about a quarter of what flew.** V6 adds up published typical power of the parts it picks. Flown satellites report 7 to 24 W on average. Heaters, transmit time, payloads that stay on and bus overhead are not in V6's sum. Solar panels are sized from that sum, so they come out at about half. Before the fixes the solar ratio looked better (0.91) only because the thruster nobody asked for added load.
 2. **Mass is about 0.7 of flown for 3U and 0.25 to 0.3 for the 6U telescopes.** An unstated payload is a 0.5 kg placeholder. Harness, fasteners and bus structure beyond the frame are light in V6.
 3. **Orbit life is shorter than flown.** The Builder's fixed-atmosphere estimate is 0.1 to 0.2 years at 400 km against 1 to 2.5 flown. With quiet-Sun densities V6 gets 0.4 to 0.9 years: closer, not there. See the orbit life table above.
-4. **The packer cannot place a part as wide as the frame.** Integrated attitude units (Blue Canyon XACT, MAI-400) are 100 mm wide by design and four of the seven flew one. V6 reports them as not fitting.
+4. **Fixed on 2026-12-10: a part as wide as the frame can now be placed.** Integrated attitude units and PC/104 boards get a notched outline that clears the rails, and thin boards join the card stack. An orbit estimated to last under 0.1 years, with no mission length asked for, is now a note and not a failure. Together these took 'fails although it flew' from 5 of 7 to 2 of 7.
 5. **Battery is 1.4 times flown at the median,** and 2.9 times for the two satellites that flew a 14.8 Wh pack. The catalog's smallest ranked packs are larger.
 6. **CSSWE fails the five-year re-entry rule.** That one is right for today: it flew in 2012 under the older 25-year rule.
 

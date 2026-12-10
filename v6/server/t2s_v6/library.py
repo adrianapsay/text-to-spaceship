@@ -421,8 +421,8 @@ def unit_format_mesh(dims):
     import numpy
     import trimesh
     from t2s.builder.analysis import structure
-    thin = min(range(3), key=lambda axis: dims[axis])
-    wide = [axis for axis in range(3) if axis != thin]
+    first, second, thin = structure.section_axes(dims)
+    wide = [first, second]
     half_room = (100.0 - 2 * structure.WALL - 2 * structure.C_WALL) / 2.0 - 0.05
     rail_free = 50.0 - structure.RAIL - structure.C_WALL - 0.05
     half_a = min(dims[wide[0]] / 2.0, half_room)
