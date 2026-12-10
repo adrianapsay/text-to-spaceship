@@ -481,3 +481,15 @@ def test_mission_type_is_not_read_from_inside_a_word_or_from_the_radio():
     assert mission_type("A small satellite that takes a picture of our town and talks to our amateur radio station on UHF.") == "earth_observation"
     assert mission_type("A 2U CubeSat that tests a new star tracker in a 550 km sun-synchronous orbit.") == "tech_demo"
     assert mission_type("A 3U amateur radio relay satellite for a 500 km orbit.") == "communications"
+
+
+def test_a_stated_pixel_size_lifts_the_camera_size_limit():
+    from t2s.builder import recommend
+    from t2s_v6 import design, library
+    library.install()
+    design.builder_design("A 3U CubeSat that takes pictures of Earth at 3 m resolution.", None, {})
+    assert recommend.CAMERA_SHARE_MAX is None
+    design.builder_design("A 3U CubeSat with a camera.", None, {})
+    assert recommend.CAMERA_SHARE_MAX == design.CAMERA_SHARE
+    design.builder_design("Design a CubeSat that takes pictures of Earth.", None, {})
+    assert recommend.CAMERA_SHARE_MAX is None

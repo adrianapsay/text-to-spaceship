@@ -113,7 +113,7 @@ check only when the checked layout is the one the page shows.
 - Against seven flown satellites the mass now comes out at a median 0.97 of flown, but the rules were tuned on those seven. On the two held out it is 0.58 and 0.48, and power use is still about a third of flown. It is not a sizing tool yet. See `docs/FLOWN.md`.
 - A first frequency under 100 Hz on a 6U or 12U with a heavy stack is the app's frame model (2 mm walls, no cross members), not a designed structure. The stack's ribs are assumed.
 - Cable lengths are the shortest route through free space. Bend radius, tie-down points and tool access are not checked.
-- With a size named, a camera may take at most half of it (ASSUMED), and a pixel size you did not give is a note, not a requirement.
+- With a size named and no pixel size, a camera may take at most half of the satellite (ASSUMED), and the app's own pixel size is a note, not a requirement. A pixel size you state lifts the limit.
 - The saved test designs were all rerun on 2026-12-10 (`docs/TESTS.md`).
 
 ## Tests

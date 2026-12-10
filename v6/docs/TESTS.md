@@ -11,7 +11,7 @@ decide them and items nothing checks yet. "Certified" refers to the layout gate 
 
 Every sentence below was run again on the night of 2026-12-10 with V7's rules: a CubeSat is a stack of slices, bare
 daughterboards are swapped, an unsized payload takes a third of the satellite, ties between layouts go to the better
-balanced one, a camera for a named size takes at most half of it, and among certified layouts one where the instruments can see out is preferred. "V6 clean" is the page
+balanced one, a camera for a named size takes at most half of it when no pixel size is given, and among certified layouts one where the instruments can see out is preferred. "V6 clean" is the page
 in the repository before that night. The older sections further down describe the V5 and V6 runs and are kept as a
 record; where they disagree with this table, this table is the current result.
 
@@ -101,7 +101,9 @@ two that did not were the plainest sentence of all.
 
 What was changed after this sweep:
 
-- **A camera for a size you name may take at most half of it** (ASSUMED). The sharpest catalog cameras are 2 U long,
+- **A camera for a size you name may take at most half of it, when you give no pixel size** (ASSUMED). A stated
+  pixel size lifts the limit: the first version of this rule did not, and the flown comparison caught it (a Dove is
+  a 3U that is nearly all telescope, and its mass ratio fell from 0.82 to 0.64 until the rule was narrowed). The sharpest catalog cameras are 2 U long,
   and the picker put one in a 3U because it ranks by sharpness. "3u cubesat w/ camera" now gets a 0.6 U camera with
   18 m pixels, 61 % used, certified. With no size named the size still follows the camera.
 - **With a size named and no pixel size, the app's 10 m default is a note, not a failed requirement.**

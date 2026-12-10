@@ -50,9 +50,6 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     from t2s_v6 import prompt
     design = new_design("v6", "")
     stated = prompt.read(statement)
-    # a camera for a size you named may take at most half of it: the sharpest catalog cameras are 2U long, and one of
-    # those in a 3U leaves no room for the rest. With no size named, the size follows the camera instead.
-    recommend.CAMERA_SHARE_MAX = CAMERA_SHARE if stated["size_u"] else None
     mission_first = [finding for finding in stated["answers"] if finding["qid"] == "mission.type"]
     if mission_first:
         questions.answer(design, "mission.type", mission_first[0]["value"], source="statement")
@@ -81,6 +78,12 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     for qid, value in (overrides or {}).items():
         questions.answer(design, qid, value, source="statement")
     payload_by_size(design, found, size_u or stated["size_u"], overrides)
+    # You named the size and no pixel size: the camera may take at most half of the satellite. The sharpest catalog
+    # cameras are 2U long, and the picker ranks by sharpness, so it put one in a 3U with no room for the rest. A pixel
+    # size you state is a requirement and lifts this (a Dove is a 3U that is nearly all telescope); with no size
+    # named, the size follows the camera.
+    pixel_given = ((design.get("answers") or {}).get("imaging.gsd_m") or {}).get("source") == "statement"
+    recommend.CAMERA_SHARE_MAX = CAMERA_SHARE if stated["size_u"] and not pixel_given else None
     questions.accept_defaults(design, False)
     prefs = dict(design.get("prefs") or {})
     merged = dict(stated["prefs"])
