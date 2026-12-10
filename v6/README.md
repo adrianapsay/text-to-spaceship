@@ -104,7 +104,7 @@ check only when the checked layout is the one the page shows.
 - A new sentence runs only when the page is opened from `v6/serve.py`. The static copy opens saved designs only.
 - A design run from the search bar has no vibration shapes in the 3D view until `tools/structure_fields.py` is run for it (3 to 8 minutes). Its structure check and numbers are there.
 - Sizes packed: 3U, 6U, 12U and plain boxes. 1U and 2U get the checks but no layout.
-- The reader works by fixed patterns (about 50). Words outside them are ignored. What it knows it cannot use is listed on the design.
+- The reader works by fixed patterns (about 60). Words outside them are ignored. What it knows it cannot use is listed on the design, and a sentence with no kind of mission read gets a red warning. See `docs/V7-OPEN.md` for what is left to decide.
 - A named part is picked by kind, not by detail: "a multispectral camera" gets the best-ranked camera that fits, which may not be multispectral.
 - A run started with `t2s4 run` from a `read_sentence` brief has V4 read the mission summary again, so numbers stated in the sentence (a 40 W payload) are lost there. `t2s4 design` keeps them.
 - Parts outside the frame (panels, antennas, sun sensors) are drawn at illustrative positions. The packer does not place them.
