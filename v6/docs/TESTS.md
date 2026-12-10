@@ -58,7 +58,7 @@ What still fails in V7, by cause:
 
 Two readings changed and are worth a look. "Design a CubeSat that takes pictures of Earth" and "Send a CubeSat to the
 Moon to take pictures" now come out as a 6U (before: 12U), because the cameras that only fit a 12U as plain boxes fit
-a 6U column as frame-width units. The Moon is still not read: both get the same Earth-orbit design.
+a 6U column as frame-width units. Both get the same Earth-orbit design; the Moon page says at the top that nothing beyond Earth orbit is designed.
 
 ### Twelve new sentences, run once (2026-12-10)
 

@@ -57,6 +57,14 @@ UNSUPPORTED = (
     (r"rocket|launch vehicle|lander|rover\b(?! electronics)", "a vehicle that is not a satellite or a box of parts", "V6 designs CubeSats and packs parts into a box; it has no model of this vehicle"),
 )
 
+# Things the sentence asks for that the design goes ahead without. Said on the page, not a warning.
+NOT_MODELLED = (
+    (r"methane|carbon dioxide|\bco2\b|greenhouse gas|\bno2\b|ozone|gas leaks?", "the gas you named", "measuring a gas needs a spectrometer built for its absorption lines; the catalog cameras are not, so check the chosen instrument against your gas"),
+    (r"room temperature|temperature.controlled|keeps? [^.]{0,60}(?:warm|cool|cold)|heated|cooled", "keeping something at a set temperature", "no heater, cooler or thermal control is designed; the thermal check only estimates where the parts settle"),
+    (r"inspects?\b|rendezvous|dock(?:s|ing)?\b|formation fl|space debris|approach(?:es)? (?:it|another|the target)", "flying close to another object", "relative navigation and the fuel for it are not modelled"),
+    (r"constellation|swarm|fleet", "a constellation", "one satellite is designed; coverage and the number of satellites are not worked out"),
+)
+
 
 # words that name the launch, and the launch levels V4's structure check has for it
 LAUNCHES = (
@@ -103,6 +111,10 @@ def read(text):
     for pattern, what, why in UNSUPPORTED:
         if re.search(pattern, lower):
             not_used.append({"what": what, "why": why, "serious": True})
+
+    for pattern, what, why in NOT_MODELLED:
+        if re.search(pattern, lower):
+            not_used.append({"what": what, "why": why})
 
     match = re.search(NUMBER + r"\s*m\s+(?:resolution|pixels?|gsd)", lower)
     if match:

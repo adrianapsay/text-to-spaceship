@@ -446,3 +446,14 @@ def test_a_box_design_runs_from_the_sentence_to_a_saved_layout(tmp_path, monkeyp
     out = design.design("Rover electronics box 250 x 200 x 100 mm with a battery, a radio and a camera.", name="box-test", budget_evals=200)
     assert out["kind"] == "container" and out["variant"]["variant"]["placements"]
     assert len(out["variant"]["variant"]["placements"]) == 3 and not out["variant"]["variant"]["unplaced"]
+
+
+def test_reader_says_what_it_goes_ahead_without():
+    from t2s_v6 import prompt
+    def unused(sentence):
+        return [entry["what"] for entry in prompt.read(sentence)["not_used"]]
+    assert "the gas you named" in unused("I want a satellite that monitors methane leaks.")
+    assert "keeping something at a set temperature" in unused("A 6U biology experiment that keeps a sample chamber at room temperature.")
+    assert "flying close to another object" in unused("A 12U satellite that inspects a piece of space debris from 100 m.")
+    assert "a constellation" in unused("One satellite of an internet of things constellation.")
+    assert unused("A 3U Earth imaging satellite at 500 km that takes pictures from orbit.") == []
