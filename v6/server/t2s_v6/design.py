@@ -73,6 +73,10 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     if not found and not stated["size_u"]:
         stated["not_used"].append({"what": "the whole sentence", "serious": True,
                                    "why": "no word in it set a requirement, so every value below is a default. Say what the satellite should do, its size, orbit or payload"})
+    type_read = ((design.get("answers") or {}).get("mission.type") or {}).get("source") == "statement"
+    if not type_read and not any(unused["what"] == "the whole sentence" for unused in stated["not_used"]):
+        stated["not_used"].append({"what": "what the satellite is for", "serious": True,
+                                   "why": "no word set the kind of mission, so the payload below is a placeholder block of assumed size. Say what it does or carries: takes pictures, relays messages, carries a 2 kg instrument"})
     lower_statement = statement.lower()
     life_stated = any(finding.get("qid") == "mission.lifetime_years" for finding in found)
     thruster_asked = re.search(r"propulsion|thruster|hold (?:its|the) (?:orbit|altitude)|orbit raising|change orbit|de-?orbit", lower_statement) is not None

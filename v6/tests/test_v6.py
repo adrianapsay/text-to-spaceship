@@ -476,11 +476,21 @@ def test_camera_for_a_named_size_leaves_room_for_the_rest():
 def test_mission_type_is_not_read_from_inside_a_word_or_from_the_radio():
     from t2s_v6 import design
     def mission_type(sentence):
-        return design.builder_design(sentence, None, {})[0]["answers"]["mission.type"]["value"]
+        return design.builder_design(sentence, None, {})[0]["answers"]["mission.type"].get("value")
     assert mission_type("A 6U CubeSat with a thruster that raises its orbit from 400 km to 550 km.") == "tech_demo"
     assert mission_type("A small satellite that takes a picture of our town and talks to our amateur radio station on UHF.") == "earth_observation"
     assert mission_type("A 2U CubeSat that tests a new star tracker in a 550 km sun-synchronous orbit.") == "tech_demo"
     assert mission_type("A 3U amateur radio relay satellite for a 500 km orbit.") == "communications"
+    assert mission_type("A 3U CubeSat with a star tracker and three reaction wheels.") is None
+    assert mission_type("A 6U telescope that watches one star for exoplanets.") == "astronomy"
+
+
+def test_no_kind_of_mission_is_a_warning():
+    from t2s_v6 import design
+    findings = design.builder_design("A 3U CubeSat in a 500 km orbit.", None, {})[1]
+    assert [unused for unused in findings["not_used"] if unused.get("serious") and unused["what"] == "what the satellite is for"]
+    findings = design.builder_design("A 3U CubeSat with a camera.", None, {})[1]
+    assert not [unused for unused in findings["not_used"] if unused.get("serious")]
 
 
 def test_a_stated_pixel_size_lifts_the_camera_size_limit():

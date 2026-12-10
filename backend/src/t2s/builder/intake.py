@@ -35,7 +35,8 @@ def read_statement(text: str) -> list[dict]:
     """Findings from a mission statement: [{"qid", "value", "why"}], in asking order."""
     t = f" {re.sub(r'\s+', ' ', str(text).lower())} "
     out = []
-    scores = {k: _hits(t, ws) for k, ws in KEYWORDS.items()}
+    typed = t.replace("star tracker", "tracker")              # a star tracker is a part, not an astronomy mission
+    scores = {k: _hits(typed, ws) for k, ws in KEYWORDS.items()}
     best = max(scores.values(), key=len)
     leaders = [k for k, v in scores.items() if len(v) == len(best) and v]
     if len(leaders) == 1:
