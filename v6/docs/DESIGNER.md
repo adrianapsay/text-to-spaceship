@@ -73,11 +73,23 @@ on a shared model. The seats below are the ones the tools can check today.
   Specification Rev 14.1). An ISS deployer asks for three deployment switches. The app lists these as not designed
   yet. Check whether your power board includes the inhibits.
 
+- **A cable length here is a minimum.** The routes are the shortest path through free space. A CAD route does not
+  show how a harness bends or where it can be tied down, a connector that is mated before its fasteners go in needs
+  extra length, and so does a short cable tied to a nearby surface (Rawson, Georgia Tech, sections II.D and III.D).
+  University programmes measure harness lengths in place on a first assembly (University Nanosat Program workshop).
+  Treat every length as the number to cut longer than.
+
+- **A first frequency under 100 Hz on a 6U or 12U is a flag, not a verdict.** The app's frame is 2 mm walls with no
+  cross members, so a heavy stack bends the long walls. For scale, a validated model of a fully loaded 12U chassis
+  with minimised walls came out above 70 Hz (Miller, AFIT, 2016). The number your launch asks for is in its user
+  guide; the app uses 100 Hz as a general guide.
+
 ## What the tools cannot check yet
 
 Say these in every report: fields of view and sun or Earth keep-out; connector positions and pin-outs; power
 modes (safe, detumble, peak); link budget beyond data volume per day; heat paths between parts; the order parts
-go in; test and assembly access. `Not checked yet` on the page lists them per design.
+go in; test and assembly access; cable bend radius and tie-down points; tool access to each fastener and connector
+after its neighbours are in (Rawson lists these as the usual integration surprises). `Not checked yet` on the page lists them per design.
 
 ## Sources
 
@@ -91,3 +103,6 @@ go in; test and assembly access. `Not checked yet` on the page lists them per de
 - University of Hawaii EPET 302, power system requirements (inhibits, timers): https://pressbooks-dev.oer.hawaii.edu/epet302/chapter/5-3-typical-requirements-and-design-considerations/
 - GomSpace NanoCom AX100 flyer: https://gomspace.com/UserFiles/Subsystems/flyer/gomspace_nanocom_ax100_flyer.pdf
 - GomSpace NanoMind A3200 page (NanoDock size): https://gomspace.com/shop/subsystems/computers/nanomind-a3200.aspx
+- Rawson, Best Practices and Considerations for Planning and Conducting Integration of University CubeSats, Georgia Tech SSDL: https://ssdl1.gatech.edu/sites/default/files/ssdl-files/papers/mastersProjects/8900_Rawson_AE8900_Report.pdf
+- University Nanosat Program, GSE, AI&T and environmental test workshop: https://universitynanosat.org/downloads/resources/mission-concept-program-workshops/11%20UNP%20GSE%20AI&T%20Env%20Test%20Workshop%20Presentation.pdf
+- Miller, Vibrational Analysis of a 12U Chassis, AFIT thesis, 2016: https://scholar.afit.edu/etd/441
