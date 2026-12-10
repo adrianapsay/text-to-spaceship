@@ -519,8 +519,6 @@ def container_design(statement, name, preferences, budget_evals, wall_limit_s, p
     if not best and compare.get("rows"):
         best = compare["rows"][0]["variant_id"]
     if best:
-        best, seen_log = layout_that_sees_out(run_id, compare, best, design_record.get("requirements"))
-        out["fix_log"] = out["fix_log"] + seen_log
         out["variant"] = call("get_variant", {"run_id": run_id, "variant_id": best})
         try:
             out["package"] = call("export_package", {"run_id": run_id, "variant_id": best})
@@ -721,6 +719,8 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
     if not best and compare.get("rows"):
         best = compare["rows"][0]["variant_id"]
     if best:
+        best, seen_log = layout_that_sees_out(run_id, compare, best, design_record.get("requirements"))
+        out["fix_log"] = out["fix_log"] + seen_log
         out["variant"] = call("get_variant", {"run_id": run_id, "variant_id": best})
         out["launch"] = prompt.launch_of(statement)
         if launch:
