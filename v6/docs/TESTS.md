@@ -36,7 +36,7 @@ each estimate twice and counted the copy as a failed check.
 | A 6U satellite that spots wildfires with a thermal infrared camera and downlinks alerts within 30 minutes. | 6U | 6 of 7, 22 %, 2.9 kg, 133 Hz | certified, 26 %, 4.8 kg, 107 Hz | 1 (1) | 17 |
 | A 6U satellite with a high-resolution camera that needs pointing better than 0.01 degrees. | 6U | 4 of 7, 13 %, 3.8 kg, 128 Hz | certified, 46 %, 5.6 kg, 132 Hz | 1 (1) | 20 |
 | A 3U satellite with a 40 W radar payload that runs through eclipse. | 3U | certified, 18 %, 2.9 kg, 414 Hz | certified, 56 %, 4.6 kg, 439 Hz | 2 (4) | 13 |
-| A 3U CubeSat with a camera. (added hour 6) | 3U | not certified: a 2.5 U camera, 124 % of the volume (measured on the hour 5 code, before the camera rule) | certified, 61 %, 3.1 kg, 349 Hz | 1 (1) | 17 |
+| A 3U CubeSat with a camera. (added hour 6) | 3U | not run by V6 clean. On the hour 5 code the same request, worded "3u cubesat w/ camera", was not certified: a 2.5 U camera, 124 % of the volume | certified, 61 %, 3.1 kg, 349 Hz | 1 (1) | 17 |
 | A 1U satellite carrying a 2 kg payload. | 1U | no layout | no layout | 2 | 6 |
 | Fit a GNSS receiver, a radio, a flight computer and a battery into a 300 × 200 × 120 mm drone avionics bay, under 2 kg. | Drone avionics bay | certified, 4 %, 0.5 kg | certified, 4 %, 0.5 kg | 0 | 0 |
 | Pack a battery, a camera and two reaction wheels into a 400 × 300 × 200 mm lab transport case with 5 mm between parts. | Lab transport case | certified, 1 %, 0.6 kg | certified, 1 %, 0.5 kg | 0 | 1 |
