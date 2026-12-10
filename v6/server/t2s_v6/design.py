@@ -38,6 +38,13 @@ def slug_of(text):
 CAMERA_SHARE = 0.5      # ASSUMED
 
 
+def catalog_size():
+    """Parts a design can choose from. The placeholder blocks earlier designs made for their own payloads are not
+    counted: they differ from one computer to the next."""
+    from t2s.builder import catalog
+    return len([entry for entry in catalog.components() if not entry["id"].startswith("payload-block-")])
+
+
 def builder_design(statement, size_u, preferences, selections=None, overrides=None, flown=None):
     """(design, findings, analysis). `selections` are parts the fix loop chose: {slot: (catalog id, qty)}.
     `overrides` replace requirement values after the sentence is read: used to ask "what if" (see what_would_work).
@@ -74,7 +81,7 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
         # No flown reference satellite carried a thruster (v6/docs/FLOWN.md). Without a stated mission length or a
         # request for one, none is added, and the mission is taken to last as long as the orbit does.
         questions.answer(design, "propulsion.need", "none", source="statement")
-        found.append({"qid": "propulsion.need", "value": "none", "why": "you asked for no thruster and gave no mission length, so none is added"})
+        found.append({"qid": "propulsion.need", "value": "none", "why": "you did not ask for a thruster and gave no mission length, so none is added"})
     for qid, value in (overrides or {}).items():
         questions.answer(design, qid, value, source="statement")
     payload_by_size(design, found, size_u or stated["size_u"], overrides)
@@ -536,7 +543,7 @@ def container_design(statement, name, preferences, budget_evals, wall_limit_s, p
     out = {"format": "t2s-v6-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "container",
            "found_in_statement": {"found": [], "not_used": stated["not_used"], "container": container, "limits": stated["limits"], "wanted_kinds": stated["wanted_kinds"]},
            "fix_log": [], "parts": rows, "brief": brief,
-           "library": {"catalog_parts": len(catalog.components()), "library_parts_added": len(library._installed["entries"]), "left_out": library.skipped()}}
+           "library": {"catalog_parts": catalog_size(), "library_parts_added": len(library._installed["entries"]), "left_out": library.skipped()}}
     out["extra_checks"] = extra_checks.run_container(rows, container["inner_mm"])
     out["cad"] = library.register_cad([part["catalog_id"] for part in required_parts])
     run_id, run, compare = run_layout(brief, budget_evals, wall_limit_s, packers)
@@ -676,14 +683,14 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         for catalog_id in left_out:
             fix_log.append({"slot": "all", "tried": catalog_id, "kept": False, "why": "it names no slot the app knows, or its slot was already filled, so the checks leave it out"})
     else:
-        step("Choosing parts from " + str(len(catalog.components())) + " in the catalog")
+        step("Choosing parts from " + str(catalog_size()) + " in the catalog")
         design_record, found, analysis, fix_log = fix_loop_with_size(statement, size_u, preferences)
         swaps = len([entry for entry in fix_log if entry.get("kept")])
         step("Chose " + str(len(part_rows(analysis))) + " kinds of part for a %gU" % analysis["size_u"] + ((", after " + str(swaps) + " swaps for failed checks") if swaps else ""))
     out = {"format": "t2s-v6-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "kind": "cubesat", "found_in_statement": found, "fix_log": fix_log, "analysis": analysis, "requirements": design_record.get("requirements"),
            "answers": design_record.get("answers"),
-           "library": {"catalog_parts": len(catalog.components()), "library_parts_added": len(library._installed["entries"]), "left_out": library.skipped()}}
+           "library": {"catalog_parts": catalog_size(), "library_parts_added": len(library._installed["entries"]), "left_out": library.skipped()}}
     out["parts"] = part_rows(analysis)
     out["extra_checks"] = extra_checks.run(analysis)
     if analysis["size_u"] not in FORM_FACTOR:

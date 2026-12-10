@@ -226,7 +226,7 @@ def read(text):
         answers.insert(0, {"qid": "mission.type", "value": "science", "why": "you named your own payload (taken as a science mission: ASSUMED)"})
     elif not typed and re.search(r"pictures?\b|photos?\b|photograph|camera", lower):
         # every satellite has a radio, so radio words beside a camera do not make it a communications mission
-        answers.insert(0, {"qid": "mission.type", "value": "earth_observation", "why": "you asked for pictures"})
+        answers.insert(0, {"qid": "mission.type", "value": "earth_observation", "why": "you named a camera or pictures"})
     elif not typed and re.search(r"thruster|propulsion", lower) and not re.search(r"imag|radio|relay|communicat", lower):
         answers.insert(0, {"qid": "mission.type", "value": "tech_demo", "why": "the thruster is what the satellite is for (taken as a technology demonstration: ASSUMED)"})
 

@@ -384,8 +384,9 @@ def charts_of(design):
             return {"name": name, "value": None, "text": "none chosen, or not published", "need": need}
         shown = value * scale
         return {"name": name, "value": shown, "text": "%.3g %s" % (shown, unit or calc.get("unit") or ""), "need": need}
-    pair("parts", "Sharpness: pixel size on the ground", "Smaller is sharper. The camera must be at or below what was asked.",
-         [({"name": "Asked for", "value": float(requirement_value(design, "imaging.gsd_m")), "text": "%g m" % float(requirement_value(design, "imaging.gsd_m")), "need": True} if requirement_value(design, "imaging.gsd_m") else None),
+    pixel_asked = ((design.get("answers") or {}).get("imaging.gsd_m") or {}).get("source") == "statement"
+    pair("parts", "Sharpness: pixel size on the ground", "Smaller is sharper. The camera must be at or below what was asked." if pixel_asked else "Smaller is sharper. You gave no pixel size, so the app's own choice is shown for scale.",
+         [({"name": "Asked for" if pixel_asked else "The app's choice", "value": float(requirement_value(design, "imaging.gsd_m")), "text": "%g m" % float(requirement_value(design, "imaging.gsd_m")), "need": True} if requirement_value(design, "imaging.gsd_m") else None),
           row("This camera, at this altitude", "imaging.camera_gsd")])
     pair("parts", "Pointing accuracy", "Smaller is better. The attitude hardware must be at or below what the image needs.",
          [row("The image needs", "imaging.pointing_req", need=True), row("Attitude hardware gives", "adcs.pointing")])
@@ -398,10 +399,11 @@ def charts_of(design):
     drag = (calcs.get("propulsion.dv_drag") or {}).get("value")
     deorbit = (calcs.get("propulsion.dv_deorbit") or {}).get("value")
     have = (calcs.get("propulsion.dv") or {}).get("value")
-    if isinstance(drag, (int, float)) and (drag > 0 or have):
+    thruster = bool((((design.get("analysis") or {}).get("picks") or {}).get("propulsion") or {}).get("items"))
+    if isinstance(drag, (int, float)) and thruster:          # a design with no thruster has nothing to compare
         pair("environment", "Velocity change (Δv): needed against carried", "The thruster must carry at least the Δv to hold the altitude and to come down in time.",
              [{"name": "To hold the altitude", "value": drag, "text": "%.3g m/s" % drag, "need": True}, {"name": "To come down in time", "value": deorbit or 0.0, "text": "%.3g m/s" % (deorbit or 0.0), "need": True},
-              ({"name": "Thruster carries", "value": have, "text": "%.3g m/s" % have, "need": False} if isinstance(have, (int, float)) else {"name": "Thruster carries", "value": None, "text": "no thruster chosen", "need": False})])
+              ({"name": "Thruster carries", "value": have, "text": "%.3g m/s" % have, "need": False} if isinstance(have, (int, float)) else {"name": "Thruster carries", "value": None, "text": "not published", "need": False})])
     charts["pairs"] = pairs
     whole = (design.get("structure") or {}).get("whole_satellite")
     if whole:

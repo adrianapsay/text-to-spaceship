@@ -179,6 +179,10 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   var STAGE_VIEW = { structure: ['vibration', null], thermal: ['layout', 'thermal'], power: ['layout', 'power'], layout: ['layout', 'system'], parts: ['layout', 'system'], requirements: ['layout', 'system'], environment: ['layout', 'system'], build: ['layout', 'mass'] };
   function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var FIELD_UNITS = { w: ' W', kg: ' kg', pct: ' %', u: ' U', m: ' m', km: ' km', deg: '°', years: ' years', arcsec: ' arcseconds' };
+  function fieldParts(qid) { var words = String(qid).replace('.', ': ').split('_'), last = words[words.length - 1]; return FIELD_UNITS[last] && words.length > 1 ? [words.slice(0, -1).join(' '), FIELD_UNITS[last]] : [words.join(' '), '']; }
+  function fieldName(qid) { return fieldParts(qid)[0].replace('gsd', 'pixel size'); }
+  function fieldUnit(qid) { return fieldParts(qid)[1]; }
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function num(v) { if (typeof v !== 'number') return v == null ? '' : String(v); var a = Math.abs(v); return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : a >= 1 ? v.toFixed(2) : String(+v.toPrecision(2)); }
   function valueText(i) { if (i.value == null || typeof i.value === 'object') return ''; return num(i.value) + (i.unit ? ' ' + i.unit : ''); }
@@ -330,7 +334,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     var same = FLOWN.rows.filter(function (r) { return r.size_u + 'U' === d.size; }).sort(function (a, b) { return a.flown.mass_kg - b.flown.mass_kg; });
     if (!same.length) return '';
     var rows = [{ name: 'This design', value: d.best.mass_kg, text: num(d.best.mass_kg) + ' kg', color: 'var(--s1)' }].concat(same.map(function (r) { return { name: r.name + ' (flew ' + r.launched.slice(0, 4) + ')', value: r.flown.mass_kg, text: num(r.flown.mass_kg) + ' kg', color: 'var(--s0)' }; }));
-    return fig('Mass against ' + d.size + ' satellites that flew', 'Flown satellites of this size were heavier than V6 designs tend to be: their payloads, harness and bus hardware weigh more than the parts counted here.', hbar(rows, { labelWidth: 170 }));
+    return fig('Mass against ' + d.size + ' satellites that flew', 'Published launch masses, for scale. This design counts its catalog parts and an estimate for the harness.', hbar(rows, { labelWidth: 170 }));
   }
 
   /* ---------- charts (inline SVG) ---------- */
@@ -472,7 +476,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
   function stageBody(d, s) {
     var c = d.charts || {}, h = '';
     if (s.key === 'requirements') {
-      if (d.found.length) h += '<div class="tw"><table><thead><tr><th>Read from your sentence</th><th>Value</th><th>From the words</th></tr></thead><tbody>' + d.found.map(function (f) { return '<tr><td>' + esc(String(f.qid).replace('.', ': ').replace(/_/g, ' ')) + '</td><td>' + esc(String(Array.isArray(f.value) ? f.value.join(', ') : f.value).replace(/_/g, ' ')) + '</td><td class="muted">' + esc(f.why) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      if (d.found.length) h += '<div class="tw"><table><thead><tr><th>Read from your sentence</th><th>Value</th><th>From the words</th></tr></thead><tbody>' + d.found.map(function (f) { return '<tr><td>' + esc(fieldName(f.qid)) + '</td><td>' + esc(String(Array.isArray(f.value) ? f.value.join(', ') : f.value).replace(/_/g, ' ') + fieldUnit(f.qid)) + '</td><td class="muted">' + esc(f.why) + '</td></tr>'; }).join('') + '</tbody></table></div>';
       if (d.size_why) h += '<p class="small muted">' + esc(d.size_why) + '</p>';
     }
     if (s.key === 'parts') {
@@ -485,7 +489,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
         if (p.missing) return '<tr><td>' + esc(p.slot_label) + '</td><td colspan="4" class="muted">' + esc(p.why) + '</td></tr>';
         var price = p.price && p.price.value != null ? num(p.price.value) + ' ' + (p.price.currency || '') : 'Quote';
         var pw = p.power_w.typical != null ? num(p.power_w.typical) + ' W' : p.power_w.peak != null ? num(p.power_w.peak) + ' W peak' : '<span class="muted">–</span>';
-        return '<tr data-part="' + esc(p.id) + '" style="cursor:pointer"' + tipAttr(p.why || '') + '><td class="muted">' + esc(p.slot_label) + '</td><td>' + (p.qty > 1 ? p.qty + ' × ' : '') + (p.datasheet_url ? '<a href="' + esc(p.datasheet_url) + '" target="_blank" rel="noopener">' + esc(p.name.trim()) + '</a>' : esc(p.name.trim())) + '</td><td>' + (p.mass_kg != null ? num(p.mass_kg * 1000) + ' g' : '<span class="muted">–</span>') + '</td><td>' + pw + '</td><td>' + esc(price) + '</td></tr>';
+        return '<tr data-part="' + esc(p.id) + '" style="cursor:pointer"' + tipAttr(p.why || '') + '><td class="muted">' + esc(p.slot_label) + '</td><td>' + (p.qty > 1 ? p.qty + ' × ' : '') + (p.datasheet_url ? '<a href="' + esc(p.datasheet_url) + '" target="_blank" rel="noopener">' + esc(p.name.trim()) + '</a>' : esc(p.name.trim())) + '</td><td>' + (p.mass_kg != null ? num(p.mass_kg * 1000) + ' g' + (p.qty > 1 ? ' each' : '') : '<span class="muted">–</span>') + '</td><td>' + pw + (p.qty > 1 && pw.indexOf('W') > 0 ? ' each' : '') + '</td><td>' + esc(price) + '</td></tr>';
       }).join('') + '</tbody></table></div>';
       if (d.library) h += '<p class="small muted">Chosen from ' + d.library.catalog_parts + ' parts, ' + d.library.library_parts_added + ' of them from the team library. Select a row to find the part in the model.</p>';
     }
