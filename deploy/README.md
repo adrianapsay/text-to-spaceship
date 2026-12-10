@@ -1,6 +1,6 @@
 # T2S on the web (draft)
 
-The merge and its limits are described in `README-V4V6.md` at the repo root. In short:
+The merge and its limits are described in the repo's `README.md`. In short:
 
 - **The engine** runs in a container with a disk (`Dockerfile`, `fly.toml`). It serves the t2s-v4 MCP server over
   HTTP at `/mcp` (port 8770), for the claude.ai connector, and the REST API at `/api/v4` (port 8769), for the page.

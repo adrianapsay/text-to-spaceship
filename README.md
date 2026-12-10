@@ -1,174 +1,233 @@
-> **V4 and V6 are merged on this branch.** [README-V4V6.md](README-V4V6.md) explains what changed, with a pipeline
-> diagram and the limits.
+# V4 + V6, merged
 
-# TEXT-TO-SPACESHIP V3
+This branch puts Dadmehr's V6 (`dadmehr_v6_clean`) and Adrian's V4 work since 2026-11-17 into one program. It sits
+directly on top of `dadmehr_v6_clean`, so everything in V6 is still here and works as before. Only one line inside
+`v6/` changed (see [What changed inside v6/](#what-changed-inside-v6)).
 
-> **V3** adds the **CubeSat Builder** to V2: from a mission idea to an engineering-informed CubeSat design (adaptive
-> mission questions, subsystem sizing with traceable equations, real components with sources, CAD, compatibility
-> checks) and on into V2's packing optimiser — see [docs/V3.md](docs/V3.md). V3 runs on port 8768, so V1 (8765),
-> V2 (8766) and V3 can run side by side.
->
-> **V2** builds on [V1](https://github.com/ss394/TTS-V1): a part-size slider with "find largest size that fits",
-> modelled brackets in Stage 2 (simple ↔ metal 3D-printed, part of the packing and of the fit proof), an exploded
-> view, a Mounting Hardware tab, two independent FEA solvers (CalculiX, NGSolve), a generative-design contest for
-> 3D-printed brackets, 3U / 6U / 12U envelopes and optional parts — see [docs/V2.md](docs/V2.md).
+In short:
 
-A physics-aware packaging optimiser for a 3U CubeSat (6U and 12U in V2). Give it any STL parts: it analyses and
-classifies them, packs them into the 100 × 100 × 340.5 mm envelope (or the 6U / 12U one) with several search algorithms, certifies every reported layout on the
-exact meshes (with an independently checkable proof), computes mass properties and inertia, and explains which
-algorithm it chose and why. Sliders change the priorities live.
+- **V6's checks are now tools.** Before, V6's estimates (worst-case power, battery through four orbits, hot and cold
+  cases, orbit life across the solar cycle) ran only inside `t2s4 design`. Now each one is its own tool. Claude,
+  the stage agents or a person at the terminal can call it on any finished run.
+- **V6's whole flow is a tool too.** `start_design("<sentence>")` runs `t2s_v6.design` in the background, and
+  `get_design` reads the result.
+- **V4 brings cable routing, a radiation dose model and battery depth of discharge.** Where V4 and V6 answered the
+  same question, one answer was kept (see [Duplicates](#where-v4-and-v6-overlapped)).
+- **The MCP server can run on the web** with sign-in, ready for a claude.ai connector. It has not been deployed.
 
-* **Stage 1 — IDEALIZED:** geometry-only packing.
-* **Stage 2 — ENGINEERING-CONSTRAINED:** an ASSUMED frame, rails, clearances, PC/104 stack, mounting and harness
-  rules. Not flight-qualified.
-* **Manufacturable Design:** brackets for every part, including conformal metal 3D-printed ones (marked "AM"), with
-  a relative cost model (a concept, not a quote; not stress-analysed).
-* **FUSION 360 VALIDATION: NOT CONFIGURED.** The app prepares an export package but never calls Fusion 360.
+The earlier README, for the V1 to V3 app and its Windows and Mac setup, is now [README-V3.md](README-V3.md).
 
-## Run it on a Windows PC
+## The pipeline
 
-1. Download this repository: **Code → Download ZIP** on its GitHub page, and unzip it into a short path such as
-   `C:\TTS-V3` (or `git clone` it).
-2. Double-click **`setup.cmd`**. It lists what it will download, asks, then puts everything inside the folder:
-   - uv, Node.js and CPython;
-   - the Python and JavaScript packages pinned in the lock files;
-   - CalculiX and BESO.
+Every design goes through five stages. Each box lists the tools for that stage and where the code came from. A failed
+check sends the design back to an earlier stage.
 
-   Each file comes from its official site and is checked against the hash recorded in the repository. It needs no
-   administrator rights and writes nothing to the registry or your user profile. It takes about 2.5 GB, and the first
-   run takes several minutes. At the end it offers to fetch the makers' CAD (see below).
-3. Double-click **`start.cmd`**. The app opens at <http://127.0.0.1:8768>; only this computer can reach it.
+```mermaid
+flowchart TD
+    IN(["A sentence or a brief<br/><i>A 3U amateur radio relay for a 500 km orbit</i>"])
 
-If Windows warns that a script comes from the internet, choose **Run** (or **More info → Run anyway**). Running
-`setup.cmd` again, for example after an update, checks what is already in place and keeps it.
+    subgraph S1["1 · Requirements"]
+        R1["read_sentence<br/><b>V6</b> reads size, orbit, lifetime, power, launch"]:::v6
+        R2["validate_brief · check_design<br/><b>V4</b>"]:::v4
+    end
 
-## Run it on a Mac (Apple silicon: M1 or later)
+    subgraph S2["2 · Subsystems"]
+        P1["Builder picks real parts from the catalog<br/><b>V3/V4</b>, plus V6's 459 library parts if switched on"]:::v4
+        P2["Fix loop swaps a failing part for the next-ranked one<br/><b>V6</b>, inside start_design"]:::v6
+        P3["what_would_work<br/><b>V6</b> options for a power shortfall or a crowded size"]:::v6
+    end
 
-1. Download or `git clone` this repository.
-2. In Terminal, in the folder, run **`bash setup.sh`**. It does what `setup.cmd` does on Windows, with the Mac builds of
-   the same tools: uv, Node.js and CPython 3.14.8, the pinned Python and JavaScript packages, CalculiX 2.23 and BESO.
-   Each file is checked against the hash recorded in the repository, and everything stays inside the folder.
-3. Run **`bash start.sh`**. The app opens at <http://127.0.0.1:8768>.
+    subgraph S3["3 · Layout"]
+        L1["start_run → get_run<br/><b>V4</b> V1 and V4 packers × 3 seeds"]:::v4
+        L2["certify_layout · compare_variants<br/><b>V4</b> exact-mesh collision proof"]:::v4
+    end
 
-Intel's MKL, whose PARDISO solver the optimisers use on Windows, has no Mac build: on a Mac they use a sparse
-Cholesky solver instead, with the same results to round-off ([docs/V3.md §5.6](docs/V3.md)). It is about half as
-fast on macOS 15 or later (CHOLMOD) and much slower on older versions (NGSolve), so an optimisation with the same
-time budget gets fewer iterations.
+    subgraph S4["4 · Verification"]
+        V1["check_power · check_battery · check_thermal · check_orbit_life<br/><b>V4 + V6</b> V4's budget beside V6's estimate"]:::both
+        V2["check_radiation<br/><b>V4</b> total dose against each part's rating"]:::v4
+        V3["check_structure<br/><b>V4</b> finite elements, launch levels from <b>V6</b>'s reader"]:::v4
+        V4["route_harness<br/><b>V4</b> a cable for every power and data link"]:::v4
+    end
 
-## Run it on Linux
+    subgraph S5["5 · Build package"]
+        B1["get_outputs · export_package<br/><b>V4</b> what to buy, make and assemble"]:::v4
+    end
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Node.js 24](https://nodejs.org/). Run
-`bash start.sh` in the folder. The first start installs the Python packages and builds the interface, which takes a
-few minutes. CalculiX is set up on Windows and macOS only; without it the FEA runs on NGSolve alone.
+    IN --> S1 --> S2 --> S3 --> S4 --> S5
+    S4 -. "a part fails a check" .-> S2
+    S3 -. "parts do not fit" .-> S2
 
-## Run it in your browser — any device (GitHub Codespaces)
+    SD[["start_design + get_design<br/><b>V6</b>'s whole flow in one call"]]:::v6
+    SD -. "runs stages 1 to 5" .-> S5
 
-1. On this repository's GitHub page click **Code → Codespaces → Create codespace on main**. You need a free GitHub
-   account; it uses your Codespaces allowance.
-2. Wait for the first setup to finish. It takes several minutes, because it installs Python 3.14, the packages and the
-   user interface; later starts are much faster.
-3. The app starts by itself on port 8768. Open the **Ports** tab and click the globe next to
-   **TEXT-TO-SPACESHIP** (it may also open on its own).
-4. For the makers' CAD, run `bash get-cad.sh` in the codespace's terminal.
-5. Stop the codespace when you are done, so it stops using your allowance.
-
-Each codespace is a private copy: changes you make there do not affect anyone else.
-
-## The makers' CAD
-
-The Builder uses the makers' own CAD for 14 of its parts ([docs/V3.md §5.4](docs/V3.md)): in its 3D preview, in its
-checks and when a design is sent to the optimiser. Those files belong to their makers, so they are not in this
-repository. **`get-cad.cmd`** (`bash get-cad.sh` on macOS, Linux and Codespaces) fetches and imports them:
-1. It lists the files and asks before downloading.
-2. It downloads each file from its maker's website (148.7 MB in all).
-3. It checks each file's SHA-256 against the one recorded here.
-4. It imports each file through the app's checks, so you get the same STL models as the computer they were first
-   imported on.
-
-`--list` lists the files, and `--only PART` takes only some of them.
-
-Already have the files on another computer? Copy its `data\builder\cad\downloads` folder over and run
-`get-cad.cmd --from <that folder>` (`bash get-cad.sh --from <that folder>` on a Mac): nothing is downloaded.
-
-## Bring your work from another computer
-
-Your work is not in the repository; it lives in two folders under `data`:
-* `data\builder`: your Builder designs and the imported CAD with its STL files;
-* `data\projects`: your optimiser projects.
-
-Stop the app on both computers, then copy those two folders into the new copy's `data` folder.
-
-## Use your own parts
-
-Drag STL files onto the window (or use **Add parts**) and confirm their units. Each new part is analysed and joins
-the next search. `start.cmd --add part.stl` / `bash start.sh --add part.stl` queues files from the command line.
-
-## Use it from another team's agent
-
-Another team can give its own Claude Code agent T2S V4's tools and ask it to pack their parts, in a CubeSat or in
-any rectangular box such as a plane's avionics bay. `bash tools/setup-v4.sh` sets everything up inside this folder,
-`claude mcp add --scope user t2s-v4 -- bash "$PWD/v4/t2s4-mcp"` adds the server, and the agent then validates a
-brief, packs it and reports which layouts the deterministic checks certified. Your own STL parts work too.
-[docs/USE-FROM-YOUR-AGENT.md](docs/USE-FROM-YOUR-AGENT.md) has the setup, the tools, three prompts to copy and what
-the results mean.
-
-## Use it from Claude or the terminal (MCP / CLI)
-
-Claude can design, pack and check a CubeSat through the app's tools, on your own Claude plan (no API key). The
-terminal command `t2s` runs the same tools. Start the app first (`bash start.sh` / `start.cmd`); the browser shows
-every change.
-
-**Claude Code:** open this folder in Claude Code and allow the `text-to-spaceship` server when asked (`/mcp` shows it).
-
-**Claude Desktop:** Settings → Developer → Edit Config, add this, then restart Claude Desktop (if it can't find `uv`,
-put its full path from `which uv`):
-
-```json
-{ "mcpServers": { "text-to-spaceship": { "command": "uv",
-    "args": ["run", "--frozen", "--directory", "/full/path/to/text-to-spaceship/backend", "python", "run_mcp.py"] } } }
+    classDef v4 fill:#e8eef7,stroke:#4a6a9a,color:#1a2a40
+    classDef v6 fill:#e9f4ec,stroke:#4a8a5a,color:#173a22
+    classDef both fill:#f4efe4,stroke:#9a7a3a,color:#3a2a10
 ```
 
-Then ask, for example: *"Design a 3U CubeSat that images California wildfires. Accept the defaults, fix what fails,
-then pack it for 60 seconds."*
+Blue boxes came from V4, green from V6, and tan ones join both. The label in each box says the same thing in words.
 
-**Terminal** (`t2s.cmd` on Windows; `./t2s --help` lists every command):
+### Who calls the tools
 
-```bash
-./t2s design new "A 3U CubeSat that images California wildfires" --defaults
-./t2s send D-...             # send the design to packing
-./t2s run --seconds 60       # pack, then show the best layout
+```mermaid
+flowchart LR
+    U["A person in Claude Code<br/>or claude.ai"] -- MCP --> M["t2s-v4 MCP server<br/>31 tools"]
+    A["Five stage agents<br/>.claude/agents/t2s-*.md"] -- MCP --> M
+    T["Terminal<br/>t2s4 CLI"] --> E
+    M --> E["Engine in Python<br/>V3 Builder, V4, V6"]
+    E --> D[("Data folder<br/>runs and designs")]
+    W["Web page<br/>live view, read-only"] -- REST --> E
 ```
 
-**Dadmehr's benchmark and parts library** (optional, read-only, no app needed). Check out his branches next to this
-folder once:
+Each new tool exists three ways, as an MCP tool, a `t2s4` command and a REST call, and all three return the same thing.
+No language model runs inside any tool. Missing data never counts as a pass.
 
-```bash
-git fetch origin
-git worktree add ../t2s-nesting-bench dadmehr_nesting_benchmarking
-git worktree add ../t2s-satellite-parts dadmehr_real_parts_database
-```
+## What V6 added, now as tools
 
-Then ask Claude, or run `./t2s nesting --category complex_concave` and `./t2s library search reaction wheel`.
+| Tool | CLI | What it returns | V6 code it calls |
+|---|---|---|---|
+| `read_sentence` | `t2s4 sentence` | What was read from the words, what was not used, the launch levels | `t2s_v6.prompt.read` (already a tool in V6) |
+| `check_power` | `t2s4 power <run>` | Energy margin, with V6's worst case (every load on, unpublished power added back) | `extra_checks.peak_power`, `unpublished_power` |
+| `check_battery` | `t2s4 battery <run>` | Depth of discharge, cycles, charge through four orbits on the worst day | `extra_checks.battery_*` and V4's depth of discharge |
+| `check_thermal` | `t2s4 thermal <run>` | Orbit-average balance, V6's cold and hot cases against each part's range | `extra_checks.thermal_cases`, `box_heat` |
+| `check_orbit_life` | `t2s4 orbit-life <run>` | Lifetime against the mission, for a quiet, moderate and active Sun (ECSS densities) | `extra_checks.orbit_life_range` |
+| `check_radiation` | `t2s4 radiation <run>` | Mission dose (AE8/AP8, ESP, SHIELDOSE-2) and each part's rating against twice it | V4's `engine/radiation.py` |
+| `what_would_work` | `t2s4 what-would-work <run>` | Options such as a bigger size or the payload on for less of each orbit; nothing changes | `design.what_would_work` |
+| `start_design`, `get_design` | `t2s4 start-design`, `t2s4 design-status` | V6's whole flow in the background, then its verdict and structure check | `design.design()` |
 
-Claude works beside the app, not inside it, and its plan's usage limits apply. Designs are conceptual, never
-flight-ready. The code is in `backend/src/t2s/client/`.
+V6's numbers appear in the Verification stage marked "(estimate)" with the source "V6 estimate". They never count
+toward certification. The wrapper code is `v4/server/t2s_v4/service/v6tools.py`, and every check's method and
+reference is listed in [`docs/VERIFIERS.md`](docs/VERIFIERS.md).
 
-## Documentation
+### Why it helps, from a real run
 
-* [docs/V3.md](docs/V3.md) — the CubeSat Builder: how it works, its tests, its limits and the makers' CAD
-* [docs/V2.md](docs/V2.md) — what V2 adds; [docs/V2-GD-CONTEST.md](docs/V2-GD-CONTEST.md) — the bracket contest
-* [docs/FINAL-REPORT.md](docs/FINAL-REPORT.md) — what is built and tested, key results, limitations, deferred work
-* [docs/STATUS.md](docs/STATUS.md) — every measured number, deviations from the protocol
-* [docs/api-contract.md](docs/api-contract.md) — REST and WebSocket interface
-* [docs/PROTOCOL.md](docs/PROTOCOL.md) — the engineering protocol the project follows
+The sentence was "A 3U amateur radio relay satellite for a 500 km orbit, as cheap as possible." It took 142 s and gave
+a certified layout. The Builder's power budget showed a +45 % energy margin, but marked it unproven because three
+NCTR-M002 magnetorquers publish no power. V6's worst case adds them back as always on and gets −23 % against the
+20 % target, so `check_power` fails. Both numbers are shown side by side with their inputs, which is the point of
+keeping both.
+
+A 300 × 200 × 120 mm drone avionics bay (4 parts, under 2 kg) took 9 s and was certified.
+
+## What V4 added since 2026-11-17
+
+- **Cables** (`route_harness`, `engine/harness.py`). A cable for each power and data link, routed through the
+  frame's free space and harness channel in about a second. Conductor counts and connector positions are ASSUMED.
+- **Radiation** (`engine/radiation.py`). Total ionizing dose for the orbit and mission length, compared with each
+  part's published rating.
+- **Battery depth of discharge**, with cycle-life evidence from flown and lab-cycled cells.
+- **The demo tour** in the V4 page, and the stage agents updated to call the new tools.
+- **Hosted mode** (`hosted.py`, `deploy/`). `python -m t2s_v4.mcp_server --http` serves the tools at `/mcp` and checks
+  a sign-in token on every call when `T2S_MCP_ISSUER` is set. Without `--http`, nothing changes.
+
+## Where V4 and V6 overlapped
+
+| Question | Kept | Left out of the pipeline, and why |
+|---|---|---|
+| Radiation | V4's dose per part, with sources | V6's band (1 to 10 krad a year) is coarser and answers the same question |
+| Battery cycles | V4's depth of discharge and cycle evidence | V6's cycle count, for the same reason |
+| Power, thermal, orbit life | Both, side by side | They answer different cases (V4 the average, V6 the worst case) |
+
+V6's code for the two left-out estimates is untouched. It just isn't shown in the pipeline.
+
+## What changed inside v6/
+
+One line in `v6/server/t2s_v6/design.py`. The environment variable `T2S_V6_DESIGNS` can move the saved designs
+folder, so `start_design` keeps them beside V4's data. When it is not set, designs go to `v6/data/designs/` as before.
 
 ## Tests
 
-* Backend: `cd backend` then `uv run pytest`
-* Front end: `cd frontend` then `npm ci`, `npm test` (unit) and `npx playwright test` (browser, mock backend)
+| Suite | Result |
+|---|---|
+| V4 (fast tests) | 470 passed, 25 skipped (2026-12-09) |
+| V6 | 26 passed (2026-12-09) |
 
-## Licence
+New test files are `test_v6tools.py`, `test_harness.py`, `test_radiation.py` and `test_hosted.py`.
 
-[MIT](LICENSE) © 2026 Sebastian Shunda. The Python and JavaScript packages that uv and npm install, the tools that
-`setup.cmd` fetches and the makers' CAD that `get-cad` fetches are not part of this repository and keep their own
-licences.
+## Run it
+
+```
+bash tools/setup-v4.sh --no-ui     # once, about 1 GB of packages inside the folder
+cd backend
+export PYTHONPATH=../v6/server:../v4/server:..:src
+
+uv run --frozen python -m t2s_v4.cli start-design "A 3U amateur radio relay satellite for a 500 km orbit"
+uv run --frozen python -m t2s_v4.cli design-status <design_id>
+uv run --frozen python -m t2s_v4.cli power <run_id>          # or battery, thermal, orbit-life, radiation
+
+uv run --frozen python -m pytest ../v4/tests -c ../v4/pytest.ini -o addopts="" -m "not slow" -q
+uv run --frozen python -m pytest ../v6/tests -q
+```
+
+To use it from Claude Code, add `v4/mcp.json` as an MCP server. V6's own page (`v6/serve.py`) and commands work as
+described in `v6/README.md`.
+
+## Open questions for Dadmehr
+
+1. **Should V6's parts library always be on?** It is off by default (`T2S_V6_LIBRARY=1` turns it on). When on, it
+   changes V4's own answers. For example, the Builder picks `lib-adcole-mai-400` for attitude control instead of
+   `bct-xact-15`, and seven V4 tests fail. Either the library becomes part of T2S and those tests are updated, or
+   V6's estimates stop relying on it.
+2. **Should `what_would_work` also react to V6's worst-case power?** Right now it only looks at the Builder's
+   budget. So on the 3U relay above it offered nothing, even though `check_power` fails.
+3. **Is it fine to leave V6's radiation band and cycle count out of the pipeline?** (See the overlap table.)
+
+## Limitations
+
+### Compute
+
+- **Heavy install.** The engine needs about 1 GB of Python packages (NGSolve, trimesh, SciPy, Numba, FCL).
+- **Slow runs.** A satellite design takes 2 to 10 minutes. Most of that is packing, then the finite-element
+  structure check. Each extra launch level adds about 4 minutes, and vibration shapes for the 3D view take another
+  3 to 8. A plain box takes under a minute.
+- **Memory.** One structure check on a 6U peaks around 2 GB. A machine with 8 GB can run one structure check beside
+  one packing run, not more.
+- **One design at a time.** `start_design` refuses a second sentence while one is running. Structure checks run one
+  at a time and the rest wait their turn.
+- **Results are concept-level.** They come from published catalog data and closed-form estimates. Library shapes are
+  boxes made from published sizes, not maker CAD. V6's mass and power still come out low against flown satellites
+  (see `v6/docs/FLOWN.md`). Nothing here is flight-qualified.
+
+### Deployment
+
+- **Nothing is deployed.** The Dockerfile, Fly config and Vercel config in `deploy/` are drafts. The Docker image has
+  never been built.
+- **The engine can't go on Vercel.** Vercel functions cap at 500 MB and 800 s and have no disk. The engine is about
+  1 GB, runs for minutes and writes runs to disk. So the plan is a container with a disk (Fly.io or Railway) and only
+  the web page on Vercel. That means an always-on machine (2 CPUs, 8 GB) billed every month whether used or not.
+- **claude.ai stops waiting after 300 s per tool call.** Every long tool starts the work and returns at once, and
+  the caller polls with `get_run` or `get_design`. Hosted, a single wait is capped at 120 s.
+- **No separation between users yet.** Once hosted, every signed-in person can see every run. That is fine for the
+  team, not for the public. Fixing it means a data folder per person.
+- **The REST API has no sign-in.** Hosted, it only answers reads, but anyone with the address can read runs.
+- **`generate_part` is off when hosted.** It runs a user's Python script, and its sandbox is only safe on one's own
+  computer.
+- **CalculiX version.** Debian's package is 2.21. The Mac and Windows setups use 2.23, so the bracket check's last
+  digits may differ. Compare one bracket run before trusting the server.
+- **Sign-in needs a provider and a plan.** It needs an OAuth provider that claude.ai can register with (WorkOS AuthKit
+  or Clerk). Custom connectors need a Claude plan that allows them, and on Team or Enterprise an owner adds the
+  connector once.
+- **Fusion can't run on a server.** `fusion_v6` needs Autodesk Fusion on a desktop, so it is not in this merge and
+  stays on its own branch.
+
+### Conflicts to expect
+
+- **Shared files.** If V6 keeps changing on `dadmehr_v6_clean`, these files will conflict, because both sides edit
+  them: `v4/server/t2s_v4/mcp_server.py`, `pipeline.py`, `contract.py`, `service/__init__.py`, `v4/tests/test_contract.py`
+  and `v4/tests/test_mcp_tools.py`. Both sides mostly add things there, so the fix is usually to keep both.
+- **Tool lists in tests.** `test_contract.py`, `test_mcp_tools.py` and `test_mcp_e2e.py` pin the exact list of
+  tools. A new tool on either side fails those tests until it is added to every list.
+- **The library switch changes answers.** Turning `T2S_V6_LIBRARY` on changes V4's part picks and breaks seven V4
+  tests (open question 1).
+- **Answers can change within one server process.** V6's library loads the first time any V6 tool runs. After that,
+  a V6 estimate on a V4 run can differ from the same estimate before. For example, "Power budget, worst case"
+  appears only once the library is loaded. Restarting the server resets it.
+- **Changes to V6's estimates land in two places.** V4's pipeline reads `extra_checks` directly. Renaming a function
+  or changing what it returns there breaks `service/v6tools.py` and its tests, not just V6's page.
+- **Two data folders.** V4 writes runs to `T2S_V4_DATA`, and V6 writes designs to `v6/data/designs/` unless
+  `T2S_V6_DESIGNS` is set. A design made from V6's page and one made through `start_design` can end up in different
+  places.
+- **`fusion_v6` is one commit ahead** of what was merged, and it will drift further from this branch the longer it
+  stays apart.
+- **This branch is one squashed commit.** Merge it into V6 or rebase V6 onto it. Don't try to line up its history
+  commit by commit with other local V4 branches.
