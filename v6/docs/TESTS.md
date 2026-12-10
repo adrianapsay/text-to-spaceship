@@ -11,7 +11,7 @@ decide them and items nothing checks yet. "Certified" refers to the layout gate 
 
 Every sentence below was run again on the night of 2026-12-10 with V7's rules: a CubeSat is a stack of slices, bare
 daughterboards are swapped, an unsized payload takes a third of the satellite, ties between layouts go to the better
-balanced one, and among certified layouts one where the instruments can see out is preferred. "V6 clean" is the page
+balanced one, a camera for a named size takes at most half of it, and among certified layouts one where the instruments can see out is preferred. "V6 clean" is the page
 in the repository before that night. The older sections further down describe the V5 and V6 runs and are kept as a
 record; where they disagree with this table, this table is the current result.
 
@@ -22,7 +22,7 @@ published data to decide it.
 | Sentence | Size | V6 clean: layout, volume used, mass, first frequency | V7 | V7 checks that fail | V7 checks with no data |
 |---|---|---|---|---|---|
 | A satellite that provides internet of things connectivity for remote sensors. | 3U | certified, 10 %, 0.9 kg, 448 Hz | certified, 20 %, 1.8 kg, 513 Hz | 0 | 12 |
-| Weather monitoring cubesat, 3U, sun-synchronous at 600 km. | 3U | 5 of 7, 32 %, 2.6 kg, 423 Hz | certified, 53 %, 2.9 kg, 277 Hz | 2 | 15 |
+| Weather monitoring cubesat, 3U, sun-synchronous at 600 km. | 3U | 5 of 7, 32 %, 2.6 kg, 423 Hz | certified, 50 %, 2.5 kg, 642 Hz | 1 | 16 |
 | A 6U satellite with a 15 W laser communication payload, 3 kg, pointing 0.005 deg. | 6U | 6 of 7, 6 %, 1.7 kg, 124 Hz | certified, 21 %, 7.2 kg, 62 Hz | 1 | 14 |
 | A 12U technology demonstration satellite with electric propulsion and an X-band downlink. | 12U | certified, 19 %, 4.6 kg, 113 Hz | certified, 34 %, 10.0 kg, 72 Hz | 6 | 11 |
 | I need a 6U CubeSat for hyperspectral imaging of farmland at 10 m resolution, 5 year mission. | 6U | 4 of 7, 24 %, 4.9 kg, 112 Hz | certified, 56 %, 6.6 kg, 117 Hz | 4 | 20 |
@@ -44,7 +44,7 @@ What still fails in V7, by cause:
 - **Structure, 6U laser (62 Hz) and 12U technology demo (72 Hz), guide 100 Hz.** The app's own frame model has 2 mm
   walls and no cross members; a heavy stack tied to the long walls bends them. The stack's ribs are assumed, not
   designed.
-- **Thermal.** At the orbit-average temperature (about 0 °C, estimate) the Gecko, Caiman and Mantis imagers are
+- **Thermal.** At the orbit-average temperature (about 0 °C, estimate) the Caiman and Mantis imagers are
   below their published 10 to 30 °C and the Comet-1000 thruster is below its 5 °C. No heater is modelled. The radar
   3U runs hot instead (44 to 57 °C, 2 parts out of range).
 - **Power.** The 3U with a 40 W radar through eclipse cannot be powered (-58 %), as the sentence intends. The 12U
@@ -78,6 +78,37 @@ Written after the code, to see what breaks. Run without the structure check. Non
 | A cheap 1U student satellite that takes a photo of Earth and sends it down on UHF. | Parts need 177 % of a 1U's volume; no layout. The reader asks for a 10 m pixel by default, which no student 1U needs. |
 | A 6U technology demonstration of a 12 W quantum key distribution payload, 5 kg, pointing 0.01 deg, 500 km sun-synchronous. | Certified, nothing fails. The exact 0.01 degrees is flagged as not checked (one fine-pointing class). |
 | I want a satellite that monitors methane leaks. | Certified 6U with an ordinary multispectral camera. **"Methane" is not read** and nothing says so. |
+
+### Ten more sentences, run once (2026-12-10, hour 5)
+
+A second sweep on the fixed code, again without the structure check. None crashed; 8 of 10 came out certified. The
+two that did not were the plainest sentence of all.
+
+| Sentence | Result |
+|---|---|
+| A 3U CubeSat that receives ADS-B from aircraft over the oceans. | Certified, 30 % used, nothing fails. Placeholder block for the receiver. |
+| 6U synthetic aperture radar demonstrator, 30 W instrument weighing 4 kg, 520 km. | Certified, 34 % used, 8.3 kg. Read as the user's own instrument. |
+| Our university club wants to build a 3U CubeSat with a camera and an S-band downlink, launched on a SpaceX rideshare. | **Not certified**: a 2.5 U camera in a 3U, 124 % of the volume. Fixed afterwards, see below. |
+| A 3U CubeSat deployed from the ISS that measures radiation with a particle detector for 1 year. | Certified, 66 % used. A thruster is added to hold the orbit for the year. |
+| A 6U satellite that images city lights at night at 30 m resolution. | Certified. The camera is below its temperature range. |
+| 12U ocean colour imager, 5 m resolution, X-band, 5 years at 600 km sun-synchronous. | Certified. +1 % power margin (no 12U deployable panel in the catalog); the X-band transmitter is under the radiation dose. |
+| A 6U CubeSat with a thruster that raises its orbit from 400 km to 550 km. | Certified, but **read as a communications mission with a UHF radio as its payload**: the word "raises" holds "ais". Fixed afterwards. |
+| 3u cubesat w/ camera | **Not certified**, same as the university sentence. Fixed afterwards. |
+| We need a small satellite for a high school: it should take a picture of our town once a day, talk to our amateur radio station on UHF, last 2 years, and cost as little as possible. | Certified, but **no camera**: picture words and radio words tied, so no mission type was read. Fixed afterwards. |
+| A 200 x 200 x 150 mm payload box holding a camera, a flight computer and a radio, under 3 kg. | Certified box, nothing fails. |
+
+What was changed after this sweep:
+
+- **A camera for a size you name may take at most half of it** (ASSUMED). The sharpest catalog cameras are 2 U long,
+  and the picker put one in a 3U because it ranks by sharpness. "3u cubesat w/ camera" now gets a 0.6 U camera with
+  18 m pixels, 61 % used, certified. With no size named the size still follows the camera.
+- **With a size named and no pixel size, the app's 10 m default is a note, not a failed requirement.**
+- **Mission words match at the start of a word.** This is in V3's intake, so it changes V3 and V4 too.
+- **Pictures beat radio words** when both are in the sentence; a satellite that is only a thruster, or that "tests
+  a" part, is a technology demonstration.
+
+Still open from this sweep: the high school sentence names no size, so the 10 m default picks a 6U with a 1.7 U
+camera, which is not what a high school asking for the lowest cost means.
 
 ## The eight planned sentences
 
