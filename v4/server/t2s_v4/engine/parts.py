@@ -48,6 +48,7 @@ SUBSYSTEM_SLOTS = {
 }
 PACKED_SIZES = ("3U", "6U", "12U")
 STACK_BOARD = None      # V6 sets this to a function(catalog id) -> True for a PC/104 board that goes in the card stack
+V6_OUTLINE_NAME = "unit-format-outline.stl"      # t2s_v6.library.UNIT_OUTLINE_NAME: the file name of V6's outlines
 PREPARE_CAD = None      # V6 sets this to a function(catalog ids): it stores the shape of each part before the plan reads it
 
 
@@ -225,7 +226,10 @@ def part_stl(cid: str, cad=None) -> tuple[bytes, str]:
     box of the catalog's published size."""
     from t2s.bench.instances import _box_stl
     from t2s.builder import catalog as K
-    if cad is not None and cad.entry(cid):
+    stored = cad.entry(cid) if cad is not None else None
+    if stored and stored.get("source_name") == V6_OUTLINE_NAME and STACK_BOARD is None:
+        stored = None       # V6's outline of a frame-width part, left in the store by a V6 run: V4 alone packs the box
+    if stored:
         try:
             p = cad.stl_path(cid)
             if p.is_file() and p.suffix.lower() == ".stl":

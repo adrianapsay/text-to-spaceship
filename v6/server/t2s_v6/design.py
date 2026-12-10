@@ -563,7 +563,39 @@ def run_layout(brief, budget_evals, wall_limit_s, packers):
     return started["run_id"], run, compare
 
 
-def design(statement, name=None, size_u=None, preferences=None, budget_evals=2000, wall_limit_s=300, packers=None, structure=True, launch=None):
+def designer_parts(required_parts):
+    """A designer's own part list (a brief's required_parts: [{catalog_id, qty, slot}]) as the Builder's selections.
+    Returns (flown, overrides, left_out): every slot the list does not fill stays empty, a second panel kind shares the
+    solar slot, and a payload block (library.payload_part) becomes the payload's mass, power and volume."""
+    from t2s.builder import catalog, recommend
+    flown = dict((slot, {"component": None}) for slot in recommend.SLOT)
+    overrides = {}
+    left_out = []
+    for part in required_parts:
+        entry = catalog.by_id(part["catalog_id"])
+        slot = part.get("slot")
+        if entry is not None and entry["category"] == "payload":
+            x, y, z = catalog.dims_mm(entry)
+            # the Builder draws its placeholder payload as a 90 x 90 mm block as long as the volume asks, so this
+            # volume gives the block back its own length
+            overrides = {"payload.mass_kg": catalog.mass_kg(entry), "payload.power_w": catalog.power_w(entry, "typical") or 0.0, "payload.volume_u": x * y * z / 8.1e5}
+            del flown["payload"]
+            continue
+        if entry is None or slot not in recommend.SLOT:
+            left_out.append(part["catalog_id"])
+            continue
+        if flown[slot]["component"] is None:
+            flown[slot] = {"component": entry["id"], "qty": int(part.get("qty") or 1)}
+        elif slot == "solar":
+            flown[slot].setdefault("more", []).append({"component": entry["id"], "qty": int(part.get("qty") or 1)})
+        else:
+            left_out.append(part["catalog_id"])
+    return flown, overrides, left_out
+
+
+def design(statement, name=None, size_u=None, preferences=None, budget_evals=2000, wall_limit_s=300, packers=None, structure=True, launch=None, parts=None):
+    """The whole flow for one sentence. `parts` is a designer's own part list (a brief's required_parts): the app then
+    checks, packs and draws those parts and swaps none."""
     from t2s_v6 import library, extra_checks, prompt
     from t2s.builder import catalog
     preferences = preferences or {}
@@ -575,10 +607,19 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
     if prompt_has_box(statement):
         step("A box with stated sizes: picking the named parts and packing them")
         return container_design(statement, name, preferences, budget_evals, wall_limit_s, packers)
-    step("Choosing parts from " + str(len(catalog.components())) + " in the catalog")
-    design_record, found, analysis, fix_log = fix_loop_with_size(statement, size_u, preferences)
-    swaps = len([entry for entry in fix_log if entry.get("kept")])
-    step("Chose " + str(len(part_rows(analysis))) + " kinds of part for a %gU" % analysis["size_u"] + ((", after " + str(swaps) + " swaps for failed checks") if swaps else ""))
+    if parts is not None:
+        step("Checking the " + str(len(parts)) + " kinds of part the designer chose")
+        flown, overrides, left_out = designer_parts(parts)
+        design_record, findings, analysis = builder_design(statement, size_u, preferences, overrides=overrides, flown=flown)
+        found = findings
+        fix_log = [{"slot": "all", "replaced": "the app's own picks", "with": "the designer's part list", "kept": True, "why": "the parts were chosen by the designer, so the app checks them and swaps none"}]
+        for catalog_id in left_out:
+            fix_log.append({"slot": "all", "tried": catalog_id, "kept": False, "why": "it names no slot the app knows, or its slot was already filled, so the checks leave it out"})
+    else:
+        step("Choosing parts from " + str(len(catalog.components())) + " in the catalog")
+        design_record, found, analysis, fix_log = fix_loop_with_size(statement, size_u, preferences)
+        swaps = len([entry for entry in fix_log if entry.get("kept")])
+        step("Chose " + str(len(part_rows(analysis))) + " kinds of part for a %gU" % analysis["size_u"] + ((", after " + str(swaps) + " swaps for failed checks") if swaps else ""))
     out = {"format": "t2s-v6-design/1", "name": name, "statement": statement, "made_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "kind": "cubesat", "found_in_statement": found, "fix_log": fix_log, "analysis": analysis, "requirements": design_record.get("requirements"),
            "answers": design_record.get("answers"),
@@ -607,7 +648,7 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         step("Compared " + str(len(rows)) + " layouts: " + ("the best passes every layout check" if rows and rows[0]["certified"] else (str(len(unplaced)) + " parts could not be placed" if unplaced else "the best does not pass every layout check")))
         round_states.append({"run_id": run_id, "run": run, "compare": compare, "analysis": analysis, "design_record": design_record, "found": found,
                              "brief": brief, "cad": out["cad"], "unplaced": len(unplaced)})
-        if not unplaced or layout_round == 2:
+        if not unplaced or layout_round == 2 or parts is not None:
             break
         before = json.dumps(sorted(packed_ids))
         COULD_NOT_PLACE.update(unplaced)
@@ -798,6 +839,7 @@ def main():
     parser.add_argument("--also-launch", help="with a saved design's name: repeat its structure check under these launch levels, e.g. spacex,nanoracks")
     parser.add_argument("--pref", action="append", default=[], help="slider=value, e.g. cost_performance=0")
     parser.add_argument("--fusion", action="store_true", help="then check the layout in the running Fusion 360 through its MCP server (t2s_v6.fusion)")
+    parser.add_argument("--parts", help="a brief file (t2s-brief/1) whose required_parts a designer chose: check, pack and draw those parts and swap none")
     arguments = parser.parse_args()
     if arguments.fusion:
         from t2s_v6.fusion_mcp import fusion_status
@@ -818,7 +860,8 @@ def main():
     if size_u is not None and size_u == int(size_u):
         size_u = int(size_u)
     packers = arguments.packers.split(",") if arguments.packers else None
-    out = design(arguments.statement, arguments.name, size_u, preferences, arguments.budget, arguments.wall, packers, not arguments.no_structure, arguments.launch)
+    parts = json.load(open(arguments.parts, encoding="utf-8"))["required_parts"] if arguments.parts else None
+    out = design(arguments.statement, arguments.name, size_u, preferences, arguments.budget, arguments.wall, packers, not arguments.no_structure, arguments.launch, parts)
     print("saved " + out["_path"] + " in " + str(out["seconds"]) + " s")
     summary = (out.get("compare") or {}).get("summary") or (out.get("layout") or {}).get("why")
     print(summary)

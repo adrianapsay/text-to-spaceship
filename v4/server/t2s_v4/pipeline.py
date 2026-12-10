@@ -238,7 +238,7 @@ def _analyse(run: C.RunRecord, brief: Brief, ff: str) -> tuple[dict, dict, list[
     payload_answers = {}
     if own_payload is not None and "payload" not in sel:
         x, y, z = K.dims_mm(own_payload)
-        payload_answers = {"payload.mass_kg": K.mass_kg(own_payload), "payload.volume_u": x * y * z / 1.0e6,
+        payload_answers = {"payload.mass_kg": K.mass_kg(own_payload), "payload.volume_u": x * y * z / 8.1e5,
                            "payload.power_w": K.power_w(own_payload, "typical") or 0.0}
         for qid, value in payload_answers.items():
             questions.answer(d, qid, value, source="statement")

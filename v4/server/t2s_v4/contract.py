@@ -2169,6 +2169,9 @@ class StartDesignIn(_Model):
     launch: LaunchEnvironment | None = Field(None, description="Launch levels for the structure check; read from "
                                                                "the sentence when left out, else gevs.")
     structure: bool = Field(True, description="Run the structure check (adds 1 to 4 minutes).")
+    parts: list[dict[str, Any]] | None = Field(None, max_length=60, description=(
+        "Your own part list, when you are the designer: [{catalog_id, qty, slot}] as a brief's required_parts (start "
+        "from the brief read_sentence gives). The flow then checks, packs and draws these parts and swaps none."))
 
 
 class GetDesignIn(_Model):

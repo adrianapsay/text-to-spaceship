@@ -232,6 +232,9 @@ def start_design(inp: C.StartDesignIn) -> C.DesignOut:
             cmd += ["--launch", inp.launch]
         if not inp.structure:
             cmd.append("--no-structure")
+        if inp.parts is not None:
+            (folder / "parts.json").write_text(json.dumps({"required_parts": inp.parts}), encoding="utf-8")
+            cmd += ["--parts", str(folder / "parts.json")]
         env = dict(os.environ)
         path = [*_pythonpath_first, str(REPO / "v6" / "server"), str(REPO / "v4" / "server"), str(REPO),
                 str(REPO / "backend" / "src")]

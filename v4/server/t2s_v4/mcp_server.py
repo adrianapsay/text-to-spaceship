@@ -651,12 +651,17 @@ async def start_design(
     launch: Annotated[C.LaunchEnvironment | None, Field(description="Launch levels for the structure check; read "
                                                                     "from the sentence when left out, else gevs.")] = None,
     structure: Annotated[bool, Field(description="Run the structure check (adds 1 to 4 minutes).")] = True,
+    parts: Annotated[list[dict[str, Any]] | None, Field(max_length=60, description=(
+        "Your own part list, when you are the designer: [{catalog_id, qty, slot}] as a brief's required_parts (start "
+        "from the brief read_sentence gives). The flow then checks, packs and draws these parts and swaps "
+        "none."))] = None,
     reason: Reason = None,
 ) -> C.DesignOut:
     """Use to run V6's whole flow on a mission sentence in the background: parts, packing, the structure check and
-    the build package. 5 to 10 minutes for a satellite, one design at a time. Follow it with get_design."""
+    the build package. 5 to 10 minutes for a satellite, one design at a time. Follow it with get_design. With parts,
+    the flow runs on the part list you chose instead of picking its own."""
     return await _do("start_design", {"sentence": sentence, "size_u": size_u, "launch": launch,
-                                      "structure": structure}, reason=reason)
+                                      "structure": structure, "parts": parts}, reason=reason)
 
 
 @mcp.tool(annotations=READ)
@@ -854,6 +859,28 @@ def design_from_brief(brief: str) -> str:
 
 Units and labels stay as the tools give them. Say "Conceptual design only, not flight-qualified" with the result,
 and list what is "Not checked yet"."""
+
+
+@mcp.prompt(name="design_as_the_designer", title="Design from a sentence, as the designer",
+            description="You choose the parts; the tools check them (v6/docs/DESIGNER.md).")
+def design_as_the_designer(sentence: str) -> str:
+    return f"""Design a satellite for this mission as its designer: {sentence}
+
+You choose. The tools check. The certifier and the checks decide what passes.
+
+1. read_sentence. Say what was read and what was assumed. Its brief is a first part list: the lightest parts that
+   meet each need. Treat it as a draft.
+2. Go seat by seat: systems, payload, attitude, communications, computer, power, thermal, orbit, configuration,
+   structure, mass. For each, ask whether the draft's part is what a team would fly (list_catalog shows the others).
+   Prefer PC/104 boards, which go in the card stack; one integrated attitude unit for arcminute pointing; a second
+   radio only when the data volume needs it. Change one thing at a time and write the reason down.
+3. start_run with your brief, then check_power, check_battery, check_thermal, check_orbit_life, check_radiation and
+   route_harness. Keep a change only if its own check improves and no other check gets worse.
+4. start_design with the sentence and your parts for the structure check, the build package and the saved design.
+5. Report what is certified, what fails, what has no data and what is not checked yet. No data is not a pass. Say
+   "Conceptual design only, not flight-qualified".
+
+Stop after three rounds without progress and report what blocks it."""
 
 
 def _stop(signum, frame) -> None:

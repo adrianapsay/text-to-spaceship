@@ -501,7 +501,9 @@ def cmd_design(a) -> int:
     if v6_server not in sys.path:
         sys.path.insert(0, v6_server)
     from t2s_v6 import design as v6_design
-    out = v6_design.design(a.sentence, a.name, a.size, {}, a.budget, a.wall_limit, None, not a.no_structure, a.launch)
+    parts = json.loads(Path(a.parts).read_text(encoding="utf-8"))["required_parts"] if a.parts else None
+    out = v6_design.design(a.sentence, a.name, a.size, {}, a.budget, a.wall_limit, None, not a.no_structure, a.launch,
+                           parts)
     if a.json:
         _print_json({k: out.get(k) for k in ("name", "kind", "run_id", "seconds", "_path", "launch", "layout_rounds")})
         return 0
@@ -589,6 +591,8 @@ def cmd_start_design(a) -> int:
         args["size_u"] = a.size
     if a.launch:
         args["launch"] = a.launch
+    if a.parts:
+        args["parts"] = json.loads(Path(a.parts).read_text(encoding="utf-8"))["required_parts"]
     out = _call("start_design", args)
     if a.json:
         _print_json(out)
@@ -958,6 +962,8 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--budget", type=int, default=2000)
     p.add_argument("--wall-limit", type=float, default=300.0)
     p.add_argument("--no-structure", action="store_true", help="skip the structure check")
+    p.add_argument("--parts", default=None, help="a brief file whose required_parts you chose (start from `t2s4 sentence "
+                                                 "--brief-out`): check, pack and draw those parts and swap none")
     p = add("harness", cmd_harness, "run_id", help="cable routes for a layout's power and data links")
     p.add_argument("--variant", default=None, help="the layout (default: the run's best)")
     for name, op, what in (("power", "check_power", "the energy budget, all loads on, unpublished power"),
@@ -974,6 +980,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--size", type=float, default=None, help="the CubeSat size in U (default: from the sentence)")
     p.add_argument("--launch", choices=["gevs", "spacex", "nanoracks"], default=None)
     p.add_argument("--no-structure", action="store_true", help="skip the structure check")
+    p.add_argument("--parts", default=None, help="a brief file whose required_parts you chose: run on those parts")
     p = add("design-status", cmd_design_status, "design_id", help="where a start-design run is, and its result")
     p.add_argument("--wait", type=float, default=0.0, help="wait up to this many seconds (at most 30)")
     p = add("export", cmd_export, "run_id", help="the Fusion export package of a layout (prepared only)")

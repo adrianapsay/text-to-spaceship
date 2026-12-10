@@ -270,7 +270,7 @@ def test_prompt():
         got = await c.get_prompt("design_from_brief", {"brief": SLICE})
         return ps, got
     ps, got = mcp_call(steps)
-    assert [p.name for p in ps] == ["design_from_brief"]
+    assert [p.name for p in ps] == ["design_from_brief", "design_as_the_designer"]
     text = got.messages[0].content.text
     assert SLICE in text and "validate_brief" in text and "not flight-qualified" in text
     assert "flight-ready" not in M.INSTRUCTIONS.replace("never call one flight-ready", "")
