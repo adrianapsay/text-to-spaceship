@@ -427,6 +427,31 @@ def power_margin(analysis):
     return ((analysis.get("calcs") or {}).get("power.margin") or {}).get("value")
 
 
+STEFAN_BOLTZMANN = 5.670374e-8      # W/m2/K4
+
+
+def heat_that_would_hold(analysis):
+    """A part sits below its working range at the orbit-average temperature. How much more heat inside would hold the
+    whole satellite at that part's minimum, by the Builder's own one-temperature balance (e s A T^4 = absorbed + heat).
+    An upper bound, and nothing in the design is changed."""
+    calcs = analysis.get("calcs") or {}
+    nominal = calcs.get("thermal.nominal") or {}
+    window = calcs.get("thermal.window") or {}
+    now_c = nominal.get("value")
+    lowest_c = window.get("lo_c")
+    inputs = nominal.get("inputs") or {}
+    area = (inputs.get("A") or {}).get("value")
+    emissivity = (inputs.get("\u03b5") or {}).get("value")
+    loads_w = (inputs.get("Q_int") or {}).get("value")
+    if None in (now_c, lowest_c, area, emissivity, loads_w) or now_c >= lowest_c:
+        return None
+    watts = emissivity * STEFAN_BOLTZMANN * area * ((lowest_c + 273.15) ** 4 - (now_c + 273.15) ** 4)
+    return {"about": "thermal", "title": "About %.1f W of heat" % watts,
+            "text": "By the same one-temperature balance, %.1f W more heat inside holds the whole satellite at %g °C, the lowest %s works at. The loads average %.1f W now. This is an upper bound: a real design insulates that part and heats only it."
+                    % (watts, lowest_c, window.get("lo_by") or "the coldest-limited part", loads_w),
+            "not_applied": "Not applied: the app does not design heaters, and none is in the power budget."}
+
+
 def what_would_work(saved):
     """For a design whose power does not balance: what change would make it balance. Nothing is changed in the design;
     these are answers to "what if", each worked out by running the same Builder analysis again."""
@@ -437,6 +462,9 @@ def what_would_work(saved):
     statement = saved["statement"]
     size = analysis["size_u"]
     out = []
+    heat = heat_that_would_hold(analysis)
+    if heat:
+        out.append(heat)
     rounds = saved.get("layout_rounds") or []
     crowded = [check for check in analysis.get("checks") or [] if check["rule"] in ("volume", "mass", "packing_model", "mechanical") and check["status"] == "incompatible"]
     kept_rounds = [layout_round for layout_round in rounds if layout_round.get("kept")] or rounds[-1:]

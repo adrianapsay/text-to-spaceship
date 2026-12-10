@@ -506,3 +506,14 @@ def test_reader_handles_awkward_wording():
     assert [entry for entry in inches["not_used"] if entry.get("serious") and "mm or cm" in entry["what"]]
     big = prompt.read("A 27U satellite with a telescope.")
     assert [entry for entry in big["not_used"] if entry.get("serious") and entry["what"] == "a 27U size"]
+
+
+def test_heat_that_would_hold_uses_the_builders_own_balance():
+    from t2s_v6 import design
+    analysis = {"calcs": {"thermal.nominal": {"value": 1.72534, "inputs": {"A": {"value": 0.1562}, "ε": {"value": 0.85}, "Q_int": {"value": 2.357}}},
+                          "thermal.window": {"lo_c": 10.0, "lo_by": "Dragonfly Aerospace Mantis"}}}
+    heat = design.heat_that_would_hold(analysis)
+    assert heat["about"] == "thermal"
+    assert 5.0 < float(heat["title"].split()[1]) < 6.0
+    analysis["calcs"]["thermal.nominal"]["value"] = 15.0
+    assert design.heat_that_would_hold(analysis) is None
