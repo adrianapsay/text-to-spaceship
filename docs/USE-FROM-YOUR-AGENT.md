@@ -143,6 +143,21 @@ The live view shows the same six stages in a row under its header; click one to 
 A layout the certifier passes can still fail the design's other checks. A design is not verified while any stage
 fails or is not checked yet, and it is never flight-ready.
 
+## Be the designer (V7)
+
+The app's own part picker takes the lightest parts that meet each need. Your agent can choose instead and let the
+tools check it. The method, with the source of each rule, is `v6/docs/DESIGNER.md`; the MCP prompt
+`design_as_the_designer` carries it.
+
+1. `read_sentence` gives what was read from the sentence, what was assumed, and a first part list as a brief.
+2. Change the brief's `required_parts` (one change at a time, with a reason). Boards and units as wide as the frame go
+   in the stack, in the order you list them.
+3. `start_run` with your brief, then `check_power`, `check_battery`, `check_thermal`, `check_orbit_life`,
+   `check_radiation` and `route_harness`. With `T2S_V6_LIBRARY=1` these read the sentence as V6 does, so your run and
+   V6's own are checked against the same numbers.
+4. `start_design` with the sentence and `parts` set to your list runs the structure check, writes the build package
+   and saves the design for V6's page. From the shell: `t2s4 design "<sentence>" --parts my.json`.
+
 ## Write a brief
 
 The agent writes the brief as JSON and can pass it straight to `validate_brief`; no file is needed. This one packs a
