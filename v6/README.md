@@ -49,7 +49,7 @@ uv run --frozen python ../v6/serve.py   # then open http://127.0.0.1:8932
 ```
 
 Type any sentence in the search bar. A sentence that is already saved opens at once. A new one is run by the engine:
-the page shows each step as it happens and opens the design when it is done (a satellite 5 to 10 minutes, a box under
+the page shows each step as it happens and opens the design when it is done (a satellite 2 to 13 minutes on two cores, a box under
 a minute). One sentence runs at a time. New designs are kept in `v6/data/designs/` and listed in
 `v6/site/designs/local.json`; neither is committed. The server has no login, so keep it on `127.0.0.1`.
 
@@ -71,7 +71,7 @@ cd ../v6/site && python -m http.server 8932
 ```
 
 The design is saved in `v6/data/designs/<name>/design.json` (not committed). The page reads `v6/site/designs/`.
-A satellite takes 5 to 10 minutes (packing, then the structure check). A plain box takes under a minute.
+A satellite takes 2 to 13 minutes on two cores (packing, then the structure check). A plain box takes under a minute.
 Each extra launch level takes about 4 minutes. The structure check needs `ngsolve`.
 
 ## Check a design in Fusion 360

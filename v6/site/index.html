@@ -242,7 +242,7 @@ details.more > summary { cursor: pointer; font-size: 13.5px; font-weight: 500; p
     if (!steps.length) h += '<div class="st now"><i></i>Starting the engine</div>';
     steps.forEach(function (s, n) { var last = n === steps.length - 1 && running; h += '<div class="st' + (last ? ' now' : '') + '"><i></i>' + esc(s.text) + (last ? '' : '<small>' + clockText((steps[n + 1] ? steps[n + 1].at : job.seconds) - s.at) + '</small>') + '</div>'; });
     if (job.state === 'failed') h += '<p class="msg" style="padding:10px 0 0">' + esc(job.error || 'The run failed.') + ' <a data-back>Try another sentence</a></p>';
-    else h += '<div class="clock">' + clockText(job.seconds) + ' so far. A satellite takes 5 to 10 minutes, a plain box under a minute. You can leave this page open.</div>';
+    else h += '<div class="clock">' + clockText(job.seconds) + ' so far. A satellite takes 2 to 13 minutes, a plain box under a minute. You can leave this page open.</div>';
     $('main').innerHTML = h + '</div></div></div>';
   }
   function watch(id) {
