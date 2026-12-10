@@ -415,3 +415,23 @@ def test_an_instrument_with_parts_at_both_ends_cannot_see_out():
     clear = extra_checks.view_along_frame(layout(25.0))                # the wheel beside the lens's column
     assert clear["status"] == "estimate_ok" and clear["parts"][0]["note"] == "clear toward the +z end"
     assert extra_checks.view_along_frame({"envelope": envelope, "parts": parts[1:], "variant": {"placements": []}}) is None
+
+
+def test_a_certified_layout_where_the_instrument_sees_out_is_preferred(monkeypatch):
+    from t2s_v6 import design
+    envelope = {"lo_mm": [-50.0, -50.0, -170.0], "hi_mm": [50.0, 50.0, 170.0]}
+    parts = [{"part_id": "camera", "category": "camera", "name": "Camera"}, {"part_id": "a", "category": "obc", "name": "Computer"}, {"part_id": "b", "category": "eps", "name": "Power board"}]
+
+    def variant(camera_z):
+        return {"envelope": envelope, "parts": parts, "variant": {"placements": [
+            {"part_id": "camera", "world_min_mm": [-30.0, -30.0, camera_z], "world_max_mm": [30.0, 30.0, camera_z + 60.0]},
+            {"part_id": "a", "world_min_mm": [-45.0, -45.0, -160.0], "world_max_mm": [45.0, 45.0, -140.0]},
+            {"part_id": "b", "world_min_mm": [-45.0, -45.0, 20.0], "world_max_mm": [45.0, 45.0, 40.0]}]}}
+
+    layouts = {"first": variant(-100.0), "second": variant(80.0), "third": variant(80.0)}      # first: boards at both ends of the camera
+    monkeypatch.setattr(design, "call", lambda operation, arguments: layouts[arguments["variant_id"]])
+    compare = {"rows": [{"variant_id": "first", "certified": True}, {"variant_id": "second", "certified": False}, {"variant_id": "third", "certified": True}]}
+    chosen, log = design.layout_that_sees_out("run", compare, "first", {"payload.pointing": {"value": "nadir"}})
+    assert chosen == "third" and log[0]["kept"]              # the uncertified second layout is never taken
+    chosen, log = design.layout_that_sees_out("run", compare, "third", {})
+    assert chosen == "third" and log == []

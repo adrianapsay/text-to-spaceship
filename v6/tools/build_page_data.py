@@ -412,6 +412,14 @@ def charts_of(design):
     return charts
 
 
+def chosen_row(design):
+    """The compare row of the layout the design shows: the run's first-ranked one unless V6 chose another (one where
+    the instruments can see out)."""
+    rows = (design.get("compare") or {}).get("rows") or []
+    shown = ((design.get("variant") or {}).get("variant") or {}).get("variant_id")
+    return next((row for row in rows if row["variant_id"] == shown), rows[0] if rows else None)
+
+
 def made_rows(design):
     """What is made and how: one row per mount from the structure check."""
     structure = design.get("structure") or {}
@@ -555,7 +563,7 @@ def page_data(design):
         if key == "requirements" and items:
             assumed = len([item for item in items if item["assumptions"]])
             counts = "%d values set, %d of them assumed" % (len([item for item in items if item["status"] == "given"]), assumed)
-        best_row = ((design.get("compare") or {}).get("rows") or [None])[0]
+        best_row = chosen_row(design)
         if key == "layout" and best_row and status == "pass":
             lead = ("Certified: all %d layout checks pass. " % best_row["checks_total"] if best_row["certified"] else "") + "%.2f kg, %.0f %% of the volume used." % (best_row["mass_kg"] or 0.0, best_row["fill_pct"] or 0.0)
         whole = (design.get("structure") or {}).get("whole_satellite")
@@ -577,7 +585,8 @@ def page_data(design):
             totals[item["status"]] = totals.get(item["status"], 0) + 1
         stages.append({"key": key, "title": title, "question": question, "status": status, "counts": counts, "lead": lead, "items": items})
     rows = (design.get("compare") or {}).get("rows") or []
-    best = rows[0] if rows else None
+    shown = ((design.get("variant") or {}).get("variant") or {}).get("variant_id")
+    best = next((row for row in rows if row.get("variant_id") == shown), rows[0] if rows else None)
     summary = {"fail": totals.get("fail", 0), "concern": totals.get("estimate_concern", 0), "unproven": totals.get("unproven", 0), "not_checked": totals.get("not_checked", 0),
                "pass": totals.get("pass", 0), "estimate": totals.get("estimate", 0), "layout_certified": bool(best and best["certified"]),
                "layout_checks": "%d of %d" % (best["checks_passed"], best["checks_total"]) if best else None}

@@ -519,6 +519,8 @@ def container_design(statement, name, preferences, budget_evals, wall_limit_s, p
     if not best and compare.get("rows"):
         best = compare["rows"][0]["variant_id"]
     if best:
+        best, seen_log = layout_that_sees_out(run_id, compare, best, design_record.get("requirements"))
+        out["fix_log"] = out["fix_log"] + seen_log
         out["variant"] = call("get_variant", {"run_id": run_id, "variant_id": best})
         try:
             out["package"] = call("export_package", {"run_id": run_id, "variant_id": best})
@@ -736,6 +738,26 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
         add_layout_checks(out)
     out["pipeline"] = pipeline_of(run_id, best, design_record, analysis)
     return save(out, started_at)
+
+
+def layout_that_sees_out(run_id, compare, best, requirements):
+    """(variant id, log). The run's first-ranked layout, unless an instrument in it cannot see out (the view estimate)
+    and another certified layout of the same run lets every instrument see: then the best-ranked of those. The search
+    does not know about views, so this only chooses among the layouts it already made."""
+    from t2s_v6 import extra_checks
+    pointing = ((requirements or {}).get("payload.pointing") or {}).get("value")
+
+    def sees(variant_id):
+        view = extra_checks.view_along_frame(call("get_variant", {"run_id": run_id, "variant_id": variant_id}), pointing not in (None, "none"))
+        return view is None or view["status"] == "estimate_ok"
+
+    if sees(best):
+        return best, []
+    for row in compare.get("rows") or []:
+        if row["certified"] and row["variant_id"] != best and sees(row["variant_id"]):
+            return row["variant_id"], [{"slot": "layout", "replaced": "layout " + best, "with": "layout " + row["variant_id"], "kept": True,
+                                        "why": "in layout " + best + " an instrument has parts in front of both its ends; " + row["variant_id"] + " is the best-ranked certified layout where each can see out"}]
+    return best, []
 
 
 def add_layout_checks(out):
