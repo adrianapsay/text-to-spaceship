@@ -238,14 +238,16 @@ def cad_mass_ok(cid: str, data: bytes) -> bool:
     return ok
 
 
-def part_stl(cid: str, cad=None) -> tuple[bytes, str]:
+def part_stl(cid: str, cad=None, in_frame: bool = True) -> tuple[bytes, str]:
     """(STL bytes, shape): the imported CAD when V3 has it and can compute its mass properties (cad_mass_ok), else a
-    box of the catalog's published size."""
+    box of the catalog's published size. in_frame False: the part goes in a plain box, not a CubeSat frame."""
     from t2s.bench.instances import _box_stl
     from t2s.builder import catalog as K
     stored = cad.entry(cid) if cad is not None else None
-    if stored and stored.get("source_name") == V6_OUTLINE_NAME and STACK_BOARD is None:
-        stored = None       # V6's outline of a frame-width part, left in the store by a V6 run: V4 alone packs the box
+    if stored and stored.get("source_name") == V6_OUTLINE_NAME and (STACK_BOARD is None or not in_frame):
+        # V6's outline of a frame-width part (trimmed to a CubeSat's inner section, corners notched for its rails),
+        # left in the store by a V6 run: V4 alone, and any plain box, packs the part's own box
+        stored = None
     if stored:
         try:
             p = cad.stl_path(cid)
@@ -370,7 +372,7 @@ def plan_parts(brief: Brief, form_factor: str, entries: list[tuple[str, int, str
             shape = "idealized_box"
             data = None
             if role == "packed" and with_geometry:
-                data, shape = part_stl(cid, cad)
+                data, shape = part_stl(cid, cad, in_frame=not custom)
         bq = r.get("brief_qty", qty)
         own = r["source"] in ("brief", "user")
         if own and bq < qty:     # the brief's units, then the proposer's extra ones
