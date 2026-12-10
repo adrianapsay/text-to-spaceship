@@ -186,6 +186,7 @@ def hardware_of(design):
             out["mounts"].append({"part_id": part_id, "part": names.get(part_id), "box": pair, "how": (how.get(part_id) or {}).get("how")})
     stack_how = sorted(set(value.get("how") for value in how.values() if "rods" in (value.get("how") or "")))
     out["rods_how"] = stack_how[0] if stack_how else None
+    out["stack"] = [{"part": names.get(part_id) or part_id, "how": "in the stack: " + value["how"]} for part_id, value in how.items() if "rods" in (value.get("how") or "")]
     for route in (design.get("harness") or {}).get("routes") or []:
         if not route.get("routed"):
             out["not_routed"] += 1
@@ -421,6 +422,8 @@ def made_rows(design):
         rows.append({"part": mount["part"], "how": mount["how"], "kind": mount["kind"], "fasteners": mount.get("fasteners"), "designed": bool(bracket),
                      "label": bracket.get("label"), "mass_g": bracket.get("mass_g"), "passed": bracket.get("passed"), "f1_hz": bracket.get("f1_hz"),
                      "ms_yield": bracket.get("ms_yield"), "reason": bracket.get("reason")})
+    for held in (hardware_of(design) or {}).get("stack") or []:
+        rows.append({"part": held["part"], "how": held["how"], "kind": "stack", "designed": False})
     return rows
 
 
@@ -557,7 +560,12 @@ def page_data(design):
             lead = ("Certified: all %d layout checks pass. " % best_row["checks_total"] if best_row["certified"] else "") + "%.2f kg, %.0f %% of the volume used." % (best_row["mass_kg"] or 0.0, best_row["fill_pct"] or 0.0)
         whole = (design.get("structure") or {}).get("whole_satellite")
         if key == "structure" and whole and status == "pass":
-            lead = "First natural frequency %.0f Hz against a %.0f Hz guide. %d mounts checked." % (whole["f1_hz"], whole["f1_guidance_hz"], len((design.get("structure") or {}).get("mounts") or []))
+            mount_count = len((design.get("structure") or {}).get("mounts") or [])
+            on_ribs = any("ribs hold a stack" in text for text in whole.get("assumed") or [])
+            lead = "First natural frequency %.0f Hz against a %.0f Hz guide. " % (whole["f1_hz"], whole["f1_guidance_hz"])
+            lead += ("%d mounts checked." % mount_count) if mount_count else "Every part sits in the stack."
+            if on_ribs:
+                lead += " The stack is taken as held to the walls by ribs that are not designed yet (ASSUMED)."
         if key == "build":
             cost = [item for item in items if item["key"] == "budget.cost"]
             if cost and RANK[status] <= RANK["pass"]:
