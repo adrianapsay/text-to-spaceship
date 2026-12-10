@@ -246,3 +246,25 @@ def test_a_typed_sentence_gets_a_name_that_cannot_clash_with_a_test():
     name = serve.name_for("Design a satellite that can relay information between satellites")
     assert name.startswith("u-")
     assert name == serve.name_for("design a satellite that can relay information between satellites!")
+
+
+def test_a_payload_with_no_catalog_part_is_packed_as_a_block(tmp_path, monkeypatch):
+    from t2s.builder import catalog
+    from t2s_v6 import design, library
+    monkeypatch.setattr(design, "DESIGNS_FOLDER", str(tmp_path / "designs"))
+    library.install()
+    item = {"id": "user-payload", "placeholder": True, "qty": 1, "mass_kg": 0.431, "dims_mm": [91.0, 89.0, 47.0], "power_w": {"typical": 2.5}}
+    analysis = {"size_u": 3, "picks": {"payload": {"items": [item]}}}
+    brief = design.brief_from_picks("payload-test", "A 3U CubeSat with a 2.5 W spectrometer.", analysis, {})
+    packed = brief["required_parts"]
+    assert len(packed) == 1
+    entry = catalog.by_id(packed[0]["catalog_id"])
+    assert entry["category"] == "payload"
+    assert entry["mass_kg"]["value"] == 0.431
+    assert [entry["dimensions_mm"][axis] for axis in "xyz"] == [91.0, 89.0, 47.0]
+    assert "slot" not in packed[0]
+    saved = library.saved_payload_parts()
+    assert [row["id"] for row in saved] == [entry["id"]]
+    again = design.brief_from_picks("payload-test", "A 3U CubeSat with a 2.5 W spectrometer.", analysis, {})
+    assert again["required_parts"][0]["catalog_id"] == entry["id"]
+    assert len(library.saved_payload_parts()) == 1

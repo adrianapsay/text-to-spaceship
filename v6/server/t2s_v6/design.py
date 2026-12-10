@@ -479,20 +479,28 @@ def brief_from_picks(name, statement, analysis, preferences):
     """The Builder's picks as a V4 brief (t2s-brief/1)."""
     from t2s.builder import catalog
     from t2s_v4.engine.parts import CATEGORY_SUBSYSTEM
+    from t2s_v6 import library
     size_u = analysis["size_u"]
     required_parts = []
     subsystems = []
     for slot, pick in (analysis.get("picks") or {}).items():
         for item in pick.get("items") or []:
             entry = catalog.by_id(item["id"])
+            if entry is None and item.get("placeholder"):
+                # the mission's own instrument: packed and drawn as a block, never left out of the layout
+                entry = library.payload_part(item)
             if entry is None:
                 continue
             subsystem = CATEGORY_SUBSYSTEM.get(entry["category"])
-            same = [part for part in required_parts if part["catalog_id"] == item["id"]]
+            same = [part for part in required_parts if part["catalog_id"] == entry["id"]]
             if same:
                 same[0]["qty"] = same[0]["qty"] + int(item["qty"])
                 continue
-            required_parts.append({"catalog_id": item["id"], "qty": int(item["qty"]), "slot": slot, "subsystem": subsystem})
+            if entry["category"] == "payload":
+                # V4's payload slot takes a camera or a radio; a block of the user's own instrument is packed as a plain part
+                required_parts.append({"catalog_id": entry["id"], "qty": int(item["qty"])})
+                continue
+            required_parts.append({"catalog_id": entry["id"], "qty": int(item["qty"]), "slot": slot, "subsystem": subsystem})
             if subsystem and subsystem not in subsystems:
                 subsystems.append(subsystem)
     brief = {
@@ -712,10 +720,13 @@ def prompt_has_box(statement):
 def part_rows(analysis):
     """One row per chosen part: what it is, why it was picked, and how much data stands behind it."""
     from t2s.builder import catalog
+    from t2s_v6 import library
     rows = []
     for slot, pick in (analysis.get("picks") or {}).items():
         for item in pick.get("items") or []:
             entry = catalog.by_id(item["id"])
+            if entry is None and item.get("placeholder"):
+                entry = library.payload_part(item)
             if entry is None:
                 continue
             library_info = entry.get("_library")
@@ -731,7 +742,7 @@ def part_rows(analysis):
                 "power_w": {"typical": catalog.power_w(entry, "typical"), "peak": catalog.power_w(entry, "peak")},
                 "supply_voltage": catalog.voltage_text(entry), "data_interfaces": catalog.data_interfaces(entry),
                 "temp_range_c": catalog.temp_range(entry), "price": price, "datasheet_url": entry.get("datasheet_url"),
-                "source_kind": (library_info or {}).get("source_type") or "maker page",
+                "source_kind": (library_info or {}).get("source_type") or ("ASSUMED block" if entry["category"] == "payload" else "maker page"),
                 "has_photo": (library_info or {}).get("has_photo"), "has_datasheet_page": (library_info or {}).get("has_datasheet_page"),
             })
     return rows

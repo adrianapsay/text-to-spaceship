@@ -332,6 +332,7 @@ def install():
     from t2s.builder import catalog
     entries, skipped = converted()
     added = catalog.add_entries(entries, "library.json")
+    catalog.add_entries(saved_payload_parts(), "payload-parts.json")
     _installed["done"] = True
     _installed["entries"] = added
     _installed["skipped"] = skipped
@@ -340,6 +341,48 @@ def install():
 
 def skipped():
     return dict(_installed["skipped"])
+
+
+def payload_parts_file():
+    from t2s_v6 import design
+    return os.path.join(os.path.dirname(design.DESIGNS_FOLDER), "payload-parts.json")
+
+
+def saved_payload_parts():
+    """The users' own payloads that earlier designs packed as blocks (see payload_part), so a later run can find them."""
+    path = payload_parts_file()
+    if not os.path.exists(path):
+        return []
+    return json.load(open(path, encoding="utf-8"))
+
+
+def payload_part(item):
+    """A payload with no catalog part, as a catalog part: a block of its mass, power and volume, so the layout packs
+    it and the page draws it. Its shape is ASSUMED. Returns the catalog entry (the same block gives the same id)."""
+    from t2s.builder import catalog
+    x, y, z = [float(value) for value in item["dims_mm"]]
+    mass_kg = float(item["mass_kg"])
+    power_w = float((item.get("power_w") or {}).get("typical") or 0.0)
+    entry_id = "payload-block-%dx%dx%d-%dg-%dmw" % (round(x), round(y), round(z), round(mass_kg * 1000), round(power_w * 1000))
+    found = catalog.by_id(entry_id)
+    if found is not None:
+        return found
+    entry = {
+        "id": entry_id, "category": "payload", "manufacturer": "Your", "product": "payload (placeholder block)",
+        "description": "Your own instrument as a block of its mass, power and volume. Replace it with the instrument's real data and CAD.",
+        "fits": "a %g x %g x %g mm block (ASSUMED shape)" % (x, y, z),
+        "dimensions_mm": {"x": x, "y": y, "z": z, "note": "ASSUMED block of the payload's volume", "source": "ASSUMED"},
+        "mass_kg": {"value": mass_kg, "note": "from the sentence or the default (ASSUMED)", "source": "ASSUMED"},
+        "power_w": {"typical": power_w, "peak": None, "standby": None, "note": "from the sentence or the default (ASSUMED)", "source": "ASSUMED"},
+        "price": {"kind": "quote"}, "sources": [],
+    }
+    catalog.add_entries([entry], "payload-parts.json")
+    saved = saved_payload_parts()
+    if entry_id not in [row["id"] for row in saved]:
+        saved.append(entry)
+        os.makedirs(os.path.dirname(payload_parts_file()), exist_ok=True)
+        json.dump(saved, open(payload_parts_file(), "w", encoding="utf-8"), indent=1)
+    return catalog.by_id(entry_id)
 
 
 def stl_path(entry_id):
