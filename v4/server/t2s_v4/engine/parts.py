@@ -48,6 +48,7 @@ SUBSYSTEM_SLOTS = {
 }
 PACKED_SIZES = ("3U", "6U", "12U")
 STACK_BOARD = None      # V6 sets this to a function(catalog id) -> True for a PC/104 board that goes in the card stack
+PREPARE_CAD = None      # V6 sets this to a function(catalog ids): it stores the shape of each part before the plan reads it
 
 
 @dataclass
@@ -326,6 +327,9 @@ def plan_parts(brief: Brief, form_factor: str, entries: list[tuple[str, int, str
                              why=f"The brief names no {form_factor} frame, so V4 adds the lightest {form_factor} "
                                  "catalog structure (not packed)."))
             added = fr["id"]
+    if with_geometry and not custom and PREPARE_CAD is not None:
+        # the same shapes whoever chose the parts (V6's picker or an agent's brief): library STLs, frame-width outlines
+        PREPARE_CAD([r["cid"] for r in rows if "user" not in r])
     cad = _cad_store() if with_geometry else None
     parts: list[RunPart] = []
     choices: list[PartChoice] = []

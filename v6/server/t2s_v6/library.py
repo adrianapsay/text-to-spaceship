@@ -337,6 +337,7 @@ def install():
     structure.UNIT_FORMAT_PACKS = True          # register_cad gives the packer the notched outline of such parts
     from t2s_v4.engine import parts as v4_parts
     v4_parts.STACK_BOARD = stack_board
+    v4_parts.PREPARE_CAD = register_cad
     _installed["done"] = True
     _installed["entries"] = added
     _installed["skipped"] = skipped
@@ -412,6 +413,22 @@ def stack_board(catalog_id):
     if not dims or entry["category"] in OUTSIDE_CATEGORIES:
         return False
     return structure.unit_format(dims) and min(dims) <= STACK_SLOT_MM
+
+
+DAUGHTERBOARD_CATEGORIES = ("radio", "obc", "gnss")
+DAUGHTERBOARD_MM = 12.0     # ASSUMED: an electronics part no thicker than this is a bare board with no housing of its own
+
+
+def daughterboard(entry):
+    """True for a bare electronics board smaller than the frame (GomSpace's NanoCom AX100, 65 x 40 x 6.5 mm, is one):
+    its maker mounts it on a carrier board the size of a PC/104 card, so alone it has nothing to bolt to. A boxed unit
+    (thicker than DAUGHTERBOARD_MM) has its own housing and mounting holes, and is not one."""
+    from t2s.builder import catalog
+    from t2s.builder.analysis import structure
+    dims = catalog.dims_mm(entry)
+    if not dims or entry["category"] not in DAUGHTERBOARD_CATEGORIES:
+        return False
+    return min(dims) <= DAUGHTERBOARD_MM and not structure.unit_format(dims)
 
 
 def unit_format_mesh(dims):

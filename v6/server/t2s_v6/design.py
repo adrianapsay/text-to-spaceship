@@ -35,9 +35,11 @@ def slug_of(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "design"
 
 
-def builder_design(statement, size_u, preferences, selections=None, overrides=None):
+def builder_design(statement, size_u, preferences, selections=None, overrides=None, flown=None):
     """(design, findings, analysis). `selections` are parts the fix loop chose: {slot: (catalog id, qty)}.
-    `overrides` replace requirement values after the sentence is read: used to ask "what if" (see what_would_work)."""
+    `overrides` replace requirement values after the sentence is read: used to ask "what if" (see what_would_work).
+    `flown` is a whole part list someone else chose (an agent's run), as the Builder's own selections for every slot:
+    {slot: {"component": catalog id or None, "qty": n}}. The Builder then checks those parts and adds none."""
     from t2s.builder import engine, questions
     from t2s.builder import recommend
     from t2s.builder.intake import apply_statement
@@ -87,6 +89,8 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
         design["size_u"] = size
     for slot, chosen in (selections or {}).items():
         design.setdefault("selections", {})[slot] = {"component": chosen[0], "qty": chosen[1]}
+    if flown is not None:
+        design["selections"] = dict(flown)
     analysis = engine.analyse(design)
     if natural_life:
         orbit_years = ((analysis.get("calcs") or {}).get("orbit.lifetime") or {}).get("value")
@@ -191,6 +195,7 @@ def problems_to_fix(analysis):
                 out.append((slot, catalog_id, qty, wrong))
     from t2s.builder import catalog, recommend
     from t2s.builder.analysis import structure as frame_model
+    from t2s_v6 import library
     for slot, pick in (analysis.get("picks") or {}).items():
         if slot not in recommend.SLOT or recommend.SLOT[slot].place != "internal":
             continue
@@ -204,6 +209,9 @@ def problems_to_fix(analysis):
                 out.append((slot, item["id"], int(item["qty"]), "does not fit the frame model"))
             if item["id"] in COULD_NOT_PLACE and not already and fit == "stage2":
                 out.append((slot, item["id"], int(item["qty"]), "could not be placed by the packer with the other parts"))
+                already = True
+            if not already and library.daughterboard(entry):
+                out.append((slot, item["id"], int(item["qty"]), "is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"))
     return out
 
 

@@ -327,3 +327,35 @@ def test_an_unasked_short_orbit_is_a_note_not_a_failure():
     assert "32 days" in analysis["checks"][0]["detail"]
     assert analysis["failures"] == []
     assert analysis["check_summary"] == {"counts": {"compatible": 3, "incompatible": 0, "unknown": 1, "assumptions": 1}, "overall": "unknown"}
+
+
+def test_a_bare_daughterboard_is_swapped_for_a_board_that_fits_the_card_stack():
+    from t2s.builder import catalog
+    from t2s_v6 import design, library
+    library.install()
+    by_name = dict((entry["id"], entry) for entry in catalog.components())
+    assert library.daughterboard(by_name["lib-gomspace-nanocom-ax100"])          # 65 x 40 x 6.5 mm, made for a carrier board
+    assert not library.daughterboard(by_name["lib-isis-trxvu"])                  # a PC/104 board: it is its own carrier
+    assert not library.daughterboard(by_name["lib-aac-trx-u"])                   # 83 x 57 x 16 mm: a radio in its own housing
+    sentence = "A 3U CubeSat that measures the Sun's soft X-ray spectrum with a 2.5 W spectrometer, deployed from the ISS at 400 km."
+    chosen, findings, analysis, log = design.fix_loop_with_size(sentence, None, {})
+    radio = catalog.by_id(analysis["picks"]["radio_ttc"]["items"][0]["id"])
+    computer = catalog.by_id(analysis["picks"]["obc"]["items"][0]["id"])
+    assert library.stack_board(radio["id"]) and library.stack_board(computer["id"])
+    assert [entry for entry in log if entry.get("kept") and "daughterboard" in entry["why"]]
+
+
+def test_a_part_list_someone_else_chose_is_checked_as_given():
+    # an agent's run: its parts stand, both panel kinds count, the mission's own payload counts, nothing is added
+    from t2s.builder import recommend
+    from t2s_v6 import design, library
+    library.install()
+    sentence = "A 3U CubeSat that measures the Sun's soft X-ray spectrum with a 2.5 W spectrometer, deployed from the ISS at 400 km."
+    flown = dict((slot, {"component": None}) for slot in recommend.SLOT if slot != "payload")
+    flown["eps"] = {"component": "lib-gomspace-nanopower-p31u", "qty": 1}
+    flown["solar"] = {"component": "lib-gomspace-msp-a-1-1", "qty": 4, "more": [{"component": "lib-aac-photon-sd-3u", "qty": 2}]}
+    chosen, findings, analysis = design.builder_design(sentence, 3, {}, overrides={"payload.power_w": 3.5}, flown=flown)
+    picks = analysis["picks"]
+    assert [item["id"] for item in picks["solar"]["items"]] == ["lib-gomspace-msp-a-1-1", "lib-aac-photon-sd-3u"]
+    assert picks["payload"]["items"][0]["power_w"]["typical"] == 3.5
+    assert picks["obc"]["items"] == [] and picks["battery"]["items"] == []

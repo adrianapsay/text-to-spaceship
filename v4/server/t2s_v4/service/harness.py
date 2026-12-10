@@ -126,6 +126,28 @@ def netlist(run: C.RunRecord, placed: set[str]) -> tuple[list[dict], list[str], 
     return links, not_routed, sorted(assumed)
 
 
+BUS_ASSUMED = ("Two boards of the card stack connect through the stack connector they share (the PC/104 bus), with no "
+               "cable (ASSUMED: makers' bus pin-outs are not in the catalog, so a pin clash is not checked).")
+
+
+def stack_links(run: C.RunRecord, links: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(routes on the stack connector, links that still need a cable): a link between two boards of the card stack
+    is carried by the connector that joins every board of the stack, so it gets no cable."""
+    from ..engine import parts as P
+    if P.STACK_BOARD is None:
+        return [], links
+    in_stack = {p.part_id for p in run.parts if p.catalog_id and P.STACK_BOARD(p.catalog_id)}
+    on_bus, cables = [], []
+    for link in links:
+        if link["from"] in in_stack and link["to"] in in_stack:
+            on_bus.append({**link, "routed": True, "length_mm": 0.0, "in_channel_mm": 0.0, "path_mm": [],
+                           "interface": f"{link.get('interface', '')} on the stack connector",
+                           "wires_why": "carried by the stack connector the two boards share, no cable"})
+        else:
+            cables.append(link)
+    return on_bus, cables
+
+
 def _out(run_id: str, vid: str, r: dict, names_by: dict[str, str]) -> C.RouteHarnessOut:
     routes = [C.HarnessRoute(id=x["id"], from_part=x["from"], to_part=x["to"], from_name=names_by.get(x["from"], ""),
                              to_name=names_by.get(x["to"], ""), kind=x["kind"], interface=x.get("interface", ""),
@@ -165,9 +187,13 @@ def route_harness(inp: C.RouteHarnessIn) -> C.RouteHarnessOut:
         raise ServiceError("not_ready", f"Layout {vid} has no geometry to route through ({e}).") from e
     t0 = time.time()
     links, not_routed, assumed = netlist(run, set((g.get("world") or {}).keys()))
+    on_bus, links = stack_links(run, links)
     r = H.route(g, links)
     for x, ln in zip(r["routes"], links):
         x["wires_why"] = ln.get("wires_why", "")
+    r["routes"] = r["routes"] + on_bus
+    if on_bus:
+        assumed = sorted(set(assumed) | {BUS_ASSUMED})
     r.update({"run_id": rd.run_id, "variant_id": vid, "geometry_sha": S.geometry_sha(rd.variant_dir(vid)),
               "not_routed": not_routed, "assumptions": assumed, "seconds": round(time.time() - t0, 2)})
     S._write(_path(rd, vid), r)

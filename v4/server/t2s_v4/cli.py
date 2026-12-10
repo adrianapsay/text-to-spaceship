@@ -38,6 +38,7 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 
 from . import contract as C
 from . import names
@@ -517,11 +518,12 @@ def cmd_harness(a) -> int:
         return 1 if "error" in out else 0
     if _err(out):
         return 1
-    print(f"{out['routed']} of {len(out['routes'])} cables routed, {out['total_length_m'] or 0:.2f} m in all; "
+    print(f"{out['routed']} of {len(out['routes'])} connections made, {out['total_length_m'] or 0:.2f} m in all; "
           f"{out['channel_wires_max']} conductors through the busiest point of the channel.")
     for r in out["routes"]:
         print(f"  {r['kind']:7} {r['from_name']} to {r['to_name']} ({r['interface'] or r['kind']}, {r['wires']} "
-              f"conductors): " + (f"{r['length_mm']:.0f} mm" if r["routed"] else f"not routed, {r['problem']}"))
+              f"conductors): " + ("no cable" if r["routed"] and not r["length_mm"] else f"{r['length_mm']:.0f} mm" if r["routed"] else
+                         f"not routed, {r['problem']}"))
     for line in out["not_routed"]:
         print(f"  Not routed: {line}")
     return 0

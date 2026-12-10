@@ -143,7 +143,11 @@ def user_pick(design: dict, slot: str) -> dict | None:
     if c is None:
         return {"slot": slot, "label": label, "items": [], "status": "missing", "need": "", "alternatives": [],
                 "why": f"{cid} is not in the catalog any more.", "flags": [f"{cid} not found"]}
-    return {"slot": slot, "label": label, "items": [(c, max(1, int(s.get("qty") or 1)))], "status": "user",
+    items = [(c, max(1, int(s.get("qty") or 1)))]
+    for extra in s.get("more") or []:       # a second kind in the same slot (body panels and deployable panels)
+        if K.by_id(extra.get("component")) is not None:
+            items.append((K.by_id(extra["component"]), max(1, int(extra.get("qty") or 1))))
+    return {"slot": slot, "label": label, "items": items, "status": "user",
             "why": "Chosen by you.", "need": "", "alternatives": [], "flags": []}
 
 

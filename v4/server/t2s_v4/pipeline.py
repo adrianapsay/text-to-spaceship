@@ -215,24 +215,52 @@ def _analyse(run: C.RunRecord, brief: Brief, ff: str) -> tuple[dict, dict, list[
     typed.sort(key=payload_side)
     slots = slot_categories()
     sel: dict[str, dict] = {}
+    own_payload = None
     for part, cat in typed:            # one at a time: a part with no free slot must not drop the parts after it
+        if cat == "payload":
+            # the mission's own instrument as a block (V6's payload_part): the Builder counts it from these answers
+            own_payload = K.by_id(part.catalog_id)
+            continue
         assigned, why = plan_slots([(part, cat)], {s: c for s, c in slots.items() if s not in sel})
         if assigned:
             p, slot = assigned[0]
             sel[slot] = {"component": p.catalog_id, "qty": p.qty}
+            continue
+        if cat == "solar_panel" and (sel.get("solar") or {}).get("component"):
+            # body panels and deployable panels are two kinds in the one solar slot, as in the Builder's own pick
+            sel["solar"].setdefault("more", []).append({"component": part.catalog_id, "qty": part.qty})
             continue
         c = K.by_id(part.catalog_id)
         name = f"{c['manufacturer']} {c['product']}" if c else part.catalog_id
         kind = CATEGORY_WORD.get(cat, cat.replace("_", " "))
         notes.append(f"The Builder holds one part per slot, so its checks leave out {name}, a second {kind} "
                      "(its power draw, supply voltage and temperature range are not counted).")
+    payload_answers = {}
+    if own_payload is not None and "payload" not in sel:
+        x, y, z = K.dims_mm(own_payload)
+        payload_answers = {"payload.mass_kg": K.mass_kg(own_payload), "payload.volume_u": x * y * z / 1.0e6,
+                           "payload.power_w": K.power_w(own_payload, "typical") or 0.0}
+        for qid, value in payload_answers.items():
+            questions.answer(d, qid, value, source="statement")
     for slot in slots:                      # what the run does not fly, the Builder must not add
+        if slot == "payload" and own_payload is not None and "payload" not in sel:
+            continue                        # left open: the Builder then holds the block as its placeholder payload
         sel.setdefault(slot, {"component": None})
     d["selections"] = sel
     user_parts = [p.name for p in run.parts if not p.catalog_id]
     if user_parts:
         notes.append("Your own parts (" + ", ".join(sorted(set(user_parts))) + ") are not catalog parts, so the "
                      "Builder's power, voltage and thermal checks cannot see them.")
+    from .service import v6tools
+    if v6tools.library_on():
+        # With V6 on, its own reading of the sentence (the orbit, the payload's power, where it points, how long the
+        # mission lasts): an agent's run and V6's run of one sentence are then checked against the same numbers.
+        v6tools._v6_on_path()
+        from t2s_v6 import design as v6_design
+        said = {k: body[k] for k in (*rc.SLIDERS, "lifetime_years") if body.get(k) is not None}
+        v6_d, _, v6_a = v6_design.builder_design(brief.mission_summary, CUBESAT_U[ff], said, overrides=payload_answers,
+                                                 flown=sel)
+        return v6_d, v6_a, notes
     return d, engine.analyse(d), notes
 
 
