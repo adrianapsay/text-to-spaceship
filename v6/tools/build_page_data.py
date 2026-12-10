@@ -534,7 +534,11 @@ def page_data(design):
         item["group"] = "V6 estimates"
         # the V4 pipeline lists these two as "not checked yet"; the estimate replaces that line
         replaced = {"battery_cycles": "power.cycles", "radiation_dose": "gap:radiation"}.get(check["key"])
-        by_stage[key] = [old for old in by_stage[key] if old["key"] != replaced]
+        # V4's pipeline carries the same estimate under "v6.<key>", scored pass or fail. An estimate is shown once, as
+        # an estimate: V6's own line, with its table.
+        same = "v6." + check["key"]
+        for stage_key in by_stage:
+            by_stage[stage_key] = [old for old in by_stage[stage_key] if old["key"] not in (replaced, same)]
         by_stage[key].append(item)
     package_line = [old for old in by_stage["build"] if old["key"] == "assemble:fusion"]
     checked = fusion_item(design, package_line[0].get("group") if package_line else "Assemble")

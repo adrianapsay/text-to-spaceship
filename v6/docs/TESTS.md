@@ -17,24 +17,25 @@ record; where they disagree with this table, this table is the current result.
 
 Of the 11 CubeSat sentences that get a layout, V6 clean certified 6 and V7 certifies 11. The median volume used went
 from 16 % to 38 %. "Certified" is the layout gate only: the last two columns count what still fails and what has no
-published data to decide it.
+published data to decide it. An estimate outside its guide is counted apart, in brackets: until hour 6 the page listed
+each estimate twice and counted the copy as a failed check.
 
-| Sentence | Size | V6 clean: layout, volume used, mass, first frequency | V7 | V7 checks that fail | V7 checks with no data |
+| Sentence | Size | V6 clean: layout, volume used, mass, first frequency | V7 | V7 checks that fail (estimates outside their guide) | V7 checks with no data |
 |---|---|---|---|---|---|
 | A satellite that provides internet of things connectivity for remote sensors. | 3U | certified, 10 %, 0.9 kg, 448 Hz | certified, 20 %, 1.8 kg, 513 Hz | 0 | 12 |
-| Weather monitoring cubesat, 3U, sun-synchronous at 600 km. | 3U | 5 of 7, 32 %, 2.6 kg, 423 Hz | certified, 50 %, 2.5 kg, 642 Hz | 1 | 16 |
+| Weather monitoring cubesat, 3U, sun-synchronous at 600 km. | 3U | 5 of 7, 32 %, 2.6 kg, 423 Hz | certified, 50 %, 2.5 kg, 642 Hz | 0 (1) | 16 |
 | A 6U satellite with a 15 W laser communication payload, 3 kg, pointing 0.005 deg. | 6U | 6 of 7, 6 %, 1.7 kg, 124 Hz | certified, 21 %, 7.2 kg, 62 Hz | 1 | 14 |
-| A 12U technology demonstration satellite with electric propulsion and an X-band downlink. | 12U | certified, 19 %, 4.6 kg, 113 Hz | certified, 34 %, 10.0 kg, 72 Hz | 6 | 11 |
-| I need a 6U CubeSat for hyperspectral imaging of farmland at 10 m resolution, 5 year mission. | 6U | 4 of 7, 24 %, 4.9 kg, 112 Hz | certified, 56 %, 6.6 kg, 117 Hz | 4 | 20 |
+| A 12U technology demonstration satellite with electric propulsion and an X-band downlink. | 12U | certified, 19 %, 4.6 kg, 113 Hz | certified, 34 %, 10.0 kg, 72 Hz | 4 (2) | 11 |
+| I need a 6U CubeSat for hyperspectral imaging of farmland at 10 m resolution, 5 year mission. | 6U | 4 of 7, 24 %, 4.9 kg, 112 Hz | certified, 56 %, 6.6 kg, 117 Hz | 3 (1) | 20 |
 | Rover electronics box 250 x 200 x 100 mm with a battery, a radio and a camera. | Rover electronics box | certified, 5 %, 0.4 kg | certified, 5 %, 0.4 kg | 0 | 0 |
 | Put a star tracker, three reaction wheels and a flight computer in a 150 x 150 x 100 mm box under 1.5 kg. | Box | certified, 7 %, 0.5 kg | certified, 13 %, 0.4 kg | 0 | 0 |
 | An underwater drone housing 500 x 150 x 150 mm with battery, flight computer and GNSS. | Underwater drone housing | certified, 1 %, 0.3 kg | certified, 1 %, 0.3 kg | 0 | 0 |
 | Send a CubeSat to the Moon to take pictures. | 6U | certified, 16 %, 4.8 kg, 120 Hz | certified, 38 %, 5.5 kg, 115 Hz | 1 | 18 |
 | Design a CubeSat that takes pictures of Earth. | 6U | certified, 16 %, 4.8 kg, 120 Hz | certified, 38 %, 5.5 kg, 115 Hz | 1 | 18 |
 | A 3U amateur radio relay satellite for a 500 km orbit, as cheap as possible. | 3U | certified, 8 %, 0.9 kg, 529 Hz | certified, 17 %, 1.7 kg, 476 Hz | 0 | 11 |
-| A 6U satellite that spots wildfires with a thermal infrared camera and downlinks alerts within 30 minutes. | 6U | 6 of 7, 22 %, 2.9 kg, 133 Hz | certified, 26 %, 4.8 kg, 107 Hz | 2 | 17 |
-| A 6U satellite with a high-resolution camera that needs pointing better than 0.01 degrees. | 6U | 4 of 7, 13 %, 3.8 kg, 128 Hz | certified, 46 %, 5.6 kg, 132 Hz | 2 | 20 |
-| A 3U satellite with a 40 W radar payload that runs through eclipse. | 3U | certified, 18 %, 2.9 kg, 414 Hz | certified, 56 %, 4.6 kg, 439 Hz | 5 | 13 |
+| A 6U satellite that spots wildfires with a thermal infrared camera and downlinks alerts within 30 minutes. | 6U | 6 of 7, 22 %, 2.9 kg, 133 Hz | certified, 26 %, 4.8 kg, 107 Hz | 1 (1) | 17 |
+| A 6U satellite with a high-resolution camera that needs pointing better than 0.01 degrees. | 6U | 4 of 7, 13 %, 3.8 kg, 128 Hz | certified, 46 %, 5.6 kg, 132 Hz | 1 (1) | 20 |
+| A 3U satellite with a 40 W radar payload that runs through eclipse. | 3U | certified, 18 %, 2.9 kg, 414 Hz | certified, 56 %, 4.6 kg, 439 Hz | 2 (4) | 13 |
 | A 1U satellite carrying a 2 kg payload. | 1U | no layout | no layout | 2 | 6 |
 | Fit a GNSS receiver, a radio, a flight computer and a battery into a 300 × 200 × 120 mm drone avionics bay, under 2 kg. | Drone avionics bay | certified, 4 %, 0.5 kg | certified, 4 %, 0.5 kg | 0 | 0 |
 | Pack a battery, a camera and two reaction wheels into a 400 × 300 × 200 mm lab transport case with 5 mm between parts. | Lab transport case | certified, 1 %, 0.6 kg | certified, 1 %, 0.5 kg | 0 | 1 |

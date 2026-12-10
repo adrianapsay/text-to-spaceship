@@ -110,8 +110,8 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
             analysis = engine.analyse(design)
             short_orbit_is_a_note(analysis, orbit_years)
     pixel_stated = ((design.get("answers") or {}).get("imaging.gsd_m") or {}).get("source") == "statement"
-    if stated["size_u"] and not pixel_stated:
-        default_pixel_is_a_note(analysis)
+    if not pixel_stated:
+        default_pixel_is_a_note(analysis, stated["size_u"])
     return design, {"found": found, "not_used": stated["not_used"], "stated_prefs": stated["prefs"]}, analysis
 
 
@@ -138,19 +138,22 @@ def payload_by_size(design, found, size_u, overrides):
     found.append({"qid": "payload.mass_kg", "value": mass_kg, "why": "you gave no payload mass, so it is taken as 1.33 kg per unit of its volume (ASSUMED)"})
 
 
-def default_pixel_is_a_note(analysis):
-    """You named the size and no pixel size. The Builder's 10 m is then its own default, and a camera that fits your
-    size but is coarser than 10 m failed a requirement nobody stated. That check becomes a note here."""
+def default_pixel_is_a_note(analysis, size_named):
+    """You gave no pixel size, so the one the Builder works to is its own choice: the camera's text says so. When you
+    also named the size, a camera that fits it but is coarser than that choice failed a requirement nobody stated,
+    and that check becomes a note here."""
     payload = (analysis.get("picks") or {}).get("payload") or {}
     if payload.get("why"):
-        payload["why"] = payload["why"].replace("you asked for 10 m", "the app's default is 10 m; you gave none")
+        payload["why"] = re.sub(r"\(you asked for ([0-9.]+) m\)", r"(you gave no pixel size; the app works to \1 m)", payload["why"])
+    if not size_named:
+        return
     payload["flags"] = [flag.replace("the closest one is recommended", "the sharpest one that leaves room is recommended. Say a pixel size or a larger satellite to change this")
                         for flag in payload.get("flags") or []]
     for check in analysis.get("checks") or []:
         if check["rule"] == "gsd" and check["status"] == "incompatible":
             check["status"] = "assumptions"
             check["status_text"] = "Compatible with assumptions or modifications"
-            check["detail"] = "Coarser than the app's default of 10 m. You gave no pixel size, so this is a note, not a failed requirement (ASSUMED)."
+            check["detail"] = "Coarser than the pixel size the app works to. You gave none, so this is a note, not a failed requirement (ASSUMED)."
             analysis["failures"] = [text for text in analysis.get("failures") or [] if text != "the camera is coarser than the pixel size asked for"]
 
 
