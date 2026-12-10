@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from typing import Annotated, Any, Literal
 
 import anyio
@@ -139,7 +140,20 @@ INSTRUCTIONS += ("\n\nThe pipeline. A certified layout is not a verified design.
                  "verified: it stays a conceptual design. Structure and vibration: call check_structure on the "
                  "layout (wait_s 120); it runs V3's finite-element checks (the whole satellite's natural frequency "
                  "and launch stresses, and any bracket that needs designing) and get_pipeline then shows them.")
-mcp = MCPServer(SERVER_NAME, title="Text-to-Spaceship V4", instructions=INSTRUCTIONS, version="3b")
+INSTRUCTIONS += ("\n\nFrom a sentence (V6). When the person describes a mission in their own words, read_sentence shows "
+                 "what fixed code reads from it, the real parts it picks and a brief, in seconds; start_design runs "
+                 "the whole flow (parts, packing, structure, build package) in the background, followed with "
+                 "get_design. One discipline at a time: check_power, check_battery, check_thermal, check_orbit_life "
+                 "and check_radiation give that discipline's items on a run, each with its equation, inputs and "
+                 "source, so you can read one, explain it and decide the next step without reading the whole "
+                 "pipeline. Items whose source starts with 'V6 estimate' are first estimates: say so, and never count "
+                 "them toward certification. When the energy margin is short or parts were left out, "
+                 "what_would_work gives options (a bigger size, the payload on less of each orbit); offer them and "
+                 "ask before acting, since each trades one requirement for another.")
+from . import hosted as _hosted  # noqa: E402
+
+mcp = MCPServer(SERVER_NAME, title="Text-to-Spaceship V4", instructions=INSTRUCTIONS, version="3b",
+                **_hosted.server_auth_kwargs())
 
 READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False)
@@ -162,6 +176,12 @@ TIME_LIMIT_S["check_structure"] = 330.0     # its own wait_s is at most 300 s
 TIME_LIMIT_S["attribute_constraints"] = 630.0
 TIME_LIMIT_S["export_package"] = 120.0
 TIME_LIMIT_S["read_sentence"] = 120.0
+TIME_LIMIT_S["route_harness"] = 60.0
+for _op in C.DISCIPLINE_OPS:
+    TIME_LIMIT_S[_op] = 120.0          # the first call on a run also computes its radiation dose (under a minute)
+TIME_LIMIT_S["what_would_work"] = 180.0
+TIME_LIMIT_S["start_design"] = 30.0
+TIME_LIMIT_S["get_design"] = 15.0       # plus its own wait_s (at most 30 s)
 if os.environ.get("T2S_V4_MCP_TIME_SCALE"):
     TIME_LIMIT_S = {k: v * float(os.environ["T2S_V4_MCP_TIME_SCALE"]) for k, v in TIME_LIMIT_S.items()}
 
@@ -176,6 +196,9 @@ BriefArg = Annotated[dict[str, Any] | str, Field(
                 "benchmarks/briefs/custom-container-uav-avionics-bay.json. Schema: resource t2s-v4://brief-schema.")]
 
 
+HOSTED_WAIT_S = 120.0
+
+
 def _error_result(payload: dict) -> CallToolResult:
     return CallToolResult(content=[TextContent(type="text", text=json.dumps(payload))], structured_content=payload,
                           is_error=True)
@@ -185,6 +208,9 @@ async def _do(name: str, args: dict[str, Any], extra_s: float = 0.0, reason: str
     """One service operation off the event loop, within its time limit, logged in the activity feed as "mcp" with
     the agent's reason. A service error payload becomes the tool's error result (its JSON text), so the caller sees
     code, message and valid_values."""
+    if _hosted.hosted() and isinstance(args.get("wait_s"), (int, float)) and args["wait_s"] > HOSTED_WAIT_S:
+        extra_s -= min(extra_s, args["wait_s"] - HOSTED_WAIT_S)
+        args = {**args, "wait_s": HOSTED_WAIT_S}      # claude.ai stops waiting for a tool call after 300 s
     limit = TIME_LIMIT_S[name] + extra_s
     args = {k: v for k, v in args.items() if v is not None}
     with anyio.move_on_after(limit) as scope:
@@ -550,7 +576,99 @@ async def read_sentence(
     return await _do("read_sentence", {"sentence": sentence, "size_u": size_u}, reason=reason)
 
 
+@mcp.tool(annotations=WRITE_ONCE)
+async def route_harness(
+    run_id: RunId,
+    variant_id: Annotated[str | None, Field(description="The layout; the run's best when left out.")] = None,
+    reason: Reason = None,
+) -> C.RouteHarnessOut:
+    """Use after packing: routes a cable for each power and data link (from the parts' published voltages and
+    interfaces) through the frame's free space and harness channel. Gives each route, its length and the busiest
+    point of the channel. Fast."""
+    return await _do("route_harness", {"run_id": run_id, "variant_id": variant_id}, reason=reason)
+
+
 TOOLS = tuple(service.FUNCTIONS)
+
+
+
+# ---------------------------------------------------------------- V6's checks and design flow (one tool each)
+OptVariant = Annotated[str | None, Field(description="The layout; the run's best when left out.")]
+
+
+@mcp.tool(annotations=READ)
+async def check_power(run_id: RunId, variant_id: OptVariant = None, reason: Reason = None) -> C.DisciplineCheckOut:
+    """Use to check a run's power: the energy budget and margin, every load on at once, and the budget with parts
+    that publish no power added back. Each item has its equation, inputs and source; 'V6 estimate' items are first
+    estimates."""
+    return await _do("check_power", {"run_id": run_id, "variant_id": variant_id}, reason=reason)
+
+
+@mcp.tool(annotations=READ)
+async def check_battery(run_id: RunId, variant_id: OptVariant = None, reason: Reason = None) -> C.DisciplineCheckOut:
+    """Use to check a run's battery: depth of discharge per eclipse against the cell maker's maximum, the charge
+    cycles the mission needs, and the charge through four orbits on the worst day, each with its inputs."""
+    return await _do("check_battery", {"run_id": run_id, "variant_id": variant_id}, reason=reason)
+
+
+@mcp.tool(annotations=READ)
+async def check_thermal(run_id: RunId, variant_id: OptVariant = None, reason: Reason = None) -> C.DisciplineCheckOut:
+    """Use to check a run's temperatures: the Builder's orbit-average balance and V6's cold and hot cases against
+    each part's published operating range, each with its inputs. Not for a custom box."""
+    return await _do("check_thermal", {"run_id": run_id, "variant_id": variant_id}, reason=reason)
+
+
+@mcp.tool(annotations=READ)
+async def check_orbit_life(run_id: RunId, variant_id: OptVariant = None,
+                           reason: Reason = None) -> C.DisciplineCheckOut:
+    """Use to check how long the orbit lasts: the Builder's lifetime against the mission, and V6's orbit life for
+    a quiet, moderate and active Sun (ECSS-E-ST-10-04C densities), each with its inputs."""
+    return await _do("check_orbit_life", {"run_id": run_id, "variant_id": variant_id}, reason=reason)
+
+
+@mcp.tool(annotations=READ)
+async def check_radiation(run_id: RunId, variant_id: OptVariant = None,
+                          reason: Reason = None) -> C.DisciplineCheckOut:
+    """Use to check radiation: the mission's total dose behind the frame's walls (AE8/AP8, ESP, SHIELDOSE-2) and
+    each part's published rating against twice it. The first call on a run takes up to a minute."""
+    return await _do("check_radiation", {"run_id": run_id, "variant_id": variant_id}, reason=reason)
+
+
+@mcp.tool(annotations=READ)
+async def what_would_work(run_id: RunId, reason: Reason = None) -> C.WhatWouldWorkOut:
+    """Use when a run's energy margin is short or parts were left out: V6 reruns the Builder on the mission sentence
+    to find what would work (a bigger size, the payload on less of each orbit). Nothing changes; offer the options
+    and ask first."""
+    return await _do("what_would_work", {"run_id": run_id}, reason=reason)
+
+
+@mcp.tool(annotations=WRITE)
+async def start_design(
+    sentence: Annotated[str, Field(min_length=3, max_length=600, description="What the satellite (or box) should do, "
+                                                                             "in plain words.")],
+    size_u: Annotated[float | None, Field(description="The CubeSat size in U; read from the sentence when left "
+                                                      "out.")] = None,
+    launch: Annotated[C.LaunchEnvironment | None, Field(description="Launch levels for the structure check; read "
+                                                                    "from the sentence when left out, else gevs.")] = None,
+    structure: Annotated[bool, Field(description="Run the structure check (adds 1 to 4 minutes).")] = True,
+    reason: Reason = None,
+) -> C.DesignOut:
+    """Use to run V6's whole flow on a mission sentence in the background: parts, packing, the structure check and
+    the build package. 5 to 10 minutes for a satellite, one design at a time. Follow it with get_design."""
+    return await _do("start_design", {"sentence": sentence, "size_u": size_u, "launch": launch,
+                                      "structure": structure}, reason=reason)
+
+
+@mcp.tool(annotations=READ)
+async def get_design(
+    design_id: Annotated[str, Field(min_length=1, description="The id start_design returned.")],
+    wait_s: Annotated[float, Field(ge=0.0, le=30.0, description="Wait up to this long for it to finish.")] = 0.0,
+    reason: Reason = None,
+) -> C.DesignOut:
+    """Use to follow a start_design run: its steps so far, and when done its run_id, size, whether the best layout
+    is certified, the structure check and the next calls. Call again with wait_s up to 30 until status is done."""
+    return await _do("get_design", {"design_id": design_id, "wait_s": wait_s}, reason=reason,
+                     extra_s=wait_s)
 
 
 def _make_strict() -> None:
@@ -748,8 +866,13 @@ def main() -> None:
     import signal
     for sig in (signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, _stop)
+    http = _hosted.http_options(sys.argv[1:])
     try:
-        mcp.run("stdio")
+        if http is None:
+            mcp.run("stdio")
+        else:
+            os.environ["T2S_V4_HOSTED"] = "1"
+            mcp.run("streamable-http", **http)
     finally:
         pool.shutdown(kill=True)
 

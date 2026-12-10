@@ -166,6 +166,7 @@ ErrorCode = Literal[
     "unknown_part",
     "not_ready",           # the variant has no certificate yet (still queued, packing or certifying)
     "busy",                # the worker pool is full; try again
+    "not_applicable",      # the operation does not apply to this run (a custom box has no orbit or frame)
     "internal",            # a bug: the message says what broke
 ]
 
@@ -678,8 +679,8 @@ class Hardware(_Model):
     """Something drawn with a layout besides its parts, from the layout's certified geometry: a part's mount (the
     space between the part and its wall, with its screws) or the harness channel the layout keeps free for cables."""
     id: str
-    kind: Literal["mount", "harness"]
-    part_id: str | None = Field(None, description="The part a mount holds.")
+    kind: Literal["mount", "harness", "cable"]
+    part_id: str | None = Field(None, description="The part a mount holds; a cable's first end.")
     min_mm: Vec3
     max_mm: Vec3
     how: str = Field("", description="How the part is held, in V3's words, e.g. 'direct (M3 fasteners + spacer "
@@ -687,6 +688,9 @@ class Hardware(_Model):
     screws_mm: list[Vec3] = Field(default_factory=list, description="Screw centres on the wall face (V3's ASSUMED "
                                                                     "bolt pattern, gd.bolts.pattern_2d).")
     normal_axis: int | None = Field(None, ge=0, le=2, description="The axis the screws run along (the wall normal).")
+    path_mm: list[Vec3] = Field(default_factory=list, description="A cable's route: its corner points, from the "
+                                                                  "first part's surface to the second's (route_harness).")
+    to_part_id: str | None = Field(None, description="A cable's second end.")
 
 
 class GetVariantOut(_Model):
@@ -2020,6 +2024,56 @@ class AttributeConstraintsOut(_Model):
 OPERATIONS["attribute_constraints"] = (AttributeConstraintsIn, AttributeConstraintsOut)
 
 
+# ============================================================================================== harness routes
+HARNESS_FORMAT = "t2s-harness/1"
+
+
+class RouteHarnessIn(_Model):
+    """route_harness: a cable for each electrical link between packed parts (power from the power board, data to the
+    computer, over the interface both list), routed through the frame's free space and its harness channel. Fast (a
+    second); the result is kept with the layout."""
+    run_id: str
+    variant_id: str | None = Field(None, description="The layout; the run's best when left out.")
+
+
+class HarnessRoute(_Model):
+    id: str
+    from_part: str = Field(..., description="Part id of the first end.")
+    to_part: str = Field(..., description="Part id of the second end.")
+    from_name: str = ""
+    to_name: str = ""
+    kind: Literal["power", "battery", "data", "image"]
+    interface: str = Field("", description="The link: a supply rail, or the data interface both parts list.")
+    wires: int = Field(..., ge=1, description="Conductors in the cable (from the interface's definition; ASSUMED).")
+    wires_why: str = ""
+    routed: bool
+    length_mm: Finite | None = None
+    in_channel_mm: Finite | None = None
+    path_mm: list[Vec3] = Field(default_factory=list)
+    problem: str | None = None
+
+
+class RouteHarnessOut(_Model):
+    format: Literal["t2s-harness/1"] = HARNESS_FORMAT
+    run_id: str
+    variant_id: str
+    routes: list[HarnessRoute] = Field(default_factory=list)
+    routed: int = 0
+    total_length_m: Finite | None = Field(None, description="Sum of every routed cable's length.")
+    wire_length_m: Finite | None = Field(None, description="Sum of length times conductors.")
+    channel_wires_max: int = Field(0, description="Conductors through the busiest point of the harness channel.")
+    channel_thickness_mm: Finite | None = None
+    not_routed: list[str] = Field(default_factory=list, description="Links left out and why (parts outside the "
+                                                                    "frame, parts with no published interface).")
+    assumptions: list[str] = Field(default_factory=list)
+    method: str = ""
+    seconds: Finite | None = None
+    checked_by: Verifier | None = None
+
+
+OPERATIONS["route_harness"] = (RouteHarnessIn, RouteHarnessOut)
+
+
 # =============================================================================================== Fusion package
 class ExportPackageIn(_Model):
     """export_package: the placed meshes, transforms, the app's results, the fit proof and a draft import script for
@@ -2045,3 +2099,104 @@ class ExportPackageOut(_Model):
 
 
 OPERATIONS["export_package"] = (ExportPackageIn, ExportPackageOut)
+
+
+# ================================================================ V6's checks and design flow as agent tools (V4+V6)
+# Each discipline's checks are their own tool, so an agent (the person's Claude or a stage agent) can ask for one
+# discipline, read it and decide, instead of reading the whole pipeline. The items are the same ones get_pipeline
+# shows in Verification: V3's Builder analysis, V4's own checks and V6's first estimates (source "V6 estimate").
+Discipline = Literal["power", "battery", "thermal", "orbit_life", "radiation"]
+DISCIPLINE_OPS = {"check_power": "power", "check_battery": "battery", "check_thermal": "thermal",
+                  "check_orbit_life": "orbit_life", "check_radiation": "radiation"}
+
+
+class DisciplineCheckIn(_Model):
+    """check_power, check_battery, check_thermal, check_orbit_life, check_radiation: one discipline's checks on a run,
+    every item with its equation, inputs, source and how it is checked. Read-only and fast, except the first
+    check_radiation on a run (the dose model, under a minute). A custom box has no orbit: not applicable."""
+    run_id: str
+    variant_id: str | None = Field(None, description="The layout; the run's best when left out.")
+
+
+class DisciplineCheckOut(_Model):
+    run_id: str
+    variant_id: str | None = None
+    discipline: Discipline
+    status: ItemStatus = Field(..., description="The worst item: fail, then unproven, not_checked, pass, given.")
+    answer: str = Field(..., description="The result in a few words, e.g. '1 of 4 fail'.")
+    sentence: str = Field(..., description="One plain sentence on what the checks found.")
+    items: list[PipelineItem]
+    note: str = Field(..., description="Which items are first estimates and what they do not count toward.")
+
+
+for _op in DISCIPLINE_OPS:
+    OPERATIONS[_op] = (DisciplineCheckIn, DisciplineCheckOut)
+
+
+class WhatWouldWorkIn(_Model):
+    """what_would_work: for a run whose energy margin is short, or whose parts do not fit, the changes that would
+    work (V6): a bigger size, or the payload on for less of each orbit. Each is found by running the Builder again on
+    the run's mission sentence; nothing in the run changes. Up to a minute."""
+    run_id: str
+
+
+class WorkOption(_Model):
+    about: Literal["power", "layout"]
+    title: str = Field(..., description="The change, e.g. 'Use a 6U'.")
+    text: str = Field(..., description="What the Builder found with the change, in a sentence or two.")
+
+
+class WhatWouldWorkOut(_Model):
+    run_id: str
+    statement: str = Field(..., description="The mission sentence the options were worked out from.")
+    energy_margin_pct: Finite | None = Field(None, description="The run's energy margin now.")
+    options: list[WorkOption] = Field(default_factory=list, description="Empty when the power balances and the "
+                                                                        "parts fit.")
+    note: str
+
+
+OPERATIONS["what_would_work"] = (WhatWouldWorkIn, WhatWouldWorkOut)
+
+
+class StartDesignIn(_Model):
+    """start_design: V6's whole flow for a mission sentence, in the background. It reads the sentence, picks real parts
+    and swaps any a check rules out, packs them (up to three rounds), checks the structure under the sentence's
+    launch levels and writes the build package. A satellite takes 5 to 10 minutes, a box under one. One design runs
+    at a time. Follow it with get_design."""
+    sentence: str = Field(..., min_length=3, max_length=600, description="What the satellite (or box) should do, "
+                                                                         "in plain words.")
+    size_u: float | None = Field(None, description="The CubeSat size in U; read from the sentence when left out.")
+    launch: LaunchEnvironment | None = Field(None, description="Launch levels for the structure check; read from "
+                                                               "the sentence when left out, else gevs.")
+    structure: bool = Field(True, description="Run the structure check (adds 1 to 4 minutes).")
+
+
+class GetDesignIn(_Model):
+    """get_design: where a start_design run is, its steps so far, and when done its run and verdict."""
+    design_id: str
+    wait_s: float = Field(0.0, ge=0.0, le=30.0, description="Wait up to this long for the design to finish.")
+
+
+class DesignOut(_Model):
+    design_id: str
+    sentence: str
+    status: Literal["running", "done", "failed"]
+    steps: list[str] = Field(default_factory=list, description="What the flow has done so far, in order.")
+    seconds: Finite | None = None
+    problem: str | None = Field(None, description="Why a failed design stopped.")
+    kind: Literal["cubesat", "box"] | None = None
+    size: str | None = Field(None, description="e.g. 3U, or the box's inner size.")
+    run_id: str | None = Field(None, description="The packing run; every V4 tool takes it (get_pipeline, "
+                                                 "check_power, get_steps, ...).")
+    variant_id: str | None = None
+    certified: bool | None = Field(None, description="Whether the best layout passes every layout check.")
+    summary: str | None = Field(None, description="get_pipeline's headline for the design.")
+    launch: LaunchEnvironment | None = None
+    structure: str | None = Field(None, description="The structure check's status: done, failed or not run.")
+    parts: int | None = Field(None, description="Kinds of part chosen.")
+    swaps_kept: int | None = Field(None, description="Part swaps the fix loop kept.")
+    next: str = ""
+
+
+OPERATIONS["start_design"] = (StartDesignIn, DesignOut)
+OPERATIONS["get_design"] = (GetDesignIn, DesignOut)

@@ -1,0 +1,34 @@
+# Fly.io app for the engine (draft, not deployed). `fly launch --no-deploy --copy-config`, then:
+#   fly volumes create t2s_data --size 10
+#   fly secrets set T2S_MCP_ISSUER=https://<tenant>.authkit.app T2S_MCP_PUBLIC_URL=https://<app>.fly.dev/mcp
+#   fly deploy --dockerfile deploy/Dockerfile
+app = "t2s-engine"
+primary_region = "sjc"
+
+[build]
+  dockerfile = "deploy/Dockerfile"
+
+[mounts]
+  source = "t2s_data"
+  destination = "/data"
+
+[[services]]
+  internal_port = 8770
+  protocol = "tcp"
+  auto_stop_machines = "off"
+  min_machines_running = 1
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+[[services]]
+  internal_port = 8769
+  protocol = "tcp"
+  auto_stop_machines = "off"
+  [[services.ports]]
+    port = 8443
+    handlers = ["tls", "http"]
+
+[[vm]]
+  size = "performance-2x"
+  memory = "8gb"

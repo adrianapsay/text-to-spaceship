@@ -411,15 +411,18 @@ const flat = (pairs: [Vec3, Vec3][]) => pairs.flatMap(([a, b]) => [a, b]);
 const MOUNT = '#c3c6c9';
 const MOUNT_EDGE = '#3d4756';
 const MOUNT_LIT = '#6f86a3';
+/** Cables at rest: a dark wire colour, quiet until a step is about them. */
+const CABLE = '#4a4440';
 function HardwareLayer({ hw, reduced }: { hw: NonNullable<Scene['hardware']>; reduced: boolean }) {
   const mats = useMemo(() => ({
     plate: new THREE.MeshStandardMaterial({ color: MOUNT, roughness: 0.85, metalness: 0.1, transparent: true, opacity: 0 }),
     screw: new THREE.MeshStandardMaterial({ color: INK, roughness: 0.5, metalness: 0.4, transparent: true, opacity: 0 }),
     channel: new THREE.MeshStandardMaterial({ color: '#b8ad99', roughness: 1, metalness: 0, transparent: true, opacity: 0, depthWrite: false }),
+    cable: new THREE.MeshStandardMaterial({ color: CABLE, roughness: 0.6, metalness: 0.05, transparent: true, opacity: 0 }),
   }), []);
   const lines = useRef<{ material: { opacity: number; color: THREE.Color } }[]>([]);
   const t = useRef({ k: reduced ? 1 : 0, f: hw.focus ? 1 : 0 });
-  const base = useMemo(() => ({ plate: new THREE.Color(MOUNT), edge: new THREE.Color(MOUNT_EDGE), lit: new THREE.Color(hw.accent ? ACCENT : MOUNT_LIT), litEdge: new THREE.Color(hw.accent ? '#7a3110' : INK) }), [hw.accent]);
+  const base = useMemo(() => ({ plate: new THREE.Color(MOUNT), edge: new THREE.Color(MOUNT_EDGE), lit: new THREE.Color(hw.accent ? ACCENT : MOUNT_LIT), cable: new THREE.Color(CABLE), litEdge: new THREE.Color(hw.accent ? '#7a3110' : INK) }), [hw.accent]);
   useFrame((_, dt) => {
     const s = t.current;
     s.k = reduced ? 1 : Math.min(1, s.k + dt / 0.7);
@@ -430,9 +433,11 @@ function HardwareLayer({ hw, reduced }: { hw: NonNullable<Scene['hardware']>; re
     mats.plate.color.copy(base.plate).lerp(base.lit, s.f);
     mats.screw.opacity = e;
     mats.channel.opacity = (0.16 + 0.14 * s.f) * e;
+    mats.cable.opacity = (0.5 + 0.5 * s.f) * e;
+    mats.cable.color.copy(base.cable).lerp(base.lit, s.f);
     for (const l of lines.current) if (l?.material) { l.material.opacity = (0.35 + 0.55 * s.f) * e; l.material.color.copy(base.edge).lerp(base.litEdge, s.f); }
   });
-  useEffect(() => () => { mats.plate.dispose(); mats.screw.dispose(); mats.channel.dispose(); }, [mats]);
+  useEffect(() => () => { mats.plate.dispose(); mats.screw.dispose(); mats.channel.dispose(); mats.cable.dispose(); }, [mats]);
   let li = 0;
   const lineRef = () => { const i = li++; return (r: unknown) => { lines.current[i] = r as never; }; };
   return (
@@ -440,6 +445,7 @@ function HardwareLayer({ hw, reduced }: { hw: NonNullable<Scene['hardware']>; re
       {hw.items.map((h) => {
         const c: Vec3 = [0, 1, 2].map((k) => (h.min_mm[k] + h.max_mm[k]) / 2) as Vec3;
         const size: Vec3 = [0, 1, 2].map((k) => Math.max(0.6, h.max_mm[k] - h.min_mm[k])) as Vec3;
+        if (h.kind === 'cable') return (h.path_mm?.length ?? 0) > 1 ? <Cable key={h.id} pts={h.path_mm as Vec3[]} material={mats.cable} /> : null;
         const edges = flat(edgePairs({ min: h.min_mm, max: h.max_mm }));
         if (h.kind === 'harness') {
           return (
@@ -467,6 +473,17 @@ function HardwareLayer({ hw, reduced }: { hw: NonNullable<Scene['hardware']>; re
       })}
     </group>
   );
+}
+
+/** A routed cable (route_harness): a thin tube through its corner points, bends slightly rounded. */
+function Cable({ pts, material }: { pts: Vec3[]; material: THREE.Material }) {
+  const geo = useMemo(() => {
+    const path = new THREE.CurvePath<THREE.Vector3>();
+    for (let i = 1; i < pts.length; i++) path.add(new THREE.LineCurve3(new THREE.Vector3(...pts[i - 1]), new THREE.Vector3(...pts[i])));
+    return new THREE.TubeGeometry(path as unknown as THREE.Curve<THREE.Vector3>, Math.max(8, pts.length * 10), 1.3, 6, false);
+  }, [pts]);
+  useEffect(() => () => geo.dispose(), [geo]);
+  return <mesh geometry={geo} material={material} raycast={() => null} renderOrder={3} />;
 }
 
 /** An arrow in the tour's accent from `from` to `to` (mm), growing out of its foot. */

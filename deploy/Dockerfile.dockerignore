@@ -1,0 +1,13 @@
+# Read by BuildKit for deploy/Dockerfile (build context: the repo root). Keep the Mac's environment and local data out.
+**/.venv
+**/__pycache__
+**/node_modules
+tools/
+.worktrees/
+.git/
+v4/data/
+v6/data/
+v4/frontend/dist/
+docs/agent/
+.claude/
+*.log

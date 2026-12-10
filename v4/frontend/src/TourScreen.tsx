@@ -22,12 +22,18 @@ export interface TourConvo {
 }
 const AGENT_OF: Record<string, string> = {
   requirements: 't2s-requirements', parts: 't2s-subsystems', packing: 't2s-layout', com: 't2s-layout',
-  mounts: 't2s-verification', loads: 't2s-verification', open: 't2s-verification', build: 't2s-build',
+  mounts: 't2s-verification', loads: 't2s-verification', power: 't2s-verification', thermal: 't2s-verification', radiation: 't2s-verification', cables: 't2s-verification',
+  link: 't2s-verification', open: 't2s-verification', build: 't2s-build',
 };
+/** Steps whose check V4 gained after a recorded run: the operation the agents would call (none: computed with the
+ * pipeline). When the recorded conversation does not call it, the terminal says so instead of replaying a report that
+ * predates the check. */
+const AFTER_RUN: Record<string, string | null> = { cables: 'route_harness', radiation: null };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 /** Hold multipliers: the team demo reads slower, the one-minute demo faster. */
 const PACE: Record<string, number> = { team: 1.45, minute: 0.5, agents: 1.6 };
 
-export function TourScreen({ runId, play: autoplay, pace = null }: { runId: string; play: boolean; pace?: string | null }) {
+export function TourScreen({ runId, play: autoplay, pace = null, only = null }: { runId: string; play: boolean; pace?: string | null; only?: string | null }) {
   const convo = (window as unknown as { __T2S_CONVO?: TourConvo }).__T2S_CONVO ?? null;
   const mult = PACE[pace ?? ''] ?? 1;
   const FRAME_MS = mult < 1 ? 900 : 1300;
@@ -53,7 +59,7 @@ export function TourScreen({ runId, play: autoplay, pace = null }: { runId: stri
     return () => { on = false; };
   }, [runId]);
   const vid = pipe?.variant_id ?? view?.bestVariantId ?? null;
-  const tour = useMemo(() => (view && vid ? tourSteps(view, vid, pipe, steps) : []), [view, vid, pipe, steps]);
+  const tour = useMemo(() => (view && vid ? tourSteps(view, vid, pipe, steps).filter((t) => (pace !== 'minute' || !t.detail) && (!only || only.split(',').includes(t.key))) : []), [view, vid, pipe, steps, pace, only]);
   const [i, setI] = useState(0);
   const [k, setK] = useState(0);
   const [playing, setPlaying] = useState(autoplay);
@@ -95,13 +101,21 @@ export function TourScreen({ runId, play: autoplay, pace = null }: { runId: stri
   if (!ready || !view || !step || !now || !env) return <main className="paper tour"><p className="tour-msg">Reading the run.</p></main>;
   const holdS = (FRAME_MS * (step.frames - 1) + Math.max(mult < 1 ? 3800 : 1500, step.holdMs * mult - FRAME_MS * (step.frames - 1))) / 1000;
   const agent = convo ? (AGENT_OF[step.key] ? convo.stages[AGENT_OF[step.key]] : null) : null;
+  const later = convo && step.key in AFTER_RUN
+    && !Object.values(convo.stages).some((st) => st.calls.some((c) => c.op === AFTER_RUN[step.key]));
+  const runDay = /run-(\d{4})(\d{2})(\d{2})/.exec(runId);
   return (
     <main className="paper tour" data-step={step.key} data-done={done ? 'yes' : undefined} data-agents={convo ? 'on' : undefined}>
       {convo && (
         <aside className="tour-term" key={`c-${AGENT_OF[step.key] ?? step.key}`} aria-label="The agents' conversation, as Claude Code showed it">
-          <p className="tt-bar"><i /><i /><i /><span>claude · /t2s-design</span></p>
+          <p className="tt-bar"><i /><i /><i /><span>claude · /t2s-design{runDay ? ` · the run of ${Number(runDay[3])} ${MONTHS[Number(runDay[2]) - 1]}` : ''}</span></p>
           <div className="tt-body">
-            {agent ? (
+            {later ? (
+              <>
+                <p className="tt-agent"><span className="tt-dot">⏺</span> Added after this run</p>
+                <div className="tt-msg"><p>The agents’ conversation predates this check, so it does not call it. The app computed it on the same layout before this replay.</p></div>
+              </>
+            ) : agent ? (
               <>
                 <p className="tt-agent"><span className="tt-dot">⏺</span> Agent(<b>{agent.agent}</b>)</p>
                 {agent.calls.slice(0, 5).map((c, j) => (

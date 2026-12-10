@@ -92,6 +92,7 @@ GROUP_TITLES = {
     ("verification", "thermal"): "Thermal",
     ("verification", "orbit"): "Orbit and lifetime",
     ("verification", "structure"): "Structure and vibration",
+    ("verification", "harness"): "Cables",
     ("verification", "radiation"): "Radiation",
     ("build", "buy"): "What to buy",
     ("build", "make"): "What to make",
@@ -468,7 +469,8 @@ def _plural(n: int, one: str, many: str | None = None) -> str:
 def build_pipeline(run: C.RunRecord, v: C.VariantRecord | None, layout_name: str | None,
                    rows: list[C.CompareRow] | None = None, planned: bool = False,
                    structure: dict | None = None, attribution: dict | None = None,
-                   fusion_package: str | None = None) -> C.GetPipelineOut:
+                   fusion_package: str | None = None, harness: dict | None = None,
+                   radiation: dict | None = None) -> C.GetPipelineOut:
     """The six stages for one run and one of its layouts. `rows`: the run's ranked layouts (compare_variants).
     `planned`: a brief's parts before anything is packed (check_design); the layout and its fit checks wait."""
     brief = Brief.model_validate(run.brief)
@@ -513,9 +515,13 @@ def build_pipeline(run: C.RunRecord, v: C.VariantRecord | None, layout_name: str
         _requirements(run, brief, design, a, by_stage),
         _subsystems(run, brief, a, notes, by_stage),
         _layout(run, v, layout_name, rows or [], planned, attribution),
-        _verification(run, v, a, by_stage, structure),
-        _build(run, v, a, by_stage, structure, fusion_package),
+        _verification(run, v, a, by_stage, structure, harness, radiation),
+        _build(run, v, a, by_stage, structure, fusion_package, harness),
     ]
+    if harness:     # the packer still does not route cables, but Verification does: no "not modelled" line for it
+        for g in stages[3].groups:
+            if g.key == "not_modelled":
+                g.items = [i for i in g.items if not i.title.lower().startswith("harness routing")]
     mp = mass_properties(run, v) if v is not None and v.placements else None
     if mp is not None:
         ver = stages[4]
@@ -857,7 +863,8 @@ def _gap_title(g: str) -> str:
     return " ".join(first[:6]) + "…"
 
 
-def _verification(run, v, a, by_stage, structure: dict | None = None) -> C.PipelineStage:
+def _verification(run, v, a, by_stage, structure: dict | None = None, harness: dict | None = None,
+                  radiation: dict | None = None) -> C.PipelineStage:
     packed = v is not None and v.status not in ("queued", "running")
     fit, mass = [], []
     for n, ch in enumerate(v.checks if packed else []):
@@ -886,10 +893,10 @@ def _verification(run, v, a, by_stage, structure: dict | None = None) -> C.Pipel
             groups.append(C.PipelineGroup(key=g, title=GROUP_TITLES[("verification", g)], status="not_applicable",
                                           items=[], sentence="Applies to satellites in orbit, not to a custom box."))
     else:
-        power = by_stage.get(("verification", "power"), []) + [_cycles_item(a)]
+        power = by_stage.get(("verification", "power"), []) + _battery_items(a) + v6_items(a, "power")
         for g, items in (("power", power), ("link", by_stage.get(("verification", "link"), [])),
-                         ("thermal", by_stage.get(("verification", "thermal"), [])),
-                         ("orbit", by_stage.get(("verification", "orbit"), []))):
+                         ("thermal", by_stage.get(("verification", "thermal"), []) + v6_items(a, "thermal")),
+                         ("orbit", by_stage.get(("verification", "orbit"), []) + v6_items(a, "orbit"))):
             items = [i for i in items if i is not None]
             items.sort(key=lambda i: -_RANK[i.status] if i.status != "given" else 0)
             sent = _group_sentence(items)
@@ -903,11 +910,15 @@ def _verification(run, v, a, by_stage, structure: dict | None = None) -> C.Pipel
     else:
         st_items, st_sentence = structure_items(structure, packed)
         groups.append(_group("verification", "structure", st_items, st_sentence))
+    if a is not None and packed:
+        h_items, h_sentence = harness_items(harness, run)
+        checked = [i.status for i in h_items if i.status != "not_checked"]
+        groups.append(_group("verification", "harness", h_items, h_sentence, worst(checked) if checked else None))
     if a is not None:
-        groups.append(_group("verification", "radiation", [
-            C.PipelineItem(key="gap:radiation", title="Radiation dose and single-event effects", status="not_checked",
-                           sentence="Nothing checks the dose over the mission or the parts' radiation tolerance.",
-                           source="not checked yet")], "Nothing checks radiation yet.", "not_checked"))
+        r_items, r_sentence = radiation_items(radiation, run, v if packed else None)
+        checked = [i.status for i in r_items if i.status != "not_checked"]
+        groups.append(_group("verification", "radiation", r_items, r_sentence,
+                             worst(checked) if checked else "not_checked"))
     st = C.PipelineStage(key="verification", n=5, title="Verification", status="given", answer="", sentence="",
                          groups=groups,
                          on_fail=("A failed check sends the design back: to Subsystems for other parts, or to "
@@ -1124,27 +1135,322 @@ def _make_brackets(r: dict | None) -> C.PipelineItem:
                           source="V3's bracket design (gd.design)", checked_by=verifiers.verifier("bracket"))
 
 
+RADIATION_SOURCE = ("AE8 MAX and AP8 MIN (aep8), ESP solar protons (ECSS-E-ST-10-04C), SHIELDOSE-2 (SpacePy), "
+                    "full centre-of-sphere dose in silicon")
+
+
+def radiation_items(r: dict | None, run: C.RunRecord, v: C.VariantRecord | None) -> tuple[list[C.PipelineItem], str]:
+    """Verification › Radiation: the mission's dose behind the frame's walls, each packed part's published rating
+    against twice that dose, the parts without one, and single-event effects (not checked)."""
+    from .engine import radiation as R
+    see = C.PipelineItem(key="gap:see", title="Single-event effects", status="not_checked",
+                         sentence="Upsets and latch-up from single particles are not checked; only the total dose is.",
+                         source="not checked yet")
+    if not r or r.get("problem"):
+        return [C.PipelineItem(key="gap:radiation", title="Radiation dose", status="not_checked",
+                               sentence=f"The dose over the mission is not computed ({r['problem']})." if r and
+                               r.get("problem") else "The dose over the mission is not computed yet.",
+                               source="not checked yet"), see], "Nothing checks radiation yet."
+    by = verifiers.verifier("radiation")
+    row = next((x for x in r["rows"] if abs(x["mm"] - R.WALL_MM) < 1e-6), r["rows"][1])
+    krad = row["total_rad"] / 1000
+    need = R.MARGIN * krad
+    yrs = r["years"]
+    items = [C.PipelineItem(
+        key="rad.dose", title="Dose over the mission", status="given", value=round(krad, 1), unit="krad(Si)",
+        equation="D = trapped electrons + trapped protons + solar protons, behind the wall thickness",
+        inputs=[C.PipelineInput(name="trapped electrons", value=round(row["electrons_rad"] / 1000, 2), unit="krad",
+                                source="AE8 MAX"),
+                C.PipelineInput(name="trapped protons", value=round(row["trapped_protons_rad"] / 1000, 2), unit="krad",
+                                source="AP8 MIN"),
+                C.PipelineInput(name="solar protons", value=round(row["solar_protons_rad"] / 1000, 2), unit="krad",
+                                source=f"ESP at {round(100 * r['confidence'])} % confidence"),
+                C.PipelineInput(name="orbit", value=f"{r['alt_km']:g} km, {r['inc_deg']:.1f}°", unit=None,
+                                source="Requirements › Orbit"),
+                C.PipelineInput(name="mission", value=yrs, unit="years", source="requirements"),
+                C.PipelineInput(name="aluminium", value=R.WALL_MM, unit="mm", source="the frame's walls")]
+               + [C.PipelineInput(name=f"behind {x['mm']:g} mm", value=round(x["total_rad"] / 1000, 2), unit="krad",
+                                  source="the same curve") for x in r["rows"] if x is not row],
+        sentence=(f"About {krad:.1f} krad(Si) over {yrs:g} years behind the {R.WALL_MM:g} mm walls; "
+                  f"{row['electrons_rad'] / 1000:.1f} of it from trapped electrons, {row['trapped_protons_rad'] / 1000:.1f} "
+                  f"from trapped protons and {row['solar_protons_rad'] / 1000:.1f} from solar protons."),
+        source=RADIATION_SOURCE,
+        assumptions=[f"Behind {R.WALL_MM:g} mm of aluminium in every direction, as at the centre of a sphere; the "
+                     "other parts and the frame add shielding, so this is conservative.",
+                     f"Every mission year counted as solar-active (the solar maximum NASA and NOAA announced in October "
+                     f"2024), solar protons at {round(100 * r['confidence'])} % confidence (ASSUMED, conservative).",
+                     "The models' own uncertainty is a factor of 2 or more (ECSS-E-ST-10-04C)."],
+        checked_by=by)]
+    placed = {p.part_id for p in v.placements} if v is not None else set()
+    seen, unrated = set(), []
+    for p in run.parts:
+        if p.role != "packed" or (placed and p.part_id not in placed) or p.catalog_id in seen:
+            continue
+        seen.add(p.catalog_id)
+        rate = R.RATINGS.get(p.catalog_id or "")
+        if rate is None:
+            unrated.append(re.sub(r"\s*\(.*\)$", "", p.name))
+            continue
+        k, src = rate
+        ok = k >= need
+        items.append(C.PipelineItem(
+            key=f"rad.part:{p.catalog_id}", title=f"{p.name}: radiation rating", status="pass" if ok else "fail",
+            value=k, unit="krad", limit=f"at least {need:.1f} krad (twice the dose)",
+            sentence=(f"Rated {k:g} krad, at least twice the {krad:.1f} krad expected." if ok else
+                      f"Rated {k:g} krad, above the {krad:.1f} expected but under the {need:.1f} that NASA's margin "
+                      "of 2 asks." if k >= krad else f"Rated {k:g} krad, below the {krad:.1f} krad expected."),
+            fix=None if ok else "More shielding around it, or a part rated higher.",
+            source=f"the maker's stated value, test basis not given: {src}", checked_by=by))
+    if unrated:
+        items.append(C.PipelineItem(
+            key="rad.unrated", title="Parts with no published rating", status="unproven",
+            sentence=f"None published for {_join(unrated, 'and')}.", source="the makers' pages"))
+    items.append(see)
+    return items, (f"The total dose behind the walls, against each part's published rating with NASA's design margin "
+                   f"of {R.MARGIN:g}.")
+
+
+HARNESS_SOURCE = "route_harness (scikit-image minimum-cost path on the layout's free space)"
+
+
+def _routes(h: dict) -> list[dict]:
+    return [r for r in h.get("routes") or [] if r.get("routed")]
+
+
+def harness_items(h: dict | None, run: C.RunRecord) -> tuple[list[C.PipelineItem], str]:
+    """Verification › Cables: every link has a route, how long the cables are, the busiest point of the channel, and
+    what is not routed. Without a result, one line saying the routes are not computed yet."""
+    by = verifiers.verifier("harness")
+    if not h:
+        return [C.PipelineItem(key="harness:none", title="Cable routes", status="not_checked",
+                               sentence="Not computed yet (route_harness).",
+                               source="not checked yet")], "The cable routes are not computed yet."
+    names_by = {p.part_id: p.name for p in run.parts}
+    allr = h.get("routes") or []
+    ok = _routes(h)
+    bad = [r for r in allr if not r.get("routed")]
+    assumed = list(h.get("assumptions") or [])
+    items = [C.PipelineItem(
+        key="harness:routed", title="Every cable has a route", status="pass" if not bad else "fail",
+        value=f"{len(ok)} of {len(allr)}", unit="cables",
+        sentence=(f"Each of the {len(allr)} power and data cables has a path through the free space, "
+                  f"{h.get('clear_mm', 1):g} mm clear of every part, mount and rail." if not bad else
+                  f"{len(bad)} of {len(allr)} cables have no path: " +
+                  "; ".join(f"{names_by.get(r['from'], r['from'])} to {names_by.get(r['to'], r['to'])} "
+                            f"({r.get('problem')})" for r in bad[:3]) + "."),
+        source=HARNESS_SOURCE, assumptions=assumed, checked_by=by)]
+    if ok:
+        total = sum(r["length_mm"] for r in ok)
+        wire = sum(r["length_mm"] * r["wires"] for r in ok)
+        longest = max(ok, key=lambda r: r["length_mm"])
+        items.append(C.PipelineItem(
+            key="harness:length", title="Cable length", status="given", value=round(total / 1000, 2), unit="m",
+            equation="L = sum of each cable's route; wire = sum of route × conductors",
+            inputs=[C.PipelineInput(name=f"{names_by.get(r['from'], r['from'])} to {names_by.get(r['to'], r['to'])} "
+                                         f"({r.get('interface') or r['kind']})",
+                                    value=r["length_mm"], unit="mm", source=f"{r['wires']} conductors")
+                    for r in sorted(ok, key=lambda r: -r["length_mm"])[:8]],
+            sentence=(f"{len(ok)} cables, {total / 1000:.2f} m in all and {wire / 1000:.1f} m of wire. The longest "
+                      f"runs {longest['length_mm']:.0f} mm, from the {names_by.get(longest['from'], '')} to the "
+                      f"{names_by.get(longest['to'], '')}, {longest.get('in_channel_mm') or 0:.0f} mm of it in the "
+                      "harness channel."),
+            source=HARNESS_SOURCE, assumptions=assumed, checked_by=by))
+        from .engine import harness as H
+        thick = h.get("channel_thickness_mm")
+        n = int(h.get("channel_wires_max") or 0)
+        npow = int(h.get("channel_power_wires") or 0)
+        b = H.bundle_mm(npow, n - npow)
+        if thick and b:
+            dia, mean_d, factor = b
+            items.append(C.PipelineItem(
+                key="harness:bundle", title="The bundle fits the channel", status="pass" if dia <= thick else "fail",
+                value=dia, unit="mm", limit=f"at most {thick:g} mm (the channel)",
+                equation="D = mean wire diameter × bundle factor for the wire count",
+                inputs=[C.PipelineInput(name="wires at the busiest point", value=n, unit=None,
+                                        source=f"{npow} power ({H.POWER_AWG} AWG), {n - npow} data ({H.SIGNAL_AWG} AWG)"),
+                        C.PipelineInput(name="mean wire diameter", value=mean_d, unit="mm", source=H.WIRE_SOURCE),
+                        C.PipelineInput(name="bundle factor", value=factor, unit=None, source=H.GLENAIR_SOURCE)],
+                sentence=(f"{n} wires pass the busiest point of the channel, a bundle about {dia:.1f} mm across "
+                          f"in the {thick:g} mm channel." + ("" if dia <= thick else
+                                                             " It does not fit: the channel needs widening.")),
+                source=f"{H.WIRE_SOURCE}; {H.GLENAIR_SOURCE}",
+                assumptions=[f"{H.POWER_AWG} AWG for power and {H.SIGNAL_AWG} AWG for data, {H.WIRE_SPEC} wire "
+                             "(ASSUMED)", "No overall braid or jacket (Glenair adds 0.025 in and twice the jacket)."],
+                checked_by=by))
+            items.append(C.PipelineItem(
+                key="harness:mass", title="Harness wire mass", status="given", value=H.harness_mass_g(ok), unit="g",
+                equation="m = sum of route length × wires × mass per metre",
+                sentence=("The wires alone, at the maximum mass the wire tables allow; connectors, ties and shields "
+                          "are not counted, nor is this mass in the mass budget yet."),
+                source=H.WIRE_SOURCE, assumptions=[f"{H.POWER_AWG} AWG for power and {H.SIGNAL_AWG} AWG for data "
+                                                   "(ASSUMED)"], checked_by=by))
+    outside = [line.split(":")[0] for line in h.get("not_routed") or [] if "outside the frame" in line]
+    other = [line for line in h.get("not_routed") or [] if "outside the frame" not in line]
+    if outside:
+        items.append(C.PipelineItem(
+            key="harness:outside", title="Cables to the parts outside the frame", status="not_checked",
+            sentence=(f"{_join(outside, 'and')} sit outside the frame, where the layout does not place them, so "
+                      "their cables are not routed."), source=HARNESS_SOURCE))
+    for k, line in enumerate(other):
+        items.append(C.PipelineItem(key=f"harness:out:{k}", title="Not routed", status="not_checked",
+                                    sentence=line if line.endswith(".") else line + ".", source=HARNESS_SOURCE))
+    sent = (f"{len(ok)} of {len(allr)} cables routed through the frame; connectors and pin-outs are ASSUMED from "
+            "each interface's definition.")
+    return items, sent
+
+
+def _make_harness(h: dict | None) -> C.PipelineItem:
+    if not h or not _routes(h):
+        return C.PipelineItem(key="make:harness", title="Harness", status="not_checked",
+                              sentence="Not designed yet: the cable routes are not computed (route_harness).",
+                              source="not designed yet")
+    ok = _routes(h)
+    total = sum(r["length_mm"] for r in ok) / 1000
+    return C.PipelineItem(key="make:harness", title="Harness", status="given", value=len(ok), unit="cables",
+                          sentence=(f"{len(ok)} cables routed, {total:.2f} m in all. Connector types, pin-outs and "
+                                    "tie-down points are not designed yet."),
+                          source=HARNESS_SOURCE, checked_by=verifiers.verifier("harness"))
+
+
 def _join(xs: list[str], word: str = "or") -> str:
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + f" {word} " + xs[-1]
 
 
-def _cycles_item(a: dict) -> C.PipelineItem | None:
-    """A hand count of battery charge cycles over the mission (one per orbit with an eclipse). Nothing compares it
-    with the battery's rated cycle life yet: the catalog does not carry it."""
-    per = (a.get("calcs") or {}).get("orbit.period") or {}
+# Battery cycling evidence (docs/agent/live/OPEN-CHECKS-RESEARCH.md, section 2): the maker publishes no cycle life for
+# its batteries, so the check compares depth of discharge with the cell maker's stated design maximum and shows other
+# cells' published low-Earth-orbit cycling as labelled analogues. No curve is fitted.
+DOD_DESIGN_MAX = 0.20
+DOD_SOURCE = ("Clyde Space's target design maximum for its lithium-polymer cells (Anderson et al., ESPC 2017, "
+              "https://www.e3s-conferences.org/articles/e3sconf/pdf/2017/04/e3sconf_espc2017_07003.pdf)")
+CYCLE_ANALOGUES = [
+    ("Saft VES16 cells", 20, 27000, "real-time orbit cycling at 20 °C, end of life not reached (Prevot et al., ESPC "
+     "2017, https://www.e3s-conferences.org/articles/e3sconf/pdf/2017/04/e3sconf_espc2017_06005.pdf)"),
+    ("an Aerospace Corporation 7 Ah lithium-ion battery", 20, 124000, "real-time orbit cycling over 23 years, still "
+     "cycling (Zimmerman, Space Power Workshop 2024, https://spw.aerospace.org/files/2024/07/"
+     "4_ES1_A.-Zimmerman_Presentation.pdf)")]
+
+
+def _inp(c: dict, name: str):
+    v = ((c or {}).get("inputs") or {}).get(name) or {}
+    return v.get("value") if isinstance(v, dict) else None
+
+
+def _battery_items(a: dict) -> list[C.PipelineItem]:
+    """Depth of discharge per eclipse against the cell maker's design maximum, and the charge cycles the mission needs
+    against published cycling of other cells (the battery's own cycle life is not published)."""
+    calcs = a.get("calcs") or {}
+    per = (calcs.get("orbit.period") or {}).get("value")
     yrs = a.get("mission_years")
-    T = per.get("value")
-    if not isinstance(T, (int, float)) or not yrs:
+    out: list[C.PipelineItem] = []
+    need = calcs.get("power.energy_need") or {}
+    cap = (calcs.get("power.battery") or {}).get("value")
+    pe, te, xe = _inp(need, "P_e"), _inp(need, "T_e"), _inp(need, "X_e")
+    missing = []
+    for t in (calcs.get("power.load_avg") or {}).get("assumptions") or []:
+        m = re.search(r"no published power for: (.+?) \(left out\)", str(t))
+        if m:
+            missing += [x.strip() for x in m.group(1).split(",")]
+    if all(isinstance(x, (int, float)) for x in (pe, te, xe, cap)) and cap > 0:
+        drawn = pe * te / 60 / xe
+        dod = drawn / cap
+        room = DOD_DESIGN_MAX * cap * xe / (te / 60) - pe
+        status = "fail" if dod > DOD_DESIGN_MAX else ("unproven" if missing else "pass")
+        out.append(C.PipelineItem(
+            key="power.dod", title="Battery depth of discharge", status=status, value=round(100 * dod, 1),
+            unit="%", limit=f"at most {100 * DOD_DESIGN_MAX:g} %",
+            equation="DoD = P_e × T_e / X_e / capacity",
+            inputs=[C.PipelineInput(name="P_e", value=round(pe, 3), unit="W", source="eclipse load"),
+                    C.PipelineInput(name="T_e", value=round(te, 2), unit="min", source="longest eclipse"),
+                    C.PipelineInput(name="X_e", value=xe, unit=None, source="power path efficiency in eclipse"),
+                    C.PipelineInput(name="capacity", value=cap, unit="Wh", source="the battery's datasheet")],
+            sentence=(f"Each eclipse draws {drawn:.2f} Wh, {100 * dod:.1f} % of the {cap:g} Wh battery, under the "
+                      f"{100 * DOD_DESIGN_MAX:g} % design maximum."
+                      + (f" {_join(missing, 'and')} {'is' if len(missing) == 1 else 'are'} not counted (unpublished); "
+                         f"{room:.1f} W more would still fit." if missing else "")),
+            source=DOD_SOURCE,
+            assumptions=["Divided by the whole eclipse power path's efficiency, which also counts charging losses "
+                         "(conservative).", "The 20 % maximum was stated for Clyde Space's lithium-polymer cells; no "
+                         "source links them to this battery (ASSUMED to apply)."]))
+    if isinstance(per, (int, float)) and yrs:
+        n = yrs * 365.25 * 24 * 60 / per
+        ev = "; ".join(f"{who} reached {cyc:,} cycles at {d} % depth, {how}" for who, d, cyc, how in CYCLE_ANALOGUES)
+        out.append(C.PipelineItem(
+            key="power.cycles", title="Battery charge cycles", status="unproven",
+            value=round(n, -2), unit="cycles", equation="N = mission years × minutes per year / orbital period",
+            inputs=[C.PipelineInput(name="mission", value=yrs, unit="years", source="requirements"),
+                    C.PipelineInput(name="T", value=round(per, 2), unit="min", source="orbit.period")],
+            sentence=(f"About {round(n, -2):,.0f}, one per orbit. The maker publishes no cycle life; other lithium "
+                      "cells did " + " and ".join(f"{cyc:,}" for _, _, cyc, _ in CYCLE_ANALOGUES)
+                      + f" at {CYCLE_ANALOGUES[0][1]} % depth (evidence only)."),
+            source="V4 count from the Builder's orbit; analogue cycling: " + ev,
+            assumptions=["None of these cells is the battery's own cell; they show what lithium cells have done in "
+                         "orbit cycling, not what this battery will do."]))
+    return out
+
+
+# V6's closed-form estimates (v6/server/t2s_v6/extra_checks.py, Dadmehr's), in the Verification group each belongs to.
+# V6's battery-cycle and radiation-band estimates are left out: _battery_items above and the radiation group (AE8/AP8,
+# SHIELDOSE-2) answer the same questions with sources.
+V6_ESTIMATES = {"power": ("peak_power", "unpublished_power", "battery_through_orbits"),
+                "thermal": ("thermal_cases",), "orbit": ("orbit_life_range",)}
+V6_BATTERY_KEYS = ("power.dod", "power.cycles", "v6.battery_soc")
+_V6_STATUS = {"estimate_ok": "pass", "estimate_concern": "fail", "no_data": "unproven"}
+
+
+def _v6_extra_checks():
+    import sys
+    v6_server = str(paths.REPO / "v6" / "server")
+    if v6_server not in sys.path:
+        sys.path.insert(0, v6_server)
+    try:
+        from t2s_v6 import extra_checks
+    except ImportError:
         return None
-    n = yrs * 365.25 * 24 * 60 / T
+    return extra_checks
+
+
+def _v6_value(x):
+    if isinstance(x, (list, tuple)):
+        return " to ".join(f"{_num(v):g}" if isinstance(v, (int, float)) else str(v) for v in x)
+    return _num(x) if isinstance(x, (int, float)) else x
+
+
+def _v6_item(r: dict, fn: str) -> C.PipelineItem:
     return C.PipelineItem(
-        key="power.cycles", title="Battery charge cycles over the mission", status="not_checked",
-        value=round(n, -2), unit="cycles", equation="N = mission years × minutes per year / orbital period",
-        inputs=[C.PipelineInput(name="mission", value=yrs, unit="years", source="requirements"),
-                C.PipelineInput(name="T", value=round(T, 2), unit="min", source="orbit.period")],
-        sentence=("About one charge and discharge per orbit. The battery's rated cycle life at this depth of "
-                  "discharge is not in the catalog, so nothing compares the two yet."),
-        source="V4 hand count from the Builder's orbit")
+        key="v6." + r["key"], title=r["title"] + " (estimate)", status=_V6_STATUS.get(r.get("status"), "unproven"),
+        value=_v6_value(r.get("value")), unit=r.get("unit") or None, sentence=r.get("sentence") or "",
+        equation=r.get("equation"),
+        inputs=[C.PipelineInput(name=str(i.get("name")), value=_v6_value(i.get("value")), unit=i.get("unit") or None,
+                                source=i.get("source") or "") for i in r.get("inputs") or []],
+        assumptions=[str(x) for x in r.get("assumptions") or []],
+        source=f"V6 estimate (t2s_v6.extra_checks.{fn}); a first estimate, never part of certification",
+        checked_by=verifiers.verifier("v6_estimate"))
+
+
+def v6_items(a: dict | None, group: str) -> list[C.PipelineItem]:
+    """V6's estimates for one Verification group (power, thermal, orbit) on the Builder analysis `a`. An estimate that
+    stops is shown as not checked, with the reason; it never shows as a pass."""
+    if not a or group not in V6_ESTIMATES:
+        return []
+    ec = _v6_extra_checks()
+    if ec is None:
+        return []
+    picked = [i.get("id", "") for p in (a.get("picks") or {}).values() for i in (p.get("items") or [])]
+    if any(str(x).startswith("lib-") for x in picked):     # a V6 design's library parts: add the library once
+        from t2s_v6 import library
+        library.install()
+    out = []
+    for fn in V6_ESTIMATES[group]:
+        try:
+            r = getattr(ec, fn)(a)
+        except Exception as e:  # noqa: BLE001 - shown as not checked, with the reason
+            out.append(C.PipelineItem(key=f"v6.{fn}", title=fn.replace("_", " ").capitalize() + " (estimate)",
+                                      status="not_checked", sentence=f"V6's estimate stopped ({type(e).__name__}).",
+                                      source=f"V6 estimate (t2s_v6.extra_checks.{fn})"))
+            continue
+        if r:
+            out.append(_v6_item(r, fn))
+    return out
 
 
 def _check_title(check: str) -> str:
@@ -1195,7 +1501,8 @@ def _mass_items(mp: C.MassProperties) -> list[C.PipelineItem]:
     return items
 
 
-def _build(run, v, a, by_stage, structure: dict | None = None, fusion_package: str | None = None) -> C.PipelineStage:
+def _build(run, v, a, by_stage, structure: dict | None = None, fusion_package: str | None = None,
+           harness: dict | None = None) -> C.PipelineStage:
     buy = []
     if v is not None and v.bom:
         for row in v.bom:
@@ -1214,9 +1521,7 @@ def _build(run, v, a, by_stage, structure: dict | None = None, fusion_package: s
     buy += by_stage.get(("build", "buy"), [])
     make = [
         _make_brackets(structure),
-        C.PipelineItem(key="make:harness", title="Harness", status="not_checked",
-                       sentence="Not designed yet: connectors and cable runs are not modelled.",
-                       source="not designed yet"),
+        _make_harness(harness),
     ]
     assemble = [
         C.PipelineItem(key="assemble:record", title="Run record", status="given",
@@ -1238,14 +1543,19 @@ def _build(run, v, a, by_stage, structure: dict | None = None, fusion_package: s
     ]
     groups = [_group("build", "buy", buy, "The parts with their makers and sources." if buy else "No layout yet.",
                      "given"),
-              _group("build", "make", make, ("Brackets are settled; the harness is not designed yet."
-                                             if make[0].status != "not_checked" else
-                                             "Nothing to make is designed yet."), "not_checked"),
+              _group("build", "make", make, (
+                  ("Brackets are settled and the cables are routed; their connectors are not designed yet."
+                   if make[1].status != "not_checked" else "Brackets are settled; the harness is not designed yet.")
+                  if make[0].status != "not_checked" else "Nothing to make is designed yet."),
+                  "given" if all(i.status != "not_checked" for i in make) else "not_checked"),
               _group("build", "assemble", assemble, "Only the record is written.", "not_checked")]
     return C.PipelineStage(key="build", n=6, title="Build package", status="not_checked",
                            answer=(("Buy list and Fusion package" if fusion_package else "Buy list only")
                                    if buy else "Not started"),
-                           sentence=(("The buy list is ready and the brackets are settled. The harness and how to "
+                           sentence=(("The buy list is ready, the brackets are settled and the cables are routed. "
+                                      "How to assemble is not planned yet." if make[0].status != "not_checked" and
+                                      make[1].status != "not_checked" else
+                                      "The buy list is ready and the brackets are settled. The harness and how to "
                                       "assemble are not designed yet." if make[0].status != "not_checked" else
                                       "The buy list is ready. What to make and how to assemble are not designed yet.")
                                      if buy else "Waits for a layout."),

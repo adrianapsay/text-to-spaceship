@@ -509,6 +509,106 @@ def cmd_design(a) -> int:
     return 0
 
 
+def cmd_harness(a) -> int:
+    out = _call("route_harness", {k: v for k, v in {"run_id": a.run_id, "variant_id": a.variant}.items()
+                                  if v is not None})
+    if a.json:
+        _print_json(out)
+        return 1 if "error" in out else 0
+    if _err(out):
+        return 1
+    print(f"{out['routed']} of {len(out['routes'])} cables routed, {out['total_length_m'] or 0:.2f} m in all; "
+          f"{out['channel_wires_max']} conductors through the busiest point of the channel.")
+    for r in out["routes"]:
+        print(f"  {r['kind']:7} {r['from_name']} to {r['to_name']} ({r['interface'] or r['kind']}, {r['wires']} "
+              f"conductors): " + (f"{r['length_mm']:.0f} mm" if r["routed"] else f"not routed, {r['problem']}"))
+    for line in out["not_routed"]:
+        print(f"  Not routed: {line}")
+    return 0
+
+
+
+def _print_items(out: dict) -> None:
+    print(f"{out['discipline'].replace('_', ' ').capitalize()} ({out['answer']}). {out['sentence']}".strip())
+    for i in out["items"]:
+        val = "" if i.get("value") is None else f" {i['value']}{(' ' + i['unit']) if i.get('unit') else ''}"
+        print(f"  {i['status']:12} {i['title']}{val}")
+        if i["status"] in ("fail", "unproven") and i.get("sentence"):
+            print(f"               {i['sentence']}")
+    print(out["note"])
+
+
+def _discipline(op: str):
+    def cmd(a) -> int:
+        out = _call(op, {k: v for k, v in {"run_id": a.run_id, "variant_id": a.variant}.items() if v is not None})
+        if a.json:
+            _print_json(out)
+            return 1 if "error" in out else 0
+        if _err(out):
+            return 1
+        _print_items(out)
+        return 0
+    return cmd
+
+
+def cmd_what_would_work(a) -> int:
+    out = _call("what_would_work", {"run_id": a.run_id})
+    if a.json:
+        _print_json(out)
+        return 1 if "error" in out else 0
+    if _err(out):
+        return 1
+    m = out.get("energy_margin_pct")
+    print(f"From the sentence: {out['statement']}" + (f" (energy margin now {m:+.0f} %)" if m is not None else ""))
+    for o in out["options"]:
+        print(f"  {o['about']:6} {o['title']}. {o['text']}")
+    if not out["options"]:
+        print("  The power balances and the parts fit; nothing to change.")
+    print(out["note"])
+    return 0
+
+
+def _print_design(out: dict) -> None:
+    print(f"{out['design_id']} {out['status']} after {out['seconds']} s")
+    for s in out["steps"]:
+        print(f"  {s}")
+    if out.get("problem"):
+        print(f"  {out['problem']}")
+    if out["status"] == "done":
+        print(f"{out.get('size')} {out.get('kind')}, run {out.get('run_id')}, layout {out.get('variant_id')}, "
+              f"{'certified' if out.get('certified') else 'not certified'}; structure {out.get('structure')}")
+        if out.get("summary"):
+            print(out["summary"])
+
+
+def cmd_start_design(a) -> int:
+    args = {"sentence": a.sentence, "structure": not a.no_structure}
+    if a.size is not None:
+        args["size_u"] = a.size
+    if a.launch:
+        args["launch"] = a.launch
+    out = _call("start_design", args)
+    if a.json:
+        _print_json(out)
+        return 1 if "error" in out else 0
+    if _err(out):
+        return 1
+    _print_design(out)
+    print(f"Follow it with: t2s4 design-status {out['design_id']} --wait 30")
+    return 0
+
+
+def cmd_design_status(a) -> int:
+    out = _call("get_design", {"design_id": a.design_id, "wait_s": a.wait})
+    if a.json:
+        _print_json(out)
+        return 1 if "error" in out else 0
+    if _err(out):
+        return 1
+    _print_design(out)
+    return 0
+
+
 def cmd_export(a) -> int:
     out = _call("export_package", {k: v for k, v in {"run_id": a.run_id, "variant_id": a.variant}.items()
                                    if v is not None})
@@ -856,6 +956,24 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--budget", type=int, default=2000)
     p.add_argument("--wall-limit", type=float, default=300.0)
     p.add_argument("--no-structure", action="store_true", help="skip the structure check")
+    p = add("harness", cmd_harness, "run_id", help="cable routes for a layout's power and data links")
+    p.add_argument("--variant", default=None, help="the layout (default: the run's best)")
+    for name, op, what in (("power", "check_power", "the energy budget, all loads on, unpublished power"),
+                           ("battery", "check_battery", "depth of discharge, cycles, charge through four orbits"),
+                           ("thermal", "check_thermal", "the orbit-average balance, cold and hot cases"),
+                           ("orbit-life", "check_orbit_life", "orbit lifetime across the solar cycle"),
+                           ("radiation", "check_radiation", "the mission's dose and each part's rating")):
+        p = add(name, _discipline(op), "run_id", help=f"one discipline's checks on a run ({what})")
+        p.add_argument("--variant", default=None, help="the layout (default: the run's best)")
+    add("what-would-work", cmd_what_would_work, "run_id",
+        help="what change would make a short energy margin or a crowded layout work (V6; nothing changes)")
+    p = add("start-design", cmd_start_design, "sentence",
+            help="V6's whole flow for a sentence in the background (5 to 10 minutes); follow with design-status")
+    p.add_argument("--size", type=float, default=None, help="the CubeSat size in U (default: from the sentence)")
+    p.add_argument("--launch", choices=["gevs", "spacex", "nanoracks"], default=None)
+    p.add_argument("--no-structure", action="store_true", help="skip the structure check")
+    p = add("design-status", cmd_design_status, "design_id", help="where a start-design run is, and its result")
+    p.add_argument("--wait", type=float, default=0.0, help="wait up to this many seconds (at most 30)")
     p = add("export", cmd_export, "run_id", help="the Fusion export package of a layout (prepared only)")
     p.add_argument("--variant", default=None, help="the layout (default: the run's best)")
     p = add("generate", cmd_generate, "run_id", help="more variants")

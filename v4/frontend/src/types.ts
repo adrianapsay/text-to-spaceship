@@ -149,8 +149,10 @@ export interface GetOutputsOut { run_id: string; variant_id: string; kind: Outpu
  * brief_rev is the run's current revision; stale is true when the variant was made for an older one. */
 /** A mount (the space between a part and its wall, with its screws) or the harness channel, drawn with a layout. */
 export interface Hardware {
-  id: string; kind: 'mount' | 'harness'; part_id: string | null; min_mm: Vec3; max_mm: Vec3; how: string;
+  id: string; kind: 'mount' | 'harness' | 'cable'; part_id: string | null; min_mm: Vec3; max_mm: Vec3; how: string;
   screws_mm: Vec3[]; normal_axis: number | null;
+  /** A cable's route (route_harness): its corner points from the first part's surface to the second's. */
+  path_mm?: Vec3[]; to_part_id?: string | null;
 }
 export interface GetVariantOut {
   run_id: string; brief_rev: number; stale: boolean; variant: VariantRecord; parts: RunPart[]; envelope: Envelope;

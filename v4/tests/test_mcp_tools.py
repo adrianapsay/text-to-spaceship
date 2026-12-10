@@ -20,7 +20,9 @@ from t2s_v4.runs import RunDir
 REPO = Path(__file__).resolve().parents[2]
 SLICE = "benchmarks/briefs/simple-3u-amateur-relay.json"
 READ_ONLY = {"validate_brief", "certify_layout", "compare_variants", "explain_check", "get_run", "get_variant",
-             "list_catalog", "get_steps", "list_packers", "recommend_packers", "get_pipeline", "check_design", "read_sentence"}
+             "list_catalog", "get_steps", "list_packers", "recommend_packers", "get_pipeline", "check_design", "read_sentence",
+             "check_power", "check_battery", "check_thermal", "check_orbit_life", "check_radiation", "what_would_work",
+             "get_design"}
 
 
 def mcp_call(steps):

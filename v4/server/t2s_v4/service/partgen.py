@@ -65,6 +65,10 @@ def part_key(inp: C.GeneratePartIn) -> str:
 
 
 def generate_part(inp: C.GeneratePartIn) -> C.GeneratePartOut:
+    from ..hosted import hosted
+    if hosted():
+        raise ServiceError("not_applicable", "generate_part is off on the hosted server: it runs a caller's Python "
+                                             "script. Run it on your own computer (bash tools/setup-v4.sh --with-cad).")
     mats = materials()
     if inp.material not in mats:
         raise ServiceError("invalid_argument", f"There is no material {inp.material!r}.", sorted(mats))

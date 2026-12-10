@@ -73,7 +73,10 @@ def check_same_verdict(brief: str, budget: int, tmp_path: Path) -> tuple[dict, d
     assert m["names"] == {"validate_brief", "start_run", "generate_variants", "propose_layout", "certify_layout",
                           "compare_variants", "explain_check", "get_run", "get_outputs", "get_variant",
                           "generate_build_log", "generate_part", "list_catalog", "get_steps", "list_packers",
-                          "recommend_packers", "get_pipeline", "check_design"}
+                          "recommend_packers", "get_pipeline", "check_design", "check_structure",
+                          "attribute_constraints", "export_package", "route_harness", "read_sentence",
+                          "check_power", "check_battery", "check_thermal", "check_orbit_life", "check_radiation",
+                          "what_would_work", "start_design", "get_design"}
     assert m["kinds"][:2] == ["brief.validated", "parts.chosen"] and m["kinds"].count("variant.packed") == 6
     assert (tmp_path / "mcp" / "runs" / m["run_id"] / "events.jsonl").is_file()
     assert m["verdict"] == cli["get_run"]["verdict"]

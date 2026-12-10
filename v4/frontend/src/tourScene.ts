@@ -21,6 +21,8 @@ export interface TourStep {
   frames: number;
   sceneAt: (k: number) => { scene: Scene; callouts: Callout[] };
   holdMs: number;
+  /** Left out of the one-minute demo (detail for the team, not the general audience). */
+  detail?: boolean;
 }
 
 const fmt = (x: number, d = 1) => `${+x.toFixed(d)}`;
@@ -133,7 +135,7 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
   if (com && cb) {
     const inside = [0, 1, 2].every((i) => Math.abs(com[i]) <= cb[i] + 1e-6);
     out.push({
-      key: 'com', stage: 'Verification', title: 'Centre of mass, inside the allowed box', frames: 1, holdMs: 8500,
+      key: 'com', stage: 'Verification', title: 'Centre of mass, inside the allowed box', frames: 1, holdMs: 8500, detail: true,
       line: `${fmt(rec.metrics?.com_offset_mm ?? Math.hypot(...com))} mm from the centre, ${inside ? 'inside' : 'outside'} the box the CubeSat standard allows (±${cb.map((x) => fmt(x)).join(', ±')} mm).`,
       checked: 'Each part as a uniform solid of its catalog mass (NumPy)',
       legend: { mark: 'ring', text: 'The allowed box around the centre' },
@@ -147,21 +149,50 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
   // 6. mounts and screws
   const bolts = it('struct:bolts');
   if (mounts.length) {
-    const top = [...mounts].sort((a, b) => b.max_mm[2] - a.max_mm[2])[0];
+    const offWall = mounts.filter((m) => !/^direct/.test(m.how));
+    const direct = mounts.length - offWall.length;
+    const top = offWall[0] ?? [...mounts].sort((a, b) => b.max_mm[2] - a.max_mm[2])[0];
+    const how = (m: Hardware) => m.how.replace(/ to the [+-][xyz] wall.*$/, '').replace(/ \(.*$/, '');
+    const gapOf = (m: Hardware) => /\(([\d.]+) mm\)/.exec(m.how)?.[1];
+    const brk = it('struct:brackets');
     out.push({
-      key: 'mounts', stage: 'Verification', title: 'How each part is held', frames: 1, holdMs: 9500,
-      line: `All ${mounts.length} parts bolt to a wall within 3 mm with M3 screws and spacers, so no bracket needs designing. ${bolts ? 'The screws are checked by hand against launch loads.' : ''}`.trim(),
+      key: 'mounts', stage: 'Verification', title: 'How each part is held', frames: 1, holdMs: 9500, detail: true,
+      line: `${offWall.length ? `${direct} ${direct === 1 ? 'part bolts' : 'parts bolt'} straight to a wall with M3 screws and spacers; ${offWall.map((m) => `the ${name(byId.get(m.part_id ?? ''))} sits ${gapOf(m) ?? 'away'} mm off its wall on a ${how(m)}`).join(', ')}.` : `All ${mounts.length} parts bolt to a wall within 3 mm with M3 screws and spacers.`} ${brk?.value === 'none' ? 'No part needs a designed bracket; ' : ''}${bolts ? 'the screws are checked by hand against launch loads.' : ''}`.replace('; the screws', '; the screws').replace(/^(.)/, (c) => c.toUpperCase()).replace('. the screws', '. The screws').trim(),
       checked: bolts ? 'Screw capacities from ECSS-E-HB-32-23A; loads from the GSFC mass acceleration curve' : undefined,
       legend: { mark: 'swatch', text: 'Mounts, with their screws' },
       sceneAt: () => ({
-        scene: sc({ boxes: allFinal(), hardware: { items: hw, focus: true, accent: true }, ghost: true }),
-        callouts: [{ id: 'mounts', icon: 'rail', title: 'M3 screws, 3 mm spacers', anchor: { kind: 'point', p: mid(top), xray: true }, status: bolts ? (bolts.status === 'pass' ? 'ok' : 'fail') : undefined,
-          value: num(bolts) != null ? { key: 'Margin', value: (num(bolts) as number).toFixed(2) } : undefined }],
+        scene: sc({ boxes: allFinal(), hardware: { items: hw.filter((x) => x.kind !== 'cable'), focus: true, accent: true }, ghost: true }),
+        callouts: [{ id: 'mounts', icon: 'rail', title: offWall.length ? `${how(top)[0].toUpperCase()}${how(top).slice(1)}, ${gapOf(top) ?? ''} mm` : 'M3 screws, 3 mm spacers', anchor: { kind: 'point', p: mid(top), xray: true }, status: bolts ? (bolts.status === 'pass' ? 'ok' : 'fail') : undefined,
+          value: num(bolts) != null ? { key: 'Screw margin', value: (num(bolts) as number).toFixed(2) } : undefined }],
       }),
     });
   }
 
-  // 7. launch loads on the whole satellite
+  // 7. the cables, routed through the frame (route_harness), in the accent with the channel they gather in
+  const cables = hw.filter((x) => x.kind === 'cable' && (x.path_mm?.length ?? 0) > 1);
+  const hRouted = it('harness:routed'); const hLen = it('harness:length'); const hBundle = it('harness:bundle');
+  const hOut = it('harness:outside');
+  if (cables.length && hRouted) {
+    const plen = (x: Hardware) => (x.path_mm ?? []).slice(1).reduce((s, p, i) => s + Math.abs(p[0] - x.path_mm![i][0]) + Math.abs(p[1] - x.path_mm![i][1]) + Math.abs(p[2] - x.path_mm![i][2]), 0);
+    const longest = [...cables].sort((a, b) => plen(b) - plen(a))[0];
+    const lp = longest.path_mm!;
+    const lmid = lp[Math.floor(lp.length / 2)];
+    const fromP = byId.get(longest.part_id ?? ''); const toP = byId.get(longest.to_part_id ?? '');
+    const tags: Callout[] = [{ id: 'longest', icon: 'rail', title: 'Longest cable', anchor: { kind: 'point', p: lmid, xray: true }, value: { key: 'Length', value: fmt(Number(hLen?.inputs[0]?.value ?? plen(longest)), 0), unit: 'mm' }, short: fromP && toP ? `${name(fromP)} to ${name(toP)}` : undefined }];
+    if (harness && hBundle) tags.push({ id: 'bundle', icon: 'gap', title: 'Harness channel', anchor: { kind: 'point', p: mid(harness), xray: true }, status: hBundle.status === 'pass' ? 'ok' : hBundle.status === 'fail' ? 'fail' : 'unproven', value: hBundle.unit === 'mm' ? { key: 'Bundle', value: fmt(Number(hBundle.value), 1), unit: 'mm' } : { key: 'Busiest point', value: String(hBundle.value ?? ''), unit: 'conductors' }, short: hBundle.unit === 'mm' ? `In the ${hBundle.limit?.replace(/^at most /, '').replace(/ \(the channel\)/, '') ?? ''} channel` : 'Wire sizes not sourced yet' });
+    out.push({
+      key: 'cables', stage: 'Verification', title: 'Cables, routed through the frame', frames: 1, holdMs: 10000,
+      line: `${String(hRouted.value ?? '').replace(/ of /, ' of ')} power and data cables have a path clear of every part${hLen && num(hLen) != null ? `, ${fmt(num(hLen) as number, 2)} m in all` : ''}. Which parts connect comes from their published voltages and interfaces; connectors and conductor counts are ASSUMED.${hOut ? ' The panels and antennas outside the frame are not routed.' : ''}`,
+      checked: 'Minimum-cost path on a 5 mm grid of the free space, preferring the harness channel (scikit-image)',
+      legend: { mark: 'swatch', text: 'Power and data cables' },
+      sceneAt: () => ({
+        scene: sc({ boxes: allFinal(), hardware: { items: [...(harness ? [harness] : []), ...cables], focus: true, accent: true }, ghost: true }),
+        callouts: tags,
+      }),
+    });
+  }
+
+  // 8. launch loads on the whole satellite
   const f1 = it('struct:f1');
   if (f1 && com) {
     const g = f1.inputs.find((x) => x.name === 'Static load');
@@ -172,9 +203,12 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
       { id: 'az', from: com, to: [com[0], com[1], h[2] + 85] as Vec3 },
     ];
     const frame = it('struct:frame');
+    const mountMs = it('struct:mounts');
+    const margins = [frame && num(frame) != null ? `the frame keeps a margin of safety of ${(num(frame) as number).toFixed(2)}` : '',
+      mountMs && num(mountMs) != null ? `the mounts ${(num(mountMs) as number).toFixed(2)}` : ''].filter(Boolean).join(' and ');
     out.push({
       key: 'loads', stage: 'Verification', title: 'Launch loads on the whole satellite', frames: 1, holdMs: 10000,
-      line: `Solved with finite elements under NASA's GEVS levels: the first natural frequency is ${fmt(num(f1) ?? 0)} Hz against the ${f1.limit?.replace(/^at least /, '').split(' (')[0] ?? '100 Hz'} guidance${frame && num(frame) != null ? `, and the frame keeps a margin of ${(num(frame) as number).toFixed(2)}` : ''}.`,
+      line: `Finite elements under NASA's GEVS levels put the first natural frequency at ${fmt(num(f1) ?? 0)} Hz, above the ${f1.limit?.replace(/^at least /, '').split(' (')[0] ?? '100 Hz'} guidance.${margins ? ` Under launch loads ${margins}.` : ''}`,
       checked: 'Finite elements on the frame, mounts and parts (SciPy ARPACK, CHOLMOD; V3 whole-satellite model)',
       legend: { mark: 'arrow', text: g ? `Quasi-static load, ${fmt(Number(g.value))} g on each axis` : 'Quasi-static load on each axis' },
       sceneAt: () => ({
@@ -184,24 +218,140 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
     });
   }
 
-  // 8. what nothing checks yet, shown where it is
-  const cycles = it('power.cycles');
+  // 9. power through the eclipse: the power board and battery in the accent, a part whose power is not published dashed
   const battery = packed.find((p) => p.category === 'battery') ?? packed.find((p) => /battery/i.test(p.name));
+  const eps = packed.find((p) => p.category === 'eps');
+  const pMargin = it('power.margin'); const pBatt = it('power.battery'); const pGen = it('power.generation');
+  const pNeed = it('power.energy_need'); const pBattNeed = it('power.battery_need');
+  const pDod0 = it('power.dod'); const pCyc0 = it('power.cycles');
+  const unpub = /not published \(([^)]+)\)/.exec(pMargin?.sentence ?? '')?.[1]?.split(/,\s*/) ?? [];
+  const unpubParts = packed.filter((p) => unpub.some((u) => p.name.startsWith(u) || u.startsWith(p.name)));
+  const eclMin = pNeed?.inputs.find((x) => x.name === 'T_e')?.value;
+  const dodIn = pBattNeed?.inputs.find((x) => x.name === 'DoD')?.value;
+  const dod = dodIn != null && Number.isFinite(Number(dodIn)) ? Number(dodIn) : null;
+  if (pMargin && num(pMargin) != null && final.size) {
+    const m = num(pMargin) as number;
+    const tags: Callout[] = [];
+    if (eps && final.has(eps.part_id)) tags.push({ id: 'margin', icon: 'check', title: 'Energy margin', anchor: { kind: 'part', id: eps.part_id, xray: true }, status: pMargin.status === 'pass' ? 'ok' : pMargin.status === 'fail' ? 'fail' : 'unproven', value: { key: 'Margin', value: `${m >= 0 ? '+' : ''}${Math.trunc(m)}`, unit: '%' }, short: 'Worst day of the year' });
+    const pDod = it('power.dod'); const pCyc = it('power.cycles');
+    if (battery && final.has(battery.part_id) && pDod && num(pDod) != null) tags.push({ id: 'battery', icon: 'check', title: name(battery), anchor: { kind: 'part', id: battery.part_id, xray: true }, status: pDod.status === 'pass' ? 'ok' : pDod.status === 'fail' ? 'fail' : 'unproven', value: { key: 'Depth per eclipse', value: fmt(num(pDod) as number), unit: '%' }, short: pCyc && num(pCyc) != null ? `${Math.round(num(pCyc) as number).toLocaleString('en-US')} cycles; cycle life not published` : undefined });
+    else if (battery && final.has(battery.part_id) && pBatt && num(pBatt) != null) tags.push({ id: 'battery', icon: 'check', title: name(battery), anchor: { kind: 'part', id: battery.part_id, xray: true }, status: pBatt.status === 'pass' ? 'ok' : 'fail', value: { key: 'Battery', value: fmt(num(pBatt) as number), unit: 'Wh' }, short: pBattNeed && num(pBattNeed) != null ? `${fmt(num(pBattNeed) as number)} Wh needed${dod != null ? ` at ${Math.round(dod * 100)} % depth` : ''}` : undefined });
+    for (const p of unpubParts.slice(0, 1)) if (final.has(p.part_id)) tags.push({ id: `unpub-${p.part_id}`, icon: 'unchecked', title: name(p), anchor: { kind: 'part', id: p.part_id, xray: true }, status: 'unproven', short: 'Power not published, left out' });
+    out.push({
+      key: 'power', stage: 'Verification', title: 'Power through the eclipse', frames: 1, holdMs: 10000,
+      line: `On the worst day the panels make ${pGen && num(pGen) != null ? fmt(num(pGen) as number) : '?'} Wh per orbit against ${pNeed && num(pNeed) != null ? fmt(num(pNeed) as number) : '?'} Wh needed.${pDod0 && num(pDod0) != null ? ` Each ${eclMin != null ? Math.round(Number(eclMin)) : '?'}-minute eclipse takes ${fmt(num(pDod0) as number)} % of the ${pBatt && num(pBatt) != null ? fmt(num(pBatt) as number) : '?'} Wh battery${pCyc0 && num(pCyc0) != null ? `, about ${Math.round(num(pCyc0) as number).toLocaleString('en-US')} times over the mission` : ''}.` : ''}${unpubParts.length ? ` The ${unpubParts.map(name).join(' and ')}’s power is not published, so ${unpubParts.length > 1 ? 'they are' : 'it is'} left out and the margin is not proven.` : ''}`,
+      checked: 'Loads from the makers’ datasheets; sunlight face by face over the orbit, worst day of the year (V3 Builder, NumPy)',
+      legend: { mark: 'swatch', text: 'Power board and battery' },
+      sceneAt: () => ({
+        scene: sc({ boxes: allFinal((id) => ({ accent: id === eps?.part_id || id === battery?.part_id, edge: unpubParts.some((p) => p.part_id === id) ? 'dashed' : 'solid' })), ghost: true }),
+        callouts: tags,
+      }),
+    });
+  }
+
+  // 10. temperature over an orbit: the parts whose rated range the cold or hot case leaves in the accent
+  const tNom = it('thermal.nominal'); const tHot = it('thermal.hot'); const tCold = it('thermal.cold');
+  const thermalGroup = pipe?.stages.flatMap((s) => s.groups).find((g) => g.key === 'thermal');
+  const edge = (thermalGroup?.items ?? []).filter((x) => /needs thermal control/.test(x.sentence ?? ''));
+  const edgeParts = edge.map((x) => {
+    const short = x.title.split(':')[0].trim();
+    const p = packed.find((q) => q.name.includes(short));
+    const range = /inside (-?[\d.]+) to (-?[\d.]+) °C/.exec(x.sentence ?? '');
+    return p && final.has(p.part_id) ? { p, lo: range?.[1], hi: range?.[2] } : null;
+  }).filter((x): x is { p: RunPart; lo: string | undefined; hi: string | undefined } => !!x);
+  if (tNom && tHot && tCold && num(tCold) != null && num(tHot) != null) {
+    const cold = fmt(num(tCold) as number); const hot = fmt(num(tHot) as number);
+    const tags: Callout[] = [{ id: 'sat', icon: 'check', title: 'Whole satellite', anchor: { kind: 'point', p: topCorner }, value: { key: 'Orbit average', value: `${cold} to ${hot}`, unit: '°C' }, short: `${fmt(num(tNom) as number)} °C typical` }];
+    for (const e of edgeParts.slice(0, 2)) tags.push({ id: `t-${e.p.part_id}`, icon: 'warn', title: name(e.p), anchor: { kind: 'part', id: e.p.part_id, xray: true }, status: 'unproven', value: e.lo ? { key: 'Rated', value: `${e.lo} to ${e.hi}`, unit: '°C' } : undefined, short: 'The cold case is below its range' });
+    out.push({
+      key: 'thermal', stage: 'Verification', title: 'Temperature over an orbit', frames: 1, holdMs: 10000, detail: true,
+      line: `The whole satellite averages ${fmt(num(tNom) as number)} °C over an orbit, between ${cold} °C in the cold case and ${hot} °C in the hot one.${edgeParts.length ? ` ${edgeParts.length === 1 ? `The ${name(edgeParts[0].p)} is` : `${edgeParts.map((e) => `the ${name(e.p)}`).join(' and ').replace(/^t/, 'T')} are`} rated only down to ${[...new Set(edgeParts.map((e) => e.lo))].join(' and ')} °C, so the cold case needs heaters or coatings.` : ' Every part is rated for both cases.'}`,
+      checked: 'One-node heat balance with the ECSS-E-ST-10-04C sunlight, albedo and Earth infrared extremes (V3 Builder)',
+      legend: edgeParts.length ? { mark: 'swatch', text: 'Parts the cold case leaves below their range' } : undefined,
+      sceneAt: () => ({
+        scene: sc({ boxes: allFinal((id) => ({ accent: edgeParts.some((e) => e.p.part_id === id) })), ghost: true }),
+        callouts: tags,
+      }),
+    });
+  }
+
+  // 11. data to the ground and how long the orbit lasts: the radios in the accent
+  const data = it('budget.data'); const life2 = it('orbit.lifetime'); const disposal = it('orbit.disposal');
+  const radios = packed.filter((p) => p.category === 'radio' && final.has(p.part_id));
+  if (data && num(data) != null && life2 && num(life2) != null) {
+    const tags: Callout[] = [];
+    const dataRadio = radios.find((p) => /x-band|s-band/i.test(p.name)) ?? radios[0];
+    if (dataRadio) tags.push({ id: 'data', icon: 'check', title: name(dataRadio), anchor: { kind: 'part', id: dataRadio.part_id, xray: true }, status: data.status === 'pass' ? 'ok' : data.status === 'fail' ? 'fail' : 'unproven', value: { key: 'Daily data returned', value: fmt(num(data) as number, 0), unit: '%' } });
+    tags.push({ id: 'life', icon: 'check', title: 'Orbit lifetime', anchor: { kind: 'point', p: topCorner }, status: life2.status === 'pass' ? 'ok' : 'fail', value: { key: 'Lasts', value: fmt(num(life2) as number), unit: 'years' }, short: disposal && num(disposal) != null ? `Re-enters ${fmt(num(disposal) as number)} years after the mission` : undefined });
+    out.push({
+      key: 'link', stage: 'Verification', title: 'Data to the ground, and how long it flies', frames: 1, holdMs: 9500, detail: true,
+      line: `The radios return ${fmt(num(data) as number, 0)} % of each day's data to the ground station. Without propulsion the orbit lasts about ${fmt(num(life2) as number)} years${disposal && num(disposal) != null ? ` and decays ${fmt(num(disposal) as number)} years after the mission ends, inside the FCC's five-year rule` : ''}.`,
+      checked: 'Link budget from the makers’ transmit power and antenna gain; decay in an exponential atmosphere (Vallado), one value for solar activity',
+      legend: radios.length ? { mark: 'swatch', text: 'The radios' } : undefined,
+      sceneAt: () => ({
+        scene: sc({ boxes: allFinal((id) => ({ accent: radios.some((p) => p.part_id === id) })), ghost: true }),
+        callouts: tags,
+      }),
+    });
+  }
+
+  // 12. radiation over the mission: particles at the walls, the parts rated under twice the dose in the accent
+  const rDose = it('rad.dose');
+  const rParts = [...items.values()].filter((x) => x.key.startsWith('rad.part:'));
+  const rFail = rParts.filter((x) => x.status === 'fail');
+  const rUnrated = it('rad.unrated');
+  if (rDose && num(rDose) != null) {
+    const partOf = (x: PipelineItem) => packed.find((p) => `rad.part:${p.catalog_id}` === x.key);
+    const failParts = rFail.map(partOf).filter((p): p is RunPart => !!p && final.has(p.part_id));
+    const inp = (n: string) => rDose.inputs.find((x) => x.name === n)?.value;
+    const tags: Callout[] = [{ id: 'dose', icon: 'check', title: 'Dose over the mission', anchor: { kind: 'point', p: [-h[0], h[1], h[2]], xray: true }, value: { key: 'Behind the walls', value: fmt(num(rDose) as number), unit: 'krad(Si)' }, short: `${String(inp('mission') ?? '')} years, solar protons at 95 %` }];
+    for (const p of failParts.slice(0, 2)) {
+      const x = rFail.find((y) => partOf(y)?.part_id === p.part_id)!;
+      tags.push({ id: `r-${p.part_id}`, icon: 'warn', title: name(p), anchor: { kind: 'part', id: p.part_id, xray: true }, status: 'fail', value: { key: 'Rated', value: fmt(num(x) as number, 0), unit: 'krad' }, short: `Needs ${x.limit?.replace(/^at least /, '').replace(/ \(twice the dose\)/, '') ?? ''} with the margin` });
+    }
+    const passN = rParts.filter((x) => x.status === 'pass').length;
+    // particles arrive from every side: short arrows from outside toward each wall
+    const arrows = [
+      { id: 'r1', from: [h[0] + 120, 0, h[2] * 0.4] as Vec3, to: [h[0] + 18, 0, h[2] * 0.4] as Vec3 },
+      { id: 'r2', from: [-h[0] - 120, h[1] * 0.3, -h[2] * 0.3] as Vec3, to: [-h[0] - 18, h[1] * 0.3, -h[2] * 0.3] as Vec3 },
+      { id: 'r3', from: [0, -h[1] - 120, h[2] * 0.1] as Vec3, to: [0, -h[1] - 18, h[2] * 0.1] as Vec3 },
+      { id: 'r4', from: [h[0] * 0.2, h[1] * 0.2, h[2] + 110] as Vec3, to: [h[0] * 0.2, h[1] * 0.2, h[2] + 18] as Vec3 },
+    ];
+    out.push({
+      key: 'radiation', stage: 'Verification', title: 'Radiation over the mission', frames: 1, holdMs: 10500,
+      line: `About ${fmt(num(rDose) as number)} krad(Si) reaches the parts behind the 2 mm walls over ${String(inp('mission') ?? '')} years, from the radiation belts and the Sun.${rParts.length ? ` ${passN} of ${rParts.length} rated parts clear twice that, NASA's design margin${failParts.length ? `; the ${failParts.map(name).join(' and ')} ${failParts.length > 1 ? 'do' : 'does'} not` : ''}.` : ''}${rUnrated ? ' Some makers publish no rating.' : ''}`,
+      checked: 'AE8/AP8 belts and ECSS solar protons, dose behind aluminium with SHIELDOSE-2 (aep8, SpacePy)',
+      legend: failParts.length ? { mark: 'swatch', text: 'Rated under twice the dose' } : { mark: 'arrow', text: 'Particles from the belts and the Sun' },
+      sceneAt: () => ({
+        scene: sc({ boxes: allFinal((id) => ({ accent: failParts.some((p) => p.part_id === id) })), arrows, ghost: true }),
+        callouts: tags,
+      }),
+    });
+  }
+
+  // 13. what nothing checks yet, shown where it is
+  const cycles = it('power.cycles');
   const open: Callout[] = [];
-  if (harness) open.push({ id: 'harness', icon: 'gap', title: 'Harness channel', anchor: { kind: 'point', p: mid(harness), xray: true }, status: 'unchecked', short: 'Kept free; routes not designed' });
-  if (battery && final.has(battery.part_id)) open.push({ id: 'battery', icon: 'unchecked', title: name(battery), anchor: { kind: 'part', id: battery.part_id, xray: true }, status: 'unchecked', short: 'Charge cycles not checked', value: num(cycles) != null ? { key: 'Cycles', value: Math.round(num(cycles) as number).toLocaleString('en-US') } : undefined });
-  open.push({ id: 'radiation', icon: 'unchecked', title: 'Radiation dose', anchor: { kind: 'point', p: [-h[0], h[1], h[2]], xray: true }, status: 'unchecked', short: 'Not checked yet' });
-  out.push({
+  const openWords: string[] = [];
+  if (harness && !cables.length) { open.push({ id: 'harness', icon: 'gap', title: 'Harness channel', anchor: { kind: 'point', p: mid(harness), xray: true }, status: 'unchecked', short: 'Kept free; routes not designed' }); openWords.push('the harness has its space but no routes'); }
+  if (battery && final.has(battery.part_id) && cycles?.status === 'not_checked') { open.push({ id: 'battery', icon: 'unchecked', title: name(battery), anchor: { kind: 'part', id: battery.part_id, xray: true }, status: 'unchecked', short: 'Charge cycles not checked', value: num(cycles) != null ? { key: 'Cycles', value: Math.round(num(cycles) as number).toLocaleString('en-US') } : undefined }); openWords.push('the battery’s cycle life at this depth of discharge is not published'); }
+  const rad = it('gap:radiation');
+  if (rad) { open.push({ id: 'radiation', icon: 'unchecked', title: 'Radiation dose', anchor: { kind: 'point', p: [-h[0], h[1], h[2]], xray: true }, status: 'unchecked', short: 'Not checked yet' }); openWords.push('nothing estimates the radiation dose'); }
+  const see = it('gap:see');
+  if (see) { open.push({ id: 'see', icon: 'unchecked', title: 'Single-event effects', anchor: { kind: 'point', p: [-h[0], h[1], h[2]], xray: true }, status: 'unchecked', short: 'Not checked yet' }); openWords.push('nothing checks single-event effects, the upsets single particles cause'); }
+  if (hOut) openWords.push('the cables to the panels and antennas outside the frame are not routed');
+  const cap = (x: string) => x[0].toUpperCase() + x.slice(1);
+  if (open.length || openWords.length) out.push({
     key: 'open', stage: 'Verification', title: 'What nothing checks yet', frames: 1, holdMs: 10000,
-    line: 'The harness has its space but no routes, the battery’s cycle life is not published, and nothing estimates the radiation dose. They are shown, not hidden.',
-    legend: { mark: 'dashed', text: 'Space kept for the cables' },
+    line: `${cap(openWords.length > 1 ? `${openWords.slice(0, -1).join(', ')} and ${openWords[openWords.length - 1]}` : openWords[0] ?? '')}. They are shown, not hidden.`,
+    legend: battery && open.some((o) => o.id === 'battery') ? { mark: 'dashed', text: 'Not checked yet' } : undefined,
     sceneAt: () => ({
-      scene: sc({ boxes: allFinal((id) => ({ edge: battery && id === battery.part_id ? 'dashed' : 'solid', accent: !!battery && id === battery.part_id })), hardware: harness ? { items: [harness], focus: true, accent: true } : undefined, ghost: true }),
+      scene: sc({ boxes: allFinal((id) => ({ edge: battery && id === battery.part_id && open.some((o) => o.id === 'battery') ? 'dashed' : 'solid', accent: !!battery && id === battery.part_id && open.some((o) => o.id === 'battery') })), hardware: harness && !cables.length ? { items: [harness], focus: true, accent: true } : undefined, ghost: true }),
       callouts: open,
     }),
   });
 
-  // 9. the build package: an exploded view, each part slid straight out through the wall it bolts to
+  // 14. the build package: an exploded view, each part slid straight out through the wall it bolts to
   const normalOf = new Map(mounts.filter((m) => m.part_id && m.normal_axis != null).map((m) => {
     const c = mid(m);
     return [m.part_id as string, { ax: m.normal_axis as number, sign: c[m.normal_axis as number] >= 0 ? 1 : -1 }];
@@ -225,10 +375,11 @@ export function tourSteps(view: RunView, vid: string, pipe: GetPipelineOut | nul
     }),
   });
 
-  // 10. the end: the whole design, turning once
+  // 15. the end: the whole design, turning once
+  const failing = (pipe?.stages ?? []).filter((s) => s.key === 'verification' || s.key === 'subsystems').flatMap((s) => s.groups.flatMap((g) => g.items)).filter((x) => x.status === 'fail');
   out.push({
     key: 'end', stage: 'Where it stands', title: pipe?.headline.split('.')[0] ?? 'Where the design stands', frames: 1, holdMs: 8000,
-    line: 'Every step says what it checked, how, and with what. A conceptual design from published data, not flight-qualified.',
+    line: `${failing.length ? `${failing.length === 1 ? 'The one that fails is' : `The ${failing.length} that fail are`} ${failing.map((x) => x.title.replace(/^(.*): (.*)$/, 'the $1’s $2')).join(' and ')}. ` : ''}Every step says what it checked, how, and with what. A conceptual design from published data, not flight-qualified.`,
     sceneAt: () => ({ scene: sc({ boxes: allFinal(), hardware: hw.length ? { items: hw, focus: false } : undefined, turn: true }), callouts: [] }),
   });
   return out;

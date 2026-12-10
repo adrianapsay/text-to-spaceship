@@ -85,12 +85,19 @@ def test_the_certified_wildfire_layout_is_not_called_verified(wildfire):
     assert {"The camera reaches the pixel size", "The camera covers the bands asked for"} <= titles
     assert "verified" not in out["headline"].lower() and "fail" in out["headline"]
     groups = {g["key"]: g for g in by["verification"]["groups"]}
-    assert set(groups) == {"fit", "mass_balance", "power", "link", "thermal", "orbit", "structure", "radiation"}
-    assert groups["structure"]["status"] == "not_checked" and groups["radiation"]["status"] == "not_checked"
+    assert set(groups) == {"fit", "mass_balance", "power", "link", "thermal", "orbit", "structure", "harness",
+                           "radiation"}
+    assert groups["structure"]["status"] == "not_checked"
+    rad = {i["key"]: i for i in groups["radiation"]["items"]}      # computed from the orbit, with the pipeline
+    assert rad["rad.dose"]["unit"] == "krad(Si)" and 3 < rad["rad.dose"]["value"] < 15 and "gap:see" in rad
     assert "structure and vibration" in out["headline"]
     # every "not checked yet" counted in an answer is also named (2026-11-17 run 2: 4 counted, 3 named)
-    assert "battery charge cycles over the mission" in out["headline"]
-    assert "battery charge cycles over the mission" in by["verification"]["sentence"]
+    # (2026-11-19: battery cycles became "unproven", counted with the data the makers do not publish; this run has
+    # no cable routes yet, so Cables is what is named)
+    assert "cables" in out["headline"] and "single-event effects" in out["headline"]
+    assert "cables" in by["verification"]["sentence"]
+    power = {i["key"]: i for i in groups["power"]["items"]}
+    assert power["power.cycles"]["status"] == "unproven" and "evidence only" in power["power.cycles"]["sentence"]
     assert by["subsystems"]["on_fail"] and by["verification"]["on_fail"]
 
 
@@ -201,7 +208,9 @@ def test_unknown_run_and_variant_are_errors_with_the_valid_values(wildfire):
 # ============================================================================================ the interfaces
 def test_summary_is_small_and_keeps_only_what_needs_work(wildfire):
     out = S.call("get_pipeline", {"run_id": wildfire, "detail": "summary"})
-    assert len(json.dumps(out)) < 16_000                   # about 4,000 tokens
+    # about 4,500 tokens (16,000 until 2026-11-19, when Cables, the battery's depth of discharge and Radiation were added:
+    # each kept item carries about 300 bytes of fields besides its sentence)
+    assert len(json.dumps(out)) < 18_000
     for s in out["stages"]:
         for g in s["groups"]:
             for i in g["items"]:

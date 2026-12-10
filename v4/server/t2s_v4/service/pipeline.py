@@ -25,9 +25,51 @@ def get_pipeline(inp: C.GetPipelineIn) -> C.GetPipelineOut:
     from .attribution import read as read_attribution
     from .export import package_path
     fusion = package_path(rd.run_id, v.variant_id) if v is not None else None
+    from .harness import read as read_harness
+    radiation = _radiation(rd, run)
     out = build_pipeline(run, v, name, rows, structure=_structure(rd, v), attribution=read_attribution(rd),
-                         fusion_package=str(fusion) if fusion is not None and fusion.is_file() else None)
+                         fusion_package=str(fusion) if fusion is not None and fusion.is_file() else None,
+                         harness=read_harness(rd, v.variant_id) if v is not None and v.status == "done" else None,
+                         radiation=radiation)
     return summary(out) if inp.detail == "summary" else out
+
+
+_RAD_LOCK = __import__("threading").Lock()
+
+
+def _radiation(rd, run: C.RunRecord) -> dict | None:
+    """The mission's dose curve (engine/radiation.py) for the run's orbit and length, computed once and kept beside
+    the run (radiation.json); None where the Builder does not apply (a custom box), {problem} when it cannot run."""
+    import json
+    from ..engine import radiation as R
+    from ..engine.structure import _write
+    from ..pipeline import builder_analysis
+    ba = builder_analysis(run)
+    if not ba:
+        return None
+    a = ba[1]
+    orb, yrs = a.get("orbit") or {}, a.get("mission_years")
+    alt, inc = orb.get("alt_km"), orb.get("inc_deg")
+    if not (alt and inc and yrs):
+        return None
+    key = [round(float(alt), 3), round(float(inc), 3), float(yrs)]
+    p = rd.root / "radiation.json"
+    with _RAD_LOCK:
+        try:
+            r = json.loads(p.read_text(encoding="utf-8"))
+            if r.get("key") == key and r.get("format") == R.FORMAT:
+                return r
+        except (OSError, ValueError):
+            pass
+        try:
+            r = R.dose(float(alt), float(inc), float(yrs))
+        except ImportError as e:
+            return {"problem": f"the radiation libraries are not installed, {e.name or 'aep8 or spacepy'}"}
+        except Exception as e:  # noqa: BLE001 - shown as not computed, with the reason
+            return {"problem": f"the computation stopped, {type(e).__name__}"}
+        r["key"] = key
+        _write(p, r)
+        return r
 
 
 def _structure(rd, v: C.VariantRecord | None) -> dict | None:

@@ -166,7 +166,10 @@ def test_operations_registry_and_schemas():
                                  "certify_layout", "compare_variants", "explain_check", "get_run", "get_outputs",
                                  "get_variant", "generate_build_log", "generate_part", "list_catalog",
                                  "get_steps", "list_packers", "recommend_packers", "get_pipeline", "check_design",
-                                 "check_structure", "attribute_constraints", "export_package", "read_sentence"}
+                                 "check_structure", "attribute_constraints", "export_package", "read_sentence",
+                                 "route_harness", "check_power", "check_battery", "check_thermal",
+                                 "check_orbit_life", "check_radiation", "what_would_work", "start_design",
+                                 "get_design"}
     for model_in, model_out in C.OPERATIONS.values():
         model_in.model_json_schema()
         model_out.model_json_schema()

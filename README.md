@@ -1,3 +1,6 @@
+> **V4 and V6 are merged on this branch.** [README-V4V6.md](README-V4V6.md) explains what changed, with a pipeline
+> diagram and the limits.
+
 # TEXT-TO-SPACESHIP V3
 
 > **V3** adds the **CubeSat Builder** to V2: from a mission idea to an engineering-informed CubeSat design (adaptive

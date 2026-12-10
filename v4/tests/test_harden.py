@@ -359,7 +359,7 @@ def test_brief_paths_stay_inside_the_repo(v4_data, tmp_path, monkeypatch, small_
 def test_get_variant_shape(small_run):
     rd = RunDir(small_run)
     out = S.call("get_variant", {"run_id": small_run, "variant_id": "v4-s1"})
-    assert set(out) == {"run_id", "brief_rev", "stale", "variant", "parts", "envelope", "labels"}
+    assert set(out) == {"run_id", "brief_rev", "stale", "variant", "parts", "envelope", "labels", "hardware"}
     g = C.GetVariantOut.model_validate(out)
     assert g.variant == rd.read_variant("v4-s1") and g.stale is False and g.brief_rev == 1
     assert g.envelope.envelope_mm == [100.0, 100.0, 340.5] and g.envelope.lo_mm == [-50.0, -50.0, -170.25]

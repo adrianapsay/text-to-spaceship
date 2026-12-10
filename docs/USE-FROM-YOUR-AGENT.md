@@ -85,8 +85,20 @@ claude -p "<your prompt>" --mcp-config v4/mcp.json --strict-mcp-config \
 | `recommend_packers` | Which packers to run for a brief (or after a run with no certified layout) and why, in plain words, with the evidence and its sources; at most one question for the user, only when the answer changes the result |
 | `get_pipeline` | Where the design stands, stage by stage (prompt, requirements, subsystems, layout, verification, build package): what passes, what fails and why, what has no published data and what nothing checks yet, each with its source |
 | `check_design` | The same stages for a brief before anything is packed: whether the chosen parts meet the mission and work together, and the power, link, thermal and orbit checks, so a part is changed before packing time is spent |
+| `check_structure` | After packing: V3's finite-element checks of the layout (first natural frequency against the launch guidance, the frame's, mounts' and screws' margins under launch loads, any bracket it needs); starts the check or returns its result |
+| `route_harness` | After packing: a cable for each power and data link (from the parts' published voltages and interfaces), routed through the frame's free space and harness channel, with the bundle at its busiest point; about a second |
+| `attribute_constraints` | Which layout rule costs the most length: the search re-run with each family of rules relaxed, against the noise between two seeds; a few minutes |
+| `export_package` | The build package for Autodesk Fusion as one ZIP (placed meshes, transforms, results, the fit proof and a draft import script); prepared only, nothing is run in Fusion |
 | `list_packers` | The packers in brief (plain name, what each does, its benchmark rank with the spread) and why the Builder and the Search run by default; `packer` gives one in full |
 | `read_sentence` | Reads a mission sentence with fixed code, picks real parts from the catalog with the team's parts library added, swaps parts a check rules out, and returns a brief for `start_run` with what it read and what fails (V6) |
+| `start_design` | V6's whole flow for a mission sentence in the background (parts, packing, structure check, build package); 5 to 10 minutes for a satellite, one at a time |
+| `get_design` | Follows a `start_design` run: its steps so far, then its `run_id`, size, verdict and structure check. Call it with `wait_s` up to 30 until `status` is `done` |
+| `check_power` | The energy budget and margin on a run, every load on at once, and the budget with unpublished power added back |
+| `check_battery` | Depth of discharge per eclipse, the charge cycles the mission needs, and the charge through four orbits on the worst day |
+| `check_thermal` | The orbit-average balance and the cold and hot cases against each part's operating range |
+| `check_orbit_life` | Orbit lifetime against the mission, for a quiet, moderate and active Sun |
+| `check_radiation` | The mission's total dose behind the frame's walls and each part's rating against twice it |
+| `what_would_work` | When the energy margin is short or parts were left out, the changes that would work (a bigger size, the payload on less of each orbit); nothing changes |
 
 The resources `t2s-v4://brief-schema`, `t2s-v4://catalog`, `t2s-v4://checks`, `t2s-v4://form-factors` and
 `t2s-v4://packers` hold the brief format, the parts, the check rules, the sizes and the packers. [docs/MCP.md](MCP.md) has every argument.

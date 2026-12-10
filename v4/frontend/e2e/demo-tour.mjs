@@ -20,7 +20,11 @@ const opt = (k, d) => (argv.includes(`--${k}`) ? argv[argv.indexOf(`--${k}`) + 1
 const capture = opt('capture') && path.resolve(opt('capture'));
 const out = opt('out') && path.resolve(opt('out'));
 const mode = opt('mode', 'team');
-if (!capture || !out || !['team', 'minute', 'agents'].includes(mode)) { console.error('usage: node e2e/demo-tour.mjs --capture <dir> --out <dir> --mode team|minute|agents'); process.exit(2); }
+// --data <V4 data folder> --run <run id>: a run with no capture (no agents' conversation), copied and replayed as it is.
+// --only <step keys, comma-separated>: just those steps of the tour (a short clip).
+const dataIn = opt('data') && path.resolve(opt('data'));
+const only = opt('only');
+if ((!capture && !dataIn) || !out || !['team', 'minute', 'agents'].includes(mode) || (dataIn && mode === 'agents')) { console.error('usage: node e2e/demo-tour.mjs (--capture <dir> | --data <dir> --run <id>) --out <dir> --mode team|minute|agents [--only keys]'); process.exit(2); }
 const port = Number(opt('port', '8832'));
 if (port === 8769) { console.error('port 8769 is the owner app; use 8831+'); process.exit(2); }
 const name = opt('name', { team: 'T2S-pipeline-demo-team', minute: 'T2S-pipeline-demo-1min', agents: 'T2S-pipeline-demo-agents' }[mode]);
@@ -32,8 +36,8 @@ fs.mkdirSync(out, { recursive: true });
 const W = 1920, H = 1080;
 
 // ------------------------------------------------------------------------------------------------ the saved run
-const cap = loadCapture(capture);
-const runId = (() => { for (const e of cap.timeline) { const m = /^runs\/(run-[^/]+)\//.exec(e.path); if (m) return m[1]; } return null; })();
+const cap = capture ? loadCapture(capture) : { timeline: [], events: [] };
+const runId = opt('run') ?? (() => { for (const e of cap.timeline) { const m = /^runs\/(run-[^/]+)\//.exec(e.path); if (m) return m[1]; } return null; })();
 if (!runId) { console.error('no run in the capture'); process.exit(1); }
 /** A stage agent's report as Claude Code hands it back: only what follows its "The report follows:" preamble. */
 const reportBody = (t) => { const k = t.indexOf('The report follows:'); return (k >= 0 ? t.slice(k + 19) : t).split('\n').map((l) => l.replace(/^ {1,4}/, '')).join('\n').trim(); };
@@ -86,6 +90,7 @@ for (const [who, st] of Object.entries(STAGES)) {
 
 // ------------------------------------------------------------------------------------------------ the API
 const data = fs.mkdtempSync(path.join(out, '.tour-data-'));
+if (dataIn) fs.cpSync(dataIn, data, { recursive: true });
 for (const e of cap.timeline) {
   const dst = path.join(data, e.path);
   fs.mkdirSync(path.dirname(dst), { recursive: true });
@@ -107,6 +112,13 @@ for (let i = 0; ; i += 1) {
   if (i > 120) { console.error('the API did not start'); stopApi(); process.exit(1); }
   await new Promise((res) => setTimeout(res, 500));
 }
+// Checks V4 gained after this run was recorded, computed now on the same layout before recording (the agents'
+// conversation is the recorded one, so it does not show these calls). A check that fails to run is reported and the
+// tour shows the step as not computed.
+for (const op of ['harness']) {
+  const r = await fetch(`${base}/api/v4/runs/${runId}/${op}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+  if (!r.ok) console.error(`${op}: ${r.status} ${(await r.text()).slice(0, 300)}`);
+}
 
 // ------------------------------------------------------------------------------------------------ record
 const browser = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'] });
@@ -119,7 +131,7 @@ const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 const t0 = Date.now();
-await page.goto(`${base}/?run=${encodeURIComponent(runId)}&tour&play&pace=${mode}`, { waitUntil: 'domcontentloaded' });
+await page.goto(`${base}/?run=${encodeURIComponent(runId)}&tour&play&pace=${mode}${only ? `&only=${encodeURIComponent(only)}` : ''}`, { waitUntil: 'domcontentloaded' });
 const renderer = await page.evaluate(() => {
   const gl = document.createElement('canvas').getContext('webgl2');
   const x = gl && gl.getExtension('WEBGL_debug_renderer_info');

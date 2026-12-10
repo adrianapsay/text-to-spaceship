@@ -584,7 +584,7 @@ def hardware_of(rd: RunDir, v: C.VariantRecord) -> list[C.Hardware]:
         lo, hi = np.asarray(b["lo"], float), np.asarray(b["hi"], float)
         if b.get("kind") == "harness":
             out.append(C.Hardware(id=name, kind="harness", min_mm=lo.tolist(), max_mm=hi.tolist(),
-                                  how="kept free for the cables; routes not designed"))
+                                  how="kept free for the cables"))
         elif b.get("kind") == "bracket" and name.startswith("bracket:"):
             pid = name.split(":", 1)[1]
             axis = int(np.argmin(hi - lo))
@@ -600,6 +600,15 @@ def hardware_of(rd: RunDir, v: C.VariantRecord) -> list[C.Hardware]:
             out.append(C.Hardware(id=name, kind="mount", part_id=pid, min_mm=lo.tolist(), max_mm=hi.tolist(),
                                   how=str((mounts.get(pid) or {}).get("how") or ""), screws_mm=screws,
                                   normal_axis=axis))
+    from .harness import read as read_harness
+    h = read_harness(rd, v.variant_id)
+    for r in (h or {}).get("routes") or []:
+        if not r.get("routed") or len(r.get("path_mm") or []) < 2:
+            continue
+        pts = np.asarray(r["path_mm"], float)
+        out.append(C.Hardware(id=f"cable:{r['id']}", kind="cable", part_id=r["from"], to_part_id=r["to"],
+                              min_mm=pts.min(0).tolist(), max_mm=pts.max(0).tolist(), path_mm=pts.tolist(),
+                              how=f"{r.get('kind')}: {r.get('interface') or ''}, {r.get('wires')} conductors"))
     return out
 
 

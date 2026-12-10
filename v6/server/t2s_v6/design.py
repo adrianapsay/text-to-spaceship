@@ -20,7 +20,8 @@ import time
 import argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DESIGNS_FOLDER = os.path.abspath(os.path.join(HERE, "..", "..", "data", "designs"))
+# T2S_V6_DESIGNS moves the saved designs (V4's start_design keeps them beside its own data folder). Unset: v6/data/designs.
+DESIGNS_FOLDER = os.environ.get("T2S_V6_DESIGNS") or os.path.abspath(os.path.join(HERE, "..", "..", "data", "designs"))
 CDS_MASS_LIMIT_KG = {1: 2.0, 1.5: 3.0, 2: 4.0, 3: 6.0, 6: 12.0, 12: 24.0}
 FORM_FACTOR = {3: "3U", 6: "6U", 12: "12U"}
 

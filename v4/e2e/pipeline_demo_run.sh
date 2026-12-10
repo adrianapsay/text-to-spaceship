@@ -72,7 +72,7 @@ T=mcp__t2s-v4__
 ALLOW="Agent,Task"
 for t in validate_brief check_design list_catalog recommend_packers list_packers start_run get_run compare_variants \
          get_steps get_variant generate_variants get_pipeline certify_layout explain_check get_outputs \
-         generate_build_log check_structure attribute_constraints export_package; do ALLOW="$ALLOW,$T$t"; done
+         generate_build_log check_structure attribute_constraints export_package route_harness; do ALLOW="$ALLOW,$T$t"; done
 cmd=(claude -p --strict-mcp-config --mcp-config "$cfg" --allowedTools "$ALLOW"
      --disallowedTools "Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch,${T}generate_part,${T}propose_layout"
      --max-turns 120 --output-format stream-json --verbose)

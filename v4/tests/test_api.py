@@ -36,13 +36,14 @@ def test_routes_call_only_the_service():
     imported = {n.module for n in rel if n.module} | {a.name for n in rel if not n.module for a in n.names}
     assert imported <= {"contract", "paths", "service", "engine"}
     routes = {r.path for r in app.routes if getattr(r, "path", "").startswith("/api/v4")}
-    assert len(routes) == 23      # 11 for the 3b operations + get_variant, build log, POST /api/v4/parts, GET /api/v4/catalog,
+    assert len(routes) == 27      # 11 for the 3b operations + get_variant, build log, POST /api/v4/parts, GET /api/v4/catalog,
     #                               GET .../variants/{variant_id}/steps (get_steps), GET /api/v4/files/... (written files),
     #                               and the live view's GET /api/v4/activity and GET .../variants/{variant_id}/live
     #                               (GET /api/v4/runs, recent runs, shares its path with POST /api/v4/runs), and
     #                               GET /api/v4/packers (list_packers), POST /api/v4/packers/recommend, and
     #                               GET /api/v4/runs/{run_id}/pipeline (get_pipeline), POST /api/v4/briefs/check
-    #                               (check_design)
+    #                               (check_design), and .../structure, .../limits (one path each for POST and GET),
+    #                               .../export and .../harness
 
 
 def test_health(client):
@@ -89,7 +90,7 @@ def test_get_variant_route(client, run_id):
     r = client.get(f"/api/v4/runs/{run_id}/variants/v4-s1")
     assert r.status_code == 200 and r.json() == S.call("get_variant", {"run_id": run_id, "variant_id": "v4-s1"})
     body = r.json()
-    assert set(body) == {"run_id", "brief_rev", "stale", "variant", "parts", "envelope", "labels"}
+    assert set(body) == {"run_id", "brief_rev", "stale", "variant", "parts", "envelope", "labels", "hardware"}
     assert body["envelope"]["form_factor"] == "3U" and body["variant"]["placements"]
     r = client.get(f"/api/v4/runs/{run_id}/variants/zz")
     assert r.status_code == 404 and r.json()["error"]["code"] == "unknown_variant"

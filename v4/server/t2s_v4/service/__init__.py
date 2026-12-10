@@ -51,8 +51,11 @@ from .partgen import generate_part
 from .pipeline import check_design, get_pipeline
 from .structure import check_structure
 from .attribution import attribute_constraints
+from .harness import route_harness
 from .export import export_package
 from .sentence import read_sentence
+from .v6tools import (check_battery, check_orbit_life, check_power, check_radiation, check_thermal,
+                      get_design, start_design, what_would_work)
 
 read_activity = activity.read      # GET /api/v4/activity (t2s-activity/1)
 
@@ -70,8 +73,14 @@ FUNCTIONS["get_pipeline"] = get_pipeline
 FUNCTIONS["check_design"] = check_design
 FUNCTIONS["check_structure"] = check_structure
 FUNCTIONS["attribute_constraints"] = attribute_constraints
+FUNCTIONS["route_harness"] = route_harness
 FUNCTIONS["export_package"] = export_package
 FUNCTIONS["read_sentence"] = read_sentence
+from . import v6tools as _v6tools
+_v6tools.ensure_library()
+for _f in (check_power, check_battery, check_thermal, check_orbit_life, check_radiation, what_would_work,
+           start_design, get_design):
+    FUNCTIONS[_f.__name__] = _f
 assert set(FUNCTIONS) == set(OPERATIONS)
 
 

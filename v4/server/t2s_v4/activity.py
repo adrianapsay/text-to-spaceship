@@ -37,14 +37,18 @@ VIAS = ("mcp", "cli", "browser", "rest")
 # Read-only operations the browser polls for its own screens: never logged when the browser asks.
 BROWSER_QUIET = frozenset({"get_run", "get_variant", "get_steps", "compare_variants", "list_catalog", "explain_check",
                            "get_outputs", "list_packers", "recommend_packers", "get_pipeline", "check_design", "check_structure",
-                           "attribute_constraints", "read_sentence"})
+                           "attribute_constraints", "read_sentence", "route_harness",
+                           "check_power", "check_battery", "check_thermal", "check_orbit_life", "check_radiation",
+                           "what_would_work", "get_design"})
 # Operations whose MCP tool (and CLI command) take the optional `reason`.
 # Every operation takes the optional reason (2026-11-16: an agent gave one on list_catalog and the call was refused;
 # agents give a reason on every call, and the live view shows each one).
 REASON_OPS = ("validate_brief", "start_run", "generate_variants", "propose_layout", "certify_layout",
               "generate_build_log", "generate_part", "compare_variants", "explain_check", "get_run", "get_variant",
               "get_steps", "get_outputs", "list_catalog", "list_packers", "recommend_packers", "get_pipeline", "check_design", "check_structure",
-              "attribute_constraints", "export_package", "read_sentence")
+              "attribute_constraints", "export_package", "read_sentence", "route_harness",
+              "check_power", "check_battery", "check_thermal", "check_orbit_life", "check_radiation",
+              "what_would_work", "start_design", "get_design")
 REASON_DESC = ("Optional. One short sentence, in your own words, on why you are making this call; it is shown to the "
                "person watching the session in the browser. It does not change the result.")
 BEGIN_AFTER_S = 1.0
@@ -331,6 +335,10 @@ def _summary(name: str, a: dict, o: dict) -> str:
         if o.get("status") != "done":
             return f"The measurement of what limits run {rid} did not finish. {o.get('problem') or ''}".strip()
         return o.get("largest") or f"Measured what limits run {rid}'s layouts."
+    if name == "route_harness":
+        return (f"Routed {o.get('routed')} of {len(o.get('routes') or [])} cables through "
+                f"{name_in_run(o.get('run_id'), o.get('variant_id'))}, {float(o.get('total_length_m') or 0):.2f} m in "
+                "all.")
     if name == "export_package":
         return (f"Wrote the Fusion package of {name_in_run(o.get('run_id'), o.get('variant_id'))}, "
                 f"{o.get('parts')} parts and {o.get('mounts')} mounts; nothing has been run in Fusion.")
@@ -353,6 +361,7 @@ def begin_sentence(name: str, a: dict) -> str:
         "check_structure": f"Checking the structure of {name_in_run(rid, a.get('variant_id'))} of run {rid}.",
         "attribute_constraints": f"Measuring what limits run {rid}'s layouts.",
         "export_package": f"Writing the Fusion package of run {rid}.",
+        "route_harness": f"Routing the cables of run {rid}.",
     }.get(name, f"Running {name}."))
 
 

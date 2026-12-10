@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "cd v4/frontend && npm ci && npm run build",
+  "outputDirectory": "v4/frontend/dist",
+  "rewrites": [
+    { "source": "/api/v4/:path*", "destination": "https://t2s-engine.fly.dev:8443/api/v4/:path*" }
+  ]
+}

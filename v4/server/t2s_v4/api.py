@@ -31,6 +31,7 @@ Routes
     POST /api/v4/runs/{run_id}/limits                               attribute_constraints  body {wait_s?, rerun?}
     GET  /api/v4/runs/{run_id}/limits                               attribute_constraints (the result or its progress)
     POST /api/v4/runs/{run_id}/export                               export_package  body {variant_id?}
+    POST /api/v4/runs/{run_id}/harness                              route_harness   body {variant_id?}
     POST /api/v4/briefs/check                                       check_design (read-only: the same stages for a
                                                                     brief before packing)
     POST /api/v4/call/{operation}                                   any operation by name, body = its input
@@ -72,7 +73,7 @@ PORT = 8769
 DIST = Path(os.environ["T2S_V4_DIST"]) if os.environ.get("T2S_V4_DIST") else paths.V4_DIR / "frontend" / "dist"
 
 STATUS = {"invalid_brief": 400, "invalid_argument": 400, "unsupported_brief": 422, "unknown_run": 404,
-          "unknown_variant": 404, "unknown_check": 404, "unknown_part": 400, "not_ready": 409, "busy": 503,
+          "unknown_variant": 404, "unknown_check": 404, "unknown_part": 400, "not_ready": 409, "busy": 503, "not_applicable": 422,
           "internal": 500}
 
 
@@ -89,6 +90,7 @@ GenerateBuildLogBody = _body_model("generate_build_log", ("run_id",))
 CheckStructureBody = _body_model("check_structure", ("run_id",))
 AttributeBody = _body_model("attribute_constraints", ("run_id",))
 ExportBody = _body_model("export_package", ("run_id",))
+HarnessBody = _body_model("route_harness", ("run_id",))
 
 
 # Who is asking, for the activity feed: "browser" when the request says X-T2S-Client: browser, else "rest". Set per
@@ -133,6 +135,30 @@ app = FastAPI(title="T2S V4", version="3b", lifespan=_lifespan,
 
 
 app.add_middleware(_ClientMiddleware)
+
+
+# Hosted (T2S_V4_HOSTED=1, deploy/start-hosted.sh) the REST API has no sign-in, so it answers reads only. The page's
+# one write (its run record) and certify (the gate recomputed, nothing changed) stay open; runs start from Claude.
+_HOSTED_POSTS = ("/buildlog", "/certify")
+
+
+class _ReadOnlyWhenHosted:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if (scope.get("type") == "http" and os.environ.get("T2S_V4_HOSTED") == "1"
+                and scope.get("method") not in ("GET", "HEAD", "OPTIONS")
+                and not str(scope.get("path", "")).endswith(_HOSTED_POSTS)):
+            payload = C.ErrorPayload(error=C.ApiError(
+                code="not_applicable", message="This server's REST API is read-only; start runs from your agent "
+                                               "through the t2s-v4 connector."))
+            await JSONResponse(payload.model_dump(mode="json", exclude_none=True), status_code=405)(scope, receive, send)
+            return
+        await self.app(scope, receive, send)
+
+
+app.add_middleware(_ReadOnlyWhenHosted)
 
 
 @app.exception_handler(RequestValidationError)
@@ -258,6 +284,12 @@ def get_limits(run_id: str):
 def export_package(run_id: str, body: ExportBody | None = None):  # type: ignore[valid-type]
     args = body.model_dump(mode="json", exclude_defaults=True) if body else {}
     return _answer("export_package", {**args, "run_id": run_id})
+
+
+@app.post("/api/v4/runs/{run_id}/harness", response_model=C.RouteHarnessOut)
+def route_harness(run_id: str, body: HarnessBody | None = None):  # type: ignore[valid-type]
+    args = body.model_dump(mode="json", exclude_defaults=True) if body else {}
+    return _answer("route_harness", {**args, "run_id": run_id})
 
 
 @app.post("/api/v4/briefs/check", response_model=C.GetPipelineOut)
