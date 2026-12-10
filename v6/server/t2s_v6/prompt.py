@@ -185,7 +185,13 @@ def read(text):
         limits["min_clearance_mm"] = float(match.group(1))
 
     match = re.search(r"pointing[^.]*?" + NUMBER + r"\s*(?:degrees?|deg|°)", lower)
-    if match:
+    imaging = re.search(r"camera|imag|picture|photo|hyperspectral|multispectral|telescope", lower) is not None
+    if match and not imaging and float(match.group(1)) < 1.0:
+        # not an imaging mission: a stated accuracy under one degree asks for the fine class of attitude control
+        answers[:] = [answer for answer in answers if answer["qid"] != "payload.pointing"]
+        answers.append({"qid": "payload.pointing", "value": "inertial", "why": "you asked for pointing within " + match.group(1) + " degrees, which needs star-tracker class attitude control (ASSUMED)"})
+        not_used.append({"what": "the exact figure of " + match.group(1) + " degrees", "why": "the Builder has one fine-pointing class (0.1 degrees, ASSUMED). Check the chosen attitude unit's published accuracy against your figure."})
+    elif match:
         not_used.append({"what": "pointing better than " + match.group(1) + " degrees", "why": "the Builder derives the pointing need from the image resolution; it has no field for a stated pointing accuracy on an imaging mission. The attitude hardware's published accuracy is still shown."})
     match = re.search(r"within\s+" + NUMBER + r"\s*minutes?", lower)
     if match:

@@ -186,6 +186,10 @@ def test_arcsecond_pointing_asks_for_fine_attitude_control():
     findings = prompt.read("A 3U CubeSat pointing at the Sun to within 2 arcminutes.")
     assert answer_of(findings, "payload.pointing") == "inertial"
     assert answer_of(findings, "astro.stability_arcsec") == 120.0
+    findings = prompt.read("A 6U satellite with a 15 W laser communication payload, 3 kg, pointing 0.005 deg.")
+    assert answer_of(findings, "payload.pointing") == "inertial"
+    findings = prompt.read("A 6U satellite with a high-resolution camera that needs pointing better than 0.01 degrees.")
+    assert answer_of(findings, "payload.pointing") != "inertial"            # imaging: the need comes from the pixels
 
 
 def test_no_thruster_unless_asked_and_the_mission_lasts_as_long_as_the_orbit():
