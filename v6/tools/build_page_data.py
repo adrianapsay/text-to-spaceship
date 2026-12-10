@@ -41,6 +41,7 @@ EXTRA_STAGE = {"battery_cycles": "power", "battery_soc": "power", "peak_power": 
 RANK = {"fail": 6, "estimate_concern": 5, "unproven": 4, "not_checked": 3, "estimate": 2, "pass": 1, "given": 0, "not_applicable": 0}
 
 
+KIND_WORDS = {"gnss": "GNSS receiver", "obc": "flight computer", "eps": "power unit"}
 NOTE_MARK = "this is a note, not a failed requirement"
 
 
@@ -481,7 +482,7 @@ def box_findings(found):
     if limits.get("min_clearance_mm") is not None:
         rows.append({"qid": "gap between parts", "value": "%g mm" % limits["min_clearance_mm"], "why": "you said %g mm between parts" % limits["min_clearance_mm"]})
     for wanted in found.get("wanted_kinds") or []:
-        rows.append({"qid": "a part to fit", "value": "%d x %s" % (wanted["qty"], wanted["kind"].replace("_", " ")), "why": "you named it"})
+        rows.append({"qid": "a part to fit", "value": "%d x %s" % (wanted["qty"], KIND_WORDS.get(wanted["kind"], wanted["kind"].replace("_", " "))), "why": "you named it"})
     return rows
 
 
