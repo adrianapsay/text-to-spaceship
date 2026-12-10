@@ -35,6 +35,9 @@ def slug_of(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:40] or "design"
 
 
+CAMERA_SHARE = 0.5      # ASSUMED
+
+
 def builder_design(statement, size_u, preferences, selections=None, overrides=None, flown=None):
     """(design, findings, analysis). `selections` are parts the fix loop chose: {slot: (catalog id, qty)}.
     `overrides` replace requirement values after the sentence is read: used to ask "what if" (see what_would_work).
@@ -47,6 +50,9 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     from t2s_v6 import prompt
     design = new_design("v6", "")
     stated = prompt.read(statement)
+    # a camera for a size you named may take at most half of it: the sharpest catalog cameras are 2U long, and one of
+    # those in a 3U leaves no room for the rest. With no size named, the size follows the camera instead.
+    recommend.CAMERA_SHARE_MAX = CAMERA_SHARE if stated["size_u"] else None
     mission_first = [finding for finding in stated["answers"] if finding["qid"] == "mission.type"]
     if mission_first:
         questions.answer(design, "mission.type", mission_first[0]["value"], source="statement")
@@ -103,6 +109,9 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
                           "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"})
             analysis = engine.analyse(design)
             short_orbit_is_a_note(analysis, orbit_years)
+    pixel_stated = ((design.get("answers") or {}).get("imaging.gsd_m") or {}).get("source") == "statement"
+    if stated["size_u"] and not pixel_stated:
+        default_pixel_is_a_note(analysis)
     return design, {"found": found, "not_used": stated["not_used"], "stated_prefs": stated["prefs"]}, analysis
 
 
@@ -127,6 +136,22 @@ def payload_by_size(design, found, size_u, overrides):
         return
     found.append({"qid": "payload.volume_u", "value": volume_u, "why": "you gave no payload size, so it is taken as a third of the %gU (ASSUMED). Say its size to change this" % size_u})
     found.append({"qid": "payload.mass_kg", "value": mass_kg, "why": "you gave no payload mass, so it is taken as 1.33 kg per unit of its volume (ASSUMED)"})
+
+
+def default_pixel_is_a_note(analysis):
+    """You named the size and no pixel size. The Builder's 10 m is then its own default, and a camera that fits your
+    size but is coarser than 10 m failed a requirement nobody stated. That check becomes a note here."""
+    payload = (analysis.get("picks") or {}).get("payload") or {}
+    if payload.get("why"):
+        payload["why"] = payload["why"].replace("you asked for 10 m", "the app's default is 10 m; you gave none")
+    payload["flags"] = [flag.replace("the closest one is recommended", "the sharpest one that leaves room is recommended. Say a pixel size or a larger satellite to change this")
+                        for flag in payload.get("flags") or []]
+    for check in analysis.get("checks") or []:
+        if check["rule"] == "gsd" and check["status"] == "incompatible":
+            check["status"] = "assumptions"
+            check["status_text"] = "Compatible with assumptions or modifications"
+            check["detail"] = "Coarser than the app's default of 10 m. You gave no pixel size, so this is a note, not a failed requirement (ASSUMED)."
+            analysis["failures"] = [text for text in analysis.get("failures") or [] if text != "the camera is coarser than the pixel size asked for"]
 
 
 def short_orbit_is_a_note(analysis, orbit_years):

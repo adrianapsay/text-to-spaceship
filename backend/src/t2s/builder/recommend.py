@@ -268,11 +268,24 @@ def _fit_extra(size):
 
 
 # ============================================================================================ the slots
+CAMERA_SHARE_MAX = None     # V6 sets 0.5 when the sentence names the size: a camera may take at most this share of it
+
+
 def pick_camera(ctx: dict) -> dict:
     size, alt, req = ctx["size"], ctx["alt_km"], ctx["req"]
     gsd_need = float(req.get("imaging.gsd_m") or 10.0)
     bands = list(req.get("imaging.bands") or ["rgb"])
     cams, rejected = _split_fit(K.by_category("camera"), size)
+    if CAMERA_SHARE_MAX:
+        room_mm3 = CAMERA_SHARE_MAX * float(size) * 1.0e6          # one unit is a litre
+        large = []
+        for c in cams:
+            box = K.dims_mm(c)
+            if box is not None and box[0] * box[1] * box[2] > room_mm3:
+                large.append(c)
+        cams = [c for c in cams if c not in large]
+        rejected += [(c, f"takes more than {CAMERA_SHARE_MAX:.0%} of the {S.label(size)} you asked for, which leaves "
+                         "too little room for the other parts (ASSUMED)") for c in large]
     info = {}
     for c in cams:
         at = IM.camera_at(c, alt)

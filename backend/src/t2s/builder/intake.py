@@ -27,7 +27,7 @@ KEYWORDS = {
 
 def _hits(text: str, words) -> list[str]:
     """The keywords found in the text, without one that only repeats a longer one ("photo" in "photograph")."""
-    found = [w.strip() for w in words if w in text]
+    found = [w.strip() for w in words if re.search(r"\b" + re.escape(w), text)]      # at a word's start: no "ais" in "raises"
     return [w for w in found if not any(w != x and w in x for x in found)]
 
 

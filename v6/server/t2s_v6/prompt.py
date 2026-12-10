@@ -13,7 +13,7 @@ SIZES_BUILT = (1, 1.5, 2, 3, 6, 12)
 # Words that set one of the Builder's own requirement fields: (field, value, pattern, what the page says it read).
 # A field V3's intake already filled from the sentence is left alone. A list value adds to a multiple-choice field.
 KEYWORDS = (
-    ("mission.type", "tech_demo", r"technology demonstrat|tech demo|demonstrat(?:e|ion) (?:of|a|an|the)|laser comm|optical comm|lasercom", "a technology demonstration"),
+    ("mission.type", "tech_demo", r"technology demonstrat|tech demo|\btests? (?:a|an|the|its) |demonstrat(?:e|ion) (?:of|a|an|the)|laser comm|optical comm|lasercom", "a technology demonstration"),
     ("mission.type", "communications", r"\bais\b|track(?:s|ing)? ships|ship track|internet of things|\biot\b|connectivity|repeater|beacon|relay", "communications words"),
     ("mission.type", "astronomy", r"astronom|exoplanet|telescope that looks at stars|star brightness", "astronomy words"),
     ("mission.type", "science", r"magnetometer|radiation (?:monitor|sensor|detector)|ionospher|space weather|biology experiment", "a science instrument"),
@@ -221,6 +221,11 @@ def read(text):
     sized_own = sized and re.search(r"payload|instrument", lower) and not re.search(r"camera|picture|photo|relay|radio|communicat", lower)
     if not typed and (names_own or is_radar or sized_own):
         answers.insert(0, {"qid": "mission.type", "value": "science", "why": "you named your own payload (taken as a science mission: ASSUMED)"})
+    elif not typed and re.search(r"pictures?\b|photos?\b|photograph|camera", lower):
+        # every satellite has a radio, so radio words beside a camera do not make it a communications mission
+        answers.insert(0, {"qid": "mission.type", "value": "earth_observation", "why": "you asked for pictures"})
+    elif not typed and re.search(r"thruster|propulsion", lower) and not re.search(r"imag|radio|relay|communicat", lower):
+        answers.insert(0, {"qid": "mission.type", "value": "tech_demo", "why": "the thruster is what the satellite is for (taken as a technology demonstration: ASSUMED)"})
 
     wanted_kinds = []
     kinds = (("gnss", r"gnss|gps"), ("radio", r"\bradio\b|transceiver"), ("obc", r"flight computer|on-board computer|obc\b"), ("battery", r"batter"),
