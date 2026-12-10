@@ -733,8 +733,17 @@ def design(statement, name=None, size_u=None, preferences=None, budget_evals=200
             out["package"] = {"status": "error", "why": str(error)}
     if best:
         out["harness"] = cable_routes(run_id, best)
+        add_layout_checks(out)
     out["pipeline"] = pipeline_of(run_id, best, design_record, analysis)
     return save(out, started_at)
+
+
+def add_layout_checks(out):
+    """V6's estimates that need the layout, not only the parts: whether each instrument can see out."""
+    from t2s_v6 import extra_checks
+    pointing = ((out.get("requirements") or {}).get("payload.pointing") or {}).get("value")
+    view = extra_checks.view_along_frame(out["variant"], pointing not in (None, "none")) if out.get("variant") else None
+    out["extra_checks"] = [check for check in out.get("extra_checks") or [] if check["key"] != "field_of_view"] + ([view] if view else [])
 
 
 def cable_routes(run_id, variant_id):
@@ -814,6 +823,7 @@ def refresh(name):
     out["extra_checks"] = extra_checks.run(analysis)
     best = (out.get("variant") or {}).get("variant", {}).get("variant_id") or out["run"].get("best_variant_id") or out["compare"]["rows"][0]["variant_id"]
     out["harness"] = cable_routes(out["run_id"], best)
+    add_layout_checks(out)
     out["pipeline"] = pipeline_of(out["run_id"], best, design_record, analysis)
     json.dump(out, open(path, "w", encoding="utf-8"), indent=1, default=str)
     return "refreshed"

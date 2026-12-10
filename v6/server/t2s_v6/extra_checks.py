@@ -390,6 +390,66 @@ def run(analysis):
     return results
 
 
+LOOKS_OUT = ("camera", "payload", "star_tracker")
+APERTURE_SHARE = 0.5        # ASSUMED: the opening is the middle half of the end face, each way
+
+
+def view_along_frame(design_variant, payload_points=True):
+    """Does each instrument that looks out have a clear line to an end of the frame? payload_points False: the
+    mission's own payload points nowhere in particular (a sample chamber, a magnetometer), so it needs no view.
+
+    ASSUMED: it looks along the frame's long axis, through the middle half of its end face. A part of another
+    instrument's box inside that column, between the instrument and the end plate, blocks the view that way.
+    Returns the check, or None when nothing in the layout looks out."""
+    envelope = design_variant["envelope"]
+    low_end, high_end = envelope["lo_mm"], envelope["hi_mm"]
+    sizes = [high_end[k] - low_end[k] for k in range(3)]
+    axis = sizes.index(max(sizes))
+    across = [k for k in range(3) if k != axis]
+    category = dict((part["part_id"], part.get("category")) for part in design_variant["parts"])
+    names = dict((part["part_id"], part.get("name")) for part in design_variant["parts"])
+    boxes = [(placed["part_id"], placed["world_min_mm"], placed["world_max_mm"]) for placed in design_variant["variant"].get("placements") or []]
+    rows = []
+    for part_id, lo, hi in boxes:
+        if category.get(part_id) not in LOOKS_OUT or (category.get(part_id) == "payload" and not payload_points):
+            continue
+        window = []
+        for k in across:
+            middle = (lo[k] + hi[k]) / 2.0
+            half = (hi[k] - lo[k]) * APERTURE_SHARE / 2.0
+            window.append((middle - half, middle + half))
+        blocked = {}
+        for way in ("low", "high"):
+            for other_id, other_lo, other_hi in boxes:
+                if other_id == part_id:
+                    continue
+                beyond = other_hi[axis] <= lo[axis] + 1e-6 if way == "low" else other_lo[axis] >= hi[axis] - 1e-6
+                overlaps = all(other_lo[k] < window[i][1] and other_hi[k] > window[i][0] for i, k in enumerate(across))
+                if beyond and overlaps:
+                    blocked.setdefault(way, []).append(names.get(other_id) or other_id)
+        clear = [way for way in ("low", "high") if way not in blocked]
+        rows.append({"name": names.get(part_id) or part_id, "clear": clear, "blocked": blocked})
+    if not rows:
+        return None
+    shut = [row for row in rows if not row["clear"]]
+    axis_name = "xyz"[axis]
+    if shut:
+        first = shut[0]
+        sentence = "%s has no clear view along the frame: %s stands in front of one end and %s in front of the other." % (first["name"].strip(), sorted(set(first["blocked"]["low"]))[0].strip(), sorted(set(first["blocked"]["high"]))[0].strip())
+        if len(shut) > 1:
+            sentence += " %d more instruments are blocked the same way." % (len(shut) - 1)
+    else:
+        sentence = "Every instrument that looks out has a clear line to an end of the frame."
+    return {"key": "field_of_view", "title": "Instruments can see out", "status": "estimate_concern" if shut else "estimate_ok",
+            "sentence": sentence, "equation": "no other part's box crosses the column from the instrument's end face to the end plate",
+            "assumptions": ["Each instrument looks along the frame's long axis (%s), through the middle half of its end face. Makers do not publish the aperture's place in the catalog." % axis_name,
+                            "Only the packed parts are checked. The end plate needs an opening there, and outside parts (panels, antennas) are not placed.",
+                            "A star tracker or a side-looking instrument that looks out through a side wall is not credited."],
+            "parts": [{"name": row["name"], "status": "estimate_ok" if row["clear"] else "estimate_concern",
+                       "note": ("clear toward " + " and ".join("the −%s end" % axis_name if way == "low" else "the +%s end" % axis_name for way in row["clear"])) if row["clear"] else "blocked both ways"} for row in rows],
+            "checked_by": "V6 rule on the layout's boxes"}
+
+
 AMBIENT_C = 25.0
 STILL_AIR_LOW = 5.0
 STILL_AIR_HIGH = 10.0

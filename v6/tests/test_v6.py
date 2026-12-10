@@ -396,3 +396,22 @@ def test_a_slice_thicker_than_a_slot_pushes_the_next_board_past_itself():
     bottoms = [float(t[2] - model.records[pid].orient_bounds[0][5]) for pid, o, t in poses]
     assert round(bottoms[1] - bottoms[0], 3) == s2.PCB_PITCH            # a thin board keeps the 15.24 mm pitch
     assert round(bottoms[2] - bottoms[1], 3) == 52.2                    # the unit's 50 mm and the 2.2 mm part clearance
+
+
+def test_an_instrument_with_parts_at_both_ends_cannot_see_out():
+    from t2s_v6 import extra_checks
+    envelope = {"lo_mm": [-50.0, -50.0, -170.0], "hi_mm": [50.0, 50.0, 170.0]}
+    parts = [{"part_id": "camera", "category": "camera", "name": "Camera"}, {"part_id": "stack", "category": "obc", "name": "Computer"},
+             {"part_id": "wheel", "category": "reaction_wheel", "name": "Wheel"}]
+
+    def layout(wheel_y):
+        return {"envelope": envelope, "parts": parts, "variant": {"placements": [
+            {"part_id": "camera", "world_min_mm": [-30.0, -30.0, -20.0], "world_max_mm": [30.0, 30.0, 80.0]},
+            {"part_id": "stack", "world_min_mm": [-45.0, -45.0, -160.0], "world_max_mm": [45.0, 45.0, -100.0]},
+            {"part_id": "wheel", "world_min_mm": [-10.0, wheel_y, 100.0], "world_max_mm": [10.0, wheel_y + 20.0, 130.0]}]}}
+
+    blocked = extra_checks.view_along_frame(layout(-10.0))             # a wheel in front of the lens, the stack behind
+    assert blocked["status"] == "estimate_concern" and "Wheel" in blocked["sentence"] and "Computer" in blocked["sentence"]
+    clear = extra_checks.view_along_frame(layout(25.0))                # the wheel beside the lens's column
+    assert clear["status"] == "estimate_ok" and clear["parts"][0]["note"] == "clear toward the +z end"
+    assert extra_checks.view_along_frame({"envelope": envelope, "parts": parts[1:], "variant": {"placements": []}}) is None
