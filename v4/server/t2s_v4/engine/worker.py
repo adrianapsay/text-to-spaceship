@@ -100,12 +100,32 @@ def _js(x):
     return x
 
 
-def proposed_meta(model, recs: dict, poses) -> dict:
+STACK_KEYS = ("stack_z", "stack_span", "stack_block", "stack_ids", "rod_end", "rod_xy")
+
+
+def stack_facts(model, recs: dict, poses) -> dict:
+    """The card stack's facts (Stage2Model.decode's meta keys) worked out from poses: the span and block of the
+    stack's parts, their rods from the nearer end plate. {} when the layout has no stack."""
+    boards = [(pid, o, t) for pid, o, t in poses if pid in set(model.pcb)]
+    if not boards or model.mode == "continuous":
+        return {}
+    boxes = np.array([np.concatenate([recs[pid].orient_bounds[int(o)][:3] + np.asarray(t, float),
+                                      recs[pid].orient_bounds[int(o)][3:] + np.asarray(t, float)]) for pid, o, t in boards])
+    block = np.concatenate([boxes[:, :3].min(0), boxes[:, 3:].max(0)])
+    lo, hi = model.inner
+    end = "-z" if block[2] - lo[2] <= hi[2] - block[5] else "+z"
+    return {"stack_z": float(block[2]), "stack_span": (float(block[2]), float(block[5])), "stack_block": block.tolist(),
+            "stack_ids": [pid for pid, _, _ in boards], "rod_end": end, "rod_xy": model.rod_xy}
+
+
+def proposed_meta(model, recs: dict, poses, stack: dict | None = None) -> dict:
     """Stage 2 facts for poses that did not come from the decoder: mounts and brackets from the model's own mount
-    check, and the overflow beyond the end plate, as Stage2Model.decode computes them."""
+    check, and the overflow beyond the end plate, as Stage2Model.decode computes them. `stack`: the card stack's
+    facts as the decoder saved them (geometry.json meta "stack"); worked out from the poses when not given."""
     from t2s.constraints import stage2 as s2
     from t2s.constraints.stage2_model import ROD_MODEL
     meta = {"mode": model.mode, "rod_model": ROD_MODEL}
+    meta.update(stack or stack_facts(model, recs, poses))
     _, mounts, _ = model.mount_check(poses, meta)
     meta["mounts"] = mounts
     meta["unmounted"] = [p for p, v in mounts.items() if not v["ok"]]
@@ -219,7 +239,8 @@ def validate_layout(key: str, variant_id: str, recs: dict, model, poses, meta: d
                  "unmounted": list(meta.get("unmounted") or []), "mounts": mounts,
                  "brackets": [{"name": b["name"], "pid": b["pid"], "mass_kg": b.get("mass_kg"),
                                "reserve": b.get("reserve")} for b in meta.get("brackets") or []],
-                 "com_shift_mm": meta.get("com_shift_mm"), "dropped": list(meta.get("dropped") or [])},
+                 "com_shift_mm": meta.get("com_shift_mm"), "dropped": list(meta.get("dropped") or []),
+                 "stack": ({k: meta.get(k) for k in STACK_KEYS} if meta.get("stack_span") is not None else None)},
         "poses": pose_rows,
         "unplaced": list(unplaced),
         "world": world,

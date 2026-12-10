@@ -999,6 +999,8 @@ def mount_sentence(mounts: list[dict]) -> str:
     """How the parts are held, e.g. 'All 8 parts bolt directly to a wall' or '6 parts bolt directly to a wall and 2
     sit on machined spacer blocks'."""
     c = Counter(m["kind"] for m in mounts)
+    if not c:
+        return "Every part sits in the card stack, held by its four rods and spacer tubes"
     if len(c) == 1 and "direct" in c:
         return (f"All {c['direct']} parts bolt directly to a wall within 3 mm (M3 screws and spacer washers)"
                 if c["direct"] > 1 else "The part bolts directly to a wall within 3 mm (M3 screws and spacer washers)")

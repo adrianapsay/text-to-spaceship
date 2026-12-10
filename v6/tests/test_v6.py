@@ -289,13 +289,14 @@ def test_a_frame_width_part_gets_a_notched_outline_that_clears_the_rails():
     assert corner == []
 
 
-def test_only_thin_frame_width_boards_join_the_card_stack():
+def test_boards_and_slices_as_wide_as_the_frame_join_the_stack():
     from t2s.builder import catalog
     from t2s_v6 import library
     library.install()
     by_name = dict((entry["id"], entry) for entry in catalog.components())
     assert library.stack_board("lib-gomspace-nanopower-p31u")            # 92.9 x 89.3 x 15.3 mm: one slot
-    assert not library.stack_board("lib-adcole-mai-400")                 # 51.6 mm thick: a unit, not a board
+    assert library.stack_board("lib-adcole-mai-400")                     # 51.6 mm thick: a slice of several slots
+    assert not library.stack_board("lib-tendeg-katenna-1m")              # an antenna sits outside
     assert not library.stack_board("lib-gomspace-nanocom-ax100")         # 65 x 40 mm: a small module
     assert not library.stack_board("lib-gomspace-msp-a-1-1")             # a solar panel sits outside
     board = library.unit_format_mesh(catalog.dims_mm(by_name["lib-gomspace-nanopower-p31u"]))
@@ -359,3 +360,27 @@ def test_a_part_list_someone_else_chose_is_checked_as_given():
     assert [item["id"] for item in picks["solar"]["items"]] == ["lib-gomspace-msp-a-1-1", "lib-aac-photon-sd-3u"]
     assert picks["payload"]["items"][0]["power_w"]["typical"] == 3.5
     assert picks["obc"]["items"] == [] and picks["battery"]["items"] == []
+
+
+def test_a_slice_thicker_than_a_slot_pushes_the_next_board_past_itself():
+    import numpy
+    from t2s.constraints import stage2 as s2
+    from t2s.constraints.stage2_model import Stage2Model
+
+    class Record:
+        def __init__(self, thick):
+            self.tags = ["pcb"]
+            self.allowed_orients = [0]
+            self.orient_bounds = {0: numpy.array([-45.0, -45.0, -thick / 2.0, 45.0, 45.0, thick / 2.0])}
+
+    model = Stage2Model.__new__(Stage2Model)
+    model.inner = (numpy.array([-48.0, -48.0, -168.25]), numpy.array([48.0, 48.0, 168.25]))
+    model.wall_gap = 1.2
+    model.gap_pp = 2.2
+    model.records = {"board": Record(13.0), "unit": Record(50.0), "last": Record(13.0)}
+    model.pcb = ["board", "unit", "last"]
+    model.flat = {"board": 0, "unit": 0, "last": 0}
+    poses, block, span = model.stack_layout(0.0)
+    bottoms = [float(t[2] - model.records[pid].orient_bounds[0][5]) for pid, o, t in poses]
+    assert round(bottoms[1] - bottoms[0], 3) == s2.PCB_PITCH            # a thin board keeps the 15.24 mm pitch
+    assert round(bottoms[2] - bottoms[1], 3) == 52.2                    # the unit's 50 mm and the 2.2 mm part clearance

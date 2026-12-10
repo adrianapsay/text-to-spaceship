@@ -52,6 +52,23 @@ V6_OUTLINE_NAME = "unit-format-outline.stl"      # t2s_v6.library.UNIT_OUTLINE_N
 PREPARE_CAD = None      # V6 sets this to a function(catalog ids): it stores the shape of each part before the plan reads it
 
 
+def v6_rules() -> None:
+    """V6's rules in a spawned worker process: the parent's library.install() set STACK_BOARD and PREPARE_CAD for the
+    parent only, but the worker inherits the environment (T2S_V6_LIBRARY=1, or T2S_V6_RULES=1 from V6's own flow)."""
+    import os
+    import sys
+    if STACK_BOARD is not None or "1" not in (os.environ.get("T2S_V6_LIBRARY"), os.environ.get("T2S_V6_RULES")):
+        return
+    v6_server = str(paths.REPO / "v6" / "server")
+    if v6_server not in sys.path:
+        sys.path.insert(0, v6_server)
+    try:
+        from t2s_v6 import library
+    except ImportError:          # a clone without v6/
+        return
+    library.install()
+
+
 @dataclass
 class PartsPlan:
     """What the rules proposer chose: one RunPart per physical unit, plus how it chose them."""
@@ -276,6 +293,7 @@ def plan_parts(brief: Brief, form_factor: str, entries: list[tuple[str, int, str
     form_factor "custom" (the brief's own container, not a CubeSat): no frame is added and V3's Builder fill is not
     used (the Builder designs CubeSats), so the parts are exactly the brief's (or the proposer's)."""
     from t2s.builder import catalog as K
+    v6_rules()
     custom = form_factor == CUSTOM
     if custom:
         builder_fill = False
@@ -457,6 +475,7 @@ def build_records(plan_parts_: list[RunPart], stl: dict[str, bytes]) -> dict:
     from t2s.builder.send import SUBSYSTEM
     from t2s.parts.build import build_part, sha256_bytes
     from t2s.service.project import PartEntry, ProjectStore
+    v6_rules()
     recs = {}
     for p in plan_parts_:
         if p.role != "packed":

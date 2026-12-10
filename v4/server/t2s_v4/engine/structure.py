@@ -93,7 +93,7 @@ def snapshot(run_root: Path, variant_id: str, environment: str) -> tuple[dict, d
     g = json.loads((vdir / "geometry.json").read_text(encoding="utf-8"))
     poses = [(r[0], int(r[1]), np.asarray(r[2], float)) for r in g["poses"]]
     model = stage2_model(recs, ff)
-    meta = proposed_meta(model, recs, poses)
+    meta = proposed_meta(model, recs, poses, (g.get("meta") or {}).get("stack"))
     masses = {p.part_id: p.mass_kg for p in packed}
     snap = build_snapshot(variant_id, recs, meta, poses, masses, "per_part", environment, None)
     return snap, {p.part_id: p.name for p in packed}

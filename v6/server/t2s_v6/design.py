@@ -541,6 +541,7 @@ def brief_from_picks(name, statement, analysis, preferences):
 
 def call(operation, arguments):
     from t2s_v4 import service
+    os.environ["T2S_V6_RULES"] = "1"        # the worker processes V4 spawns install the library too (parts.v6_rules)
     result = service.call(operation, arguments)
     if isinstance(result, dict) and result.get("error"):
         raise RuntimeError(operation + ": " + json.dumps(result["error"])[:600])

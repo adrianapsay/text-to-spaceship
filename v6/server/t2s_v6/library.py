@@ -338,6 +338,8 @@ def install():
     from t2s_v4.engine import parts as v4_parts
     v4_parts.STACK_BOARD = stack_board
     v4_parts.PREPARE_CAD = register_cad
+    from t2s.constraints import stage2_model
+    stage2_model.STACK_OFFSET_MAX = STACK_ANYWHERE_MM
     _installed["done"] = True
     _installed["entries"] = added
     _installed["skipped"] = skipped
@@ -404,15 +406,24 @@ STACK_BOARD_MM = 13.0       # its thickness in the stack: the pitch less the 2.2
                             # stack connector reaches into the next board's slot)
 
 
+STACK_ANYWHERE_MM = 400.0   # the frame model keeps a card stack within 40 mm of an end plate. A stack of slices is most
+                            # of the satellite, so the search may put it anywhere along the frame (its rods then run
+                            # the length, as the threaded rods of a real CubeSat stack do) and balance it.
+
+
 def stack_board(catalog_id):
-    """True for a PC/104-class board: as wide as the frame both ways and thin enough for one slot of the card stack."""
+    """True for a part that goes in the stack: as wide as the frame both ways and no longer along the frame than it
+    is wide. A thin one is a PC/104 board in one slot; a thicker one (a battery pack, an attitude unit) is a slice
+    that takes as many slots as it is thick. ASSUMED: every such part has the stack's four mounting holes. Some units
+    (Blue Canyon's XACT) bolt to the frame instead; the maker's drawing decides."""
     from t2s.builder import catalog
     from t2s.builder.analysis import structure
     entry = catalog.by_id(catalog_id)
     dims = catalog.dims_mm(entry) if entry else None
-    if not dims or entry["category"] in OUTSIDE_CATEGORIES:
+    if not dims or entry["category"] in OUTSIDE_CATEGORIES or not structure.unit_format(dims):
         return False
-    return structure.unit_format(dims) and min(dims) <= STACK_SLOT_MM
+    first, second, along = structure.section_axes(dims)
+    return dims[along] <= min(dims[first], dims[second])
 
 
 DAUGHTERBOARD_CATEGORIES = ("radio", "obc", "gnss")

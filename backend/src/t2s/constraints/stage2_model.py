@@ -385,7 +385,12 @@ class Stage2Model:
         for pid in self.pcb:
             b = self.records[pid].orient_bounds[self.flat[pid]]
             thick.append(b[5] - b[2])
-        span = (len(self.pcb) - 1) * s2.PCB_PITCH + (thick[-1] if thick else 0.0)
+        # each board starts one pitch after the last; a unit thicker than a slot pushes the next one past itself
+        # plus the part clearance, so thin boards keep the 15.24 mm pitch they always had
+        starts = [0.0]
+        for t_k in thick[:-1]:
+            starts.append(starts[-1] + max(s2.PCB_PITCH, np.ceil((t_k + self.gap_pp) * 1000.0) / 1000.0))
+        span = (starts[-1] + thick[-1]) if thick else 0.0
         zmin = lo[2] + self.wall_gap
         zmax = hi[2] - self.wall_gap - span
         if zmax < zmin:
@@ -399,7 +404,7 @@ class Stage2Model:
             o = self.flat[pid]
             b = self.records[pid].orient_bounds[o]
             c = 0.5 * (b[:3] + b[3:])
-            t = np.array([-c[0], -c[1], z0 + k * s2.PCB_PITCH - b[2]])
+            t = np.array([-c[0], -c[1], z0 + starts[k] - b[2]])
             t = np.round(t * 1000.0) / 1000.0
             poses.append((pid, o, t))
             boxes.append(np.concatenate([b[:3] + t, b[3:] + t]))
