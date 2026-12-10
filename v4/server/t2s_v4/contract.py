@@ -609,12 +609,17 @@ class CompareRow(_Model):
                                        description="part_ids checked as IDEALIZED boxes (simplified shape).")
 
 
+RANK_TIE = 3        # the first RANK_TIE entries of rank_key are the verdict, the checks passed and the fill
+
+
 def rank_key(row: CompareRow) -> tuple:
-    """Ranking (spec section 3): certified first, then more checks passed, then fill (higher first), then variant id
-    for a stable order. Checks before fill, so a variant that placed one part of three (and so packs densely) never
-    ranks above one that placed them all."""
+    """Ranking (spec section 3): certified first, then more checks passed, then fill (higher first); then, among
+    layouts equal on all three, the one whose centre of mass is nearest the envelope's centre; then variant id for a
+    stable order. Checks before fill, so a variant that placed one part of three (and so packs densely) never ranks
+    above one that placed them all. Balance before id, because every layout that places all the parts has the same
+    fill: by id alone the first packer's layout always ranked first, however far off centre it sat."""
     return (not row.certified, -(row.checks_passed or 0), -(row.fill_pct if row.fill_pct is not None else -1.0),
-            row.variant_id)
+            row.com_offset_mm if row.com_offset_mm is not None else float("inf"), row.variant_id)
 
 
 class CompareVariantsOut(_Model):

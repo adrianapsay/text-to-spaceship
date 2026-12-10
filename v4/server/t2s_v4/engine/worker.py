@@ -28,6 +28,14 @@ _W: dict = {"setups": {}, "geoms": {}, "form_factor": None}
 PRESET = "balanced"          # the preset bench/runner uses for Stage 2 instances
 
 
+def frame_preset() -> str:
+    """The search's weights inside a CubeSat frame: PRESET, or the one T2S_V4_PRESET names. V6's own runs ask for
+    com_priority: in a frame of fixed size a shorter layout is worth nothing and a balanced one is."""
+    from t2s.optimise.scalarize import PRESETS
+    asked = os.environ.get("T2S_V4_PRESET")
+    return asked if asked in PRESETS else PRESET
+
+
 class WallLimit(Exception):
     """The variant reached its wall-time limit."""
 
@@ -296,7 +304,7 @@ def run_job(job: dict) -> dict:
                         _W["setups"][key] = setup
                         _W.setdefault("models", {})[key] = cm
                     elif setup is None:
-                        setup = coordinator_setup(Instance(key, key, 2, recs), PRESET, job["form_factor"])
+                        setup = coordinator_setup(Instance(key, key, 2, recs), frame_preset(), job["form_factor"])
                         _W["setups"][key] = setup
                     out["setup_s"] = round(time.perf_counter() - t0, 3)
                     t0 = time.perf_counter()

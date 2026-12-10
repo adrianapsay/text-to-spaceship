@@ -459,16 +459,16 @@ class Story:
         return sorted((self._row(v) for v in self.d.variants.values()), key=C.rank_key)
 
     def tied_first(self) -> int:
-        """How many other layouts tie with the first-ranked one on everything rank_key compares before the variant
-        id (verdict, checks passed, fill), so the order among them is only alphabetical."""
+        """How many other layouts tie with the first-ranked one on the verdict, the checks passed and the fill, so
+        the order among them is by balance alone."""
         rows = self.ranked()
         if not rows:
             return 0
-        k0 = C.rank_key(rows[0])[:-1]
-        return sum(1 for r in rows[1:] if C.rank_key(r)[:-1] == k0)
+        k0 = C.rank_key(rows[0])[:C.RANK_TIE]
+        return sum(1 for r in rows[1:] if C.rank_key(r)[:C.RANK_TIE] == k0)
 
     def first_words(self) -> str:
-        """'ranked first', or 'ranked first, tied on fill with 2 others' when the ranking only broke a tie by id."""
+        """'ranked first', or 'ranked first, tied on fill with 2 others' when the ranking only broke a tie by balance."""
         t = self.tied_first()
         return f"ranked first, tied on fill with {plural(t, 'other')}" if t else "ranked first"
 

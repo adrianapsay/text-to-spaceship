@@ -1146,11 +1146,11 @@ def _finish(rd: RunDir) -> None:
     wall = (now() - run.created_at).total_seconds()
     run = rd.update_run(status="done", verdict=verdict, verdict_reason=reason, best_variant_id=best,
                         finished_at=now().isoformat(), wall_s=round(wall, 2))
-    # rank_key orders a tie (same verdict, checks passed and fill) by variant id: say so, never "the best"
-    tied = sum(1 for r in rows[1:] if C.rank_key(r)[:-1] == C.rank_key(rows[0])[:-1]) if best else 0
+    # rank_key orders a tie (same verdict, checks passed and fill) by balance, then variant id: say so, never "the best"
+    tied = sum(1 for r in rows[1:] if C.rank_key(r)[:C.RANK_TIE] == C.rank_key(rows[0])[:C.RANK_TIE]) if best else 0
     from ..names import name_in_run
-    first = (f"{name_in_run(rd.run_id, best)} ranks first" + (f", tied on fill with {tied} other{'s' if tied != 1 else ''} (a tie goes by "
-                                      "variant id)" if tied else ""))
+    first = (f"{name_in_run(rd.run_id, best)} ranks first" + (f", tied on fill with {tied} other{'s' if tied != 1 else ''} (a tie goes to "
+                                      "the better balanced layout)" if tied else ""))
     text = (f"Run finished in {wall:.1f} s with {n_cert} of {len(rows)} variants certified; {first}."
             if best else f"Run finished in {wall:.1f} s. No certified layout. {reason}")
     rd.append("note", SYSTEM, C.NoteData(text=text), stage="certify")

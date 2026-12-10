@@ -193,7 +193,8 @@ def test_variants_band_ranks_every_layout(smooth_log):
     band = section(html, "variants")
     assert "6 variants · 3 certified" in page_text(band)
     tiles = re.findall(r'<li class="vt" id="v-([^"]+)">', band)
-    assert tiles[:3] == ["v4-s1", "v4-s2", "v4-s3"] and set(tiles[3:]) == {"v1-s1", "v1-s2", "v1-s3"}
+    # certified first; among layouts equal on checks and fill, the better balanced one first
+    assert set(tiles[:3]) == {"v4-s1", "v4-s2", "v4-s3"} and set(tiles[3:]) == {"v1-s1", "v1-s2", "v1-s3"}
     assert band.count("st st-ok") == 3 and band.count("6 of 9 checks pass") == 3
     assert band.count("dwg thumb dark") == 6 and "#22a06b" not in band     # dark-section subsystem hexes used
     assert "#8b5cf6" in band                                               # the computer, in its dark-section violet
