@@ -24,3 +24,4 @@ Times are the workspace clock. Every result in this folder has its data file bes
 | 17:22 | Power against flown: solar median 0.55 (7), load 0.42 (3), battery 1.25 (11) | POWER.md, figures/ratios_by_measure.png |
 | 17:22 | V4 fast suite on dadmehr_break: 469 pass, 25 skipped, 1 known failure (same as Dec 10); V6 tests 59 pass | /home/claude/v4suite_break.log |
 | 17:37 | Hourly update 1 sent | |
+| 18:36 | Full designs for the flown sentences: 18 of 21 finished, 17 certified, 13 with first frequency over 100 Hz; hourly update 2 sent | flown_layouts/flown_layouts.csv |
