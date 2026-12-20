@@ -33,3 +33,23 @@ What it shows:
 
 Not checked here: whether any layout resembles the real satellite's layout. No source gives the real layouts in a
 form that can be scored.
+
+## A closer look at the soft 6U frames
+
+| Sentence from | Design mass | First frequency |
+|---|---|---|
+| Dellingr | 4.6 kg | 111 Hz |
+| CICERO-6 | 5.3 kg | 91 Hz |
+| GOMX-4B | 6.0 kg | 117 Hz |
+| HaloSat, ASTERIA | 6.8 kg | 99 Hz |
+| TEMPEST-D | 6.8 kg | 104 Hz |
+| CubeRRT | 8.2 kg | 72 Hz |
+| RainCube | 11.1 kg | 50 Hz |
+
+The heavier the 6U, the lower the frequency. For the RainCube sentence the first mode is sideways (the frame's y
+axis) and carries 77 % of the mass, so it is the whole contents swinging together, not a loose panel. The model
+holds the satellite at the ends of its four rails only. In a real deployer a 6U sits in a dispenser that also
+constrains it along its rails, and real 6U structures tie the stack to the walls at more points.
+
+So two things to check before believing "fails": the boundary condition used for 6U, and how many points tie the
+stack to the frame. Neither was changed here. This is evidence for V7-OPEN section 5.
