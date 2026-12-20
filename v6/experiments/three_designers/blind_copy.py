@@ -12,7 +12,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 ANYWHERE = (".git", ".venv", "node_modules", "__pycache__")
-LEAVE_OUT = ("v6/reference", "v6/experiments", "v6/docs", "v6/tests", "v6/data", "v6/site/designs",
+LEAVE_OUT = ("v6/reference", "v6/experiments", "v6/docs", "v6/project-site", "v6/tests", "v6/data", "v6/site/designs",
              "v6/tools/score_flown.py", "v6/tools/flown_report.py", "v4/out", "v4/data", "v4/frontend", "v4/e2e", "frontend", "tools", "data", "docs", "fea_runs", "benchmarks/results", "benchmarks/reports")
 
 
@@ -31,7 +31,7 @@ def main():
     shutil.copy(os.path.join(HERE, "sentences.json"), experiment)
     shutil.copytree(os.path.join(HERE, "prompts"), os.path.join(experiment, "prompts"))
     names = set()
-    for file_name in ("flown.json", "flown_set2.json"):
+    for file_name in ("flown.json", "flown_set2.json", "flown_set3.json"):
         for flown in json.load(open(os.path.join(REPO, "v6", "reference", file_name), encoding="utf-8")):
             names.add(flown["name"].split(" (")[0].lower())
             names.add(flown["id"].lower())

@@ -19,5 +19,5 @@ How they were chosen: every 3U or 6U CubeSat in low Earth orbit whose eoPortal p
 out of 21 pages tried. Not chosen for being easy or hard. Ten pages came back empty, and SOAR was left out
 because its page states neither mass nor orbit.
 
-Known weak points: four are student satellites, three use magnets only for attitude control (the earlier sets had
+Known weak points: five are university-built, three use magnets only for attitude control (the earlier sets had
 none), and BeaverCube's mass is a pre-launch estimate.
