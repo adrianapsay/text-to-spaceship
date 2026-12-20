@@ -1,6 +1,6 @@
 """Runs a plain mission sentence for each flown CubeSat in v6/reference/flown.json through V6's reader and part picker,
 and compares V6's design with what flew. No layout is packed, so this takes seconds per satellite.
-    python v6/tools/score_flown.py <output folder>
+    python v6/tools/score_flown.py <output folder> [reference file, default v6/reference/flown.json]
 Writes <output>/flown_score.json and prints a table. Run from backend/ with the V6 environment.
 
 Each flown value has its source in flown.json. A value the source does not state is null and is not scored.
@@ -125,7 +125,8 @@ def summary_of(results):
 def main():
     from t2s_v6 import library
     library.install()
-    flown_list = json.load(open(os.path.join(V6, "reference", "flown.json"), encoding="utf-8"))
+    reference = sys.argv[2] if len(sys.argv) > 2 else os.path.join(V6, "reference", "flown.json")      # a second set: pass its path
+    flown_list = json.load(open(reference, encoding="utf-8"))
     results = [score_one(flown) for flown in flown_list]
     summary = summary_of([result for result in results if result["flown"].get("group") != "held_out"])
     held_out = summary_of([result for result in results if result["flown"].get("group") == "held_out"])
