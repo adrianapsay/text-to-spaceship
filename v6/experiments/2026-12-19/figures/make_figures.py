@@ -149,8 +149,56 @@ def attitude_grid():
     plt.close(figure)
 
 
+def ratios_by_measure():
+    scores = json.load(open(os.path.join(V6, "experiments", "three_designers", "scores.json"), encoding="utf-8"))
+    key = json.load(open(os.path.join(V6, "experiments", "three_designers", "key.json"), encoding="utf-8"))
+    measures = [("mass", "Mass"), ("battery", "Battery energy"), ("solar", "Solar power"), ("load", "Average load")]
+    groups = [("Tuned on these", "#257de0", True), ("Never seen", "#f47230", False)]
+    figure, axis = plt.subplots(figsize=(8.2, 4.4), dpi=160)
+    axis.axvspan(0.7, 1.3, color="#f1f1f1", zorder=0)
+    axis.axvline(1.0, color=MUTED, linewidth=1, zorder=1)
+    for row_index, (measure, title) in enumerate(measures):
+        every = []
+        for group_index, (group_title, colour, tuned) in enumerate(groups):
+            values = []
+            for score in scores:
+                if score["designer"] != "A":
+                    continue
+                if (key[score["sentence_id"]]["set"] == "set1_tuned") != tuned:
+                    continue
+                value = score["result"]["compare"].get(measure)
+                if value is not None:
+                    values.append(value)
+            every += values
+            offset = -0.16 if tuned else 0.16
+            axis.scatter(values, [row_index + offset] * len(values), s=52, color=colour, edgecolor="white", linewidth=1.2, zorder=3, label=group_title if row_index == 0 else None)
+        middle = sorted(every)[len(every) // 2] if len(every) % 2 else sum(sorted(every)[len(every) // 2 - 1:len(every) // 2 + 1]) / 2.0
+        axis.plot([middle, middle], [row_index - 0.34, row_index + 0.34], color=INK, linewidth=2, zorder=4)
+        axis.text(3.35, row_index, "median %.2f, %d scored" % (middle, len(every)), va="center", ha="left", fontsize=9, color=INK)
+    axis.set_xscale("log")
+    axis.set_xlim(0.18, 3.2)
+    axis.set_xticks([0.25, 0.5, 0.7, 1.0, 1.3, 2.0, 3.0])
+    axis.set_xticklabels(["0.25", "0.5", "0.7", "1", "1.3", "2", "3"], fontsize=9, color=INK)
+    axis.minorticks_off()
+    axis.set_yticks(range(len(measures)))
+    axis.set_yticklabels([title for measure, title in measures], fontsize=10, color=INK)
+    axis.set_ylim(len(measures) - 0.5, -0.5)
+    axis.set_xlabel("T2S design over the satellite that flew (1 = the same; log scale)", fontsize=9, color=MUTED)
+    axis.tick_params(length=0)
+    for side in ("top", "right", "left"):
+        axis.spines[side].set_visible(False)
+    axis.spines["bottom"].set_color(GRID)
+    axis.legend(loc="lower left", bbox_to_anchor=(0.0, 1.02), ncol=2, frameon=False, fontsize=9, handletextpad=0.3, columnspacing=1.4)
+    figure.suptitle("Solar power and load come out low against what flew (few sources state them)", x=0.02, y=0.99, ha="left", fontsize=12, color=INK, fontweight="bold")
+    figure.text(0.02, 0.015, "Each dot is one satellite whose source states the value. The black bar is the median of all dots in the row. Grey band: within 30 %.", fontsize=8, color=MUTED, ha="left")
+    figure.tight_layout(rect=(0, 0.04, 0.80, 0.93))
+    figure.savefig(os.path.join(HERE, "ratios_by_measure.png"), facecolor="white")
+    plt.close(figure)
+
+
 if __name__ == "__main__":
     mass_against_flown()
     where_the_mass_goes()
     print("wrote figures to", HERE)
     attitude_grid()
+    ratios_by_measure()

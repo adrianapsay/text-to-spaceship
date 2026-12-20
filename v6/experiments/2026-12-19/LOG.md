@@ -21,3 +21,4 @@ Times are the workspace clock. Every result in this folder has its data file bes
 | 17:13 | Mass growth hypothesis: T2S sums part masses with no growth allowance; a flat factor moves the median, not the spread | MASS-GROWTH-HYPOTHESIS.md |
 | 17:20 | Third flown set written and sealed (10 satellites, 9 with mass); not run | v6/reference/flown_set3.json, FLOWN-SET3-SEALED.md |
 | 17:20 | Blind copy leak found and closed: the project site drafts (figures naming satellites and flown masses) were being copied; also checks set 3 names now | three_designers/blind_copy.py |
+| 17:22 | Power against flown: solar median 0.55 (7), load 0.42 (3), battery 1.25 (11) | POWER.md, figures/ratios_by_measure.png |
