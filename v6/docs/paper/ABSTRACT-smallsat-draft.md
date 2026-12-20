@@ -10,7 +10,7 @@ sending. Every number below is in the repository with its data file. Nothing her
 2. Scoring an Automated CubeSat Designer Against Flight Hardware
 3. Text to Spaceship: An Open Conceptual Design Tool That Reports Its Own Failures
 
-## Abstract (about 330 words)
+## Abstract (about 350 words)
 
 Tools that generate engineering designs from plain language are arriving faster than ways to judge them. We present
 Text to Spaceship, an open tool that takes one sentence describing a CubeSat mission and returns a conceptual design:
@@ -25,8 +25,9 @@ satellite that flew. Seven satellites were used while developing the tool. Fourt
 for the last twelve were committed before the tool was run on them.
 
 On the seven development satellites, design mass came out at a median 0.98 of flown mass. On the twelve held-out
-satellites with a published mass it was 0.72, with five of twelve within 30 % and a range of 0.49 to 1.44. Attitude
-control hardware matched the flown class on 2 of 10. A breakdown by subsystem shows why: everything except the payload
+satellites with a published mass it was 0.72, with five of twelve within 30 % and a range of 0.49 to 1.44 (0.74 against
+a second reference for the flown masses). Attitude control hardware matched the flown class on 2 of 10: eleven of
+seventeen flown satellites carried a star tracker and the tool chose one on five. A breakdown by subsystem shows why: everything except the payload
 weighs nearly the same in every design of a given size, while flown satellites of one size differ by a factor of two.
 The catalog also lacks most science instruments, so 17 of 21 payloads were placeholder blocks.
 
@@ -40,7 +41,8 @@ including language-model agents, can be scored the same way.
 - The three-designer experiment (`v6/experiments/three_designers/`): the same 21 sentences given to an agent with the
   tools and an agent without. If it is run by mid January, the abstract's last paragraph becomes a result instead of
   an offer.
-- A second source for each flown mass, since several pages round to the nearest kilogram.
+- A third source for the six flown masses where the two references differ by a quarter or more
+  (`v6/experiments/2026-12-19/second_source/RESULTS.md`). The two agree within 10 % on only 8 of 18.
 - One sentence on the layout result for the 21 (how many get a certified layout), from the runs of 2026-12-19.
 
 ## What not to claim
