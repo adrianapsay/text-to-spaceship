@@ -37,7 +37,7 @@ Two values came back with a stray sign in front. Before any of this goes in a pa
 | OPS-SAT | 5.4 kg | 7 kg | Wikipedia's infobox says 7 kg launch mass | not settled |
 
 So the second reference was wrong on the two largest gaps, and both errors made T2S look better. With those two put
-right, the second-reference medians are 1.00 (tuned seven) and 0.74 (never seen, 6 of 12 within 30 %).
+right, the second-reference medians are 0.97 (tuned seven, 5 of 7 within 30 %) and 0.74 (never seen, 6 of 12).
 GOMX-3, GOMX-4B and MiRaTA still need a third source. The first source's values stay in `flown.json`.
 
 Lesson for the paper: prefer the mission team's own paper for mass, and say so in the method.
