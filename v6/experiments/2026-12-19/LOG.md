@@ -12,3 +12,5 @@ Times are the workspace clock. Every result in this folder has its data file bes
 | 16:53 | First figure: mass of the T2S design against flown, 19 satellites in three sets | `figures/mass_against_flown.png`, drawn by `figures/make_figures.py` from `three_designers/scores.csv` |
 | 16:55 | Related work, first pass: 29 entries in five groups, each with what it did and how T2S differs | `v6/docs/RELATED-WORK.md` |
 | 16:58 | Mass by subsystem for all 21: the bus without payload is nearly constant per size (3U median 2.59 kg, 6U median 4.47 kg), so the total follows a default payload | `MASS-BREAKDOWN.md`, `mass_breakdown.csv`, `figures/where_the_mass_goes.png` |
+| 17:02 | Nine screenshots of the live page; project site draft built from them and the figures, private preview made | `images/page_*.png`, `v6/project-site/` |
+| 17:05 | Demo clip filmed from the real page (18 s: type, cut, turn, vibration, thermal). Added to the project site. Portfolio page draft made | `images/t2s_demo.mp4`, `images/demo_clip_frames.jpg`, `v6/project-site/portfolio/` |
