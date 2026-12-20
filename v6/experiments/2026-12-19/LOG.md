@@ -18,3 +18,4 @@ Times are the workspace clock. Every result in this folder has its data file bes
 | 17:09 | Tests-on-push workflow added (not yet run on GitHub); paper drafts | .github/workflows/tests.yml, v6/docs/paper/ |
 | 17:09 | Attitude grid: 5 of 17 match; 11 of 17 flew a star tracker, T2S chose one on 5 | ATTITUDE.md, figures/attitude_grid.png |
 | 17:11 | Second source for flown masses (Gunter's Space Page): headline holds (0.72 against 0.74); sources agree within 10 % on only 8 of 18 | second_source/RESULTS.md, masses.csv |
+| 17:13 | Mass growth hypothesis: T2S sums part masses with no growth allowance; a flat factor moves the median, not the spread | MASS-GROWTH-HYPOTHESIS.md |
