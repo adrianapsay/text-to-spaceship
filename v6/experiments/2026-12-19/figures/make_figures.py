@@ -101,7 +101,56 @@ def where_the_mass_goes():
     plt.close(figure)
 
 
+ATTITUDE_CLASSES = [("three_axis_star_tracker", "Wheels and\nstar tracker"), ("three_axis_wheels", "Wheels,\nno star tracker"), ("magnetic_only", "Magnetic\nonly"), ("passive_magnetic", "Passive\nmagnet")]
+
+
+def attitude_grid():
+    scores = json.load(open(os.path.join(V6, "experiments", "three_designers", "scores.json"), encoding="utf-8"))
+    counts = {}
+    scored = 0
+    for score in scores:
+        if score["designer"] != "A":
+            continue
+        flown_class = score["result"]["flown"].get("attitude")
+        chosen_class = score["result"]["v6"].get("attitude")
+        if flown_class is None:
+            continue
+        scored += 1
+        counts[(flown_class, chosen_class)] = counts.get((flown_class, chosen_class), 0) + 1
+    keys = [key for key, title in ATTITUDE_CLASSES]
+    figure, axis = plt.subplots(figsize=(6.4, 5.2), dpi=160)
+    largest = max(counts.values())
+    for row_index, flown_class in enumerate(keys):
+        for column_index, chosen_class in enumerate(keys):
+            count = counts.get((flown_class, chosen_class), 0)
+            shade = 0.12 + 0.78 * count / largest if count else 0.0
+            axis.add_patch(plt.Rectangle((column_index + 0.04, row_index + 0.04), 0.92, 0.92, color="#257de0", alpha=shade, linewidth=0))
+            if row_index == column_index:
+                axis.add_patch(plt.Rectangle((column_index + 0.04, row_index + 0.04), 0.92, 0.92, fill=False, edgecolor=INK, linewidth=1.2))
+            axis.text(column_index + 0.5, row_index + 0.5, str(count) if count else "0", ha="center", va="center", fontsize=15, color="white" if shade > 0.55 else (INK if count else "#bbbbbb"))
+    axis.set_xlim(0, len(keys))
+    axis.set_ylim(len(keys), 0)
+    axis.set_xticks([index + 0.5 for index in range(len(keys))])
+    axis.set_yticks([index + 0.5 for index in range(len(keys))])
+    axis.set_xticklabels([title for key, title in ATTITUDE_CLASSES], fontsize=9, color=INK)
+    axis.set_yticklabels([title for key, title in ATTITUDE_CLASSES], fontsize=9, color=INK)
+    axis.xaxis.tick_top()
+    axis.xaxis.set_label_position("top")
+    axis.set_xlabel("What T2S chose", fontsize=10, color=MUTED, labelpad=10)
+    axis.set_ylabel("What flew", fontsize=10, color=MUTED, labelpad=10)
+    axis.tick_params(length=0)
+    for side in ("top", "right", "bottom", "left"):
+        axis.spines[side].set_visible(False)
+    matches = sum(count for (flown_class, chosen_class), count in counts.items() if flown_class == chosen_class)
+    figure.suptitle("Attitude control: %d of %d match the satellite that flew" % (matches, scored), x=0.02, ha="left", fontsize=12, color=INK, fontweight="bold")
+    figure.text(0.02, 0.03, "Outlined squares are matches. Fixed picker, all three sets together.\n4 of 21 are not scored: the source does not state the class.", fontsize=8, color=MUTED, ha="left")
+    figure.tight_layout(rect=(0, 0.08, 1, 0.95))
+    figure.savefig(os.path.join(HERE, "attitude_grid.png"), facecolor="white")
+    plt.close(figure)
+
+
 if __name__ == "__main__":
     mass_against_flown()
     where_the_mass_goes()
     print("wrote figures to", HERE)
+    attitude_grid()

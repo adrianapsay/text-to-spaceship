@@ -16,3 +16,4 @@ Times are the workspace clock. Every result in this folder has its data file bes
 | 17:05 | Demo clip filmed from the real page (18 s: type, cut, turn, vibration, thermal). Added to the project site. Portfolio page draft made | `images/t2s_demo.mp4`, `images/demo_clip_frames.jpg`, `v6/project-site/portfolio/` |
 | 17:09 | Run-to-run check: 13 sentences x 2 hash seeds, all identical to each other and to the saved designs | determinism/RESULTS.md, determinism.csv |
 | 17:09 | Tests-on-push workflow added (not yet run on GitHub); paper drafts | .github/workflows/tests.yml, v6/docs/paper/ |
+| 17:09 | Attitude grid: 5 of 17 match; 11 of 17 flew a star tracker, T2S chose one on 5 | ATTITUDE.md, figures/attitude_grid.png |
