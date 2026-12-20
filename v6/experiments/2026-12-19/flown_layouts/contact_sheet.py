@@ -39,8 +39,10 @@ for index, row in enumerate(rows):
     x = 20 + (index % COLUMNS) * CELL_W
     y = TOP + (index // COLUMNS) * CELL_H
     picture = Image.open(os.path.join(PICTURES, "flown-" + row["sentence_id"] + ".png")).convert("RGB")
-    picture = picture.resize((CELL_W - 12, int((CELL_W - 12) * picture.height / picture.width)))
-    sheet.paste(picture.crop((0, 0, CELL_W - 12, PICTURE_H)), (x + 6, y))
+    scale = min((CELL_W - 12) / picture.width, PICTURE_H / picture.height)
+    picture = picture.resize((int(picture.width * scale), int(picture.height * scale)))
+    draw.rectangle((x + 6, y, x + CELL_W - 6, y + PICTURE_H), fill=picture.getpixel((2, 2)))
+    sheet.paste(picture, (x + 6 + (CELL_W - 12 - picture.width) // 2, y + (PICTURE_H - picture.height) // 2))
     passed = row["certified"] == "True"
     draw.ellipse((x + 8, y + PICTURE_H + 12, x + 20, y + PICTURE_H + 24), fill="#00b894" if passed else "#f47230")
     draw.text((x + 26, y + PICTURE_H + 8), names[row["satellite"]], font=name_font, fill="#191919")
