@@ -89,3 +89,21 @@ what flew.
 - `backend/tests/test_builder_cad.py::test_a_step_file_round_trips_to_a_millimetre_stl` fails about one run in
   ten: it asserts the STEP converter's peak memory is over 10 MB, and some runs measure 9.1 MB. This branch does not
   touch that code.
+
+## 10. Found on Dec 19 against twelve more flown satellites (branch `dadmehr_break`)
+
+Nothing below was changed in the code. Each is a question with its evidence. All 21 flown satellites are now seen, so
+any rule changed from these has to be scored on a new set.
+
+- **Mass comes out light on satellites never seen: median 0.72 of flown (0.74 against a second reference).** The
+  tuned seven gave 0.98. Evidence: `v6/experiments/2026-12-19/set2/RESULTS.md`, `second_source/RESULTS.md`.
+- **The bus weighs nearly the same in every design of one size.** Structure is 0.24 kg in every 3U and 0.67 kg in
+  every 6U; the computer is 0.06 kg in all 21. Evidence: `MASS-BREAKDOWN.md`.
+- **Should the page show an expected launch mass beside the sum of parts?** T2S adds no growth allowance. Evidence
+  and the reason a flat factor is not enough: `MASS-GROWTH-HYPOTHESIS.md`.
+- **Should a 3U or larger with wheels get a star tracker unless the sentence says coarse pointing?** 11 of 17 flown
+  carried one; T2S chose one on 5. Evidence: `ATTITUDE.md`.
+- **17 of 21 payloads were placeholder blocks.** The catalog has cameras and little else. Either add instruments or
+  let the sentence state payload mass and size and make sure the reader keeps them (it lost MiRaTA's and RAVAN's).
+- **The reader found no mission type on 3 of 12** (HARP, MiRaTA, PICASSO).
+- **Flown references disagree.** Two sources agree within 10 % on 8 of 18 masses.
