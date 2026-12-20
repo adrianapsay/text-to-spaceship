@@ -48,8 +48,9 @@ form that can be scored.
 
 The heavier the 6U, the lower the frequency. For the RainCube sentence the first mode is sideways (the frame's y
 axis) and carries 77 % of the mass, so it is the whole contents swinging together, not a loose panel. The model
-holds the satellite at the ends of its four rails only. In a real deployer a 6U sits in a dispenser that also
-constrains it along its rails, and real 6U structures tie the stack to the walls at more points.
+holds the satellite at the ends of its four rails only. Some dispensers clamp a 6U along its length (tab-type
+dispensers do), and a real 6U structure may tie the stack to the walls at more points. I did not check either
+against a source tonight.
 
 So two things to check before believing "fails": the boundary condition used for 6U, and how many points tie the
 stack to the frame. Neither was changed here. This is evidence for V7-OPEN section 5.
