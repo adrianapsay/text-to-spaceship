@@ -28,7 +28,7 @@ On the seven development satellites, design mass came out at a median 0.98 of fl
 satellites with a published mass it was 0.72, with five of twelve within 30 % and a range of 0.49 to 1.44. Attitude
 control hardware matched the flown class on 2 of 10. A breakdown by subsystem shows why: everything except the payload
 weighs nearly the same in every design of a given size, while flown satellites of one size differ by a factor of two.
-The catalog also lacks most science instruments, so 19 of 21 payloads were placeholder blocks.
+The catalog also lacks most science instruments, so 17 of 21 payloads were placeholder blocks.
 
 We report these gaps as the main result. The development set flattered the tool, the held-out set did not, and the
 comparison located the error in the bus mass model and the attitude selection rules rather than in the layout. We
