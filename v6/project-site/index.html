@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to Spaceship project</title>
+<meta name="claude:search" content="Project page for Text to Spaceship, a student tool that turns one sentence into a designed CubeSat and checks it. It shows how the tool works, pictures of designs, results against satellites that flew, and what the tool cannot do. Laid out like an engineering report with a title block, figures and tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout idea: an engineering report. A title block on top, a narrow reading column, figures that break wider. */
+:root { --paper:#f3f5f8; --sheet:#ffffff; --ink:#131c26; --muted:#56616e; --line:#d5dbe3; --accent:#1c4fd6; --warn:#a84a00;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif; --mono:"IBM Plex Mono",Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme:dark; --paper:#10151b; --sheet:#171e26; --ink:#e8edf3; --muted:#9aa6b4; --line:#2b3642; --accent:#7ea2ff; --warn:#f0a45c; } }
+:root[data-theme="dark"] { color-scheme:dark; --paper:#10151b; --sheet:#171e26; --ink:#e8edf3; --muted:#9aa6b4; --line:#2b3642; --accent:#7ea2ff; --warn:#f0a45c; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 var(--body); }
+main { max-width:1040px; margin:0 auto; padding:0 20px 80px; }
+h1,h2,h3 { font-family:var(--display); text-wrap:balance; line-height:1.15; margin:0; }
+h2 { font-size:28px; margin:72px 0 14px; } h3 { font-size:18px; margin:0 0 6px; }
+p { max-width:66ch; margin:0 0 14px; } a { color:var(--accent); }
+.label { font:500 12px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+img { max-width:100%; height:auto; display:block; }
+figure { margin:22px 0; } figcaption { font-size:14px; color:var(--muted); margin-top:8px; max-width:70ch; }
+.plate { background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+table { border-collapse:collapse; width:100%; font-size:15px; } th,td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font:500 12px/1.3 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted); } td.n { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.scroll { overflow-x:auto; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.block { display:grid; grid-template-columns:1fr auto; gap:0; border:1px solid var(--ink); margin-top:28px; background:var(--sheet); }
+.block > div { padding:14px 18px; }
+.block .meta { border-left:1px solid var(--ink); display:grid; grid-template-columns:auto auto; gap:4px 18px; align-content:center; font:13px/1.4 var(--mono); }
+.block .meta span:nth-child(odd) { color:var(--muted); }
+.lede { display:grid; grid-template-columns:1.05fr 1fr; gap:36px; align-items:center; margin-top:44px; }
+.lede h1 { font-size:clamp(34px,5.2vw,54px); letter-spacing:-.01em; }
+.lede p.big { font-size:19px; line-height:1.5; margin-top:18px; }
+.sentence { font:500 15px/1.5 var(--mono); border-left:3px solid var(--accent); padding:6px 0 6px 14px; margin:22px 0 0; max-width:48ch; }
+@media (max-width:760px){ .block,.lede { grid-template-columns:1fr; } .block .meta { border-left:0; border-top:1px solid var(--ink); } }
+</style>
+<header>
+  <div class="block">
+    <div><div class="label">Capstone project, UC Berkeley Master of Engineering, 2026 to 2027</div><div style="font:700 20px var(--display);margin-top:4px">Text to Spaceship</div></div>
+    <div class="meta"><span>Version</span><span>V7</span><span>Page drafted</span><span>19 Dec 2026</span><span>Status</span><span>Conceptual design only</span></div>
+  </div>
+  <div class="lede">
+    <div>
+      <h1>One sentence in. A designed CubeSat out, with its checks.</h1>
+      <p class="big">You describe a mission in plain words. The tool chooses real parts from a catalog, works out the power, heat and orbit, packs the parts into the frame, checks the structure for launch, and tells you what passed, what failed and what it could not check.</p>
+      <div class="sentence">"A 12U technology demonstration satellite with electric propulsion and an X-band downlink."</div>
+    </div>
+    <figure style="margin:0"><div class="plate"><img src="assets/page_n4.png" alt="A 12U CubeSat drawn in 3D: two tall units, a stack of boards on four rods, wheels at the base and orange cable runs"></div>
+      <figcaption>What that sentence produced: 28 parts in a 12U frame, 10.1 kg. The layout passes its 7 layout checks. Four other checks fail, and the page says which.</figcaption></figure>
+  </div>
+</header>
+
+<style>
+.facts { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); margin-top:56px; }
+.facts > div { padding:20px 22px 22px; border-right:1px solid var(--line); } .facts > div:last-child { border-right:0; }
+.facts b { display:block; font:700 40px/1 var(--display); margin:8px 0 10px; font-variant-numeric:tabular-nums; }
+.facts p { font-size:14.5px; color:var(--muted); margin:0; }
+@media (max-width:760px){ .facts { grid-template-columns:1fr; } .facts > div { border-right:0; border-bottom:1px solid var(--line); } }
+</style>
+<section class="facts" aria-label="Three results">
+  <div><div class="label">Test sentences with a certified layout</div><b>12 of 12</b><p>Up from 6 of 11 in the version before. "Certified" covers the layout only: fit, clearance, balance, mass.</p></div>
+  <div><div class="label">Of those, another check still fails</div><b>9 of 12</b><p>Temperature range, first vibration frequency, power margin or radiation. Each design's page lists them.</p></div>
+  <div><div class="label">Mass against 12 flown satellites it had never seen</div><b>0.72</b><p>Median of design mass over flown mass. 5 of 12 land within 30 %. On the 7 it was tuned on: 0.98.</p></div>
+</section>
+
+<style>
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:8px; }
+.steps > div { background:var(--sheet); padding:18px 18px 16px; }
+.steps .k { font:500 12px var(--mono); color:var(--accent); }
+.steps p { font-size:14.5px; margin:0; color:var(--muted); }
+@media (max-width:760px){ .steps { grid-template-columns:1fr; } }
+</style>
+<section>
+  <h2>How it works</h2>
+  <p>Six steps, each one a tool that a person or an AI agent can also call on its own. A failed check sends the design back to an earlier step.</p>
+  <div class="steps">
+    <div><div class="k">1</div><h3>Read the sentence</h3><p>Size, orbit, lifetime, payload mass and power, launch. What it could not use is listed, and a sentence with no mission read gets a warning.</p></div>
+    <div><div class="k">2</div><h3>Choose parts</h3><p>From 529 catalog parts with published data. A fix loop swaps a part when a check fails, and logs every swap.</p></div>
+    <div><div class="k">3</div><h3>Work out the budgets</h3><p>Power through eclipse, battery over four orbits, hot and cold cases, orbit life across the solar cycle, radiation dose.</p></div>
+    <div><div class="k">4</div><h3>Pack the layout</h3><p>Boards and units go in a stack on four rods, as in a real CubeSat. Several packers compete. A certifier checks the winner.</p></div>
+    <div><div class="k">5</div><h3>Check the structure</h3><p>First vibration frequency and stress under launch loads, on a model of the frame with the parts in it.</p></div>
+    <div><div class="k">6</div><h3>Say what is true</h3><p>Every check ends as passes, fails, estimate, no published data, or not checked. Missing data never counts as a pass.</p></div>
+  </div>
+</section>
+
+<style>
+.gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; }
+.gallery figure { margin:0; } .gallery .q { font:500 13px/1.45 var(--mono); margin-top:10px; }
+.gallery figcaption { font-size:13.5px; }
+@media (max-width:760px){ .gallery { grid-template-columns:1fr; } }
+</style>
+<section>
+  <h2>Designs</h2>
+  <p>Each picture is the tool's own page for one sentence. Colours are subsystems. Grey rods carry the stack, and the thin orange lines are cable runs.</p>
+  <div class="gallery">
+    <figure><div class="plate"><img src="assets/page_t9.png" alt="3U CubeSat with a camera at one end and a stack of boards"></div><div class="q">"A 3U CubeSat with a camera."</div><figcaption>3.1 kg, 61 % of the volume used. One check fails: the camera sits below its temperature range.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/page_n5.png" alt="6U CubeSat with a long imager in one column and a stack in the other"></div><div class="q">"I need a 6U CubeSat for hyperspectral imaging of farmland at 10 m resolution."</div><figcaption>6.6 kg. The radio brings down 18 % of a day's pictures, and the page says so.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/page_t5.png" alt="3U CubeSat with a large payload block and deployable panels"></div><div class="q">"A 3U satellite with a 40 W radar payload that runs through eclipse."</div><figcaption>Certified layout, but it cannot be powered. The tool reports the shortfall instead of hiding it.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/page_n1.png" alt="3U CubeSat for a radio mission, mostly empty frame with a short stack"></div><div class="q">"A satellite that provides internet of things connectivity for remote sensors."</div><figcaption>1.8 kg. No checks fail.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/page_n3_vibration.png" alt="6U frame coloured by how far it moves in its first vibration mode"></div><div class="q">Vibration view, 6U with a 15 W laser payload</div><figcaption>First mode at 62 Hz, under the 100 Hz guide. The frame model has thin walls and no cross members yet.</figcaption></figure>
+    <figure><div class="plate"><img src="assets/page_n4.png" alt="12U CubeSat"></div><div class="q">"A 12U technology demonstration satellite with electric propulsion and an X-band downlink."</div><figcaption>10.1 kg, 74 Hz. Four checks fail.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Does it match satellites that flew?</h2>
+  <p>We wrote a plain sentence for each of 21 CubeSats that reached orbit, saying only what a customer would know, and compared the tool's design with what was published about the real one. Seven were used while building the tool. Fourteen were held back, and twelve of those have a published mass.</p>
+  <figure><div class="plate"><img src="assets/mass_against_flown.png" alt="Dot plot of design mass over flown mass for 19 satellites in three groups. The tuned group clusters near 1. The held-out groups spread from 0.49 to 1.44."></div>
+    <figcaption>On the seven it was tuned on, mass comes out near the real thing. On satellites it had never seen, it does not. The held-out number is the honest one.</figcaption></figure>
+  <figure><div class="plate"><img src="assets/where_the_mass_goes.png" alt="Stacked bars of design mass by subsystem for 21 satellites, with a black mark for the mass that flew."></div>
+    <figcaption>Why: everything except the payload weighs nearly the same in every design of one size, and the payload is usually an assumed block. Real satellites of one size differ by a factor of two.</figcaption></figure>
+  <div class="scroll"><table>
+    <thead><tr><th>Measure</th><th>Tuned on (7)</th><th>Never seen (12 with a mass)</th></tr></thead>
+    <tbody>
+      <tr><td>Mass, median of design over flown</td><td class="n">0.98</td><td class="n">0.72</td></tr>
+      <tr><td>Mass within 30 % of flown</td><td class="n">6 of 7</td><td class="n">5 of 12</td></tr>
+      <tr><td>Attitude control hardware in the same class</td><td class="n">3 of 7</td><td class="n">2 of 10</td></tr>
+      <tr><td>Size the same</td><td class="n">7 of 7</td><td class="n">14 of 14</td></tr>
+    </tbody></table></div>
+  <p style="margin-top:14px">Flown values are single published figures, often rounded. Every source is in the repository beside the sentence it was used for.</p>
+</section>
+
+<style>
+.limits { columns:2; column-gap:40px; padding:0; margin:14px 0 0; list-style:none; }
+.limits li { break-inside:avoid; padding:10px 0 10px 16px; border-left:3px solid var(--warn); margin-bottom:12px; font-size:15px; }
+@media (max-width:760px){ .limits { columns:1; } }
+</style>
+<section>
+  <h2>What it cannot do</h2>
+  <p>This is a conceptual design tool. Nothing it produces is flight-qualified.</p>
+  <ul class="limits">
+    <li><b>Certified means the layout only.</b> A design can have a certified layout and still fail on heat, vibration, power or radiation.</li>
+    <li><b>Most payloads are a placeholder block.</b> The catalog has cameras and radios, but no radiometers, spectrometers or radars.</li>
+    <li><b>It under-builds attitude control.</b> It gave no star tracker to any of the held-out satellites that flew one.</li>
+    <li><b>The ribs that hold the stack are assumed, not designed.</b> Heavy 6U and 12U designs fall under the 100 Hz guide.</li>
+    <li><b>No heater is designed.</b> Imagers that need 10 °C sit near 0 °C in the estimate, and the page says how much heat would fix it.</li>
+    <li><b>1U and 2U get parts and budgets but no layout.</b></li>
+    <li><b>The sentence reader works by fixed patterns.</b> It misses wordings it has not met. It warns when it reads no mission at all.</li>
+    <li><b>Cable lengths are shortest routes.</b> Bend radius, tie-down points and tool access are not checked.</li>
+    <li><b>Earth orbit only,</b> up to 12U.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How it got here</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Version</th><th>What it added</th></tr></thead>
+    <tbody>
+      <tr><td class="n">V1, V2</td><td>A packing optimiser: given parts as 3D files, find layouts in a CubeSat frame and prove each one fits.</td></tr>
+      <tr><td class="n">V3</td><td>The CubeSat Builder: a questionnaire that picks real commercial parts, with the analysis behind every number.</td></tr>
+      <tr><td class="n">V4</td><td>A pipeline of stages with a certifier, a command line, and tools an AI agent can call.</td></tr>
+      <tr><td class="n">V5, V6</td><td>One sentence instead of a questionnaire. A fix loop that swaps parts when checks fail. A page that shows the design and its checks. Checks in Autodesk Fusion.</td></tr>
+      <tr><td class="n">V7</td><td>A CubeSat as a stack of slices with rails, rods, mounts and cables. The same parts on every run. Scored against satellites that flew.</td></tr>
+    </tbody></table></div>
+</section>
+
+<style>
+.team { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:8px; }
+.team div { background:var(--sheet); padding:14px 16px; font-size:15px; } .team .label { display:block; margin-bottom:4px; }
+@media (max-width:760px){ .team { grid-template-columns:1fr 1fr; } }
+</style>
+<section>
+  <h2>Team</h2>
+  <div class="team">
+    <div><span class="label">Student</span>Adrian Apsay</div>
+    <div><span class="label">Student</span>Dadmehr Ghasemfar</div>
+    <div><span class="label">Student</span>Sebastian Shunda</div>
+    <div><span class="label">Student</span>Huai-Yi Wang</div>
+  </div>
+  <p style="margin-top:14px">Advised by Douglas McGowan. Faculty: Kosa Goucher-Lambert. Built with AI coding agents; the people set the problem, chose the models of the satellite, and checked the results against real hardware.</p>
+  <p class="label" style="margin-top:28px">Draft page. Links to the code, the live demo and the report go here once the team decides what is public.</p>
+</section>
+
+</main>
+</body>
+</html>
