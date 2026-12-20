@@ -14,3 +14,5 @@ Times are the workspace clock. Every result in this folder has its data file bes
 | 16:58 | Mass by subsystem for all 21: the bus without payload is nearly constant per size (3U median 2.59 kg, 6U median 4.47 kg), so the total follows a default payload | `MASS-BREAKDOWN.md`, `mass_breakdown.csv`, `figures/where_the_mass_goes.png` |
 | 17:02 | Nine screenshots of the live page; project site draft built from them and the figures, private preview made | `images/page_*.png`, `v6/project-site/` |
 | 17:05 | Demo clip filmed from the real page (18 s: type, cut, turn, vibration, thermal). Added to the project site. Portfolio page draft made | `images/t2s_demo.mp4`, `images/demo_clip_frames.jpg`, `v6/project-site/portfolio/` |
+| 17:09 | Run-to-run check: 13 sentences x 2 hash seeds, all identical to each other and to the saved designs | determinism/RESULTS.md, determinism.csv |
+| 17:09 | Tests-on-push workflow added (not yet run on GitHub); paper drafts | .github/workflows/tests.yml, v6/docs/paper/ |
