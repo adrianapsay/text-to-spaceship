@@ -27,3 +27,17 @@ Two values came back with a stray sign in front. Before any of this goes in a pa
 - For the paper, report both columns and say which source each mass came from.
 - For the six with large gaps, find a third source (the mission's own paper or the launch provider's manifest).
 - Do not change `flown.json` from this check alone: the first source's value stays until a person confirms the page.
+
+## Third source for the largest gaps (added the same evening)
+
+| Satellite | eoPortal | Gunter's | Third source | Verdict |
+|---|---|---|---|---|
+| HaloSat | 12 kg | 6 kg | "HaloSat is a 12.0 kg CubeSat", the mission team's instrument paper (NASA NTRS 20200003053) | eoPortal is right |
+| HARP | 6 kg | 4 kg | "with a mass of 6 kilograms", Utah State University's end-of-mission release (the bus builder) | eoPortal is right |
+| OPS-SAT | 5.4 kg | 7 kg | Wikipedia's infobox says 7 kg launch mass | not settled |
+
+So the second reference was wrong on the two largest gaps, and both errors made T2S look better. With those two put
+right, the second-reference medians are 1.00 (tuned seven) and 0.74 (never seen, 6 of 12 within 30 %).
+GOMX-3, GOMX-4B and MiRaTA still need a third source. The first source's values stay in `flown.json`.
+
+Lesson for the paper: prefer the mission team's own paper for mass, and say so in the method.
