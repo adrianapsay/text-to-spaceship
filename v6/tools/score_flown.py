@@ -42,10 +42,20 @@ def same(ours, flown):
     return ours == flown
 
 
-def score_one(flown):
+def score_one(flown, parts=None):
+    """`parts` is a designer's own list ([{catalog_id, qty, slot}]): those parts are checked and none is swapped. A list
+    with no payload gets the app's own payload for the sentence, so every designer carries the same payload."""
     from t2s.builder import catalog
     from t2s_v6 import design
-    record, found, analysis, fix_log = design.fix_loop_with_size(flown["sentence"], None, {})
+    if parts is None:
+        record, found, analysis, fix_log = design.fix_loop_with_size(flown["sentence"], None, {})
+    else:
+        # the app's placeholder block for a payload it does not carry is left to the app, for every designer alike
+        parts = [part for part in parts if not str(part["catalog_id"]).startswith("payload-block-")]
+        chosen, overrides, left_out = design.designer_parts(parts)
+        if "payload" in chosen and chosen["payload"]["component"] is None:
+            del chosen["payload"]
+        record, found, analysis = design.builder_design(flown["sentence"], None, {}, overrides=overrides, flown=chosen)
     rows = [row for row in design.part_rows(analysis) if not row.get("missing")]
     kinds = set(row["category"] for row in rows)
     deployable = False

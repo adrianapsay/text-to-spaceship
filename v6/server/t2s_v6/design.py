@@ -91,7 +91,7 @@ def builder_design(statement, size_u, preferences, selections=None, overrides=No
     payload_by_size(design, found, size_u or stated["size_u"], overrides)
     # You named the size and no pixel size: the camera may take at most half of the satellite. The sharpest catalog
     # cameras are 2U long, and the picker ranks by sharpness, so it put one in a 3U with no room for the rest. A pixel
-    # size you state is a requirement and lifts this (a Dove is a 3U that is nearly all telescope); with no size
+    # size you state is a requirement and lifts this (some 3U imagers that flew are nearly all telescope); with no size
     # named, the size follows the camera.
     pixel_given = ((design.get("answers") or {}).get("imaging.gsd_m") or {}).get("source") == "statement"
     recommend.CAMERA_SHARE_MAX = CAMERA_SHARE if stated["size_u"] and not pixel_given else None
