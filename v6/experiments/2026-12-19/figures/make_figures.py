@@ -1,0 +1,67 @@
+"""Draws the figures of 2026-12-19 from the data files beside them. Run from the repository root:
+    python v6/experiments/2026-12-19/figures/make_figures.py
+"""
+import csv
+import json
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+V6 = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+INK = "#191919"
+MUTED = "#666666"
+GRID = "#e4e4e4"
+SETS = [("set1_tuned", "Tuned on these (7)", "#257de0"), ("set1_held_out", "Held out, Dec 1 (2)", "#f47230"), ("set2_held_out", "Held out, Dec 19 (10)", "#00b894")]
+
+
+def names():
+    out = {}
+    for file_name in ("flown.json", "flown_set2.json"):
+        for flown in json.load(open(os.path.join(V6, "reference", file_name), encoding="utf-8")):
+            out[flown["id"]] = "%s (%gU)" % (flown["name"].split(" (")[0], flown["size_u"])
+    return out
+
+
+def mass_against_flown():
+    rows = [row for row in csv.DictReader(open(os.path.join(V6, "experiments", "three_designers", "scores.csv"))) if row["designer"] == "A" and row["mass_ratio"]]
+    label = names()
+    ordered = []
+    for key, title, colour in SETS:
+        group = sorted([row for row in rows if row["set"] == key], key=lambda row: float(row["mass_ratio"]))
+        ordered += [(row, colour) for row in group]
+    figure, axis = plt.subplots(figsize=(8.2, 6.4), dpi=160)
+    axis.axvspan(0.7, 1.3, color="#f1f1f1", zorder=0)
+    axis.axvline(1.0, color=MUTED, linewidth=1, zorder=1)
+    for position, (row, colour) in enumerate(ordered):
+        value = float(row["mass_ratio"])
+        axis.plot([1.0, value], [position, position], color=colour, linewidth=2, solid_capstyle="round", zorder=2)
+        axis.plot([value], [position], "o", color=colour, markersize=8, markeredgecolor="white", markeredgewidth=1.5, zorder=3)
+        axis.text(value + (0.03 if value >= 1 else -0.03), position, "%.2f" % value, va="center", ha="left" if value >= 1 else "right", fontsize=9, color=INK)
+    axis.set_yticks(range(len(ordered)))
+    axis.set_yticklabels([label[row["satellite"]] for row, colour in ordered], fontsize=9, color=INK)
+    axis.invert_yaxis()
+    axis.set_xlim(0.3, 1.65)
+    axis.set_xlabel("Mass of the T2S design / mass of the satellite that flew", fontsize=10, color=MUTED)
+    axis.text(1.0, -1.1, "same as flown", ha="center", fontsize=8.5, color=MUTED)
+    axis.text(0.705, len(ordered) - 0.35, "within 30 %", fontsize=8.5, color=MUTED, va="bottom")
+    for side in ("top", "right", "left"):
+        axis.spines[side].set_visible(False)
+    axis.spines["bottom"].set_color(GRID)
+    axis.tick_params(axis="both", length=0, colors=MUTED)
+    axis.grid(axis="x", color=GRID, linewidth=0.6)
+    axis.set_axisbelow(True)
+    handles = [plt.Line2D([0], [0], marker="o", color=colour, linewidth=2, markersize=7, markeredgecolor="white", label=title) for key, title, colour in SETS]
+    figure.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.012, 0.915), ncol=3, frameon=False, fontsize=9, labelcolor=INK, handletextpad=0.5, columnspacing=1.6)
+    figure.suptitle("The mass match does not carry over to satellites the code has never seen", x=0.02, y=0.985, ha="left", fontsize=12.5, color=INK, weight="bold")
+    figure.text(0.02, 0.925, "Fixed picker, V7 code, 19 flown CubeSats with a published mass. No layout packed.", fontsize=9.5, color=MUTED)
+    figure.tight_layout(rect=(0, 0, 1, 0.86))
+    figure.savefig(os.path.join(HERE, "mass_against_flown.png"), facecolor="white")
+    plt.close(figure)
+
+
+if __name__ == "__main__":
+    mass_against_flown()
+    print("wrote figures to", HERE)

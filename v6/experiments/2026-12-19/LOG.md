@@ -9,3 +9,4 @@ Times are the workspace clock. Every result in this folder has its data file bes
 | 16:45 | Second set of flown CubeSats written and committed BEFORE any of them was run: 12 satellites, 10 with a published mass, all from eoPortal pages read today | `v6/reference/flown_set2.json` |
 | 16:46 | Fixed picker run on the second set, once, no code change: mass median 0.72 of flown, 4 of 10 within 30 %, attitude class right on 2 of 8 | `set2/RESULTS.md`, `set2/set2_table.csv`, `set2/flown_score.json` |
 | 16:52 | Experiment machinery frozen: 21 shuffled sentences with neutral ids, prompts for the two agent designers, blind-copy tool (0 satellite names left in the copy, and it runs), fixed-picker arm run and scored for all 21 | `v6/experiments/three_designers/` |
+| 16:53 | First figure: mass of the T2S design against flown, 19 satellites in three sets | `figures/mass_against_flown.png`, drawn by `figures/make_figures.py` from `three_designers/scores.csv` |
