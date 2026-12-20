@@ -27,3 +27,5 @@ Times are the workspace clock. Every result in this folder has its data file bes
 | 18:36 | Full designs for the flown sentences: 18 of 21 finished, 17 certified, 13 with first frequency over 100 Hz; hourly update 2 sent | flown_layouts/flown_layouts.csv |
 | 18:50 | All 21 flown sentences designed end to end: 20 certify, 16 over 100 Hz, 18 distinct part lists; contact sheet | flown_layouts/RESULTS.md, flown_layouts.csv, flown_layouts_sheet.png |
 | 19:37 | Second full pass of the 21 flown sentences under another hash seed: 11 done, all identical so far; hourly update 3 sent | determinism/full_runs.csv |
+| 20:30 | Second full pass finished: 21 of 21 identical in parts, layout and first frequency | determinism/RESULTS.md, full_runs.csv |
+| 20:31 | Final V6 test run on the last commit; bundle built; servers stopped | /home/claude/dadmehr_break.bundle |
