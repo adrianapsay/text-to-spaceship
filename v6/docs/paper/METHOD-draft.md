@@ -4,7 +4,7 @@ Draft of 2026-12-19. Describes only what exists in the repository. Parts not yet
 
 ## 4.1 Reference satellites
 
-We collected 21 CubeSats of 3U or 6U that reached low Earth orbit between 2012 and 2019, in three groups. Seven were
+We collected 21 CubeSats of 3U or 6U that reached low Earth orbit between 2012 and 2021, in three groups. Seven were
 used while developing the tool (the tuned set). Two were held out on 1 December 2026. Twelve were collected on
 19 December 2026 from mission pages we had not used, and their records were committed to version control before the
 tool was run on any of them. For each satellite we recorded size, mass, orbit, solar power, battery energy, average
@@ -24,7 +24,7 @@ blind to the outcome; section 7 discusses this. The 21 sentences were shuffled a
 
 ## 4.3 Designers
 
-**A, the fixed picker.** The tool's rule-based reader and part picker with its fix loop. It is deterministic: 13
+**A, the fixed picker.** The tool's rule-based reader and part picker with its fix loop. It is deterministic: 13 test
 sentences designed twice under different hash seeds gave identical part lists and layouts.
 
 **B, an agent with the tools (not yet run).** A language model given the sentence, the catalog, and the tool's
