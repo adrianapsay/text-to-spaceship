@@ -19,6 +19,10 @@ The protocol is `v6/docs/EXPERIMENT.md`. This folder is the machinery. Frozen on
   run, so A needs one run per sentence.
 - Check on the scorer: scoring A's saved part lists gives the same mass as the app's own run for all 21 sentences.
 - Check on blindness: `blind_copy.py` reports 0 places that still name a satellite, and the copy designs a satellite.
+- A leak found and closed the same evening: the copy had included the project site drafts (`v6/project-site`), whose
+  figures name the satellites and show their flown masses. Text search cannot see inside a picture. The folder is now
+  left out. Before the agents run, list every image and video in the copy and look at each one.
+- Layout and the structure check were run for A on all 21 sentences: `v6/experiments/2026-12-19/flown_layouts/`.
 
 ## Still to do: designers B and C
 
