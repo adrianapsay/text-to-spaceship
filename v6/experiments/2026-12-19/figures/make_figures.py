@@ -62,6 +62,46 @@ def mass_against_flown():
     plt.close(figure)
 
 
+PARTS = [("payload", "Payload", "#257de0"), ("structure", "Structure", "#f47230"), ("power", "Power", "#00b894"), ("attitude", "Attitude", "#f2a600"),
+         ("radio", "Radio", "#ee7fac"), ("computer", "Computer", "#008a17"), ("propulsion", "Propulsion", "#6a4ce2"), ("other", "Harness and other", "#ec4647")]
+
+
+def where_the_mass_goes():
+    rows = list(csv.DictReader(open(os.path.join(os.path.dirname(HERE), "mass_breakdown.csv"))))
+    order = {"set1_tuned": 0, "set1_held_out": 1, "set2_held_out": 2}
+    rows.sort(key=lambda row: (int(float(row["size_u"])), order[row["set"]], float(row["mass_t2s_kg"])))
+    figure, axis = plt.subplots(figsize=(8.6, 7.2), dpi=160)
+    for position, row in enumerate(rows):
+        left = 0.0
+        for key, title, colour in PARTS:
+            width = float(row[key + "_kg"])
+            if width > 0:
+                axis.barh(position, width, left=left, height=0.62, color=colour, edgecolor="white", linewidth=1.2)
+            left += width
+        if row["mass_flown_kg"]:
+            flown = float(row["mass_flown_kg"])
+            axis.plot([flown, flown], [position - 0.42, position + 0.42], color=INK, linewidth=2.2, solid_capstyle="butt", zorder=4)
+    axis.set_yticks(range(len(rows)))
+    axis.set_yticklabels(["%s (%sU)%s" % (row["name"].split(" (")[0], int(float(row["size_u"])), "" if row["set"] == "set1_tuned" else " *") for row in rows], fontsize=9, color=INK)
+    axis.invert_yaxis()
+    axis.set_xlabel("Mass, kg", fontsize=10, color=MUTED)
+    for side in ("top", "right", "left"):
+        axis.spines[side].set_visible(False)
+    axis.spines["bottom"].set_color(GRID)
+    axis.tick_params(axis="both", length=0, colors=MUTED)
+    axis.grid(axis="x", color=GRID, linewidth=0.6)
+    axis.set_axisbelow(True)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=colour, label=title) for key, title, colour in PARTS]
+    handles.append(plt.Line2D([0], [0], color=INK, linewidth=2.2, label="Mass that flew"))
+    figure.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.012, 0.925), ncol=5, frameon=False, fontsize=8.5, labelcolor=INK, handlelength=1.2, columnspacing=1.2)
+    figure.suptitle("The bus weighs the same whatever the mission: only the payload moves", x=0.02, y=0.985, ha="left", fontsize=12.5, color=INK, weight="bold")
+    figure.text(0.02, 0.94, "Fixed picker, V7 code, by subsystem. * = satellite the code was not tuned on. No mark = flown mass not published.", fontsize=9, color=MUTED)
+    figure.tight_layout(rect=(0, 0, 1, 0.86))
+    figure.savefig(os.path.join(HERE, "where_the_mass_goes.png"), facecolor="white")
+    plt.close(figure)
+
+
 if __name__ == "__main__":
     mass_against_flown()
+    where_the_mass_goes()
     print("wrote figures to", HERE)
