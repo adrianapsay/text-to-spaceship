@@ -1,0 +1,27 @@
+# Runs the V6 tests and V4's fast suite on every push and pull request.
+# Written on 2026-12-19 and NOT yet run on GitHub: the first run may need a fix (system libraries, time limits).
+# The same commands pass on a fresh clone on Linux with uv.
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: ../v6/server:../v4/server:..:src
+      T2S_V4_WORKERS: "0"
+      T2S_V4_DATA: ${{ runner.temp }}/t2sdata
+      NUMBA_CACHE_DIR: ${{ runner.temp }}/numba
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: System libraries the mesher needs
+        run: sudo apt-get update && sudo apt-get install -y libglu1-mesa libxft2 libxcursor1 libxinerama1 libxrender1 libgl1 libfontconfig1
+      - name: V6 tests
+        working-directory: backend
+        run: uv run --frozen python -m pytest ../v6/tests -q -p no:cacheprovider
+      - name: V4 fast suite
+        working-directory: backend
+        run: uv run --frozen python -m pytest ../v4/tests -m "not slow" -q -p no:cacheprovider
