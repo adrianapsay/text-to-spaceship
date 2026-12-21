@@ -1,0 +1,112 @@
+{
+ "format": "t2s-brief/1",
+ "id": "a-3u-cubesat-that-tracks-ships-by-ais-an",
+ "title": "A 3U CubeSat that tracks ships by AIS and measures the atmosphere by GPS radio o",
+ "category": "simple",
+ "difficulty": 3,
+ "mission_summary": "A 3U CubeSat that tracks ships by AIS and measures the atmosphere by GPS radio occultation, in a 500 km sun-synchronous orbit.",
+ "form_factor": "3U",
+ "required_parts": [
+  {
+   "catalog_id": "lib-isis-structure-3u",
+   "qty": 1,
+   "slot": "structure",
+   "subsystem": "structure"
+  },
+  {
+   "catalog_id": "payload-block-90x90x50-500g-2000mw",
+   "qty": 1
+  },
+  {
+   "catalog_id": "lib-nss-nctr-m002",
+   "qty": 3,
+   "slot": "magnetorquer",
+   "subsystem": "adcs"
+  },
+  {
+   "catalog_id": "lib-needronix-eagle-fss",
+   "qty": 5,
+   "slot": "sun_sensor",
+   "subsystem": "adcs"
+  },
+  {
+   "catalog_id": "lib-sstl-sgr-ligo",
+   "qty": 1,
+   "slot": "gnss",
+   "subsystem": "gnss"
+  },
+  {
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "qty": 1,
+   "slot": "radio_ttc",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-nanoavionics-uhf-antenna-1x2u",
+   "qty": 1,
+   "slot": "antenna_ttc",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-aac-kryten-m3",
+   "qty": 1,
+   "slot": "obc",
+   "subsystem": "obc"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanopower-p31u",
+   "qty": 1,
+   "slot": "eps",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-gomspace-msp-a-1-1",
+   "qty": 4,
+   "slot": "solar",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-aac-photon-sd-3u",
+   "qty": 2,
+   "slot": "solar",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanopower-bp4",
+   "qty": 1,
+   "slot": "battery",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-cubespace-cubewheel-cw0017",
+   "qty": 3,
+   "slot": "wheels"
+  },
+  {
+   "catalog_id": "lib-isis-txs2",
+   "qty": 1,
+   "slot": "radio_data"
+  },
+  {
+   "catalog_id": "lib-isis-sband-patch-sspa",
+   "qty": 1,
+   "slot": "antenna_data"
+  }
+ ],
+ "constraints": {
+  "max_mass_kg": 6.0,
+  "required_subsystems": [
+   "structure",
+   "adcs",
+   "gnss",
+   "comms",
+   "obc",
+   "power"
+  ]
+ },
+ "preferences": {},
+ "expected": {
+  "feasible": true,
+  "reason": "V6 run: the Builder's own picks from the catalog with the library added."
+ }
+}

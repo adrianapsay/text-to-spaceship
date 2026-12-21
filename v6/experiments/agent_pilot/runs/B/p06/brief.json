@@ -1,0 +1,105 @@
+{
+ "format": "t2s-brief/1",
+ "id": "a-12u-cubesat-that-takes-3-m-colour-pict",
+ "title": "A 12U CubeSat that takes 3 m colour pictures of cities and raises its orbit with",
+ "category": "simple",
+ "difficulty": 3,
+ "mission_summary": "A 12U CubeSat that takes 3 m colour pictures of cities and raises its orbit with an electric thruster.",
+ "form_factor": "12U",
+ "required_parts": [
+  {
+   "catalog_id": "gomspace-nanostructure-12u",
+   "qty": 1,
+   "slot": "structure",
+   "subsystem": "structure"
+  },
+  {
+   "catalog_id": "satlantis-isim-90",
+   "qty": 1,
+   "slot": "payload",
+   "subsystem": "payload"
+  },
+  {
+   "catalog_id": "lib-adcole-mai-400",
+   "qty": 1,
+   "slot": "adcs",
+   "subsystem": "adcs"
+  },
+  {
+   "catalog_id": "lib-sstl-sgr-ligo",
+   "qty": 1,
+   "slot": "gnss",
+   "subsystem": "gnss"
+  },
+  {
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "qty": 1,
+   "slot": "radio_ttc",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-nanoavionics-uhf-antenna-1x1u",
+   "qty": 1,
+   "slot": "antenna_ttc",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "satlab-srx-8",
+   "qty": 1,
+   "slot": "radio_data",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-spacemanic-eddie-obc",
+   "qty": 1,
+   "slot": "obc",
+   "subsystem": "obc"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanopower-p31u",
+   "qty": 1,
+   "slot": "eps",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-gomspace-msp-a-1-1",
+   "qty": 7,
+   "slot": "solar",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanopower-bpx-100wh",
+   "qty": 1,
+   "slot": "battery",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-enpulsion-nano-r3",
+   "qty": 1,
+   "slot": "propulsion"
+  },
+  {
+   "catalog_id": "lib-endurosat-xband-4x4-patch",
+   "qty": 1,
+   "slot": "antenna_data"
+  }
+ ],
+ "constraints": {
+  "max_mass_kg": 24.0,
+  "required_subsystems": [
+   "structure",
+   "payload",
+   "adcs",
+   "gnss",
+   "comms",
+   "obc",
+   "propulsion",
+   "power"
+  ]
+ },
+ "preferences": {},
+ "expected": {
+  "feasible": true,
+  "reason": "V6 run: the Builder's own picks from the catalog with the library added."
+ }
+}

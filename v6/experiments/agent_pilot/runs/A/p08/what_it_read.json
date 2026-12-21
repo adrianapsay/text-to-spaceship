@@ -1,0 +1,116 @@
+{
+ "found": {
+  "found": [
+   {
+    "qid": "mission.type",
+    "value": "earth_observation",
+    "why": "from the words: pictures (taking pictures of the Earth)"
+   },
+   {
+    "qid": "comms.licence",
+    "value": "amateur",
+    "why": "from the words: student (an amateur or educational mission)"
+   },
+   {
+    "qid": "propulsion.need",
+    "value": "none",
+    "why": "you did not ask for a thruster and gave no mission length, so none is added"
+   }
+  ],
+  "not_used": [],
+  "stated_prefs": {
+   "cost_performance": 0.0,
+   "_why_cost": "you asked for the lowest cost"
+  }
+ },
+ "fix_log": [
+  {
+   "slot": "eps",
+   "tried": "AAC Clyde Space STARBUCK-NANO",
+   "kept": false,
+   "why": "it is not compatible: STARBUCK-NANO: data link"
+  },
+  {
+   "slot": "eps",
+   "tried": "ISISPACE ICEPS2 Compact Electrical Power System (Type A)",
+   "kept": false,
+   "why": "it is not compatible: ICEPS2 Compact Electrical Power System (Type A): data link"
+  },
+  {
+   "slot": "eps",
+   "tried": "AAC Clyde Space STARBUCK-NANO",
+   "kept": false,
+   "why": "it is not compatible: STARBUCK-NANO: data link"
+  },
+  {
+   "slot": "eps",
+   "replaced": "GomSpace NanoPower P31u",
+   "with": "GomSpace NanoPower P60 Dock",
+   "kept": true,
+   "why": "GomSpace NanoPower P31u is not compatible: NanoPower P31u: data link"
+  },
+  {
+   "slot": "battery",
+   "replaced": "NanoAvionics (Kongsberg NanoAvionics) CubeSat battery pack 2S2P (EPS 1.0)",
+   "with": "GomSpace NanoPower BP4",
+   "kept": true,
+   "why": "NanoAvionics (Kongsberg NanoAvionics) CubeSat battery pack 2S2P (EPS 1.0) is not compatible: CubeSat battery pack 2S2P (EPS 1.0): data link"
+  },
+  {
+   "slot": "gnss",
+   "tried": "SkyFox Labs piNAV-NG/FM (Flight Model)",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "tried": "Spacemanic CZ s.r.o. Celeste",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "tried": "Septentrio mosaic-X5",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "tried": "Ecuadorian Space Agency GCA02 \u2013HIGH GAIN L1 GNSS ACTIVE PATCH ANTENNA",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "tried": "Hyperion Technologies GNSS200",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "tried": "SkyFox Labs s.r.o. piNAV-NG - Space-Friendly\u2122 CubeSat GPS L1 C/A Receiver with DROP",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "replaced": "Spacemanic Celeste",
+   "with": "Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
+   "kept": true,
+   "why": "Spacemanic Celeste is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "tried": "Spacemanic CZ s.r.o. Murgas",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "replaced": "GomSpace NanoCom AX100",
+   "with": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "kept": true,
+   "why": "GomSpace NanoCom AX100 is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  }
+ ]
+}

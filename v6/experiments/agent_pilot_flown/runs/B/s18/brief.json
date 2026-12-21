@@ -1,0 +1,113 @@
+{
+ "format": "t2s-brief/1",
+ "id": "a-6u-cubesat-that-measures-ions-and-neut",
+ "title": "A 6U CubeSat that measures ions and neutral gas in the upper atmosphere with a 0",
+ "category": "simple",
+ "difficulty": 3,
+ "mission_summary": "A 6U CubeSat that measures ions and neutral gas in the upper atmosphere with a 0.57 kg mass spectrometer that needs 1.6 W and three small magnetometers, deployed from the ISS at 400 km.",
+ "form_factor": "6U",
+ "required_parts": [
+  {
+   "catalog_id": "aac-clyde-space-zaphod-6u",
+   "qty": 1,
+   "slot": "structure",
+   "subsystem": "structure"
+  },
+  {
+   "catalog_id": "payload-block-90x90x50-570g-2000mw",
+   "qty": 1
+  },
+  {
+   "catalog_id": "lib-nanoavionics-rw0",
+   "qty": 3,
+   "slot": "wheels",
+   "subsystem": "adcs"
+  },
+  {
+   "catalog_id": "lib-nss-nctr-m002",
+   "qty": 3,
+   "slot": "magnetorquer",
+   "subsystem": "adcs"
+  },
+  {
+   "catalog_id": "lib-needronix-eagle-fss",
+   "qty": 5,
+   "slot": "sun_sensor",
+   "subsystem": "adcs"
+  },
+  {
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "qty": 1,
+   "slot": "radio_ttc",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-nanoavionics-uhf-antenna-1x1u",
+   "qty": 1,
+   "slot": "antenna_ttc",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-satlab-srs3",
+   "qty": 1,
+   "slot": "radio_data",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanocom-ant2150",
+   "qty": 1,
+   "slot": "antenna_data",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-aac-kryten-m3",
+   "qty": 1,
+   "slot": "obc",
+   "subsystem": "obc"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanopower-p31u",
+   "qty": 1,
+   "slot": "eps",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-gomspace-msp-a-1-1",
+   "qty": 6,
+   "slot": "solar",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "endurosat-6u-deployable-solar-panel",
+   "qty": 2,
+   "slot": "solar",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanopower-bpx-100wh",
+   "qty": 1,
+   "slot": "battery",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-sstl-sgr-ligo",
+   "qty": 1,
+   "slot": "gnss"
+  }
+ ],
+ "constraints": {
+  "max_mass_kg": 12.0,
+  "required_subsystems": [
+   "structure",
+   "adcs",
+   "comms",
+   "obc",
+   "power"
+  ]
+ },
+ "preferences": {},
+ "expected": {
+  "feasible": true,
+  "reason": "V6 run: the Builder's own picks from the catalog with the library added."
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "found": {
+  "found": [
+   {
+    "qid": "mission.type",
+    "value": "earth_observation",
+    "why": "from the words: pictures (taking pictures of the Earth)"
+   },
+   {
+    "qid": "imaging.subject",
+    "value": [
+     "urban"
+    ],
+    "why": "from the words: cities (cities)"
+   },
+   {
+    "qid": "propulsion.need",
+    "value": "maneuver",
+    "why": "from the words: thruster (propulsion)"
+   }
+  ],
+  "not_used": [],
+  "stated_prefs": {}
+ },
+ "fix_log": [
+  {
+   "slot": "propulsion",
+   "replaced": "ThrustMe NPT30-I2 1U",
+   "with": "Bradford Space (Deep Space Industries heritage) Comet-1000",
+   "kept": true,
+   "why": "ThrustMe NPT30-I2 1U is not compatible: NPT30-I2 1U: supply voltage"
+  },
+  {
+   "slot": "gnss",
+   "tried": "SkyFox Labs piNAV-NG/FM (Flight Model)",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "tried": "Spacemanic CZ s.r.o. Celeste",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "tried": "Septentrio mosaic-X5",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "replaced": "Spacemanic Celeste",
+   "with": "Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
+   "kept": true,
+   "why": "Spacemanic Celeste is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "tried": "EXA (Ecuadorian Space Agency) SST01: Secure FHSS Cubesat UHF Transceiver",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "tried": "Spacemanic CZ s.r.o. Murgas",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "replaced": "GomSpace NanoCom AX100",
+   "with": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "kept": true,
+   "why": "GomSpace NanoCom AX100 is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "tried": "GomSpace NanoMind A3200",
+   "kept": false,
+   "why": "it is not compatible: Comet-1000: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "GomSpace NanoMind A3200",
+   "kept": false,
+   "why": "it is not compatible: Comet-1000: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Spacemanic CZ s.r.o. Deep Thought OBC",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "tried": "AAC Clyde Space Kryten-M3",
+   "kept": false,
+   "why": "it adds an incompatible check"
+  },
+  {
+   "slot": "obc",
+   "tried": "AAC Clyde Space KRYTEN-M3",
+   "kept": false,
+   "why": "it adds an incompatible check"
+  },
+  {
+   "slot": "obc",
+   "tried": "Xiphos Systems (Epiq) Q7S",
+   "kept": false,
+   "why": "it is not compatible: PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur): data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Xiphos Systems Q7",
+   "kept": false,
+   "why": "it is not compatible: PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur): data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Xiphos (Epiq Solutions) Q7 processor card (flight model Q7S)",
+   "kept": false,
+   "why": "it is not compatible: PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur): data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "AAC Clyde Space Sirius OBC LEON3FT",
+   "kept": false,
+   "why": "it is not compatible: PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur): data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "AAC Clyde Space Sirius TCM LEON3FT",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Xiphos Systems (Epiq) Q8",
+   "kept": false,
+   "why": "it is not compatible: PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur): data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "STEEL Electronique MOBC",
+   "kept": false,
+   "why": "it adds an incompatible check"
+  },
+  {
+   "slot": "obc",
+   "tried": "Xiphos Systems (Epiq) Q8J",
+   "kept": false,
+   "why": "it is not compatible: PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur): data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "C3S Electronics Development OBC",
+   "kept": false,
+   "why": "it is not compatible: PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur): data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "KP Labs Leopard DPU (Data Processing Unit)",
+   "kept": false,
+   "why": "it is not compatible: PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur): data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "ISISPACE iOBC",
+   "kept": false,
+   "why": "it is not compatible: SRX-8 X-band Transmitter: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Innoflight CFC-400",
+   "kept": false,
+   "why": "it is not compatible: SRX-8 X-band Transmitter: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Craft Prospect Ltd SpaceWire Router",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "2NDSpace MASTER OBC - Satellite On-Board Computer",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Sitle Sitle Ethernet switch ES-01",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Colossus Colossus Pelican SSD",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "TakeMe2Space ZeroCube",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Colossus Colossus Kestrel GPU Platform",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "CAVU AEROSPACE OBC PRO2",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "ZAITRA SKAIDOCK",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "TakeMe2Space CMCube",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "KP Labs Leopard - Edge Processing for Nano and Micro Satellites",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Colossus Colossus Falcon GPU Platform",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Innoflight CFC-500-1",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Cambrian Works, Inc. GigCompute (GC-002003)",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Innoflight CFC-500-3",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "CAVU AEROSPACE CDH-FS",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "EnduroSat Onboard Computer (OBC)",
+   "kept": false,
+   "why": "it is not compatible: Onboard Computer (OBC): supply voltage"
+  },
+  {
+   "slot": "obc",
+   "tried": "CesiumAstro SBC-1461",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "STEEL ELECTRONIQUE NINANO - On Board Computer for Nanosatellites",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Xiphos Xiphos Q9 Versal Computer-on-Module",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "TakeMe2Space Hosted Payload Control Board",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Space Products and Innovation (SPiN) MA61C SmallSat",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "ReliaSat RADSP-22-A",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Berlin Space Technologies CDH-110",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "CAVU AEROSPACE Instrument Control Unit (ICU)",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "Beyond Gravity FoX Payload Processor",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "tried": "DSI Aerospace GmbH On-Board Computer",
+   "kept": false,
+   "why": "it is not compatible: SGR-Ligo: data link"
+  },
+  {
+   "slot": "obc",
+   "replaced": "Spacemanic CZ s.r.o. Eddie OBC v4a",
+   "kept": false,
+   "why": "Spacemanic CZ s.r.o. Eddie OBC v4a is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none; no other ranked part in the catalog fixes it"
+  }
+ ]
+}

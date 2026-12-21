@@ -1,0 +1,84 @@
+{
+ "found": {
+  "found": [
+   {
+    "qid": "mission.type",
+    "value": "communications",
+    "why": "from the words: tracks ships (communications words)"
+   },
+   {
+    "qid": "orbit.choice",
+    "value": "sso",
+    "why": "you gave an altitude (a sun-synchronous orbit is ASSUMED)"
+   },
+   {
+    "qid": "orbit.altitude_km",
+    "value": 550.0,
+    "why": "you asked for 550 km orbit"
+   },
+   {
+    "qid": "comms.service",
+    "value": "ais_adsb",
+    "why": "from the words: ships (ships or aircraft)"
+   },
+   {
+    "qid": "propulsion.need",
+    "value": "none",
+    "why": "you did not ask for a thruster and gave no mission length, so none is added"
+   },
+   {
+    "qid": "mission.lifetime_years",
+    "value": 1.84,
+    "why": "you gave no mission length, so it is taken as the life of this orbit by the app's drag estimate (ASSUMED). Flown CubeSats have outlasted that estimate: see the flown comparison"
+   }
+  ],
+  "not_used": [],
+  "stated_prefs": {}
+ },
+ "fix_log": [
+  {
+   "slot": "radio_ttc",
+   "tried": "EXA (Ecuadorian Space Agency) SST01: Secure FHSS Cubesat UHF Transceiver",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "tried": "Spacemanic CZ s.r.o. Murgas",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "replaced": "GomSpace NanoCom AX100",
+   "with": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "kept": true,
+   "why": "GomSpace NanoCom AX100 is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "tried": "GomSpace NanoMind A3200",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "tried": "GomSpace NanoMind A3200",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "tried": "Spacemanic CZ s.r.o. Deep Thought OBC",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "replaced": "Spacemanic CZ s.r.o. Eddie OBC v4a",
+   "with": "AAC Clyde Space Kryten-M3",
+   "kept": true,
+   "why": "Spacemanic CZ s.r.o. Eddie OBC v4a is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  }
+ ]
+}

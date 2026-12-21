@@ -1,0 +1,86 @@
+{
+ "found": {
+  "found": [
+   {
+    "qid": "mission.type",
+    "value": "science",
+    "why": "from the words: measure, magnetic field"
+   },
+   {
+    "qid": "science.instrument",
+    "value": "magnetometer",
+    "why": "from the words: magnetic field (a magnetometer)"
+   },
+   {
+    "qid": "propulsion.need",
+    "value": "none",
+    "why": "you did not ask for a thruster and gave no mission length, so none is added"
+   },
+   {
+    "qid": "payload.volume_u",
+    "value": 1.0,
+    "why": "you gave no payload size, so it is taken as a third of the 3U (ASSUMED). Say its size to change this"
+   },
+   {
+    "qid": "payload.mass_kg",
+    "value": 1.33,
+    "why": "you gave no payload mass, so it is taken as 1.33 kg per unit of its volume (ASSUMED)"
+   }
+  ],
+  "not_used": [],
+  "stated_prefs": {}
+ },
+ "fix_log": [
+  {
+   "slot": "radio_ttc",
+   "tried": "EXA (Ecuadorian Space Agency) SST01: Secure FHSS Cubesat UHF Transceiver",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "tried": "Spacemanic CZ s.r.o. Murgas",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "replaced": "GomSpace NanoCom AX100",
+   "with": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "kept": true,
+   "why": "GomSpace NanoCom AX100 is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_data",
+   "replaced": "GomSpace NanoCom AX2150",
+   "with": "Satlab SRS-3",
+   "kept": true,
+   "why": "GomSpace NanoCom AX2150 is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "tried": "GomSpace NanoMind A3200",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "tried": "GomSpace NanoMind A3200",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "tried": "Spacemanic CZ s.r.o. Deep Thought OBC",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "obc",
+   "replaced": "Spacemanic CZ s.r.o. Eddie OBC v4a",
+   "with": "AAC Clyde Space Kryten-M3",
+   "kept": true,
+   "why": "Spacemanic CZ s.r.o. Eddie OBC v4a is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  }
+ ]
+}

@@ -107,3 +107,22 @@ any rule changed from these has to be scored on a new set.
   let the sentence state payload mass and size and make sure the reader keeps them (it lost MiRaTA's and RAVAN's).
 - **The reader found no mission type on 3 of 12** (HARP, MiRaTA, PICASSO).
 - **Flown references disagree.** Two sources agree within 10 % on 8 of 18 masses.
+
+## 11. Found on Dec 20 with an AI in the designer's seat (pilot, `v6/experiments/agent_pilot/`)
+
+The full account is `v6/experiments/agent_pilot/README.md`. Nothing in the app was changed. To decide before the
+registered three-designer experiment runs:
+
+- **The score rewards leaving parts out.** A frame with nothing in it fails about as many checks as a complete
+  design (27 against 26 over the 21 sentences), and none at all on two new sentences. Add a completeness count to
+  `three_designers/score.py`, and say how it combines with failing checks.
+- **`prompts/arm_b.md` rule 3 contradicts rule 2.** "Keep a change only if its own check improves" forbids every
+  fix the checks cannot see (a star tracker for a laser link, no wheels beside a magnetometer). Reword before the
+  first run; it cannot change after.
+- **`list_catalog` hides the fields an agent needs** (capacity, power, voltage, interfaces, pixel size, price). Most
+  of the lone agent's failures were interface mismatches it could not look up. Showing them changes what designer C is.
+- **No quick check of an agent's own part list.** `check_design` refuses a part with no published size, the app's own
+  draft included; `start_run` packs for minutes. A `check_parts` tool would close the loop in seconds.
+- **A blind copy does not blind a model.** The sentences alone identify well-known missions.
+- **The checks do not test the mission.** Pointing asked against pointing given, "cheap", "powerful", the kind of
+  thruster asked for: none is checked. This is where an agent's judgement adds something the checks cannot score.

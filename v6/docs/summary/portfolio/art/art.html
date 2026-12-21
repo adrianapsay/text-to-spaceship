@@ -73,7 +73,12 @@ const SOLID = { studio: 1, clay: 1, clean: 1, cablesolid: 1, focus: 1, thermal: 
 const HIDE = Q.get('hideparts') === '1';
 function wattsOf(design, m) { const loads = ((design.charts || {}).power || {}).loads || []; const key = (m.name || '').split(' (')[0].slice(0, 18).toLowerCase(); let w = 0; loads.forEach(l => { const n = l.name.toLowerCase(); if (n.indexOf(key) >= 0 || (m.category === 'payload' && n.indexOf('payload') >= 0)) w = Math.max(w, l.w_on || 0); }); return w; }
 const IR = Q.get('ir') === '1';
-function irColour(margin) { if (margin === null) return 0x2a2140; const t = Math.max(0, Math.min(1, 1 - (margin + 5) / 75)); const stops = [[0.0, [40, 16, 110]], [0.3, [150, 30, 130]], [0.55, [230, 70, 70]], [0.8, [255, 170, 40]], [1.0, [255, 250, 190]]]; for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) { const a = stops[i - 1], b = stops[i], u = (t - a[0]) / (b[0] - a[0]); return (Math.round(a[1][0] + (b[1][0] - a[1][0]) * u) << 16) | (Math.round(a[1][1] + (b[1][1] - a[1][1]) * u) << 8) | Math.round(a[1][2] + (b[1][2] - a[1][2]) * u); } return 0xfffabe; }
+const IRSCALE = Q.get('irscale') || 'ir';
+const IRSTOPS = { ir: [[0.0, [40, 16, 110]], [0.3, [150, 30, 130]], [0.55, [230, 70, 70]], [0.8, [255, 170, 40]], [1.0, [255, 250, 190]]],
+  blue: [[0.0, [28, 70, 170]], [0.3, [70, 140, 235]], [0.55, [205, 215, 230]], [0.8, [240, 120, 90]], [1.0, [225, 30, 25]]],
+  neutral: [[0.0, [70, 74, 80]], [0.35, [120, 124, 130]], [0.6, [190, 150, 145]], [0.82, [230, 90, 70]], [1.0, [235, 28, 22]]] };
+const IRNONE = { ir: 0x2a2140, blue: 0x33373e, neutral: 0x2a2d32 }[IRSCALE], IRFACE = { ir: 0x3a2a66, blue: 0x3a3e46, neutral: 0x30333a }[IRSCALE];
+function irColour(margin) { if (margin === null) return IRNONE; const t = Math.max(0, Math.min(1, 1 - (margin + 5) / 75)); const stops = IRSTOPS[IRSCALE]; for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) { const a = stops[i - 1], b = stops[i], u = (t - a[0]) / (b[0] - a[0]); return (Math.round(a[1][0] + (b[1][0] - a[1][0]) * u) << 16) | (Math.round(a[1][1] + (b[1][1] - a[1][1]) * u) << 8) | Math.round(a[1][2] + (b[1][2] - a[1][2]) * u); } const z = stops[stops.length - 1][1]; return (z[0] << 16) | (z[1] << 8) | z[2]; }
 function thermalColour(design, m) {
   const t = (design.charts || {}).thermal; if (!t) return [0xb9bdc2, null];
   const p = (t.parts || []).find(x => x.id === m.id || (m.id || '').indexOf(x.id) === 0 || (x.id || '').indexOf(m.id) === 0);
@@ -81,6 +86,57 @@ function thermalColour(design, m) {
   const margin = Math.min(t.cold_c - p.range_c[0], p.range_c[1] - t.hot_c);
   const c = margin < 0 ? 0xd64036 : margin < 10 ? 0xf47230 : margin < 25 ? 0xf2b100 : margin < 45 ? 0x19b88f : 0x2f80ed;
   return [c, margin];
+}
+
+const DETAIL = Q.get('detail') === '1';
+function decorate(holder, m) {
+  const b = boundsOf(m), d = [b[1][0] - b[0][0], b[1][1] - b[0][1], b[1][2] - b[0][2]], c = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, (b[0][2] + b[1][2]) / 2];
+  const ax = [0, 1, 2].sort((p, q) => d[p] - d[q]), T = ax[0], M = ax[1], L = ax[2];
+  let hsh = 7; for (const ch of (m.id || m.name || 'x')) hsh = (hsh * 31 + ch.charCodeAt(0)) % 2147483646; const R = seeded(hsh + 1);
+  const mat = (col, rough, metal) => new THREE.MeshStandardMaterial({ color: col, roughness: rough, metalness: metal });
+  const DARKM = mat(0x22262c, 0.55, 0.3), GOLD = mat(0xd8a63c, 0.35, 0.75), SILVER = mat(0xcfd4da, 0.3, 0.8), GLASS = mat(0x0a1322, 0.08, 0.9), COPPER = mat(0xb5652d, 0.4, 0.7), BLACK = mat(0x111317, 0.7, 0.1);
+  const put = (geo, material, p, noEdge) => { const me = new THREE.Mesh(geo, material); me.position.set(p[0], p[1], p[2]); me.castShadow = true; me.receiveShadow = true; holder.add(me); if (!noEdge) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22 })); e.position.copy(me.position); holder.add(e); } return me; };
+  const at = (u, v, w) => { const p = c.slice(); p[M] += u * d[M]; p[L] += v * d[L]; p[T] += w; return p; };
+  const box = (sm, sl, st) => { const s3 = [0, 0, 0]; s3[M] = sm; s3[L] = sl; s3[T] = st; return new THREE.BoxGeometry(s3[0], s3[1], s3[2]); };
+  const cyl = (r, h, axis, r2, seg) => { const g = new THREE.CylinderGeometry(r2 === undefined ? r : r2, r, h, seg || 40); if (axis === 0) g.rotateZ(-Math.PI / 2); else if (axis === 2) g.rotateX(Math.PI / 2); return g; };
+  const top = d[T] / 2, cat = m.category;
+  const board = d[T] < 0.42 * d[M];
+  const chips = (n, u0, u1) => { const done = []; for (let k = 0; k < n * 4 && done.length < n; k++) { const sm = 7 + R() * 16, sl = 7 + R() * 16, u = u0 + R() * (u1 - u0), v = -0.36 + R() * 0.72; if (done.some(o => Math.abs(o[0] - u) * d[M] < (o[2] + sm) / 2 + 3 && Math.abs(o[1] - v) * d[L] < (o[3] + sl) / 2 + 3)) continue; done.push([u, v, sm, sl]); const hgt = 1.6 + R() * 2.6; put(box(sm, sl, hgt), R() < 0.22 ? SILVER : DARKM, at(u, v, top + hgt / 2)); } };
+  const standoffs = () => { [[-0.44, -0.44], [0.44, -0.44], [-0.44, 0.44], [0.44, 0.44]].forEach(q => put(cyl(3.2, d[T] + 7, T, 3.2, 6), SILVER, at(q[0], q[1], 0), true)); };
+  const header = () => { put(box(d[M] * 0.11, d[L] * 0.62, 6), BLACK, at(-0.4, 0, top + 3)); for (let r2 = 0; r2 < 2; r2++) for (let k = 0; k < 13; k++) put(box(1.4, 1.4, 3), GOLD, at(-0.4 + (r2 ? 0.022 : -0.022), -0.28 + 0.56 * k / 12, top + 7.2), true); };
+  if (cat === 'battery') {
+    const n = d[M] > 70 ? 4 : 2, r = Math.min(d[T] * 0.48, d[M] / (n * 2.3)), len = Math.min(d[L] * 0.78, 66);
+    for (let k = 0; k < n; k++) { const u = (k + 0.5) / n - 0.5; put(cyl(r, len, L), mat(0x2a6f9e, 0.35, 0.5), at(u * 0.9, 0, top), true); put(cyl(r * 0.99, 3, L), GOLD, at(u * 0.9, 0.5 * len / d[L] + 1.5 / d[L], top), true); put(cyl(r * 0.99, 3, L), SILVER, at(u * 0.9, -0.5 * len / d[L] - 1.5 / d[L], top), true); }
+    put(box(d[M] * 0.9, 5, 2), COPPER, at(0, 0.5 * len / d[L] + 6 / d[L], top + r * 0.5), true); standoffs();
+  } else if (cat === 'camera' || (cat === 'payload' && d[L] > 1.35 * d[M])) {
+    const r = 0.4 * Math.min(d[T], d[M]), e = d[L] / 2, p0 = c.slice();
+    const along = (o) => { const p = c.slice(); p[L] += o; return p; };
+    put(cyl(r * 1.08, d[L] * 0.05, L), DARKM, along(e + d[L] * 0.025)); put(cyl(r, d[L] * 0.1, L), BLACK, along(e + d[L] * 0.075)); put(cyl(r * 0.82, 2, L), GLASS, along(e + d[L] * 0.125 + 0.5), true); put(new THREE.TorusGeometry(r * 0.9, r * 0.07, 10, 48).rotateX(L === 1 ? Math.PI / 2 : 0).rotateY(L === 0 ? Math.PI / 2 : 0), GOLD, along(e + d[L] * 0.125), true);
+    [-0.28, 0.02, 0.3].forEach(v => { const s3 = [0, 0, 0]; s3[M] = d[M] + 3; s3[T] = d[T] + 3; s3[L] = d[L] * 0.035; put(new THREE.BoxGeometry(s3[0], s3[1], s3[2]), DARKM, along(v * d[L])); });
+    put(box(d[M] * 0.5, d[L] * 0.16, 5), BLACK, at(0, -0.36, top + 2.5)); put(box(d[M] * 0.3, d[L] * 0.05, 4), GOLD, at(0, -0.36, top + 6), true);
+  } else if (cat === 'reaction_wheel') {
+    const r = 0.44 * Math.min(d[M], d[L]); put(cyl(r, 4, T), SILVER, at(0, 0, top + 2)); put(cyl(r * 0.78, 2, T), mat(0x8f969e, 0.3, 0.85), at(0, 0, top + 5), true); put(cyl(r * 0.22, 5, T), DARKM, at(0, 0, top + 6.5)); for (let k = 0; k < 6; k++) { const a2 = k * Math.PI / 3; put(cyl(1.3, 1.5, T, 1.3, 6), DARKM, at(Math.cos(a2) * r * 0.55 / d[M], Math.sin(a2) * r * 0.55 / d[L], top + 6.5), true); }
+  } else if (cat === 'propulsion') {
+    const e = d[L] / 2, r = 0.3 * Math.min(d[T], d[M]); const along = (o, u, w) => { const p = c.slice(); p[L] += o; p[M] += (u || 0) * d[M]; p[T] += (w || 0) * d[T]; return p; };
+    put(cyl(r * 1.05, d[L] * 0.04, L), DARKM, along(e + d[L] * 0.02)); put(cyl(r * 0.45, d[L] * 0.13, L, r * 0.95), SILVER, along(e + d[L] * 0.105)); put(cyl(r * 0.3, 1.5, L), mat(0x5ad0ff, 0.2, 0.2), along(e + d[L] * 0.045), true);
+    [[-0.36, -0.36], [0.36, -0.36], [-0.36, 0.36], [0.36, 0.36]].forEach(q => put(cyl(r * 0.14, d[L] * 0.06, L, r * 0.22), COPPER, along(e + d[L] * 0.03, q[0], q[1]), true));
+    [-0.25, 0.15].forEach(v => { const s3 = [0, 0, 0]; s3[M] = d[M] + 3; s3[T] = d[T] + 3; s3[L] = d[L] * 0.04; put(new THREE.BoxGeometry(s3[0], s3[1], s3[2]), DARKM, along(v * d[L])); });
+  } else if (cat === 'star_tracker') {
+    const e = d[L] / 2, r = 0.42 * Math.min(d[T], d[M]); const p = c.slice(); p[L] += e + d[L] * 0.14; put(cyl(r, d[L] * 0.28, L, r * 1.25), BLACK, p); const p2 = c.slice(); p2[L] += e + d[L] * 0.02; put(cyl(r * 0.7, 2, L), GLASS, p2, true);
+  } else if (cat === 'adcs_unit') {
+    const r = 0.26 * Math.min(d[M], d[L]); put(cyl(r, 4, T), SILVER, at(-0.22, -0.2, top + 2)); put(cyl(r * 0.25, 6, T), DARKM, at(-0.22, -0.2, top + 3)); put(cyl(r, 4, T), SILVER, at(0.22, -0.2, top + 2)); put(cyl(r * 0.25, 6, T), DARKM, at(0.22, -0.2, top + 3));
+    put(cyl(r * 0.8, 10, T, r), BLACK, at(0, 0.24, top + 5)); put(cyl(r * 0.62, 1.5, T), GLASS, at(0, 0.24, top + 10.5), true); put(box(d[M] * 0.5, d[L] * 0.1, 5), BLACK, at(0, -0.42, top + 2.5)); put(box(d[M] * 0.42, d[L] * 0.05, 3), GOLD, at(0, -0.42, top + 6), true);
+  } else if (cat === 'magnetorquer' && !board) {
+    for (let k = 0; k < 14; k++) { const s3 = [0, 0, 0]; s3[M] = d[M] + 1.5; s3[T] = d[T] + 1.5; s3[L] = d[L] * 0.03; const p = c.slice(); p[L] += (-0.42 + 0.84 * k / 13) * d[L]; put(new THREE.BoxGeometry(s3[0], s3[1], s3[2]), COPPER, p, true); }
+  } else if (board) {
+    put(box(d[M] * 0.985, d[L] * 0.985, 1.2), mat(0x1f6b45, 0.5, 0.15), at(0, 0, top + 0.6), true);
+    standoffs(); header(); chips(cat === 'obc' ? 8 : 6, -0.24, 0.4);
+    if (cat === 'radio' || cat === 'gnss') { [0.22, -0.22].forEach(v => { const p = at(0.5, v, top + 4); p[M] += 5; put(cyl(3, 10, M, 3, 12), GOLD, p, true); }); put(box(d[M] * 0.3, d[L] * 0.3, 5), SILVER, at(0.2, 0.25, top + 2.5)); }
+    if (cat === 'eps') { [-0.3, -0.1, 0.1, 0.3].forEach(v => put(cyl(4.2, 7, T), DARKM, at(0.34, v, top + 3.5), true)); put(box(d[M] * 0.16, d[L] * 0.2, 6), COPPER, at(0.08, -0.3, top + 3)); }
+    if (cat === 'obc') { put(box(d[M] * 0.26, d[M] * 0.26, 3), BLACK, at(0.1, 0, top + 1.5)); put(box(d[M] * 0.18, d[M] * 0.18, 0.8), SILVER, at(0.1, 0, top + 3.4), true); }
+  } else {
+    put(box(d[M] * 0.5, d[L] * 0.14, 4), BLACK, at(0, -0.36, top + 2)); put(box(d[M] * 0.4, d[L] * 0.06, 3), GOLD, at(0, -0.36, top + 5), true); chips(3, -0.3, 0.3);
+  }
 }
 let cellTexture = null;
 function solarTexture() {
@@ -180,6 +236,7 @@ function build(design, style, offset) {
       edges.material = edgeMat(0x000000, 0.12);
     }
     const holder = new THREE.Group(); holder.add(mesh); holder.add(edges);
+    if (DETAIL && (style === 'exploded' || style === 'clean' || style === 'studio')) decorate(holder, m);
     if (style === 'exploded') {
       const lift = (rank[i] - (order.length - 1) / 2) * size[2] * parseFloat(Q.get('gap') || '0.11');
       holder.position.z = lift; m._lift = lift;
@@ -216,13 +273,13 @@ function build(design, style, offset) {
   const dark = new THREE.MeshStandardMaterial({ color: 0x20252b, roughness: 0.5, metalness: 0.7 });
   if (style !== 'exploded') {
     (hardware.rails || []).forEach(r => {
-      if (IR || style === 'powermap') root.add(new THREE.Mesh(boxBetween(r[0], r[1]), new THREE.MeshBasicMaterial({ color: IR ? 0x2a2140 : 0x1a2130 })));
+      if (IR || style === 'powermap') root.add(new THREE.Mesh(boxBetween(r[0], r[1]), new THREE.MeshBasicMaterial({ color: IR ? IRNONE : 0x1a2130 })));
       else if (SOLID[style]) root.add(new THREE.Mesh(boxBetween(r[0], r[1]), metal));
       else if (style === 'cables' || style === 'harness') { root.add(new THREE.Mesh(boxBetween(r[0], r[1]), dark)); root.add(new THREE.LineSegments(new THREE.EdgesGeometry(boxBetween(r[0], r[1])), edgeMat(0x5d6b7a, 0.5))); }
       else root.add(new THREE.LineSegments(new THREE.EdgesGeometry(boxBetween(r[0], r[1])), edgeMat(LINEC ? parseInt(LINEC, 16) : (style === 'blueprint' ? 0xdcecff : 0x9fb4c8), 0.7)));
     });
     (hardware.rods || []).forEach(r => {
-      if (IR || style === 'powermap') root.add(new THREE.Mesh(boxBetween(r[0], r[1]), new THREE.MeshBasicMaterial({ color: IR ? 0x2a2140 : 0x1a2130 })));
+      if (IR || style === 'powermap') root.add(new THREE.Mesh(boxBetween(r[0], r[1]), new THREE.MeshBasicMaterial({ color: IR ? IRNONE : 0x1a2130 })));
       else if (SOLID[style]) root.add(new THREE.Mesh(boxBetween(r[0], r[1]), metal));
       else if (style === 'cables' || style === 'harness') root.add(new THREE.Mesh(boxBetween(r[0], r[1]), dark));
       else root.add(new THREE.LineSegments(new THREE.EdgesGeometry(boxBetween(r[0], r[1])), edgeMat(style === 'blueprint' ? 0xdcecff : 0x9fb4c8, 0.6)));
@@ -269,7 +326,7 @@ function build(design, style, offset) {
       const side = q % 2 ? -1 : 1;
       const g = new THREE.BoxGeometry(mid, thick, big);
       const body = new THREE.MeshStandardMaterial({ color: style === 'clay' ? 0xe4e0d8 : 0x2a2f37, roughness: 0.6 });
-      const face = IR ? new THREE.MeshBasicMaterial({ color: 0x3a2a66 }) : MONO ? (UNLIT ? new THREE.MeshBasicMaterial({ color: parseInt(MONO, 16) }) : new THREE.MeshStandardMaterial({ color: parseInt(MONO, 16), roughness: 0.85 })) : style === 'clay' || style === 'focus' || style === 'cablesolid' ? new THREE.MeshStandardMaterial({ color: style === 'clay' ? 0xe4e0d8 : (DARK ? 0x3a4654 : 0xaeb6c0), roughness: 0.6 }) : new THREE.MeshStandardMaterial({ map: solarTexture(), roughness: 0.35, metalness: 0.2 });
+      const face = IR ? new THREE.MeshBasicMaterial({ color: IRFACE }) : MONO ? (UNLIT ? new THREE.MeshBasicMaterial({ color: parseInt(MONO, 16) }) : new THREE.MeshStandardMaterial({ color: parseInt(MONO, 16), roughness: 0.85 })) : style === 'clay' || style === 'focus' || style === 'cablesolid' ? new THREE.MeshStandardMaterial({ color: style === 'clay' ? 0xe4e0d8 : (DARK ? 0x3a4654 : 0xaeb6c0), roughness: 0.6 }) : new THREE.MeshStandardMaterial({ map: solarTexture(), roughness: 0.35, metalness: 0.2 });
       const wing = new THREE.Mesh(g, [body, body, face, face, body, body]);
       wing.position.set(side * (size[0] / 2 + mid / 2 + 4), scene.hi[1] + thick / 2, (scene.lo[2] + scene.hi[2]) / 2);
       wing.castShadow = true; wing.receiveShadow = true; root.add(wing);
@@ -291,7 +348,7 @@ function build(design, style, offset) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   document.body.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  const BG = { studio: 0x0c0e12, cables: 0x040507, harness: 0x040507, xray: 0x03060c, blueprint: 0x0b3a73, wire: 0x05070a, exploded: 0xeeece7, clay: 0xeeece7, clean: 0xf3f2ee, thermal: IR ? 0x07040f : 0xf3f2ee, sunlit: 0x02030a, skeleton: 0xf3f2ee, balance: 0xf3f2ee, powermap: 0x05070b, knoll: 0xe9e6df, shake: 0xf3f2ee, shells: 0xf3f2ee, bend: 0xf3f2ee, cablesolid: DARK ? 0x0d1014 : 0xf3f2ee, focus: 0xf3f2ee }[STYLE];
+  const BG = { studio: 0x0c0e12, cables: 0x040507, harness: 0x040507, xray: 0x03060c, blueprint: 0x0b3a73, wire: 0x05070a, exploded: 0xeeece7, clay: 0xeeece7, clean: 0xf3f2ee, thermal: IR ? (IRSCALE === 'ir' ? 0x07040f : 0x08090c) : 0xf3f2ee, sunlit: 0x02030a, skeleton: 0xf3f2ee, balance: 0xf3f2ee, powermap: 0x05070b, knoll: 0xe9e6df, shake: 0xf3f2ee, shells: 0xf3f2ee, bend: 0xf3f2ee, cablesolid: DARK ? 0x0d1014 : 0xf3f2ee, focus: 0xf3f2ee }[STYLE];
   scene.background = new THREE.Color(BGP ? parseInt(BGP, 16) : BG);
   const cols = COLS || designs.length, rows = Math.ceil(designs.length / cols);
   const cell = Math.max(...designs.map(d => Math.max(d.scene.hi[0] - d.scene.lo[0], d.scene.hi[2] - d.scene.lo[2]))) * (STYLE === 'exploded' ? 1.0 : 1.05) * parseFloat(Q.get('cell') || '1');
@@ -361,14 +418,14 @@ function build(design, style, offset) {
     let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" style="position:absolute;left:0;top:0;font-family:Inter,Helvetica,Arial,sans-serif">';
     const sides = [[], []]; const byX = items.slice().sort((a, b) => a.x - b.x); byX.forEach((it, i) => sides[i < Math.ceil(byX.length / 2) ? 0 : 1].push(it));
     sides.forEach((list, si) => {
-      const gap = Math.min(150, (H * 0.76) / Math.max(1, list.length)), y0 = H / 2 - gap * (list.length - 1) / 2;
+      const gap = Math.min(parseFloat(Q.get('labelgap') || '150'), (H * 0.76) / Math.max(1, list.length)), y0 = H / 2 - gap * (list.length - 1) / 2;
       list.sort((a, b) => a.y - b.y).forEach((it, k) => {
-        const lx = si === 0 ? W * 0.24 : W * 0.76, ly = y0 + k * gap, anchor = si === 0 ? 'end' : 'start', tx = si === 0 ? lx - 16 : lx + 16;
+        const LFS = parseInt(Q.get('labelfs') || '38'), NOSUB = Q.get('nosub') === '1', LXF = parseFloat(Q.get('labelx') || '0.24'), lx = si === 0 ? W * LXF : W * (1 - LXF), ly = y0 + k * gap, anchor = si === 0 ? 'end' : 'start', tx = si === 0 ? lx - 16 : lx + 16;
         const hex = '#' + COLOUR[it.g].toString(16).padStart(6, '0');
         svg += '<polyline points="' + it.x + ',' + it.y + ' ' + (si === 0 ? lx + 60 : lx - 60) + ',' + ly + ' ' + lx + ',' + ly + '" fill="none" stroke="' + mute + '" stroke-width="2"/>';
         svg += '<circle cx="' + it.x + '" cy="' + it.y + '" r="7" fill="' + hex + '" stroke="' + (ink === '#191919' ? '#fff' : '#000') + '" stroke-width="2.5"/>';
-        svg += '<text x="' + tx + '" y="' + (ly - 4) + '" text-anchor="' + anchor + '" font-size="38" font-weight="600" fill="' + ink + '">' + it.text + '</text>';
-        svg += '<text x="' + tx + '" y="' + (ly + 34) + '" text-anchor="' + anchor + '" font-size="24" fill="' + mute + '">' + it.sub.replace(/&/g, '&amp;') + '</text>';
+        svg += '<text x="' + tx + '" y="' + (NOSUB ? ly : ly - 4) + '" text-anchor="' + anchor + '" dominant-baseline="' + (NOSUB ? 'middle' : 'auto') + '" font-size="' + LFS + '" font-weight="700" fill="' + ink + '">' + it.text + '</text>';
+        if (!NOSUB) svg += '<text x="' + tx + '" y="' + (ly + 34) + '" text-anchor="' + anchor + '" font-size="24" fill="' + mute + '">' + it.sub.replace(/&/g, '&amp;') + '</text>';
       });
     });
     document.body.insertAdjacentHTML('beforeend', svg + '</svg>');
@@ -402,7 +459,9 @@ function build(design, style, offset) {
     let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" style="position:absolute;left:0;top:0;font-family:Inter,Helvetica,Arial,sans-serif">';
     lines.forEach((l, i) => { const off = i === 2 ? [70, 0] : [0, 70], a = [l[0][0] + off[0], l[0][1] + off[1]], b = [l[1][0] + off[0], l[1][1] + off[1]];
       svg += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#fff" stroke-width="4"/><circle cx="' + a[0] + '" cy="' + a[1] + '" r="9" fill="#fff"/><circle cx="' + b[0] + '" cy="' + b[1] + '" r="9" fill="#fff"/>';
-      svg += '<text x="' + ((a[0] + b[0]) / 2 + (i === 2 ? 26 : 0)) + '" y="' + ((a[1] + b[1]) / 2 + (i === 2 ? 14 : 64)) + '" text-anchor="' + (i === 2 ? 'start' : 'middle') + '" font-size="54" font-weight="700" fill="#fff">' + l[2] + '</text>'; });
+      let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl; if (i === 2 ? nx < 0 : ny < 0) { nx = -nx; ny = -ny; }
+      const gapPx = i === 2 ? 40 : 84, tx = (a[0] + b[0]) / 2 + nx * gapPx, ty = (a[1] + b[1]) / 2 + ny * gapPx;
+      svg += '<text x="' + tx + '" y="' + ty + '" text-anchor="' + (i === 2 ? 'start' : (nx > 0.35 ? 'start' : nx < -0.35 ? 'end' : 'middle')) + '" dominant-baseline="middle" font-size="84" font-weight="700" fill="#fff">' + l[2] + '</text>'; });
     document.body.insertAdjacentHTML('beforeend', svg + '</svg>');
   }
   document.title = 'done';

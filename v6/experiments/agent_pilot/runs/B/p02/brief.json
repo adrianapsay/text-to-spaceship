@@ -1,0 +1,106 @@
+{
+ "format": "t2s-brief/1",
+ "id": "a-6u-cubesat-that-spots-wildfires-with-a",
+ "title": "A 6U CubeSat that spots wildfires with a thermal infrared camera at 60 m resolut",
+ "category": "simple",
+ "difficulty": 3,
+ "mission_summary": "A 6U CubeSat that spots wildfires with a thermal infrared camera at 60 m resolution.",
+ "form_factor": "6U",
+ "required_parts": [
+  {
+   "catalog_id": "aac-clyde-space-zaphod-6u",
+   "qty": 1,
+   "slot": "structure",
+   "subsystem": "structure"
+  },
+  {
+   "catalog_id": "dragonfly-aerospace-mantis",
+   "qty": 1,
+   "slot": "payload",
+   "subsystem": "payload"
+  },
+  {
+   "catalog_id": "lib-adcole-mai-400",
+   "qty": 1,
+   "slot": "adcs",
+   "subsystem": "adcs"
+  },
+  {
+   "catalog_id": "lib-sstl-sgr-ligo",
+   "qty": 1,
+   "slot": "gnss",
+   "subsystem": "gnss"
+  },
+  {
+   "catalog_id": "aac-clyde-space-pulsar-utrx",
+   "qty": 1,
+   "slot": "radio_ttc",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-nanoavionics-uhf-antenna-1x1u",
+   "qty": 1,
+   "slot": "antenna_ttc",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-satlab-srs3",
+   "qty": 1,
+   "slot": "radio_data",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanocom-ant2150",
+   "qty": 1,
+   "slot": "antenna_data",
+   "subsystem": "comms"
+  },
+  {
+   "catalog_id": "lib-aac-kryten-m3",
+   "qty": 1,
+   "slot": "obc",
+   "subsystem": "obc"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanopower-p31u",
+   "qty": 1,
+   "slot": "eps",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-gomspace-msp-a-1-1",
+   "qty": 6,
+   "slot": "solar",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "endurosat-6u-deployable-solar-panel",
+   "qty": 2,
+   "slot": "solar",
+   "subsystem": "power"
+  },
+  {
+   "catalog_id": "lib-gomspace-nanopower-bpx-100wh",
+   "qty": 1,
+   "slot": "battery",
+   "subsystem": "power"
+  }
+ ],
+ "constraints": {
+  "max_mass_kg": 12.0,
+  "required_subsystems": [
+   "structure",
+   "payload",
+   "adcs",
+   "gnss",
+   "comms",
+   "obc",
+   "power"
+  ]
+ },
+ "preferences": {},
+ "expected": {
+  "feasible": true,
+  "reason": "V6 run: the Builder's own picks from the catalog with the library added."
+ }
+}

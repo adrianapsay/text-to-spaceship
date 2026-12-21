@@ -1,0 +1,90 @@
+{
+ "found": {
+  "found": [
+   {
+    "qid": "imaging.subject",
+    "value": [
+     "fire"
+    ],
+    "why": "you mentioned fire"
+   },
+   {
+    "qid": "mission.type",
+    "value": "earth_observation",
+    "why": "from the words: camera (taking pictures of the Earth)"
+   },
+   {
+    "qid": "imaging.gsd_m",
+    "value": 60.0,
+    "why": "you asked for 60 m resolution"
+   },
+   {
+    "qid": "imaging.bands",
+    "value": [
+     "tir"
+    ],
+    "why": "from the words: thermal infrared (thermal infrared)"
+   },
+   {
+    "qid": "propulsion.need",
+    "value": "none",
+    "why": "you did not ask for a thruster and gave no mission length, so none is added"
+   }
+  ],
+  "not_used": [],
+  "stated_prefs": {}
+ },
+ "fix_log": [
+  {
+   "slot": "gnss",
+   "tried": "SkyFox Labs piNAV-NG/FM (Flight Model)",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "tried": "Spacemanic CZ s.r.o. Celeste",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "tried": "Septentrio mosaic-X5",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "gnss",
+   "replaced": "Spacemanic Celeste",
+   "with": "Surrey Satellite Technology Ltd (SSTL) SGR-Ligo",
+   "kept": true,
+   "why": "Spacemanic Celeste is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "tried": "EXA (Ecuadorian Space Agency) SST01: Secure FHSS Cubesat UHF Transceiver",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "tried": "Spacemanic CZ s.r.o. Murgas",
+   "kept": false,
+   "why": "it is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_ttc",
+   "replaced": "GomSpace NanoCom AX100",
+   "with": "AAC Clyde Space PULSAR-UTRX (UTRX-C commercial / UTRX-A amateur)",
+   "kept": true,
+   "why": "GomSpace NanoCom AX100 is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  },
+  {
+   "slot": "radio_data",
+   "replaced": "GomSpace NanoCom AX2150",
+   "with": "Satlab SRS-3",
+   "kept": true,
+   "why": "GomSpace NanoCom AX2150 is a bare daughterboard: it needs a carrier board to sit in the card stack, and the catalog holds none"
+  }
+ ]
+}

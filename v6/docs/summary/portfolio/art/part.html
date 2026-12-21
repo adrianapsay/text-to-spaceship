@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style></head><body>
+<script src="three/build/three.min.js"></script><script src="three/examples/js/loaders/STLLoader.js"></script>
+<script>
+// One catalogue part, drawn from its body files. ?dir=showcase/adcs/aac_rw400_50&set=bodies_detail&files=a.stl,b.stl&bg=f3f2ee&colour=f2b100&look=real|block
+const Q = new URLSearchParams(location.search), DIR = Q.get('dir'), SET = Q.get('set'), FILES = Q.get('files').split(','), LOOK = Q.get('look') || 'real';
+const W = innerWidth, H = innerHeight, BG = parseInt(Q.get('bg') || 'f3f2ee', 16), COLOUR = parseInt(Q.get('colour') || '2f80ed', 16);
+const MATERIAL = [[/glass/, 0x0b1626, 0.05, 0.9], [/screw|bolt/, 0xd5d9de, 0.3, 0.85], [/connector/, 0xd8a63c, 0.35, 0.75], [/cell/, 0x2a6f9e, 0.35, 0.5], [/emitter$/, 0x6fd3ff, 0.25, 0.4], [/ring|bezel|cap|flywheel/, 0x2a2e35, 0.45, 0.5], [/barrel|cover/, 0x1b1e23, 0.5, 0.4], [/plate|base/, 0xaeb4bb, 0.4, 0.6]];
+(async () => {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.setPixelRatio(1); document.body.appendChild(renderer.domElement);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(BG);
+  const group = new THREE.Group(), loader = new THREE.STLLoader(), box = new THREE.Box3();
+  for (const file of FILES) {
+    const g = await new Promise(r => loader.load(DIR + '/' + (SET ? SET + '/' : '') + file, r, undefined, () => r(null))); if (!g) continue;
+    g.computeVertexNormals(); let col = LOOK === 'block' ? COLOUR : 0x8d949c, rough = 0.5, metal = LOOK === 'block' ? 0.05 : 0.55;
+    if (LOOK === 'real') for (const m of MATERIAL) if (m[0].test(file.replace('.stl', ''))) { col = m[1]; rough = m[2]; metal = m[3]; break; }
+    const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: col, roughness: rough, metalness: metal })); mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh);
+    group.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 32), new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: LOOK === 'block' ? 0.25 : 0.18 })));
+    g.computeBoundingBox(); box.union(g.boundingBox);
+  }
+  const c = new THREE.Vector3(), s = new THREE.Vector3(); box.getCenter(c); box.getSize(s); group.position.set(-c.x, -c.y, -box.min.z);
+  const holder = new THREE.Group(); holder.add(group); holder.rotation.x = -Math.PI / 2; scene.add(holder);
+  const r = Math.max(s.x, s.y, s.z), az = parseFloat(Q.get('az') || '40') * Math.PI / 180, el = parseFloat(Q.get('el') || '26') * Math.PI / 180, dist = r * 3.1 / parseFloat(Q.get('zoom') || '1');
+  const camera = new THREE.PerspectiveCamera(28, W / H, 1, 50000); camera.position.set(dist * Math.cos(el) * Math.sin(az), s.z / 2 + dist * Math.sin(el), dist * Math.cos(el) * Math.cos(az)); camera.lookAt(0, s.z * 0.45, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.85));
+  const key = new THREE.DirectionalLight(0xffffff, 1.05); key.position.set(r * 2, r * 4, r * 3); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); const sc = key.shadow.camera; sc.left = -r * 2; sc.right = r * 2; sc.top = r * 2; sc.bottom = -r * 2; sc.far = r * 12; scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(-r * 3, r * 2, -r); scene.add(fill);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(r * 30, r * 30), new THREE.ShadowMaterial({ opacity: 0.2 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  renderer.render(scene, camera); document.title = 'done';
+})();
+</script></body></html>

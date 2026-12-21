@@ -3,8 +3,8 @@
 <script src="three/build/three.min.js"></script><script src="three/examples/js/loaders/STLLoader.js"></script>
 <script>
 const Q = new URLSearchParams(location.search), IDS = Q.get('ids').split(','), COLS = parseInt(Q.get('cols') || '4'), NORM = Q.get('norm') !== '0';
-const BG = parseInt(Q.get('bg') || 'f3f2ee', 16), DARK = Q.get('dark') === '1', TITLE = Q.get('title') || '', FS = parseInt(Q.get('fs') || '30');
-const W = innerWidth, H = innerHeight, TOP = TITLE ? 190 : 40;
+const BG = parseInt(Q.get('bg') || 'f3f2ee', 16), DARK = Q.get('dark') === '1', TITLE = Q.get('title') || '', FS = parseInt(Q.get('fs') || '30'), NOLAB = Q.get('nolabel') === '1', FILL = parseFloat(Q.get('fill') || '0.62');
+const W = innerWidth, H = innerHeight, TOP = TITLE ? 190 : (NOLAB ? 0 : 40);
 const COLOUR = { adcs: 0xf2b100, power: 0xf47230, comms: 0x19b88f, avionics: 0xec6fa5, payload: 0x2f80ed, propulsion: 0x12a150, structures: 0x8e959d, mechanisms: 0xa078c8 };
 (async () => {
   const library = await (await fetch('library/library.json')).json(), byId = {}; library.forEach(p => byId[p.id] = p);
@@ -20,13 +20,14 @@ const COLOUR = { adcs: 0xf2b100, power: 0xf47230, comms: 0x19b88f, avionics: 0xe
   loaded.forEach((g, i) => {
     if (!g) return; const p = byId[IDS[i]] || {};
     g.center(); g.computeVertexNormals(); const s = new THREE.Vector3(); g.boundingBox.getSize(s); const m = Math.max(s.x, s.y, s.z);
-    const fit = Math.min(cellW, cellH - FS * 3.2) * 0.62, scale = NORM ? fit / m : fit / biggest;
+    const fit = Math.min(cellW, cellH - FS * 3.2) * FILL, scale = NORM ? fit / m : fit / biggest;
     const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: COLOUR[p.category] || 0x9aa3ad, roughness: 0.55, metalness: 0.08 }));
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), new THREE.LineBasicMaterial({ color: DARK ? 0xffffff : 0x000000, transparent: true, opacity: 0.28 }));
     const grp = new THREE.Group(); grp.add(mesh); grp.add(edges); grp.scale.setScalar(scale);
     grp.rotation.set(-Math.PI / 2 + 0.5, 0, 0.7);
     const cx = (i % COLS + 0.5) * cellW, cy = TOP + (Math.floor(i / COLS)) * cellH + (cellH - FS * 3.0) / 2;
     grp.position.set(cx, -cy, 0); scene.add(grp);
+    if (NOLAB) return;
     const d = document.createElement('div'); d.className = 'lab'; d.style.cssText = 'left:' + (cx - cellW / 2 + 8) + 'px;width:' + (cellW - 16) + 'px;top:' + (TOP + Math.floor(i / COLS) * cellH + cellH - FS * 3.0) + 'px;font-size:' + FS + 'px;' + (DARK ? 'color:#f2f2f2' : '');
     const nm = (p.name || IDS[i]).split(' (')[0]; d.innerHTML = '<b>' + (nm.length > 34 ? nm.slice(0, 33) + '…' : nm) + '</b><span style="font-size:' + Math.round(FS * 0.74) + 'px">' + (p.mass_g ? (p.mass_g >= 1000 ? (p.mass_g / 1000).toFixed(2) + ' kg' : Math.round(p.mass_g) + ' g') : '') + (p.dimensions_mm ? ' · ' + [p.dimensions_mm.x, p.dimensions_mm.y, p.dimensions_mm.z].map(v => Math.round(v)).join(' × ') + ' mm' : '') + '</span>'; document.body.appendChild(d);
   });
