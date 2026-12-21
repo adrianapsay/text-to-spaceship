@@ -9,7 +9,7 @@ const jobs = JSON.parse(process.argv[2]);
     await p.goto('http://127.0.0.1:8950/art.html?' + j.q);
     await p.waitForFunction(() => document.title === 'done', null, { timeout: 180000 }).catch(e => console.log(j.name, 'timeout'));
     await p.waitForTimeout(400);
-    await p.screenshot({ path: '/home/claude/art/out/' + j.name + '.png' });
+    await p.screenshot({ path: '/home/claude/art/' + (j.dir || 'out') + '/' + j.name + '.png' });
     await p.close(); console.log(j.name);
   }
   await b.close();
