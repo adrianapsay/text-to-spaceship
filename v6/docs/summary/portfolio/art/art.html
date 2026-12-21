@@ -1,0 +1,193 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head><body>
+<script src="three/build/three.min.js"></script>
+<script src="three/examples/js/shaders/CopyShader.js"></script>
+<script src="three/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="three/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="three/examples/js/postprocessing/RenderPass.js"></script>
+<script src="three/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="three/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const STYLE = Q.get('style') || 'studio';
+const NAMES = (Q.get('design') || 'n4-techdemo').split(',');
+const FOLDER = Q.get('folder') || 'designs';
+const AZ = parseFloat(Q.get('az') || '35'), EL = parseFloat(Q.get('el') || '22'), ZOOM = parseFloat(Q.get('zoom') || '1');
+const COLS = parseInt(Q.get('cols') || '0');
+const W = innerWidth, H = innerHeight;
+const GROUP = { payload: 'payload', camera: 'payload', eps: 'power', battery: 'power', solar: 'power', radio: 'comms', antenna: 'comms', obc: 'computer', propulsion: 'propulsion' };
+const COLOUR = { payload: 0x2f80ed, power: 0xf47230, comms: 0x19b88f, attitude: 0xf2b100, computer: 0xec6fa5, propulsion: 0x12a150 };
+function groupOf(c) { return GROUP[c] || 'attitude'; }
+function seeded(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+function geometryOf(m) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(m.v, 3));
+  g.setIndex(m.f);
+  const flat = g.toNonIndexed(); flat.computeVertexNormals();
+  return flat;
+}
+function boxBetween(lo, hi) {
+  const g = new THREE.BoxGeometry(Math.abs(hi[0] - lo[0]), Math.abs(hi[1] - lo[1]), Math.abs(hi[2] - lo[2]));
+  g.translate((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2);
+  return g;
+}
+function tube(points, radius, material) {
+  const pts = points.map(p => new THREE.Vector3(p[0], p[1], p[2]));
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.03);
+  return new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(24, pts.length * 14), radius, 10, false), material);
+}
+function centreOf(m) { let a = [0, 0, 0]; const n = m.v.length / 3; for (let i = 0; i < m.v.length; i += 3) { a[0] += m.v[i]; a[1] += m.v[i + 1]; a[2] += m.v[i + 2]; } return a.map(x => x / n); }
+function boundsOf(m) { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < m.v.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], m.v[i + k]); hi[k] = Math.max(hi[k], m.v[i + k]); } return [lo, hi]; }
+
+// An illustrative harness: every part wired to a trunk that runs up one corner of the frame. Not the routed cables.
+function illustrativeHarness(scene, rand) {
+  const lo = scene.lo, hi = scene.hi, paths = [];
+  const wall = hi[0] - 3, depth = hi[1] - lo[1];
+  const parts = scene.meshes.map(m => ({ c: centreOf(m), b: boundsOf(m), g: groupOf(m.category) }));
+  const hubs = parts.filter(p => p.g === 'power' || p.g === 'computer');
+  parts.forEach(p => {
+    const strands = 4 + Math.floor(rand() * 4);
+    for (let s = 0; s < strands; s++) {
+      const hub = hubs[Math.floor(rand() * hubs.length)] || parts[0];
+      if (hub === p) continue;
+      const py = p.b[0][1] + rand() * (p.b[1][1] - p.b[0][1]), pz = p.b[0][2] + rand() * (p.b[1][2] - p.b[0][2]);
+      const hy = hub.b[0][1] + rand() * (hub.b[1][1] - hub.b[0][1]), hz = hub.b[0][2] + rand() * (hub.b[1][2] - hub.b[0][2]);
+      const lane = lo[1] + 8 + rand() * (depth - 16);
+      const w = wall - rand() * 2.5;
+      paths.push({ kind: rand() < 0.45 ? 'power' : 'data', path: [[p.b[1][0], py, pz], [w, py, pz], [w, lane, pz], [w, lane, hz], [w, hy, hz], [hub.b[1][0], hy, hz]] });
+    }
+  });
+  return paths;
+}
+
+function build(design, style, offset) {
+  const scene = design.scene, root = new THREE.Group(), rand = seeded(7);
+  const size = [scene.hi[0] - scene.lo[0], scene.hi[1] - scene.lo[1], scene.hi[2] - scene.lo[2]];
+  const hardware = scene.hardware || {};
+  const edgeMat = (c, o) => new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: o });
+  const frameEdges = new THREE.LineSegments(new THREE.EdgesGeometry(boxBetween(scene.lo, scene.hi)), edgeMat(0xffffff, 0.5));
+  const order = scene.meshes.map((m, i) => ({ i, z: centreOf(m)[2] })).sort((a, b) => a.z - b.z);
+  const rank = {}; order.forEach((o, k) => rank[o.i] = k);
+  scene.meshes.forEach((m, i) => {
+    const g = geometryOf(m), grp = groupOf(m.category), col = COLOUR[grp];
+    let mesh, edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 28));
+    if (style === 'studio') {
+      mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: col, roughness: 0.42, metalness: 0.15 }));
+      edges.material = edgeMat(0x000000, 0.18);
+    } else if (style === 'cables' || style === 'harness') {
+      mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x353c46, roughness: 0.6, metalness: 0.35 }));
+      edges.material = edgeMat(0x93a1b1, 0.5);
+    } else if (style === 'xray') {
+      mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.045, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      edges.material = edgeMat(col, 0.95);
+    } else if (style === 'blueprint') {
+      mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x0f3d75, transparent: true, opacity: 0.55, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+      edges.material = edgeMat(0xdcecff, 0.95);
+    } else if (style === 'wire') {
+      mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x05070a, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+      edges.material = edgeMat(col, 1.0);
+    } else if (style === 'exploded') {
+      mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: col, roughness: 0.4, metalness: 0.12 }));
+      edges.material = edgeMat(0x000000, 0.2);
+    } else if (style === 'clay') {
+      mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xe9e6df, roughness: 0.9, metalness: 0.0 }));
+      edges.material = edgeMat(0x000000, 0.12);
+    }
+    const holder = new THREE.Group(); holder.add(mesh); holder.add(edges);
+    if (style === 'exploded') {
+      const lift = (rank[i] - (order.length - 1) / 2) * size[2] * 0.11;
+      holder.position.z = lift;
+      const c = centreOf(m);
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(c[0], c[1], scene.lo[2] - size[2] * 1.2), new THREE.Vector3(c[0], c[1], scene.hi[2] + size[2] * 1.2)]), edgeMat(0x9aa3ad, 0.25));
+      root.add(line);
+    }
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    root.add(holder);
+  });
+  const metal = new THREE.MeshStandardMaterial({ color: style === 'clay' ? 0xdedad2 : 0x9aa3ad, roughness: style === 'clay' ? 0.9 : 0.45, metalness: style === 'clay' ? 0.0 : 0.25 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x20252b, roughness: 0.5, metalness: 0.7 });
+  if (style !== 'exploded') {
+    (hardware.rails || []).forEach(r => {
+      if (style === 'studio' || style === 'clay') root.add(new THREE.Mesh(boxBetween(r[0], r[1]), metal));
+      else if (style === 'cables' || style === 'harness') { root.add(new THREE.Mesh(boxBetween(r[0], r[1]), dark)); root.add(new THREE.LineSegments(new THREE.EdgesGeometry(boxBetween(r[0], r[1])), edgeMat(0x5d6b7a, 0.5))); }
+      else root.add(new THREE.LineSegments(new THREE.EdgesGeometry(boxBetween(r[0], r[1])), edgeMat(style === 'blueprint' ? 0xdcecff : 0x9fb4c8, 0.7)));
+    });
+    (hardware.rods || []).forEach(r => {
+      if (style === 'studio' || style === 'clay') root.add(new THREE.Mesh(boxBetween(r[0], r[1]), metal));
+      else if (style === 'cables' || style === 'harness') root.add(new THREE.Mesh(boxBetween(r[0], r[1]), dark));
+      else root.add(new THREE.LineSegments(new THREE.EdgesGeometry(boxBetween(r[0], r[1])), edgeMat(style === 'blueprint' ? 0xdcecff : 0x9fb4c8, 0.6)));
+    });
+    if (style === 'xray' || style === 'wire' || style === 'blueprint' || style === 'cables' || style === 'harness') { frameEdges.material = edgeMat(style === 'blueprint' ? 0xdcecff : 0x8fa3b8, style === 'blueprint' ? 0.9 : 0.35); root.add(frameEdges); }
+  }
+  let cables = hardware.cables || [];
+  if (style === 'harness') cables = illustrativeHarness(scene, rand);
+  if (style === 'cables' || style === 'harness' || style === 'xray') {
+    cables.forEach(c => {
+      if (!c.path || c.path.length < 2) return;
+      const power = c.kind === 'power';
+      const mat = new THREE.MeshBasicMaterial({ color: power ? 0xffa21f : 0x25d7ff });
+      root.add(tube(c.path, style === 'harness' ? 0.75 : (style === 'xray' ? 0.8 : 1.5), mat));
+      if (style !== 'xray') [c.path[0], c.path[c.path.length - 1]].forEach(p => { const s = new THREE.Mesh(new THREE.SphereGeometry(style === 'harness' ? 1.1 : 2.6, 12, 12), mat); s.position.set(p[0], p[1], p[2]); root.add(s); });
+    });
+  }
+  root.rotation.x = -Math.PI / 2;
+  const wrap = new THREE.Group(); wrap.add(root); wrap.position.set(offset[0], offset[1], 0);
+  wrap.userData.size = size;
+  return wrap;
+}
+
+(async () => {
+  const designs = [];
+  for (const n of NAMES) designs.push(await (await fetch(FOLDER + '/' + n + '.json')).json());
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H); renderer.setPixelRatio(1);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const BG = { studio: 0x0c0e12, cables: 0x040507, harness: 0x040507, xray: 0x03060c, blueprint: 0x0b3a73, wire: 0x05070a, exploded: 0xeeece7, clay: 0xeeece7 }[STYLE];
+  scene.background = new THREE.Color(BG);
+  const cols = COLS || designs.length, rows = Math.ceil(designs.length / cols);
+  const cell = Math.max(...designs.map(d => Math.max(d.scene.hi[0] - d.scene.lo[0], d.scene.hi[2] - d.scene.lo[2]))) * (STYLE === 'exploded' ? 1.0 : 1.05);
+  let extent = 0;
+  designs.forEach((d, i) => {
+    const cx = ((i % cols) - (cols - 1) / 2) * cell, cy = -(Math.floor(i / cols) - (rows - 1) / 2) * cell * 1.15;
+    const g = build(d, STYLE, [cx, cy]);
+    if (designs.length > 1) g.children[0].rotation.z = 0;
+    const pivot = new THREE.Group(); pivot.position.copy(g.position); g.position.set(0, 0, 0); pivot.add(g);
+    pivot.rotation.y = AZ * Math.PI / 180; scene.add(pivot);
+    extent = Math.max(extent, ...g.userData.size);
+  });
+  if (STYLE === 'exploded') extent *= 1.12;
+  const aspect = W / H;
+  let camera;
+  const spanX = designs.length > 1 ? cols * cell : extent * 1.5 * aspect, spanY = designs.length > 1 ? rows * cell * 1.15 : extent * 1.5;
+  const half = Math.max(spanY / 2, spanX / 2 / aspect) / ZOOM;
+  if (STYLE === 'blueprint' || designs.length > 1) camera = new THREE.OrthographicCamera(-half * aspect, half * aspect, half, -half, 1, 20000);
+  else camera = new THREE.PerspectiveCamera(28, aspect, 10, 20000);
+  const dist = STYLE === 'blueprint' || designs.length > 1 ? 4000 : half / Math.tan(14 * Math.PI / 180) * 1.02;
+  const el = EL * Math.PI / 180;
+  camera.position.set(0, Math.sin(el) * dist, Math.cos(el) * dist); camera.lookAt(0, 0, 0);
+  if (STYLE === 'studio' || STYLE === 'exploded' || STYLE === 'clay' || STYLE === 'cables' || STYLE === 'harness') {
+    const light = STYLE === 'cables' || STYLE === 'harness' ? 0.95 : 1;
+    scene.add(new THREE.HemisphereLight(0xffffff, STYLE === 'studio' ? 0x101318 : 0x8a8a8a, 0.55 * light));
+    const key = new THREE.DirectionalLight(0xffffff, 1.15 * light); key.position.set(extent * 1.2, extent * 2.2, extent * 1.6); key.castShadow = true;
+    key.shadow.mapSize.set(4096, 4096); const sc = key.shadow.camera; sc.left = sc.bottom = -extent * 1.6; sc.right = sc.top = extent * 1.6; sc.near = 1; sc.far = extent * 8; key.shadow.bias = -0.0005; scene.add(key);
+    const rim = new THREE.DirectionalLight(STYLE === 'studio' ? 0x6fb1ff : 0xffffff, 0.55 * light); rim.position.set(-extent * 2, extent * 0.6, -extent * 1.5); scene.add(rim);
+    if (designs.length === 1 && STYLE !== 'exploded') {
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(extent * 30, extent * 30), new THREE.ShadowMaterial({ opacity: STYLE === 'clay' ? 0.22 : 0.5 }));
+      floor.rotation.x = -Math.PI / 2; floor.position.y = -designs[0].scene.hi[2] - 0.5; floor.receiveShadow = true; scene.add(floor);
+    }
+  }
+  if (STYLE === 'blueprint') {
+    const grid = new THREE.GridHelper(half * 8, 64, 0x2a66ad, 0x174a8c); grid.rotation.x = Math.PI / 2; grid.position.z = -12000; camera.add(grid); scene.add(camera);
+  }
+  const glow = { cables: [1.1, 0.5, 0.35], harness: [0.9, 0.42, 0.35], xray: [0.55, 0.45, 0.25], wire: [0.6, 0.4, 0.2] }[STYLE];
+  if (glow) {
+    const composer = new THREE.EffectComposer(renderer);
+    composer.addPass(new THREE.RenderPass(scene, camera));
+    composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(W, H), glow[0], glow[1], glow[2]));
+    composer.render();
+  } else renderer.render(scene, camera);
+  document.title = 'done';
+})();
+</script></body></html>
